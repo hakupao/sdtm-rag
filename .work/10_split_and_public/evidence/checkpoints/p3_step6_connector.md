@@ -4,7 +4,8 @@
 `p3_step3.4_tunnel.md` (连接器的设计与「合并前没法验证的事项」)。时间戳是 UTC (虚拟机本地时间 = UTC+9, 巡检日志用的是本地时间)。
 
 **结论: 连接器在线 (4 条连接, 协议 http2), 没有任何路由, 公开站仍然访问不到。第 6 步的每一项预期都符合; 可选验证符合预期并已复原。**
-一处方案没有写到的情况: 连接器的 QUIC (UDP 7844) 连接建不起来, 每次启动要等约 2 分 20 秒才自动改用 http2 连上 (见「发现」第 1 条)。
+一处方案没有写到的情况: 连接器的 QUIC (UDP 7844) 连接建不起来, 默认设置下每次启动要等约 2 分 20 秒才自动改用 http2 连上 (见「发现」第 1 条)。
+**同日按协调方的决定把连接器固定为 http2 并重建 (见「之后: 连接器固定用 http2」): 现在启动后约 3 秒连上。虚拟机里的连接器已按本地提交的配置运行, 该提交尚未推送。**
 
 ## 授权
 主人的同意都是**经协调方的待办项和聊天转达的**, 不是在本会话里说的:
@@ -120,8 +121,9 @@
 - Cloudflare 一侧本会话什么都没有动。
 
 ## 回退办法
-- 只下线连接器: `VM "docker stop sdtm-rag-public-cloudflared"` (之后不会自己起来; 再上线 `docker start`, 约 2 分半后连上)。
-- 撤掉连接器: `VM "docker compose -p sdtm-rag-public-tunnel down"` (删掉容器; token 文件、网络、公开实例都还在)。镜像要一并删的话 `docker image rm cloudflare/cloudflared@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6`。
+- 只下线连接器: `VM "docker stop sdtm-rag-public-cloudflared"` (之后不会自己起来; 再上线 `docker start`, 固定 http2 之后几秒内连上)。
+- 撤掉连接器: `VM "docker compose -p sdtm-rag-public-tunnel down"` (删掉容器; token 文件、网络、公开实例都还在)。
+- 退回到固定 http2 之前的配置 (默认 auto): `git show 45c63d7:deploy/container/compose.tunnel.yml | VM "docker compose -f - up -d"` (容器会被重建, 约 2 分半后连上)。镜像要一并删的话 `docker image rm cloudflare/cloudflared@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6`。
 - 作废 token、删隧道: 见演练方案「回退总表」(后台的操作, 由主人或协调方做)。
 
 ## 发现 (只汇报, 没有改)
@@ -133,17 +135,17 @@
      这个对照区分不了「只有去 7844 端口的被丢」和「大的 UDP 包被丢」(QUIC 的首包有一千多字节), 也没有从虚拟机本机试过 QUIC, 所以不知道问题出在公开网络、Lima 的网络、mini 的上游还是运营商。
    - 影响: (a) 连接器每次启动或重启后有约 2 分半连不上 —— 上线之后, 连接器重启、docker 或虚拟机重启、巡检停掉后再 `docker start`, 公开站都会多不可达这么久;
      (b) 现在走的是 http2, 功能上是 cloudflared 支持的回退方式 (日志的提示只说私有网络路由类的功能要靠 QUIC, 公开主机名的 HTTP 路由不在其列); 流式输出在 http2 下的表现留给第 8 步。
-   - 可能的处理 (没有做, 要改 `compose.tunnel.yml`, 需要协调方定): 让连接器直接用 http2, 省掉那 2 分多钟。按我的记忆是 `--protocol http2` / 环境变量 `TUNNEL_TRANSPORT_PROTOCOL`,
-     **未核实**: 这个版本的 `cloudflared tunnel --help` 里没有列出这个选项 (搜 `protocol` 只命中日志级别和重试次数两项的说明), 要先查官方文档。
+   - 处理: 协调方定了让连接器固定用 http2, 已做 (下文「之后: 连接器固定用 http2」)。这个版本的 `cloudflared tunnel --help` 里没有列出协议选项
+     (搜 `protocol` 只命中日志级别和重试次数两项的说明), 写法取自官方文档。
 2. 方案里「日志里有隧道连接建立的记录 (具体措辞未核实)」现在可以写准: `INF Registered tunnel connection connIndex=N connection=<id> … location=<接入点> protocol=http2`, 正常是 4 条。
 3. 操作说明第 3 步后半句「回到第 1 步的后台页面, 隧道应显示已连接, 选 Continue」不适用于这次: 隧道不是在后台向导里建的 (协调方代建), 没有那个等待中的页面。
-   后台里这条隧道是否显示已连接 (预期 `HEALTHY`、4 条连接), 本会话没有看 (要调 Cloudflare 的接口或开后台, 不在同意范围内), 请协调方或主人看一眼。
+   后台里这条隧道是否显示已连接 (预期 `HEALTHY`、4 条连接), 本会话没有看 (要调 Cloudflare 的接口或开后台, 不在同意范围内)。协调方之后用只读接口看过: healthy (那是固定 http2 并重建连接器之前; 重建之后还没有人再看)。
 4. README「公开实例与隧道」那张表里, 隧道 token 一行的「定义在」原来写的是「主人手工放置」, 与这次的实际情况 (协调方经管道放入) 不符, 已随状态说明一起改准。
 5. 本机 (开发机) 上 git 连不上 Gitea: `git ls-remote` / `git push` 到 `git.bojiang.org` 报 `Immediate connect fail … No route to host`, 而同一个会话里 `curl` 到同一个地址、`ssh` 到 mini 都正常
    (关掉命令沙箱重试也一样)。像是运行本会话的应用没有 macOS 的「本地网络」权限, 这只是猜测。它不影响第 6 步, 只影响收尾的 push (结果见向协调方的最终汇报)。
 
 ## 仍未验证的事项
-1. Cloudflare 后台里这条隧道是否显示已连接 (上面「发现」第 3 条)。
+1. Cloudflare 后台里这条隧道的状态: 协调方用只读接口看过, 是 healthy (不是本会话看的), 但那是连接器重建之前; 重建之后 (连接器 id 变了, 4 条新注册的连接) 还没有人再看。
 2. 连接器重启策略的实际表现: 虚拟机 / docker 重启后它会不会自己起来、起来时隔离规则是否已经先装好 (开机顺序); 没有重启过虚拟机和 docker。
 3. 被巡检停掉之后连接器「不会自己恢复」只观察了几秒 (复原前它一直是 `exited`), 没有等更久; 依据主要是 `docker stop` 之后 `unless-stopped` 不再拉起的既定行为。
 4. 巡检「第一次失败、第二次成功」的重试路径 (与 docker 改规则撞上的情形) 和上线后会不会零星出现 `reload failed twice`: 只有测试作依据, 真机上没有遇到过 (近 2 天的巡检日志里 0 条)。
@@ -161,16 +163,74 @@
 - **关键决策复盘**: QUIC 失败时没有停下来回退, 也没有改 compose: 连接最终建立、没有 token 或权限类错误、重启次数 0, 按任务的停下条件它不属于「连不上 Cloudflare」, 作为发现上报, 由协调方定要不要固定协议。
   多做了三件方案之外的只读的事 (向 `1.1.1.1:53` 发小的 UDP 查询, 排除「UDP 完全出不去」; 用不联网、不带 token 的一次性容器看 cloudflared 的帮助; 从外面查一次公开站的 DNS), 都不改任何东西。
 
+## 之后: 连接器固定用 http2 (2026-11-29, 04:05Z – 04:15Z)
+**协调方 (bot) 的决定, 不是主人逐条裁定**: 对「发现」第 1 条, 协调方定「让连接器固定用 http2 —— 做」, 理由是每次启动白等两分多钟意味着连接器每次重启公开站都要多断两分多钟,
+http2 是 cloudflared 支持的方式, 公开主机名的 HTTP 路由不依赖 QUIC; QUIC 为什么不通先不查, 记入 `todo_later`。它同时答复了另外两件:
+后台里这条隧道的状态它用只读接口看过, 是 healthy (「发现」第 3 条、「仍未验证」第 1 条由此结清, 是协调方看的, 不是本会话); push 先不做, 等主人给应用开「本地网络」权限
+(协调方的会话里 git 同样连不上 Gitea, 不绕开系统的那道权限)。重建连接器是协调方的指示, 它给的理由是「现在没有路由，重启它没有对外影响」; 它没有说这在主人的同意之内, 这里照原话登记。
+
+1. **官方文档** (查阅日期 2026-11-29): Cloudflare One 文档「Tunnel run parameters」的 `protocol` 一项,
+   `https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/run-parameters/`
+   (页面元数据里的规范地址是 `…/configure-tunnels/run-parameters/`, 修改日期 2026-04-17)。语法 `cloudflared tunnel --protocol <VALUE> run <UUID or NAME>`; 默认 `auto`;
+   环境变量 `TUNNEL_TRANSPORT_PROTOCOL`; 原文 `Available values are auto, http2, and quic.`、`The auto value will automatically configure the quic protocol. If cloudflared is unable to establish UDP connections, it will fallback to using the http2 protocol.`
+   我经两条路读到 (文档检索工具返回的该节原文; 取页面的工具返回的字段与短引文), 独立审查者又自己读了一遍原页面, 三处一致。
+   同一页 `post-quantum` 一项有一句 `Post-quantum key agreements are not supported when using http2 protocol.` —— 固定 http2 的一个代价; 实际影响没有核实
+   (日志里 http2 连接仍打印 `curve preferences: [X25519MLKEM768 …]`)。
+2. **改动**: `deploy/container/compose.tunnel.yml` 的 `environment` 加一行 `TUNNEL_TRANSPORT_PROTOCOL: http2` (用环境变量, 和文件里另外三项设置同一种写法), 文件头注释补了原因; 别的都没有动。
+   `tests/test_deploy_public_tunnel.py`: 原有的 `environment` 逐字断言跟着改; 新增 `test_tunnel_transport_protocol_pinned_to_http2` (取值钉字面值, 带 PROTOCOL 的键只许这一个, 命令行里不许有 `--protocol`);
+   按审查意见新增 `test_tunnel_service_has_only_the_expected_keys` (服务键和顶层键的白名单)、`test_tunnel_compose_has_no_duplicate_keys` (重复键即报错, 用例里自证这个 loader 真的会拦), 原黑名单加 `entrypoint`。
+3. **测试**: 该文件 84 passed; 主仓全量 `.venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs -p no:cacheprovider` → **3704 passed / 0 failed / 2 skipped** (在最终的工作区上跑的, 即提交的那一版; 补审查意见的两条用例之前跑过一次是 3702 / 0 / 2)。
+4. **变异** (`p3_step6_http2_mutations.py`, 复用 `p3_step3.4_mutations.py` 的框架): **22 个全部 killed**, 前后基线 84 passed。
+
+   | 变异 | 内容 | summary | 打红的预登记用例与第一条失败信息 |
+   |---|---|---|---|
+   | H01 / H02 / H05 | 取值改成 `auto` / `quic` / `HTTP2` | 2 failed, 80 passed (第一轮, 82 条时) | `…pinned_to_http2`: `AssertionError: {… 'TUNNEL_TRANSPORT_PROTOCOL': …}` (断言消息打印实际的 environment) |
+   | H03 | 删掉这一行 | 2 failed | 同上, 打印的字典里没有这个键 |
+   | H04 | 键名写成 `TUNNEL_PROTOCOL` | 2 failed | 同上, 打印的字典里是错的键名 |
+   | H06 | 命令行另写 `--protocol quic` | 2 failed | `AssertionError: ['tunnel', '--no-autoupdate', '--protocol', 'quic', 'run']` |
+   | H07 | 多出一个带 PROTOCOL 的键 | 2 failed | `assert ['TUNNEL_TRAN…COL_OVERRIDE'] == ['TUNNEL_TRANSPORT_PROTOCOL']` |
+   | H08 / H09 | 经 `entrypoint` 带进 `--protocol` / `--token` | 2 failed, 82 passed | `…has_only_the_expected_keys`: 列出的键里有 `entrypoint` |
+   | H10 | 同一个键写两次, 前一份是 `quic` | 1 failed, 83 passed | `…has_no_duplicate_keys`: `ConstructorError: duplicate keys ['TUNNEL_TRANSPORT_PROTOCOL']` |
+   | H11 / H12 | 服务 / 顶层多出一个没列过的键 | 1 failed, 83 passed | `…has_only_the_expected_keys`: 列出的键里多了那一个 |
+   | T01–T10 | 原有针对连接器的 10 个 (token 走环境变量 / 命令行 / env_file、地址、网络、摘要、可写挂载、capability、端口、`create_host_path`) | 各 1 failed | 与 `p3_step3.4_tunnel.md` 的记录相同的用例; 定位串在改过的文件里仍恰好命中一处 |
+
+   H01–H07 的「2 failed」里另一条是原有的 `environment` 逐字断言 (`test_tunnel_token_only_via_readonly_file`), 预期内。`p3_step3.4_mutations.py` 的其余 88 个变异 (不涉及这个 compose 文件) 没有重跑。
+5. **独立审查** (规则 D; `oh-my-claudecode:security-reviewer`, opus; 任务书 `../subagent_prompts/review_tunnel_http2_pin.md`; 只读, 变异在它自己的副本里做):
+   - 第一轮 **PASS-with-fixes**: 没有放宽别的安全设置 (镜像与摘要、`user`、`cap_drop`、`security_opt`、`read_only`、网络与静态地址、挂载、`command`、内存上限、重启策略逐项相同, 没有新增端口);
+     token 的读取方式不变, 新增的值是字面量 `http2`、不是秘密; 写法与官方文档一致 (它自己联网读了原页面)。问题: MEDIUM-1 测试不管 `entrypoint` (以前就有的缺口, 加一行 `entrypoint` 带 `--protocol quic` 或 `--token x` 全绿);
+     LOW-1 / LOW-2 注释里「只走 TCP 7844」「隔离探测的外网目标里有它」出处不明、没有闸钉住; LOW-3 同一个键写两次时 PyYAML 悄悄留后一个。四条都改了 (上面第 2 项; 变异 H08–H12)。
+   - 第二轮 **PASS**: compose 里实际生效的内容与第一轮审过的相同 (它解析两份文件比过); 新用例没有找到漏报的写法; 白名单不会误伤 CI (两份 workflow 都不读这个文件); H08–H12 红对了原因。
+     留下一条 LOW (没有改, 记入 `todo_later`): `_NoDupLoader` 遇到 YAML 合并键 `<<` 会以一个与重复键无关的报错变红 (方向是红不是漏; 这个文件现在没有用合并键), 修法是检查时跳过合并键。
+     它没能核对的: docker compose 遇到重复键的实际行为; 环境变量在 2026.11.2 上是否真的生效 (下面第 6 项实测了)。
+   - 审查通过之后 compose 和测试文件没有再动, 提交的就是审过的那一版。
+6. **应用到虚拟机** (04:13:20Z; `VM "docker compose -f - up -d" < deploy/container/compose.tunnel.yml`, 改之前的文件先存了一份备用): `Recreate` → `Started`, rc 0。
+   | 项 | 预期 | 结果 |
+   |---|---|---|
+   | 多久连上 | 几秒内 | 启动 04:13:20.96Z; 4 条 `Registered tunnel connection` 在 04:13:21Z – 04:13:23Z (**约 3 秒**; 之前是 2 分 20 秒) |
+   | 连接 | 4 条, `protocol=http2` | 4 条都是 `protocol=http2` (`nrt12` / `nrt08` / `nrt17` / `nrt10`); 日志有 `Initial protocol http2`, 环境变量一行里有 `TUNNEL_TRANSPORT_PROTOCOL:http2` —— 这个版本认这个环境变量 |
+   | QUIC 拨号失败 | 不再有 | 0 条; `ERR` 0 条; `WRN` 1 条 (`No ingress rules`, 没有路由时预期内); token / 权限类字样 0 条 |
+   | 摘要行 | 不变 | `running 10.201.8.2 ro=true cap_drop=[ALL] user=65532:65532 ports=map[]`; `PortBindings=map[]`; 镜像引用与摘要不变; 唯一的挂载仍是只读的 token 文件; 隔 24 秒两次取样启动时间相同、重启 0 次 |
+   | 三处 `eyJ` | 0 | 配置 0 (36 行) / `docker inspect` 0 (256 行) / 日志 0 (46 行) |
+   | 同网络健康检查 | 200 | `200` |
+   | 隔离判定 | PASS | **PASS** (11 行全是 PASS; 源地址 `10.201.8.129`) |
+   | 公开容器 / 私有站 | 没有被重启 | 启动时间都与基线相同, 重启 0 次; `healthy`; 200。快照 (应用前 vs 应用后) 机械 diff 无差异 —— 这份快照不取连接器的容器 Id |
+   | 巡检 | 正常 | 应用之后自然触发 2 次, 失败 0; 5 条 `drop`; 定时器 `active` / `enabled`; `nftables.service` `disabled` |
+   连接器容器是重建的: Id `4ef2a287…` → `37473e88…`, 日志从头开始。启动自检表仍会打印一次, 里面 `UDP Connectivity … FAIL` 还在 (QUIC 不通这件事本身没有变, 只是不再用它)。
+   没有触发恢复 (改之前的配置没有用上)。
+
 ## 收尾提交的推送前检查
-范围 = 收尾的那一个文档提交 (`git diff af076ba` 的 369 行新增 + 1 条提交信息; 14 个文件, 不含仓库根的 `README.md`; `deploy/README.md` 在部署路径过滤里, 所以提交带 `[skip ci]`):
-home 路径 0、本机账号 0、邮箱 0、密钥形状 0、JWT 形状 0、口令赋值形状 0、暂存目录路径 0; curl 带口令 0; 红线扫描 (pre-commit 闸扫 14 个文件 + 提交信息另扫) CLEAN。
-含 `eyJ` 字样的 18 行都是「数 `eyJ` 的个数」这类说明和命令本身, 后面没有跟任何字符; 60 个字符以上的非十六进制长串 5 处, 都是本仓的文件路径。
-只计数、不拦截: 内网 / 公开网段地址 13 行, `bojiang` 7 行 (域名和镜像仓库路径)。隧道 id 写进了文档 (协调方说明它不是秘密)。没有需要协调方放行的命中。
+- 第一个提交 `45c63d7` (第 6 步的文档; `git diff af076ba` 的 369 行新增 + 1 条提交信息; 14 个文件, 不含仓库根的 `README.md`; `deploy/README.md` 在部署路径过滤里, 所以带 `[skip ci]`):
+  home 路径 0、本机账号 0、邮箱 0、密钥形状 0、JWT 形状 0、口令赋值形状 0、暂存目录路径 0、curl 带口令 0; 红线扫描 (pre-commit 闸 + 14 个文件整体另扫 + 提交信息另扫) CLEAN。
+  含 `eyJ` 字样的 18 行都是「数 `eyJ` 的个数」这类说明和命令本身, 后面没有跟任何字符; 60 个字符以上的非十六进制长串 5 处, 都是本仓的文件路径。
+  只计数、不拦截: 内网 / 公开网段地址 13 行, `bojiang` 7 行 (域名和镜像仓库路径)。隧道 id 写进了文档 (协调方说明它不是秘密)。没有需要协调方放行的命中。
+- 第二个提交 (固定 http2: compose + 测试 + 变异脚本 + 审查任务书 + 文档; `deploy/container/**` 在部署路径过滤里, 开关开着, 所以带 `[skip ci]`): `git diff 45c63d7` 的 241 行新增 + 1 条提交信息, 13 个文件。同一口径各项都是 0 (home 路径、本机账号、邮箱、密钥形状、JWT 形状、口令赋值形状、暂存目录路径、curl 带口令);
+  60 个字符以上的非十六进制长串 6 处 (官方文档的地址 2、进度状态名 1、本仓的文件路径 3); 只计数: 内网 / 公开网段地址 6 行、域名与镜像仓库路径 3 行; 红线扫描 (pre-commit 闸 + 提交信息另扫) CLEAN。没有需要协调方放行的命中。
 
 ## 结束状态
-- 虚拟机: 见上文「6. 结束时」。连接器在线、没有路由; 公开容器与私有站没有被重启。
-- 本仓: 收尾是一个文档提交 (带 `[skip ci]`; 没有改代码、测试和 workflow), 提交号与两个远端的情况见向协调方的最终汇报。
-- 变量 `SDTM_RAG_PUBLIC_DEPLOY` = `true` (没有动)。没有派发任何 workflow。
+- 虚拟机: 连接器在线 (4 条连接, http2, 启动后约 3 秒连上)、没有路由; 公开容器与私有站没有被重启。**虚拟机里的连接器已按本地提交的配置运行, 该提交尚未推送**
+  (两个远端的 `compose.tunnel.yml` 还是没有固定协议的那一版; 在推送之前如果有人用远端的文件重做 `up -d`, 连接器会被重建回默认的 auto)。
+- 本仓: 两个本地提交 (都带 `[skip ci]`), main 领先 origin 2 个提交, **没有推送**: 本机会话里 git 连不上 Gitea (「发现」第 5 条), 协调方定等主人给应用开「本地网络」权限之后再推。两个远端的 main 仍是 `af076ba`。
+- 变量 `SDTM_RAG_PUBLIC_DEPLOY` = `true` (没有动)。没有派发任何 workflow。没有调用 Cloudflare 的任何接口。
 
 ## 复跑命令
 ```sh
@@ -209,4 +269,12 @@ s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.settimeout(4)
 s.sendto(q, ("1.1.1.1", 53)); print("udp reply", len(s.recvfrom(512)[0]), "bytes")
 PY
 dig +short sdtm.bojiang.org A; dig +short sdtm.bojiang.org CNAME    # 都是空
+# 固定 http2: 测试 / 变异 (直接改工作区的文件, 有人同时在用工作区时设 P34_MUT_ROOT=<副本>) / 应用 (会重建连接器, 需要同意)
+.venv/bin/python -m pytest tests/test_deploy_public_tunnel.py -q -o addopts="" -p no:cacheprovider          # 84 passed
+.venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs -p no:cacheprovider                          # 0 failed
+.venv/bin/python $C/p3_step6_http2_mutations.py                                                            # 22 个全部 killed
+git show 45c63d7:deploy/container/compose.tunnel.yml > $OUT/tun_before.yml                                # 恢复用
+VM "docker compose -f - up -d" < $TUN
+VM "docker logs sdtm-rag-public-cloudflared" > $OUT/logs.txt 2>&1; grep -c eyJ $OUT/logs.txt; grep -E 'Initial protocol|Registered tunnel connection' $OUT/logs.txt; grep -c 'Failed to dial a quic' $OUT/logs.txt
+VMS < $C/p3_step6_stability.sh        # 之后同上: 同网络健康检查、隔离判定、快照 diff
 ```

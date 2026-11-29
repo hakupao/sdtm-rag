@@ -1,9 +1,9 @@
 {
   "project": "10_split_and_public",
   "tier": 3,
-  "status": "P3_TUNNEL_STEP6_CONNECTOR_ONLINE_NO_ROUTE_SWITCH_ON",
-  "current_step": "P3: 3.1/3.2/3.3 完成; 1.9 私有正例完成; 3.4 / 3.4b 的配置与代码 + 公开腿实现 + 价格固定的修正都在 main。2026-11-28 公开站上线演练做到阶段 E (= 隧道方案第 5 步, 含 5a、5b): 阶段 B (公开网络 10.201.8.0/24 + 隔离规则 + 巡检) → 阶段 C (开变量 + kb-sync 公开腿建出过闸候选) → 阶段 D 第一次 (run id 219) 在临时容器验收失败 → 价格固定的分支快进合入 main, 外加一个守卫用例的修正 (main = 66cb55d) → 只构建 run id 220 (CI 3642 passed / 0 failed / 61 skipped) → 测试端口验证 PASS → 正式部署 run id 221: 私有站换成镜像 66cb55d (KB 对齐 same, 数据不变, 容器重建一次), 公开站第一次部署做成 (隔离核对 PASS → 没有网络的临时容器验收通过, 启动到 healthy 不超过约 8 秒 → Anthropic key 探测通过 → 换入候选 → up --no-start) → 人工 docker start, 启动后的核对、5a、5b、隔离复核全部符合预期。记录: evidence/checkpoints/p3_stageDE_second_attempt.md。2026-11-29 隧道方案第 6 步 (含可选验证) 做完: 隧道 sdtm-rag-public (id 983d07d1-26d1-4871-aca9-448458e1aa65, 后台管理) 和虚拟机里的 token 文件由协调方代主人建好、放好 (操作说明第 1、2 步); 执行会话 up -d 启动连接器 sdtm-rag-public-cloudflared (镜像摘要与 compose 钉的一致; running, 10.201.8.2, 只读根文件系统, 去掉全部 capability, 65532, 没有发布端口; 配置 / inspect / 日志三处 eyJ 都是 0), 连上 Cloudflare (4 条连接, http2; QUIC 走不通, 每次启动约 2 分 20 秒后自动回退); 同网络健康检查 200; 连接器在跑时别的容器占不了 10.201.8.2 (Address already in use); 隔离判定 PASS (可选验证前后各一次); 可选验证「规则文件挪开 → 巡检失败 → 连接器被停」符合预期, 已复原并逐条确认。现在: 公开容器 sdtm-rag-public-api 运行中 (healthy, 镜像 66cb55d, 线上 stamp 477bac3ce565 / 4333 条; 旧数据在 chroma_prev_f863e45445a6_20261128T161813Z), 连接器在线, 后台没有任何路由、没有 DNS 记录, 公开站仍访问不到; 私有站 = 镜像 66cb55d + 指纹 477bac3ce565 / 4333 条 (这次没有被重启)。变量 SDTM_RAG_PUBLIC_DEPLOY = true (开着)。记录: evidence/checkpoints/p3_step6_connector.md",
-  "next_step": "隧道 (演练方案 docs/plans/P3_4_tunnel_drill.md 第 7 步起: 在 Cloudflare 后台建 HTTPS 跳转规则 / 限速规则 / 访问限制, 然后加路由 (先只放行主人) → 隧道层验收 → 放开), 每一步都要主人另行同意。第 7 步之前待协调方定或确认: (a) 后台里隧道是否显示已连接 (执行会话没有看, 不在它的同意范围内); (b) 连接器的 QUIC (UDP 7844) 连接建不起来 (原因没有查清), 每次启动 / 重启约 2 分 20 秒后才改用 http2 连上 —— 要不要在 compose.tunnel.yml 里固定用 http2 (选项名未核实, 要查官方文档; 改了要重做第 6 步)。注意: ① 开关开着, 下一次带部署的运行会第一次走「公开容器在运行」的那条路 (临时验收 → key 探测 → up -d 换镜像 → 复验), 只改文档 / 测试的提交必须带 [skip ci]; ② 公开容器和连接器现在都是 unless-stopped 且已启动过, 虚拟机或 docker 重启后会自己起来, 重启后立刻重跑隔离探测 (开机顺序没有实测); ③ 公开站还没有发过真答题 (Anthropic key 只验了有效性); ④ 私有站要回滚到 613f048 时先关开关; ⑤ 分支 hakupao/public-price-pin (c3c13ee, 已全部在 main 里) 和它的子工作区留给协调方清理; ⑥ 公开 env 目录里协调方留的 .env.bak-20261127 还在 (key 的有效性已验证通过)。回滚办法见 p3_stageDE_second_attempt.md; 连接器的回退见 p3_step6_connector.md「回退办法」。",
+  "status": "P3_TUNNEL_STEP6_CONNECTOR_ONLINE_HTTP2_NO_ROUTE_2_COMMITS_UNPUSHED",
+  "current_step": "P3: 3.1/3.2/3.3 完成; 1.9 私有正例完成; 3.4 / 3.4b 的配置与代码 + 公开腿实现 + 价格固定的修正都在 main。2026-11-28 公开站上线演练做到阶段 E (= 隧道方案第 5 步, 含 5a、5b): 阶段 B (公开网络 10.201.8.0/24 + 隔离规则 + 巡检) → 阶段 C (开变量 + kb-sync 公开腿建出过闸候选) → 阶段 D 第一次 (run id 219) 在临时容器验收失败 → 价格固定的分支快进合入 main, 外加一个守卫用例的修正 (main = 66cb55d) → 只构建 run id 220 (CI 3642 passed / 0 failed / 61 skipped) → 测试端口验证 PASS → 正式部署 run id 221: 私有站换成镜像 66cb55d (KB 对齐 same, 数据不变, 容器重建一次), 公开站第一次部署做成 (隔离核对 PASS → 没有网络的临时容器验收通过, 启动到 healthy 不超过约 8 秒 → Anthropic key 探测通过 → 换入候选 → up --no-start) → 人工 docker start, 启动后的核对、5a、5b、隔离复核全部符合预期。记录: evidence/checkpoints/p3_stageDE_second_attempt.md。2026-11-29 隧道方案第 6 步 (含可选验证) 做完: 隧道 sdtm-rag-public (id 983d07d1-26d1-4871-aca9-448458e1aa65, 后台管理) 和虚拟机里的 token 文件由协调方代主人建好、放好 (操作说明第 1、2 步); 执行会话 up -d 启动连接器 sdtm-rag-public-cloudflared (镜像摘要与 compose 钉的一致; running, 10.201.8.2, 只读根文件系统, 去掉全部 capability, 65532, 没有发布端口; 配置 / inspect / 日志三处 eyJ 都是 0), 连上 Cloudflare (4 条连接, http2; 默认设置下 QUIC 走不通, 每次启动约 2 分 20 秒后才自动回退); 同网络健康检查 200; 连接器在跑时别的容器占不了 10.201.8.2 (Address already in use); 隔离判定 PASS (可选验证前后各一次); 可选验证「规则文件挪开 → 巡检失败 → 连接器被停」符合预期, 已复原并逐条确认。同日按协调方的决定把连接器固定为 http2 (compose.tunnel.yml 加 TUNNEL_TRANSPORT_PROTOCOL: http2; 官方文档核对过; 测试 + 变异 22/22 + 独立审查两轮 PASS), 重建连接器: 约 3 秒连上, 4 条 http2, 没有 QUIC 拨号失败, 其余核对与隔离判定不变。后台里隧道的状态协调方用只读接口看过, 是 healthy。**main 上有 2 个本地提交没有推送** (本机会话里 git 连不上 Gitea, 协调方定等主人给应用开「本地网络」权限); 虚拟机里的连接器已按本地提交的配置运行。现在: 公开容器 sdtm-rag-public-api 运行中 (healthy, 镜像 66cb55d, 线上 stamp 477bac3ce565 / 4333 条; 旧数据在 chroma_prev_f863e45445a6_20261128T161813Z), 连接器在线, 后台没有任何路由、没有 DNS 记录, 公开站仍访问不到; 私有站 = 镜像 66cb55d + 指纹 477bac3ce565 / 4333 条 (这次没有被重启)。变量 SDTM_RAG_PUBLIC_DEPLOY = true (开着)。记录: evidence/checkpoints/p3_step6_connector.md",
+  "next_step": "隧道 (演练方案 docs/plans/P3_4_tunnel_drill.md 第 7 步起: 在 Cloudflare 后台建 HTTPS 跳转规则 / 限速规则 / 访问限制, 然后加路由 (先只放行主人) → 隧道层验收 → 放开), 每一步都要主人另行同意。**先推送**: main 领先 origin 2 个本地提交 (都带 [skip ci]; 第 6 步的文档 + 固定 http2), 等主人在 系统设置 > 隐私与安全性 > 本地网络 里给运行会话的应用开权限后 git push origin main (两个 push URL 一起推, 不要只推一个), 推后确认两个远端一致、没有被触发的运行; 推送之前不要用远端的 compose.tunnel.yml 重做 up -d (会把连接器重建回默认的 auto)。注意: ① 开关开着, 下一次带部署的运行会第一次走「公开容器在运行」的那条路 (临时验收 → key 探测 → up -d 换镜像 → 复验), 只改文档 / 测试的提交必须带 [skip ci]; ② 公开容器和连接器现在都是 unless-stopped 且已启动过, 虚拟机或 docker 重启后会自己起来, 重启后立刻重跑隔离探测 (开机顺序没有实测); ③ 公开站还没有发过真答题 (Anthropic key 只验了有效性); ④ 私有站要回滚到 613f048 时先关开关; ⑤ 分支 hakupao/public-price-pin (c3c13ee, 已全部在 main 里) 和它的子工作区留给协调方清理; ⑥ 公开 env 目录里协调方留的 .env.bak-20261127 还在 (key 的有效性已验证通过)。回滚办法见 p3_stageDE_second_attempt.md; 连接器的回退见 p3_step6_connector.md「回退办法」。",
   "completed": [
     {
       "step": "recon",
@@ -217,7 +217,10 @@
     "价格固定 (checkpoints/public_price_pin.md + public_price_pin_ext.md) 之后留下的: ① 合并 (协调方定: 快进、头提交带 [skip ci], push 不触发) + 手动「只构建 → 测试端口验证 → 部署」要主人同意; 合并后第一次公开部署才会知道「没有网络的临时容器能否起到 healthy」; ② 对照部署机上 SDTM_RAG_FALLBACK_MAX_OUTPUT_TOKENS 的实际值: 回退档是 Haiku 5.5 时不超过 108000 才能通过扩之后的启动自检 (旧记录是 16000, 这次没有人读到实际值); ③ (协调方裁定这次不做) provider registry 的模型能力位依赖 litellm 在线价格表: 取不到时 Claude 5.x 的联网检索 / 图像 / 研读包自动挂载全部降级。要和「镜像里固定用包内价格表 (LITELLM_LOCAL_MODEL_COST_MAP)」一起做 —— 只做后者, 线上的能力位会全部落到保守默认值; 能力位按官方资料核对; 私有站也受影响; 方向是保守降级, 不挡上线; ④ 一次预留对应多次实际调用时 (Router 重试、流中途回退) 费用之和可以超过预留; litellm 合并流中途回退的用量时丢掉主模型那一段 (安全审查实测), 上游中途断流时输出量是 litellm 估的 —— 都是改之前就有; ⑤ 固定表是 2026-11-28 的官方价, 调价后要人工更新表和测试里的字面量; 联网检索的单价 quota_web_search_usd 在代码里一直标着未核实",
     "经验 (阶段 D / E 第二次, 2026-11-28): 涉及环境变量的测试, 合并前要在带本机 .env 的检出里也跑一遍 —— 分支上的守卫用例只在没有 .env 的检出里跑过, 合并后在主仓必红 (模块级快照取在模块级夹具 engines 清环境之前)。连同此前三种 (快照文件两用 / CI 浅克隆 / Linux runner 僵尸进程), 「换个环境才红」已经出现四种",
     "经验 (同上): 在仓库副本里做实验要用副本自带的 venv, 或设 LITELLM_MODE=PRODUCTION —— litellm 在默认模式下导入时会从安装位置往上找 .env, 拿工作区的 venv 跑副本会把工作区的 .env 带进去 (这次让独立审查者的「没有 .env」条件不成立, 并让主仓 .env 的几个非密钥取值显示在它的工具输出里)",
-    "阶段 D / E 第二次之后留下的 (checkpoints/p3_stageDE_second_attempt.md「仍未验证」): ① 公开站还没有发过真答题 (Anthropic key 的额度、Haiku 5.5 回报的模型名、运行中的正式容器里的 OpenAI key 都要等第一次真答题); ② deploy_public 对「运行中的公开容器」的路径 (阶段 G) 没有走过, 开关开着, 下一次带部署的运行就是第一次; ③ 其余失败路径仍只走过「临时验收不过」一条; ④ 虚拟机 / docker 重启: 公开容器现在会自己起来, 规则先于容器装入的开机顺序没有实测, 重启后立刻重跑隔离探测; ⑤ 守卫用例 (tests/test_p3_4_public_https.py) 的窄盲区: 带会运行的 skip 类标记 + 记录夹具被遮掉; 模块级 pytestmark 的 skip 类标记会让「每条用例都被看到」失效; conftest 在 setup 钩子里直接 skip 或加请求 monkeypatch 的 autouse 夹具会让它大声误报; ⑥ 第二、三段的部署记录没有独立审查 (派单不起子代理); ⑦ 协调方留的 /opt/sdtm-rag-public/.env.bak-20261127 待处理; ⑧ 分支 hakupao/public-price-pin 与子工作区待清理; ⑨ 私有站对比里的 openai/gpt-4o 与 deepseek/deepseek-chat 不在固定表里, 成本显示仍依赖在线价格表 (改之前就这样)"
+    "阶段 D / E 第二次之后留下的 (checkpoints/p3_stageDE_second_attempt.md「仍未验证」): ① 公开站还没有发过真答题 (Anthropic key 的额度、Haiku 5.5 回报的模型名、运行中的正式容器里的 OpenAI key 都要等第一次真答题); ② deploy_public 对「运行中的公开容器」的路径 (阶段 G) 没有走过, 开关开着, 下一次带部署的运行就是第一次; ③ 其余失败路径仍只走过「临时验收不过」一条; ④ 虚拟机 / docker 重启: 公开容器现在会自己起来, 规则先于容器装入的开机顺序没有实测, 重启后立刻重跑隔离探测; ⑤ 守卫用例 (tests/test_p3_4_public_https.py) 的窄盲区: 带会运行的 skip 类标记 + 记录夹具被遮掉; 模块级 pytestmark 的 skip 类标记会让「每条用例都被看到」失效; conftest 在 setup 钩子里直接 skip 或加请求 monkeypatch 的 autouse 夹具会让它大声误报; ⑥ 第二、三段的部署记录没有独立审查 (派单不起子代理); ⑦ 协调方留的 /opt/sdtm-rag-public/.env.bak-20261127 待处理; ⑧ 分支 hakupao/public-price-pin 与子工作区待清理; ⑨ 私有站对比里的 openai/gpt-4o 与 deepseek/deepseek-chat 不在固定表里, 成本显示仍依赖在线价格表 (改之前就这样)",
+    "连接器的 QUIC (UDP 7844) 连接建不起来, 原因未查 (2026-11-29): 小的 UDP 包 (1.1.1.1:53) 从虚拟机本机 / 公开网络 / 私有站网络都出得去回得来; 没有从虚拟机本机试过 QUIC, 不知道是公开网络、Lima 的网络、mini 的上游还是运营商。compose.tunnel.yml 已固定 http2 (官方文档: http2 下不支持 post-quantum key agreement, 实际影响未核实); 查清修好之前不要改回 auto (p3_step6_connector.md「发现」第 1 条)",
+    "开发机会话里 git 连不上 Gitea (2026-11-29, 执行会话和协调方的会话都是): git ls-remote / push 到 git.bojiang.org (192.168.100.58:443) 报 Immediate connect fail: No route to host; 同一会话里系统自带的 nc / curl / ssh 正常, Xcode 的 git、/usr/bin/python3、venv 的 python 都不行, 关掉命令沙箱也一样。推测是运行会话的应用没有 macOS「本地网络」权限 (未证实)。GitHub 连得上; origin 有两个 push URL, 只通一个时不要 push",
+    "tests/test_deploy_public_tunnel.py 的 _NoDupLoader 遇到 YAML 合并键 << 会以与重复键无关的报错变红 (方向是红不是漏; compose.tunnel.yml 现在没有用合并键): 检查时跳过 tag:yaml.org,2002:merge 的键 (review_tunnel_http2_pin.md 第二轮 LOW)"
   ],
   "decisions_1_9": "2026-11-25 用户: CI 检测+闸+报告, 升级提交由本地「KB 更新」双推; pyproject 作者→hakupao; mini-home/lan-services 改名 .archived-20261125",
   "log": [
@@ -467,6 +470,17 @@
         "checkpoints/p3_step6_final_readonly.sh"
       ],
       "note": "隧道与 token 文件由协调方代主人建好、放好; 连接器 up -d (cloudflared 2026.11.2, 摘要与 compose 一致), 4 条连接 http2 (QUIC 走不通, 约 2 分 20 秒后回退, 两次启动都是); 三处 eyJ 计数 0; 同网络 health 200; 占用 10.201.8.2 被拒 (Address already in use); 隔离判定 PASS x2; 可选验证符合预期并已复原; 公开容器与私有站没有被重启; 没有调用 Cloudflare 接口, 没有读 token 文件"
+    },
+    {
+      "date": "2026-11-29",
+      "step": "P3-tunnel-http2-pin",
+      "status": "DONE_APPLIED_ON_VM_COMMIT_UNPUSHED",
+      "evidence": [
+        "checkpoints/p3_step6_connector.md",
+        "checkpoints/p3_step6_http2_mutations.py",
+        "subagent_prompts/review_tunnel_http2_pin.md"
+      ],
+      "gates": "官方文档 Tunnel run parameters / protocol (查阅 2026-11-29); tests/test_deploy_public_tunnel.py 84 passed; 主仓全量 3704 passed / 0 failed / 2 skipped (最终工作区); 变异 22/22 killed; 独立审查 (security-reviewer, opus) 第一轮 PASS-with-fixes → 第二轮 PASS; 应用后约 3 秒连上, 4 条 http2, QUIC 拨号失败 0, 三处 eyJ 0, 同网络 health 200, 隔离判定 PASS, 公开容器与私有站没有被重启"
     }
   ],
   "decisions_1_9_drill": "2026-11-26 用户: 正例不造演练改动, 用 pedia 下次真实发版 (A 本地 main 领先 67 提交/110 KB 文件, 未推)",
@@ -480,8 +494,7 @@
     "Q1": "公开站域名 = Cloudflare 上的 bojiang.org (2026-11-26 用户裁定); 公开站地址 = sdtm.bojiang.org (主人 2026-11-27 定, 协调方转述; 取代此前文档里举例的 ask.<域名>)",
     "3.2": "私有 compose.yml 不动, 公开实例独立 compose.public.yml (写死档位/路径, 不发布端口) + workflow deploy_public job (vars 门控, 失败停机)",
     "open": [
-      "公开站上线的后续各步 (隧道第 7-9 步): 每一步都待主人另行同意; 阶段 B、C、D、E (= 隧道第 1-5 步) 2026-11-28 已做完, 隧道第 6 步 (连接器) 2026-11-29 已做完 (连接器在线、没有路由, 公开站访问不到)",
-      "连接器 QUIC 连接建不起来、原因没有查清 (每次启动约 2 分 20 秒后回退到 http2): 是否在 compose.tunnel.yml 里固定 http2, 待协调方定 (p3_step6_connector.md「发现」第 1 条)"
+      "公开站上线的后续各步 (隧道第 7-9 步): 每一步都待主人另行同意; 阶段 B、C、D、E (= 隧道第 1-5 步) 2026-11-28 已做完, 隧道第 6 步 (连接器) 2026-11-29 已做完 (连接器在线、没有路由, 公开站访问不到)"
     ],
     "Q3_override": "2026-11-26 用户: 公开站全部用 Anthropic key, 模型选便宜的 → 免费题 = Claude Haiku 5.5 ($0.10/$0.50), 内部组与 fallback 同",
     "3.3": "公开 chroma 只含 sdtm_kb_v1 4329; 140q 与基线逐题一致",
@@ -503,7 +516,8 @@
       "stage_de_consent": "问题一:「可以做第一次公开部署吗（换入新数据、换新镜像，公开容器保持停止）？」→ 主人选「可以」。问题二:「部署成功后，可以启动公开容器并做启动后的核对吗（仍没有对外入口）？」→ 主人选「可以，部署成功后接着做」。只覆盖: 派发一次 sdtm-rag (tag = 613f048…, deploy = true, force_data_mismatch 不勾)、docker start sdtm-rag-public-api、演练方案第 5 步的只读核对、5a、5b。不覆盖: 构建新镜像、连接器、token、隧道、Cloudflare 的任何操作。实际: 那一次派发已经用掉 (run id 219, 公开腿失败); 问题二的前提 (部署成功) 没有成立, 那部分同意没有被使用",
       "stage_de_second_consent": "主人 2026-11-28 在协调方的待办项上亲自选定 (经待办项转达)。问题一:「可以合并修复分支、构建新镜像并重新部署吗（私有站会重启一次，公开容器保持停止）？」→「可以」 (说明里的顺序: 合并并推送, 不触发自动部署 → 只构建, 测试端口上和线上镜像对比 → 正式部署: 私有站换新镜像、重启一次、数据不变, 同一次运行里公开站重做第一次部署; 每一关不过就停下来汇报)。问题二:「部署成功后，可以启动公开容器并做启动后的核对吗（仍没有对外入口）？」→「可以，部署成功后接着做」。只覆盖: 一次快进合并和 push、一次只构建、一次正式部署派发、docker start sdtm-rag-public-api、演练方案第 5 步的核对、5a、5b、收尾文档的 push。不包括: 重跑失败的部署、连接器、token、隧道、Cloudflare 的任何操作、改 Gitea 变量。实际: 都用掉了 —— push 45fc1c6..66cb55d、只构建 run id 220、部署 run id 221、docker start、第 5 步核对 / 5a / 5b 都做完, 全部成功; 失败时的处理没有触发"
     },
-    "tunnel_step6_consent": "2026-11-28 主人在协调方的待办项上选「可以，我做完告诉你」(启动连接器; 这时仍没有路由); 2026-11-29 主人在聊天里让协调方替他建隧道, 协调方代做了操作说明第 1、2 步 (建隧道、放 token)。都是经待办项和聊天转达的选择。只覆盖演练方案第 6 步 (含可选验证), 不包括路由 / Access / 限速 / 重定向 / DNS / Cloudflare 接口 / 对外开放"
+    "tunnel_step6_consent": "2026-11-28 主人在协调方的待办项上选「可以，我做完告诉你」(启动连接器; 这时仍没有路由); 2026-11-29 主人在聊天里让协调方替他建隧道, 协调方代做了操作说明第 1、2 步 (建隧道、放 token)。都是经待办项和聊天转达的选择。只覆盖演练方案第 6 步 (含可选验证), 不包括路由 / Access / 限速 / 重定向 / DNS / Cloudflare 接口 / 对外开放",
+    "tunnel_transport_http2": "2026-11-29 协调方 (bot) 的决定, 不是主人逐条裁定: 连接器固定用 http2 (每次启动白等两分多钟 = 每次重启公开站多断两分多钟; http2 是 cloudflared 支持的方式, 公开主机名的 HTTP 路由不依赖 QUIC); QUIC 为什么不通先不查。推送: 不经 ssh 转发绕开系统权限, 等主人开「本地网络」权限。后台隧道状态: 协调方用只读接口看过, healthy"
   },
   "decisions_2026_11_27_delegated": {
     "source": "2026-11-27 主人把选择题委托给协调 bot「sdtm开发」(原话:「之前那些选项，你可以替我分析后决定嘛。我听从你的建议」); 以下为 bot 受托代裁, 非主人逐条裁定",

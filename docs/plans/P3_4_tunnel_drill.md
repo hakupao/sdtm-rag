@@ -9,7 +9,8 @@
 > env 文件里那行旧的可信代理设置已经删掉。
 > **第 6 步已于 2026-11-29 做完**（含可选验证）：隧道 `sdtm-rag-public`（id `983d07d1-26d1-4871-aca9-448458e1aa65`）和 token 文件由协调方代主人建好、放好
 > （操作说明第 1、2 步），连接器由执行会话启动，结果都与预期一致，记录在 `.work/10_split_and_public/evidence/checkpoints/p3_step6_connector.md`。
-> 一处方案没有写到的情况：连接器的 QUIC（UDP 7844）连接建不起来（原因没有查清），每次启动约 2 分 20 秒后才自动改用 http2 连上（那份记录的「发现」第 1 条）。
+> 一处方案没有写到的情况：连接器的 QUIC（UDP 7844）连接建不起来（原因没有查清），默认设置下每次启动约 2 分 20 秒后才自动改用 http2 连上（那份记录的「发现」第 1 条）；
+> 同日按协调方的决定在 `compose.tunnel.yml` 里把传输协议固定为 http2 并重建了连接器，现在启动后约 3 秒连上（那份记录的「之后：连接器固定用 http2」）。
 > 现在公开实例运行中，连接器在线（4 条连接，http2），**没有任何路由，公开站仍访问不到**。**第 7 步起未执行**。
 > 所以第 1 步「预期」里写的是执行之前的现状，现在的现状见该步末尾的补充。
 > 每一步都会动虚拟机，执行前由协调方取得主人同意。
@@ -343,9 +344,11 @@ VM "docker run --rm --network sdtm-rag-public --entrypoint python $IMG -c \"impo
 后台里这条隧道显示已连接。
 
 2026-11-29 实测的补充：连接建立的记录是 `INF Registered tunnel connection connIndex=N … location=<接入点> protocol=http2`，正常 4 条。
-**它不是马上出现的**：连接器先试 QUIC（UDP 7844），这次两次启动都没有建起来（原因没有查清），日志里先是约 9 条 `ERR Failed to dial a quic connection`，
-约 2 分 20 秒后 `Switching to fallback protocol http2`，随后几秒内 4 条连接注册成功。所以 `up -d`（或 `docker start`）之后要等 3 分钟左右再看日志；
-这段时间里的 QUIC 报错和启动自检表里的 `UDP Connectivity … FAIL` 是预期内的。没有路由时还会有一条 `WRN No ingress rules were defined`，也是预期内的。
+传输协议固定为 http2 之后（`compose.tunnel.yml` 的 `TUNNEL_TRANSPORT_PROTOCOL`），启动后约 3 秒 4 条都注册完，日志里有 `Initial protocol http2`，没有 QUIC 拨号失败。
+启动约 10 秒后打印的自检表里 `UDP Connectivity … FAIL` 仍在（QUIC 在这里建不起来，原因没有查清，只是不再用它），是预期内的；
+没有路由时还会有一条 `WRN No ingress rules were defined`，也是预期内的。
+如果日志里出现 `Initial protocol quic` 和一串 `ERR Failed to dial a quic connection`：说明跑的是没有固定协议的旧配置（2026-11-29 第一次启动时就是这样，
+约 2 分 20 秒后才 `Switching to fallback protocol http2`），用仓库里现在的文件重做 `up -d`。
 取 inspect 那一行时隔二三十秒看两次启动时间和重启次数（`{{.State.StartedAt}} {{.RestartCount}}`）：带重启策略的容器起不来时会在 `running` / `restarting` 之间跳。
 
 ```bash
@@ -377,7 +380,7 @@ VM "docker start sdtm-rag-public-cloudflared"
 
 2026-11-29 做过一次，结果与上面的预期一致（巡检日志里是两条 `Could not open file`，然后 `isolation ruleset reload failed twice: stopping the tunnel connector`）。
 当时用的是整段在虚拟机里执行、复原挂在 `trap` 上的脚本（`.work/10_split_and_public/evidence/checkpoints/p3_step6_optional_watchdog.sh`），
-比上面逐条从本机发命令稳妥：预期失败的那一步不会打断后面的复原，本机会话断了文件也会被挪回去。`docker start` 之后同样要等约 2 分半才重新连上。
+比上面逐条从本机发命令稳妥：预期失败的那一步不会打断后面的复原，本机会话断了文件也会被挪回去。（那次是固定 http2 之前，`docker start` 之后等了约 2 分半才重新连上；现在应是几秒。）
 
 上线后留意巡检日志：`VM "journalctl -u sdtm-rag-public-isolation-watch.service --since -1d --no-pager"` 里如果零星出现
 `reload failed twice`（而规则文件没人动过），说明重装和 docker 自己改规则撞上了、重试一次还不够，报给协调方。

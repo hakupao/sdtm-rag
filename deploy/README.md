@@ -161,7 +161,7 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
 > `p3_stageDE_first_public_deploy.md`），把价格固定进代码之后（`public_price_pin.md`、`public_price_pin_ext.md`）第二次（run id 221）成功：
 > 候选已换入、公开容器换成新镜像，随后人工启动并做完第 5 步的核对（`p3_stageDE_second_attempt.md`）。
 > 2026-11-29 做了第 6 步（`p3_step6_connector.md`）：隧道 `sdtm-rag-public` 和虚拟机里的 token 文件由协调方代主人建好、放好，
-> 连接器 `sdtm-rag-public-cloudflared` 已启动并连上 Cloudflare（4 条连接；它的 QUIC 连接建不起来、原因没有查清，每次启动约 2 分 20 秒后自动改用 http2）；
+> 连接器 `sdtm-rag-public-cloudflared` 已启动并连上 Cloudflare（4 条连接；它的 QUIC 连接建不起来、原因没有查清，所以在 `compose.tunnel.yml` 里把传输协议固定成了 http2，启动后约 3 秒连上）；
 > 「规则装不回去时巡检会停掉连接器」实测过一次并已复原。
 > **现在**：公开容器 `sdtm-rag-public-api` 运行中（`healthy`，镜像与私有站相同），公开线上 chroma 是 `kb-2026.11.28`；连接器在线；
 > 两个容器都没有发布端口。**后台没有配任何路由、没有 DNS 记录**——从外面访问不到，只有虚拟机本机连得到公开容器。
@@ -186,7 +186,7 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
 |----|----|--------|
 | docker 网络 | `sdtm-rag-public`，子网 `10.201.8.0/24`，网桥 `br-sdtmpub`，不启用 IPv6 | `container/compose.public.yml` |
 | 公开实例 | 容器 `sdtm-rag-public-api`，端口 8000，动态地址（只从 `10.201.8.128/25` 分配） | 同上 |
-| 连接器 | 容器 `sdtm-rag-public-cloudflared`，静态地址 `10.201.8.2`，独立 compose 项目 `sdtm-rag-public-tunnel` | `container/compose.tunnel.yml` |
+| 连接器 | 容器 `sdtm-rag-public-cloudflared`，静态地址 `10.201.8.2`，独立 compose 项目 `sdtm-rag-public-tunnel`；传输协议固定 http2（走 TCP 7844） | `container/compose.tunnel.yml` |
 | 可信代理 | `SDTM_RAG_QUOTA_TRUSTED_PROXIES=10.201.8.2`，写在公开实例的 `environment`，压过 `.env` 里的同名键 | `container/compose.public.yml` |
 | 全局限流 | 每个访客 IP 每分钟 60 个请求、突发 20；不计 `/`、`/static/*`、`/api/health`。三个 `SDTM_RAG_RATE_LIMIT_*` 键写在公开实例的 `environment` | `container/compose.public.yml` |
 | 隧道 token | 虚拟机内 `/opt/sdtm-rag-public/cloudflared/tunnel-token`（属主 `65532:65532`，权限 `400`；所在目录 `root` `700`） | 手工放置（2026-11-29 由协调方代主人经管道写入） |

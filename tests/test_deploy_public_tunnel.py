@@ -111,6 +111,30 @@ def _cf():
     return TUN["services"]["cloudflared"]
 
 
+class _NoDupLoader(yaml.SafeLoader):
+    """同一个映射里键写了两次就报错。PyYAML 默认悄悄留后一个: 前面那一份写成什么, 别的断言都看不见。"""
+
+    def construct_mapping(self, node, deep=False):
+        keys = [self.construct_object(k, deep=deep) for k, _ in node.value]
+        dup = sorted({str(k) for k in keys if keys.count(k) > 1})
+        if dup:
+            raise yaml.constructor.ConstructorError(None, None, f"duplicate keys {dup}", node.start_mark)
+        return super().construct_mapping(node, deep)
+
+
+def test_tunnel_compose_has_no_duplicate_keys():
+    assert yaml.load(TUN_PATH.read_text(), Loader=_NoDupLoader) == TUN      # noqa: S506 (SafeLoader 的子类)
+    with pytest.raises(yaml.constructor.ConstructorError, match="duplicate keys"):      # 这个 loader 真的会拦
+        yaml.load("a:\n  k: 1\n  k: 2\n", Loader=_NoDupLoader)                         # noqa: S506
+
+
+def test_tunnel_service_has_only_the_expected_keys():
+    """白名单: 多出任何一个键都红。黑名单列不全 —— entrypoint 就能把 --token / --protocol 带进去而绕过对 command 的断言。"""
+    assert set(_cf()) == {"image", "container_name", "restart", "command", "user", "environment", "volumes",
+                          "networks", "cap_drop", "security_opt", "read_only", "mem_limit"}, sorted(_cf())
+    assert set(TUN) == {"name", "services", "networks"}, sorted(TUN)
+
+
 def test_tunnel_is_a_separate_project_with_one_service():
     assert set(TUN["services"]) == {"cloudflared"}
     assert TUN["name"] == "sdtm-rag-public-tunnel"
@@ -132,7 +156,7 @@ def test_tunnel_joins_the_public_network_at_the_static_address():
 def test_tunnel_no_host_exposure_and_least_privilege():
     cf = _cf()
     for k in ("ports", "expose", "network_mode", "privileged", "cap_add", "pid", "ipc", "extra_hosts",
-              "links", "devices", "profiles", "depends_on"):
+              "links", "devices", "profiles", "depends_on", "entrypoint"):
         assert k not in cf, k
     assert cf["cap_drop"] == ["ALL"]
     assert cf["security_opt"] == ["no-new-privileges:true"]
@@ -147,12 +171,22 @@ def test_tunnel_image_pinned_by_version_and_digest():
     assert tuple(int(x) for x in m.groups()) >= (2025, 4, 0)   # TUNNEL_TOKEN_FILE 自 2025.4.0 起支持
 
 
+def test_tunnel_transport_protocol_pinned_to_http2():
+    """这台虚拟机上 QUIC 连接建不起来 (2026-11-29 实测), 默认的 auto 每次启动要白等两分多钟才回退。
+    键名和取值取自官方文档「Tunnel run parameters」的 protocol 一项; 取值各钉字面值 (auto / quic / 缺省都算错)。
+    命令行里不许再出现 --protocol: 两处都写时谁生效没有核实, 只留环境变量这一处。"""
+    cf = _cf()
+    assert cf["environment"].get("TUNNEL_TRANSPORT_PROTOCOL") == "http2", cf["environment"]
+    assert [k for k in cf["environment"] if "PROTOCOL" in k.upper()] == ["TUNNEL_TRANSPORT_PROTOCOL"]
+    assert not [a for a in cf["command"] if "protocol" in str(a).lower()], cf["command"]
+
+
 def test_tunnel_token_only_via_readonly_file():
     cf = _cf()
     # 值会出现在 docker inspect / compose config 里的三条路都不许走
     assert "env_file" not in cf
     assert cf["environment"] == {"TUNNEL_TOKEN_FILE": TOKEN_IN_CONTAINER, "TUNNEL_EDGE_IP_VERSION": "4",
-                                 "TUNNEL_METRICS": "127.0.0.1:20241"}
+                                 "TUNNEL_METRICS": "127.0.0.1:20241", "TUNNEL_TRANSPORT_PROTOCOL": "http2"}
     assert "TUNNEL_TOKEN" not in cf["environment"]
     assert cf["command"] == ["tunnel", "--no-autoupdate", "run"]
     assert not [a for a in cf["command"] if a.startswith("--token")]

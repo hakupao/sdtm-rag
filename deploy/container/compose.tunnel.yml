@@ -7,6 +7,10 @@
 #     公开实例只信这一个地址带来的 CF-Connecting-IP。不发布任何端口。
 #   - 镜像钉版本 + 摘要 (多架构索引; 2026-11-28 查 Docker Hub)。升级 = 同时改标签和摘要。
 #   - 进程以 65532 (镜像自带的 nonroot) 运行, 去掉全部 capability, 根文件系统只读。
+#   - 传输协议固定为 http2 (TUNNEL_TRANSPORT_PROTOCOL; 官方文档「Tunnel run parameters」的 protocol 一项, 取值 auto / http2 / quic,
+#     默认 auto = 先试 QUIC)。2026-11-29 实测: 连接器的 QUIC (UDP 7844) 连接建不起来, 默认设置下每次启动要白等约 2 分 20 秒
+#     才回退到 http2, 连接器每重启一次公开站就多断这么久。QUIC 不通的原因没有查; 查清并修好之前不要改回 auto。
+#     固定之后不再试 QUIC: 去 Cloudflare 接入点的 TCP 7844 必须通 (端口取自 Cloudflare 的防火墙文档; 演练方案第 3 步的探测命令里有这个目标, 没有自动的闸)。
 name: sdtm-rag-public-tunnel
 services:
   cloudflared:
@@ -19,6 +23,7 @@ services:
       TUNNEL_TOKEN_FILE: /etc/cloudflared/tunnel-token
       TUNNEL_EDGE_IP_VERSION: "4"
       TUNNEL_METRICS: 127.0.0.1:20241
+      TUNNEL_TRANSPORT_PROTOCOL: http2
     volumes:
       - type: bind
         source: /opt/sdtm-rag-public/cloudflared/tunnel-token
