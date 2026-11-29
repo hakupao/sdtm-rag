@@ -225,7 +225,14 @@
     "检索缺口·相邻小节漏取 + 名额被近似重复的块占掉 (3.5 抽检 F-1, 2026-11-29; 不改代码, 只记): 现象 —— 问「--DTC 只知道年月怎么写」, 成文规定和原例 (2003-12) 在 chapters/ch04_general_assumptions.md#26 (4.4.2 Date/Time Precision, ch04:762, 773), 没取到; 它前后的 #25 (4.4.1)、#27 (4.4.3) 都取到了。15 个名额里 9 个是各域内容几乎相同的 --DTC spec 块 (domains/CP/spec.md#55, DS#12, SC#22, SS#20, SR#32, ML#22, DD#10, DA#25, DM#30), 另有 1 个 DVSTDTC (domains/DV/spec.md#12)。根因判断 (没有做实验验证) —— 题面里的 --DTC 把字面和向量通道都拉向各域的同名变量块; 在 server/rag.py 里按关键词 (dedup / per-file / neighbor / adjacent / mmr) 没有搜到近似去重、按域限额或带上相邻小节的逻辑 (只搜了关键词, 没有通读)。后果 —— 答案把正确写法标成「推导」, 写成「知识库的局限」, 结论句只能照 4.4.1 的泛化说法写 (F-8)。证据: 同上 Q2 与 F-1",
     "引用与来源列表对不上 (3.5 抽检 F-4 + F-7, 2026-11-29; 不改代码, 只记): ① 切块 —— chapters/*.md 只在 ### 处切, ## 级小节的引言段落被并进前一块的尾部, 块头的 section 名与这部分内容不符 (chapters/ch08_relationships.md#0 标 8.1.1 而尾部是 ## 8.2 的引言; #2 标 8.2.2 而尾部是 ## 8.3; #3 标 8.3.1 而尾部是 ## 8.4 讲 SUPP-- 的引言)。模型按正文里的真实标题引用 (Q3 引「8.4 …」, Q4 引「§8.2」「§8.3」), 引用本身没错, 但与来源列表显示的小节名对不上; 检索时这些引言也只能靠前一小节的标题被找到。② 引用格式 —— Q4 写成「§8.2」而不是系统提示要求的 [Source: path] 加块头的 section 名; Q5 引了「structured facts」(系统注入的段落, 不在来源列表里)。页面上如果按 section 名把引用和来源对起来, 这几处会对不上。证据: 同上 F-4、F-7 与「引用怎样对应到知识库」",
     "知识库疑点三处, 要转给 sdtm-pedia 核对 PDF 原文 (3.5 抽检 K-1 至 K-3, 2026-11-29; 本仓不改知识库, 都没有对照 PDF): K-1 —— SUPPQUAL 示例 1 第 2 行 (domains/SUPPQUAL/examples.md:16, 同表也在 chapters/ch08_relationships.md 8.4.3) 是 QORIG = Derived 且 QEVAL = SPONSOR, 而规则 (domains/SUPPQUAL/assumptions.md:9、spec.md:95) 说客观的、包括派生的数据 QEVAL 应为空; K-2 —— chapters/ch08_relationships.md:135 正文写 CMGRPID = \"COMBO 1\" (有空格), 同一例子的表格 (:142) 写 COMBO1; K-3 —— VARIABLE_INDEX.md:430-431 把 RFSTDTC、RFENDTC 的 Type 写成 DateTime, domains/DM/spec.md 里是 Char",
-    "抽检流程改进 (协调方 2026-11-29 裁定): 以后做规则 A 抽检, 要把线上实际送给模型的上下文 (各块正文 + 结构化事实段) 一并采集 —— 现在的接口返回里只有来源的 chunk_id, 没有这一段, 要想办法取到; 不能只靠按 chunk_id 在本机索引上复原。另: 「部分在别处不使该题不通过」「存疑从严」两条口径已写进 evidence/audit_matrix.md 的判定规则, 下一轮沿用"
+    "抽检流程改进 (协调方 2026-11-29 裁定): 以后做规则 A 抽检, 要把线上实际送给模型的上下文 (各块正文 + 结构化事实段) 一并采集 —— 现在的接口返回里只有来源的 chunk_id, 没有这一段, 要想办法取到; 不能只靠按 chunk_id 在本机索引上复原。另: 「部分在别处不使该题不通过」「存疑从严」两条口径已写进 evidence/audit_matrix.md 的判定规则, 下一轮沿用",
+    "自带 key: 给 sys.unraisablehook 加日志脱敏 (解释器的「Exception ignored in …」直接写标准错误, 不经过 RedactFilter; 没有观察到其中出现 key; byok_key_retention 审查第 1 轮建议 3)",
+    "自带 key: check_model 对 key 加最小长度并拒绝含逗号 / 空白的 key (对外行为变化, 没有在留存修正里做; 兜底清除已改成整段匹配, 短 key 不再影响服务端路径; 审查第 1 轮应修 2 的附带建议、第 2 轮建议 D)",
+    "自带 key: 升级 litellm / openai / aiohttp 的清单里加一条 —— 重跑 tests/test_byok_key_retention.py、byok_key_retention_survey.py、byok_key_retention_e2e.py (留存点多数是这些库的内部行为)",
+    "自带 key: 在线上容器的真实堆上量一次完整垃圾回收的耗时 (本机实例 57-99 毫秒 / 55.7 万对象); 太长就评估启动后 gc.freeze()",
+    "自带 key: README / README_CN 里「BYOK 尚未实现」的说法过时 (README 在部署路径过滤里, 文案归界面那条线)",
+    "litellm 行为 (与留存无关, 复核时量到): Gemini 形流式调用不受 timeout 约束; 上游 401 时仍按 byok_num_retries 重试一次 (一把错 key 打上游 2 次)",
+    "自带 key: 关闭上游响应的 5 秒上限是关生成器与关响应两步共用的, 可以各给一个; 关闭超时目前不打日志, 可以打一条只含类型名的告警 (byok_key_retention 审查第 3 轮建议 E、F)"
   ],
   "decisions_1_9": "2026-11-25 用户: CI 检测+闸+报告, 升级提交由本地「KB 更新」双推; pyproject 作者→hakupao; mini-home/lan-services 改名 .archived-20261125",
   "log": [
@@ -508,6 +515,22 @@
       ],
       "gates": "裁定后重跑条数统计: 89 = 支持 58 + 部分在别处 8 + 无引用属实 21 + 无引用需依据 1 + 事实错 1",
       "note": "协调方 (bot) 受托代裁, 事后、从严: Q3-S13 算事实错 → Q3 不通过 → 4/5 不达标; Q2-S02 / Q4-S11 不算错; 两项口径接受; todo_later 加 5 条 (F-2、F-1、F-4 + F-7、K-1 至 K-3、采集线上上下文); 没有改代码 / 测试 / eval / 知识库"
+    },
+    {
+      "date": "2026-11-29",
+      "step": "byok-key-retention",
+      "status": "DONE_ON_BRANCH_UNPUSHED_UNMERGED_UNDEPLOYED",
+      "branch": "hakupao/byok-key-retention (基线 4fe4694)",
+      "evidence": [
+        "checkpoints/byok_key_retention.md",
+        "checkpoints/byok_key_retention/{survey_before_fix,survey_after_fix,e2e_report,mutations}.md",
+        "checkpoints/byok_key_retention_{survey,e2e,mutations,cache_by_prefix}.py",
+        "failures/byok_key_retention_attempt_{1,2}.md",
+        "subagent_prompts/step_byok_key_retention_reviewer.md",
+        "../../docs/design/BYOK_key_retention.md",
+        "../../docs/retrospectives/RETROSPECTIVE_byok_key_retention.md"
+      ],
+      "gates": "复核: 探针 95 个场景 (5 形状 x 19), 修正前 95/95 有回收不掉的持有者 → 修正后 0/95; 逐服务商缓存内容表 (8 家)。测试: tests/test_byok_key_retention.py 61 条 (全堆扫描, 关自动回收); 工作区全量 3702 passed / 61 skipped (7f6999b); 深度 1 克隆 + 独立 venv 全量 3706 passed / 61 skipped / 0 failed (71df58b); 带主仓 .env 的检出里相关 8 个文件 258 passed。变异 30 条: 第一次 27/28 (M07 存活, 补用例), 最终 30/30 被打红。端到端 (真应用公开档 + 真 uvicorn/uvloop + 本机假上游, 关自动回收) 35 个场景: 响应 / 日志 / 数据目录都没有 key, 进程里持有者 0。独立审查 (security-reviewer, opus): 第一轮 PASS-with-fixes (应修 2) → 第二轮 PASS → 第三轮 PASS (只看第二轮之后的 3 条加固); 三轮覆盖了 server/ 的全部改动。没有 push / 合并 / 部署; 没有向真实服务商发带 key 的请求 (服务端 key 的 embedding 调用约 150 次)。"
     }
   ],
   "decisions_1_9_drill": "2026-11-26 用户: 正例不造演练改动, 用 pedia 下次真实发版 (A 本地 main 领先 67 提交/110 KB 文件, 未推)",
@@ -616,7 +639,8 @@
     "stage_d_failure_2026_11_28": "run id 219 公开腿失败之后, 协调方答复 (协调方的决定, 不是主人逐条裁定): 停在这里; 修法定为「把公开档可选模型的价格固定进代码, 启动自检不依赖联网」, 由协调方另开子工作区的会话在分支上做; 公开 env 文件所在目录里的旧备份先不动, 等公开站的 Anthropic key 验证通过后由协调方处理",
     "public_price_pin_2026_11_28": "阶段 D 失败后的修法「把公开档可选模型的价格固定进代码, 启动自检不依赖联网」是协调方受托代裁 (见 stage_d_failure_2026_11_28), 不是主人裁定; 由子工作区的会话在分支 hakupao/public-price-pin 上实现, 协调方预先同意在部署机用线上镜像起一次性的无网络容器做修之前 / 修之后的对照 (只调用成本自检函数; 不挂数据、不带 key)。实现里的四个取舍是实现者的判断, 已交独立审查, 协调方或主人可以改: ① Haiku 5.5 两档价都固定, 预留和启动自检的上限按高档, 结算拿到服务商回报的用量才按实际档; ② 公开档遇到没有固定价格的可选模型拒绝启动并报出模型, 私有档不变, 运行时遇到给不出价的模型仍按回退费率; ③ 检查只覆盖可选模型, 没有扩到内部四档和 embedding; ④ 表内模型只匹配本名或 -YYYYMMDD 后缀 (两档都生效)。合并、构建新镜像、部署都要等主人另行同意",
     "public_price_pin_ext_2026_11_28": "价格固定的汇报之后, 协调方对留下的两项的裁定 (bot 受托代裁, 不是主人逐条裁定): ① 启动自检扩到公开档会走服务端 key 的全部答题模型 —— 做: 内部四档 (default / hard / light / fallback) 的模型都要有固定价格, 单轮预留上限覆盖回退模型和它的输出上限 (做法由实现者判断并送审), 列全公开档一轮答题里走服务端 key 的模型调用, 会被调用又没有固定价格的纳入检查 (embedding 按 OpenAI 官方定价页固定), 根本不会被调用的写明依据不加检查; ② provider registry 的模型能力位依赖在线表 —— 这次不做, 记 todo_later; ③ tests/test_p3_4_public_https.py 的测试串扰 —— 修, 只改测试; ④ 合并方式: 快进合并、头提交带 [skip ci], push 不触发, 之后手动「只构建 → 测试端口验证 → 部署」, 分支上此后每个提交都带 [skip ci]。协调方只读看过部署机上公开站 env 里与模型有关的非密钥设置并转述给实现者 (四档与可选模型都是 anthropic/claude-haiku-5-5, 可选模型输出上限 16000, embedding text-embedding-3-small, 重排关, 只有 Anthropic 和 OpenAI 两把 key); SDTM_RAG_FALLBACK_MAX_OUTPUT_TOKENS 等几项的值没有读",
-    "stage_de_second_guard_fix_2026_11_28": "合并后主仓全量测试 1 failed (分支新加的守卫用例在有本机 .env 的检出里必红; 测试自身的问题)。执行会话停在 push 之前列了三个选项, 协调方 (bot) 选 B: 先修再 push, 由执行会话修, 修完过独立审查 (协调方的决定, 不是主人逐条裁定)。理由: 改的只是一条测试, 代价是多一个提交; 换来 main 上不留一条「在有本机 .env 的检出里必红」的用例, 「主仓全量 0 failed」如实满足后再往下走; 镜像仍然是「验过的提交」。范围: 只改这一条守卫用例及它的夹具所在的测试文件; 变异验证; 三种条件 + 一行 .env 都要绿; 独立审查 (不同的 subagent_type)。结果: 提交 66cb55d, 镜像标签因此是 66cb55d 而不是 c3c13ee"
+    "stage_de_second_guard_fix_2026_11_28": "合并后主仓全量测试 1 failed (分支新加的守卫用例在有本机 .env 的检出里必红; 测试自身的问题)。执行会话停在 push 之前列了三个选项, 协调方 (bot) 选 B: 先修再 push, 由执行会话修, 修完过独立审查 (协调方的决定, 不是主人逐条裁定)。理由: 改的只是一条测试, 代价是多一个提交; 换来 main 上不留一条「在有本机 .env 的检出里必红」的用例, 「主仓全量 0 failed」如实满足后再往下走; 镜像仍然是「验过的提交」。范围: 只改这一条守卫用例及它的夹具所在的测试文件; 变异验证; 三种条件 + 一行 .env 都要绿; 独立审查 (不同的 subagent_type)。结果: 提交 66cb55d, 镜像标签因此是 66cb55d 而不是 c3c13ee",
+    "byok_key_retention_2026_11_29": "2026-11-29 另一个会话做公开站界面文案时查到: 访客自带的 API key 会留在服务进程内存里 (litellm 客户端缓存), 上界是进程重启。协调方 (bot) 按主人 2026-11-27 的授权直接派出修正任务, 并代裁「在对所有人开放之前修掉」(不是主人逐条裁定); 范围: 只在分支上做, 不 push、不合并、不部署、不碰生产。复核结果比派单时大: 留存点共 6 个 —— ①litellm 客户端缓存 (只有模型串 openai/ 前缀的五家: OpenAI / 通义 / Kimi / 智谱 / 硅基流动; DeepSeek 不进, 派单写错了); ②模块全局变量 litellm.error_logs 每次调用都存下全部局部变量 (四种前缀全中, 所以「Anthropic 形不留」也不成立); ③访客断开时共用 http 客户端上被弃的上游连接不关; ④请求的 contextvars 上下文被长寿定时器抓住; ⑤只靠循环引用吊着的对象在空闲服务器上不回收 (含走不到接口的 422 请求); ⑥uvicorn 的 keep-alive 连接对象留着请求头 (独立审查找到)。没有变的: key 没有写进响应、日志、数据目录; 界面那句「服务器只在内存中使用, 不写入磁盘、不写入日志」修正前后都成立。修法 (实现者定, 取舍见 docs/design/BYOK_key_retention.md): 每次自带 key 的调用用自己的客户端并关闭; error_logs 换成写不进去的 dict; 流提前结束时显式关上游响应; 请求结束时把 key 头从连接的头列表里拿掉、稍后抹掉请求上下文上的 key、做两轮完整垃圾回收; 最外层加一个中间件 (所有实例都装, 含私有站)。代价: 自带 key 的调用不再复用连接 (每次多一次 TLS 握手); 每个带 key 头的请求结束后整个进程停两次, 每次约 60-100 毫秒 (本机实例上量的), 可被外部触发但每 2 秒最多一次。动了冻结的接缝文件 server/request_context.py (请求结束处加一个钩子, 契约记 v1.3)。上线约束 (协调方转达两位审查者的要求): 界面分支 hakupao/public-productize 要和这次修正在同一次部署里上线。"
   },
   "step_3_5_rule_a_audit": {
     "date": "2026-11-29",

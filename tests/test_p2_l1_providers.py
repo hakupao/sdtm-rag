@@ -254,6 +254,18 @@ def _chat_json(model="m1"):
             "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}}
 
 
+def _spy_pinned_clients(monkeypatch) -> list:
+    """The SDK clients net.openai_client builds from here on (the per-call custom-base client)."""
+    made, real = [], net.openai_client
+
+    def spy(*a, **kw):
+        made.append(real(*a, **kw))
+        return made[-1]
+
+    monkeypatch.setattr(net, "openai_client", spy)
+    return made
+
+
 def test_pinned_transport_connects_to_validated_ip_even_if_dns_changes(monkeypatch):
     """Real litellm + OpenAI SDK, network replaced at the socket-transport layer: the connect target
     is the IP validated in check_model; a later DNS answer (rebinding to loopback) is never used."""
@@ -268,14 +280,17 @@ def test_pinned_transport_connects_to_validated_ip_even_if_dns_changes(monkeypat
         return httpx.Response(200, json=_chat_json())
 
     monkeypatch.setattr(net, "SYNC_INNER", httpx.MockTransport(handler))
+    made = _spy_pinned_clients(monkeypatch)
     h = {providers.BYOK_KEY_HEADER: KEY, providers.BYOK_BASE_HEADER: "https://llm.example.com/v1"}
     ctx = _check(_req(h, byok_enabled=True), model="m1", provider="custom")
     fn, kw = providers.resolve(ctx, "answer", "completion", object(), {
         "model": "m1", "messages": [{"role": "user", "content": "q"}]})
+    assert "client" not in kw and made == []   # built inside the call, released by the same call
     r = fn(**kw)
     assert r.choices[0].message.content == "hi"
     assert seen == [("93.184.216.34", "llm.example.com", "llm.example.com")]
-    assert kw["client"].is_closed()                       # per-call client released
+    assert len(made) == 1 and made[0].is_closed()         # per-call client released
+    assert made[0].api_key == ""                          # and its copy of the key blanked
 
 
 def test_async_pinned_transport_connects_to_validated_ip_even_if_dns_changes(monkeypatch):
@@ -290,14 +305,17 @@ def test_async_pinned_transport_connects_to_validated_ip_even_if_dns_changes(mon
         return httpx.Response(200, json=_chat_json())
 
     monkeypatch.setattr(net, "ASYNC_INNER", httpx.MockTransport(handler))
+    made = _spy_pinned_clients(monkeypatch)
     h = {providers.BYOK_KEY_HEADER: KEY, providers.BYOK_BASE_HEADER: "https://llm.example.com/v1"}
     ctx = _check(_req(h, byok_enabled=True), model="m1", provider="custom")
     fn, kw = providers.resolve(ctx, "answer", "acompletion", object(), {
         "model": "m1", "messages": [{"role": "user", "content": "q"}]})
+    assert "client" not in kw and made == []
     r = asyncio.run(fn(**kw))
     assert r.choices[0].message.content == "hi"
     assert seen == [("93.184.216.34", "llm.example.com", "llm.example.com")]
-    assert kw["client"].is_closed()
+    assert len(made) == 1 and made[0].is_closed()
+    assert made[0].api_key == ""
 
 
 def test_pinned_transport_refuses_redirects_and_foreign_hosts():

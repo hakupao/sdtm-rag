@@ -15,6 +15,9 @@
 > 路由窄重试第一次 (`refund_open_error=True`) 被明确拒 = 不扣; 非流式调用失败仍扣整笔预留;
 > ④ 免费题不联网的唯一归属 = L1 `providers.capability("web_tools")` 读 L2 键 `quota_free_web_enabled` (`quota.free_web_allowed`); L2 不再改写 `body.web`;
 > 降级时 `done.web_status = "off"`; ⑤ `/api/info` 有额外键 / 公开档时带 `Cache-Control: no-store`; ⑥ §5 P3 就绪清单 (新增)。
+> **v1.3** (2026-11-29, 自带 key 留存修正; 设计 `docs/design/BYOK_key_retention.md`): 请求结束时 `request_context._end(ctx)` 在 `quota.finalize(ctx)` 之后调用
+> L1 新钩子 `providers.request_ended(ctx)` (带 key 的请求: 稍后把 `ctx.credentials` / `ctx.request` 置空并排清扫); 请求结束**之后**不得再读这两个字段。
+> BYOK 调用一律用本次调用自己的客户端 (`providers.resolve` 返回的 kwargs 里不再有 `client`, 客户端在调用内部创建并关闭)。前后端契约 (§2) 没有变化。
 > 计划: `.work/10_split_and_public/PLAN.md` §2 P2、§6。证据: `.work/10_split_and_public/evidence/checkpoints/p2.0_seam.md`。
 
 接缝的形状:
@@ -185,6 +188,8 @@ endpoint (@request_scope) ── begin(): RequestContext{endpoint, request, tier
 - BYOK 调用**不得**走带 `fallbacks` 的 Router 组 (探针: 逐次 `api_key` 会被带进回退目标 = 用户的 A 家 key 发给 B 家)。
 - key 不得出现在日志里: v1.1 起 `main.py` 的 rich traceback 已关 `show_locals` (测试 `test_rendered_exception_log_line_has_no_frame_locals`), 但异常**消息**本身 (`str(e)` 进 `error=` 字段) 仍可能带 key (有的 SDK 把请求头写进报错)。L1 验收: 让上游带 key 报错, 经 `main.py` 配好的整条处理链**渲染出日志行**再 grep, 不许只测处理器函数的返回值。
 - ⛔ 不序列化 ctx (`asdict` / `vars` / 当 log kwargs): repr 已遮罩, 字段没有。
+- v1.3: key 不得在请求结束后留在进程里 (`docs/design/BYOK_key_retention.md`)。新写的代码不要把 `ctx` / `ctx.credentials` / 带 key 的 kwargs 存进任何活得比请求久的地方
+  (模块级 dict、`lru_cache`、后台任务、定时器); `tests/test_byok_key_retention.py` 用全堆扫描钉这一条, 新增服务商形状 (注册表里新的 litellm 前缀) 时它会先红。
 - L1 跟进: BYOK 走 Anthropic 时 prompt cache (`cache_control`, 研读包布局) —— `_prompt_cache_capable` 按服务器配置的模型串判, BYOK 的 provider/model 不在其中; 需 L1 通过 `providers.resolve` 改写 messages 或经 v1.2 接缝处理, 并量缓存命中。
 
 ## §4 并行工作树配置 (实测可用)

@@ -625,7 +625,7 @@ def build_auth_router(settings) -> APIRouter:
 def install_security(app, settings) -> None:
     """Attach the phase-3 middleware stack to `app` per settings. Middleware added LAST is
     OUTERMOST, so adding in the order below yields the inbound call order:
-        SecurityHeaders -> RateLimit -> [BodyLimit -> Visitor -> FlagRateLimit] -> Session -> AuthGate -> route
+        ForgetKey -> SecurityHeaders -> RateLimit -> [BodyLimit -> Visitor -> FlagRateLimit] -> Session -> AuthGate -> route
     (headers wrap every response incl. 429/401/302; rate-limit throttles before auth so
     login brute-force is capped; session is loaded before the gate reads it)."""
     if _is_public(settings):
@@ -675,6 +675,12 @@ def install_security(app, settings) -> None:
 
     if settings.security_headers_enabled:
         app.add_middleware(SecurityHeadersMiddleware, hsts=public)
+
+    # Outermost, on every instance: a request that carried a user's API key (accepted or not) is
+    # followed by a sweep once it is over, so the key does not linger in memory (providers, L1).
+    from server import providers
+
+    app.add_middleware(providers.ForgetKeyMiddleware)
 
 
 # ── Compare error sanitizer (SEC MED, deferred from phase 2) ────────────────

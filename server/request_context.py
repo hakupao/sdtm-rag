@@ -92,8 +92,20 @@ def begin(request, body, endpoint: str) -> RequestContext:
     return ctx
 
 
+def _end(ctx: RequestContext) -> None:
+    """The request is over (returned, raised, stream ended, client gone): settle the quota, then
+    let L1 take the user's key off the context (providers.request_ended; v1.3)."""
+    from server import providers, quota
+
+    try:
+        quota.finalize(ctx)
+    finally:
+        providers.request_ended(ctx)
+
+
 def request_scope(endpoint: str, *, streaming: bool = False):
-    """Endpoint decorator: build + bind the context, and run `quota.finalize(ctx)` exactly once.
+    """Endpoint decorator: build + bind the context, and end the request (`_end`: `quota.finalize`
+    then `providers.request_ended`) exactly once.
 
     Non-streaming: finalize when the endpoint returns or raises. Streaming: finalize here only if
     the endpoint raises before returning its StreamingResponse; otherwise the stream wrapper
@@ -104,35 +116,31 @@ def request_scope(endpoint: str, *, streaming: bool = False):
         if asyncio.iscoroutinefunction(fn):
             @functools.wraps(fn)
             async def aw(*args, **kwargs):
-                from server import quota
-
                 ctx = begin(kwargs["request"], kwargs.get("body"), endpoint)
                 try:
                     out = await fn(*args, **kwargs)
                 except BaseException:
-                    quota.finalize(ctx)
+                    _end(ctx)
                     raise
                 if not streaming:
-                    quota.finalize(ctx)
+                    _end(ctx)
                 return out
             return aw
 
         @functools.wraps(fn)
         def sw(*args, **kwargs):
-            from server import quota
-
             ctx = begin(kwargs["request"], kwargs.get("body"), endpoint)
             try:
                 return fn(*args, **kwargs)
             finally:
-                quota.finalize(ctx)
+                _end(ctx)
         return sw
 
     return deco
 
 
 async def finalizing(agen, ctx: RequestContext):
-    """Wrap an SSE async generator so `quota.finalize(ctx)` runs on normal end, error, or client
+    """Wrap an SSE async generator so `_end(ctx)` (quota.finalize ...) runs on normal end, error, or client
     disconnect (GeneratorExit / CancelledError, which no `except Exception` sees).
 
     Order guarantee (v1.1): the inner generator is closed FIRST — that closes the open
@@ -142,8 +150,6 @@ async def finalizing(agen, ctx: RequestContext):
     response's iterator is closed / garbage-collected (prompt under CPython refcounting)."""
     import anyio
 
-    from server import quota
-
     try:
         async for item in agen:
             yield item
@@ -152,4 +158,4 @@ async def finalizing(agen, ctx: RequestContext):
             try:
                 await agen.aclose()
             finally:
-                quota.finalize(ctx)
+                _end(ctx)

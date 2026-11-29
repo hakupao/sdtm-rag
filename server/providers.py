@@ -12,8 +12,14 @@ directly with the user's key, and an upstream failure never retries on the serve
 """
 from __future__ import annotations
 
+import asyncio
+import contextlib
+import gc
 import logging
 import re
+import threading
+import time
+import weakref
 
 import structlog
 from fastapi import HTTPException
@@ -103,6 +109,7 @@ def credentials_from(request):
     if not key:
         return None
     base = (request.headers.get(BYOK_BASE_HEADER) or "").strip() or None
+    _stop_litellm_keeping_call_locals()   # before this request's first litellm call (see below)
     return Credentials(api_key=key, api_base=base)
 
 
@@ -218,64 +225,412 @@ def resolve(ctx, purpose: str, kind: str, llm_router, kw: dict):
 def _byok_call(ctx, purpose, kind, t, kw):
     import litellm
 
+    _stop_litellm_keeping_call_locals()
+    key = ctx.credentials.api_key
+    is_async = kind == "acompletion"
     out = {k: v for k, v in kw.items() if k not in ("model", "api_key", "api_base", "client")}
-    out.update(model=t["model"], api_key=ctx.credentials.api_key, max_tokens=t["max_tokens"],
+    out.update(model=t["model"], api_key=key, max_tokens=t["max_tokens"],
                timeout=t["timeout"], num_retries=t["num_retries"])
     out["api_base"] = t["api_base"]   # always the preset's official base (env *_API_BASE must not win)
     if t["pin"] is not None:
-        from server.provider_registry_net import openai_client
-
-        out["client"] = openai_client(t["pin"], ctx.credentials.api_key,
-                                      is_async=(kind == "acompletion"), timeout=t["timeout"])
         out["num_retries"] = 0
     if (t["provider"] == "anthropic" and t["caps"].prompt_cache and "messages" in out
             and getattr(_settings(ctx.request), "dossier_prompt_cache", False)):   # kill switch
         out["messages"] = _with_cache_breakpoint(out["messages"])
     provider = t["provider"]
 
-    if kind == "acompletion":
+    def with_client(k: dict) -> dict:
+        """Kwargs + this call's own client: nothing a BYOK call sends goes through a client or a
+        connection pool that outlives the call. Built inside the call so the same try/finally
+        releases it whatever happens. A model prefix not listed here gets litellm's shared client
+        (operator-supplied registry): _purge_client_cache covers what that leaves in the cache."""
+        if t["pin"] is not None:
+            from server.provider_registry_net import openai_client
+
+            return {**k, "client": openai_client(t["pin"], key, is_async=is_async,
+                                                 timeout=t["timeout"])}
+        if t["model"].startswith("openai/"):
+            return {**k, "client": _own_openai_client(t, key, is_async=is_async)}
+        if t["model"].startswith(_OWN_HTTP_HANDLER_PREFIXES):
+            return {**k, "client": _own_http_handler(is_async=is_async)}
+        return k
+
+    if is_async:
         async def acall(**k):
-            client = k.get("client")   # per-call pinned client (custom): closed when the call ends
+            handed_over = False
             try:
+                k = with_client(k)
                 resp = await litellm.acompletion(**k)
-            except Exception as e:  # noqa: BLE001
-                await _aclose_client(client)
-                raise _translate(e, purpose, provider, k, ctx) from None
-            if not k.get("stream"):
-                await _aclose_client(client)
+                if k.get("stream"):
+                    # the stream owns the release from here: when it ends, is closed, or is dropped
+                    dropped: list = []
+                    stream = _translating_stream(resp, purpose, provider, k.get("client"), ctx, key,
+                                                 dropped)
+                    dropped.append(weakref.finalize(stream, _forget_dropped, k.get("client"), key,
+                                                    asyncio.get_running_loop()))
+                    dropped[0].atexit = False
+                    handed_over = True
+                    return stream
                 return resp
-            return _translating_stream(resp, purpose, provider, client, ctx)
+            except Exception as e:  # noqa: BLE001
+                raise _translate(e, purpose, provider, k, ctx) from None
+            finally:
+                if not handed_over:   # also on cancellation (BaseException) while opening
+                    await _release_async(k.get("client"), key)
         return acall, out
 
     def call(**k):
         try:
+            k = with_client(k)
             return litellm.completion(**k)
         except Exception as e:  # noqa: BLE001
             raise _translate(e, purpose, provider, k, ctx) from None
         finally:
-            if k.get("client") is not None:
-                k["client"].close()
+            _release_sync(k.get("client"), key)
     return call, out
 
 
-async def _aclose_client(client) -> None:
+# ── a user's key must not outlive the request (design: docs/design/BYOK_key_retention.md) ──
+#
+# What used to keep a per-call api_key alive in this process, and the one answer to each:
+#   1. `litellm.in_memory_llm_clients_cache`: every OpenAI-SDK-shaped call builds an SDK client
+#      (api_key attribute + the key spelled out in the cache key string) and caches it for an hour;
+#      expired entries are only dropped when another entry is written  => _own_openai_client
+#      (litellm uses a passed `client` as-is and does not cache it), plus _purge_client_cache as the
+#      backstop for model prefixes litellm routes to the SDK that with_client does not recognise.
+#   2. `litellm.error_logs`: pre_call / post_call store their `locals()` there on EVERY call of
+#      every provider shape (api_key, request headers, the Logging object, a failure's exception
+#      with its traceback frames) until the next call overwrites it
+#      => _stop_litellm_keeping_call_locals.
+#   3. a provider stream abandoned midway (visitor gone, cancelled) on litellm's SHARED http client
+#      (Anthropic / Gemini / DeepSeek shapes): litellm's iterators for these cannot close the
+#      response, so the connection — its request headers carry the key, and the provider keeps
+#      generating on the user's bill — stayed open until the provider finished or the read timed
+#      out  => _own_http_handler (closing the call's own client closes its connections).
+#   4. the request's `contextvars.Context` (-> request_context._CURRENT -> RequestContext ->
+#      credentials + the Starlette request headers) is captured by any timer or task created during
+#      the request that outlives it — aiohttp's connection-pool cleanup timer on litellm's shared
+#      client does exactly that  => request_ended blanks the RequestContext itself.
+#   5. reference cycles (exception <-> traceback <-> frame locals, a client <-> its resources,
+#      uvicorn's per-request cycle object <-> the middleware closures around it) keep copies —
+#      the request headers among them — alive until the cyclic collector runs, which an idle
+#      server never triggers  => _schedule_sweep once the request is over (ForgetKeyMiddleware
+#      for every HTTP request that carried the header, request_ended for the endpoints).
+
+_OWN_HTTP_HANDLER_PREFIXES = ("anthropic/", "gemini/", "deepseek/")   # litellm httpx-handler shapes
+
+
+class _NoStore(dict):
+    """Stands in for `litellm.error_logs` (written on every call, never read by litellm)."""
+
+    def __setitem__(self, key, value) -> None:
+        pass
+
+    def setdefault(self, key, default=None):
+        return default
+
+    def update(self, *args, **kwargs) -> None:
+        pass
+
+
+def _stop_litellm_keeping_call_locals() -> None:
+    """Idempotent. From the first request that carries a key on, for every call in the process."""
+    import litellm
+
+    if not isinstance(litellm.error_logs, _NoStore):
+        litellm.error_logs = _NoStore()   # also drops what earlier calls left there
+
+
+def _own_openai_client(t: dict, api_key: str, *, is_async: bool):
+    """The client litellm would build for this call (same http-client factory => same TLS / proxy
+    settings; same timeout / retries), but ours: never in litellm's cache, released by _release_*."""
+    import litellm
+    import openai
+    from litellm.llms.openai.openai import OpenAIChatCompletion
+
+    shared = litellm.aclient_session if is_async else litellm.client_session
+    # a process-wide session (not configured in this server) must not be closed with our client
+    http = None if shared is not None else (OpenAIChatCompletion._get_async_http_client() if is_async
+                                            else OpenAIChatCompletion._get_sync_http_client())
+    cls = openai.AsyncOpenAI if is_async else openai.OpenAI
+    return cls(api_key=api_key, base_url=t["api_base"], http_client=http, timeout=t["timeout"],
+               max_retries=t["num_retries"])
+
+
+def _own_http_handler(*, is_async: bool):
+    """The http client litellm would fetch from its cache for an httpx-handler shape, built with
+    the same defaults, but ours alone: released (connections closed) by _release_*."""
+    from litellm.llms.custom_httpx.http_handler import AsyncHTTPHandler, HTTPHandler
+
+    return AsyncHTTPHandler() if is_async else HTTPHandler()
+
+
+def _forget(client, api_key: str) -> None:
+    """A BYOK call has ended, whatever the outcome. The closed SDK client can sit in a reference
+    cycle until the next collection: blank its copy of the key now rather than wait for it."""
+    if getattr(client, "api_key", None):
+        try:
+            client.api_key = ""
+        except Exception:  # noqa: BLE001
+            log.warning("byok_client_key_not_cleared", client_type=type(client).__name__)
+    _purge_client_cache(api_key)
+
+
+def _forget_dropped(client, api_key: str, loop) -> None:
+    """Finalizer of a stream that was opened and then thrown away without being run to its end (an
+    unstarted generator's `finally` never runs). Cannot await here: forget the key now, and have
+    the loop close the client, or its connection stays open with the provider still generating."""
+    _forget(client, api_key)
     if client is not None:
-        await client.close()
+        with contextlib.suppress(RuntimeError):   # loop already closed: its connections went with it
+            loop.call_soon_threadsafe(_close_in_background, loop, client)
 
 
-async def _translating_stream(stream, purpose, provider, client=None, ctx=None):
+_CLOSE_TIMEOUT_S = 5.0          # closing takes milliseconds (measured); never let it hang a request
+_closing: set = set()           # asyncio keeps only weak references to tasks
+
+
+def _close_in_background(loop, client) -> None:
+    async def close() -> None:
+        try:
+            await asyncio.wait_for(client.close(), _CLOSE_TIMEOUT_S)
+        except Exception as e:  # noqa: BLE001
+            log.warning("byok_dropped_client_close_failed", error_type=type(e).__name__)
+
+    task = loop.create_task(close())
+    _closing.add(task)
+    task.add_done_callback(_closing.discard)
+
+
+def _release_sync(client, api_key: str) -> None:
+    try:
+        if client is not None:
+            client.close()
+    finally:
+        _forget(client, api_key)
+
+
+async def _release_async(client, api_key: str) -> None:
+    import anyio
+
+    try:
+        if client is not None:
+            # shielded: under a cancelled request scope every await is cancelled again; bounded,
+            # because a shielded wait cannot be cancelled by anything else either
+            with anyio.move_on_after(_CLOSE_TIMEOUT_S, shield=True):
+                await client.close()
+    finally:
+        _forget(client, api_key)
+
+
+def _cache_key_has(cache_key, api_key: str) -> bool:
+    """litellm spells the client-cache key as comma-joined `name=value` parts; match the whole
+    `api_key=<key>` part, never a substring (a one-letter "key" must not match every entry)."""
+    return isinstance(cache_key, str) and ("api_key=" + api_key) in cache_key.split(",")
+
+
+def _purge_client_cache(api_key: str) -> int:
+    """Backstop for 1.: drop litellm client-cache entries made with exactly this key (the
+    `api_key=` part of the cache key, or the cached client's api_key); -> number dropped. Entries
+    are only removed from the cache, not closed: a concurrent call with the same key may still be
+    using the client."""
+    import heapq
+
+    import litellm
+
+    try:
+        cache = litellm.in_memory_llm_clients_cache
+        hit = {k for k, v in list(cache.cache_dict.items())
+               if _cache_key_has(k, api_key) or getattr(v, "api_key", None) == api_key}
+        hit |= {k for k in list(cache.ttl_dict) if _cache_key_has(k, api_key)}
+        hit |= {k for _t, k in list(cache.expiration_heap) if _cache_key_has(k, api_key)}
+        if not hit:
+            return 0
+        for k in hit:
+            cache.cache_dict.pop(k, None)
+            cache.ttl_dict.pop(k, None)
+        cache.expiration_heap[:] = [e for e in cache.expiration_heap if e[1] not in hit]
+        heapq.heapify(cache.expiration_heap)
+        # a model prefix with_client should learn about: the key sat in the cache during the call
+        log.warning("byok_client_cache_purged", entries=len(hit))
+        return len(hit)
+    except Exception as e:  # noqa: BLE001 — cleanup must not turn a finished call into a failure
+        log.warning("byok_client_cache_purge_failed", error_type=type(e).__name__)
+        return 0
+
+
+SWEEP_DELAY_S = 2.0   # a finished / failed / cancelled request is over well within this
+_SWEEP_ROUNDS = 2     # one was enough in every measured scenario; the second is margin for objects
+#                       that are only released by a finalizer the first collection ran
+_sweep_lock = threading.Lock()
+_sweep_timer: threading.Timer | None = None
+_sweep_rounds_left = 0
+_sweep_loop = None    # the event loop BYOK work was last seen on: collections run there
+_ended: list[tuple[float, object]] = []   # (when, RequestContext) of finished keyed requests
+
+
+class ForgetKeyMiddleware:
+    """Outermost ASGI layer (auth.install_security). An HTTP request that carried the key header
+    is followed by sweeps once it is over, whatever became of it — including requests that never
+    reach an endpoint (422 body validation, 404, rate-limited, refused by the login gate), whose
+    header bytes would otherwise sit in uvicorn's request cycle until some later collection —
+    and takes the header off the connection's header list, which a keep-alive connection holds on
+    to after the response. Requests without the header pass straight through."""
+
+    _HEADER = BYOK_KEY_HEADER.lower().encode()
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or not any(k == self._HEADER for k, _v in scope.get("headers", ())):
+            return await self.app(scope, receive, send)
+        _stop_litellm_keeping_call_locals()
+        # The list we are handed IS the server's own (uvicorn keeps it on the connection object
+        # until the next request on that connection or the keep-alive timeout). Starlette swaps
+        # scope["headers"] for a copy the first time anything reads the headers, so hold on to
+        # the original now.
+        servers_list = scope.get("headers")
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            # The response is done; nothing reads this request's headers again: take the key off
+            # the server's list and off whatever scope["headers"] is by now, in place.
+            for headers in (servers_list, scope.get("headers")):
+                if isinstance(headers, list):
+                    headers[:] = [h for h in headers if h[0] != self._HEADER]
+            _schedule_sweep()
+
+
+def request_ended(ctx) -> None:
+    """Request-end hook (request_context calls it once per request, after quota.finalize). The
+    RequestContext of a keyed request can stay reachable long after the request (4. above), so the
+    next sweep takes the key and the request (its headers) off it. Not right here: an exception
+    still on its way out is logged after this, and the log redaction looks the key up on ctx."""
+    if ctx is None or ctx.credentials is None:
+        return
+    with _sweep_lock:
+        _ended.append((time.monotonic(), ctx))
+    _schedule_sweep()
+
+
+def _start_sweep_timer() -> None:
+    global _sweep_timer
+    _sweep_timer = threading.Timer(SWEEP_DELAY_S, _sweep)
+    _sweep_timer.daemon = True
+    _sweep_timer.start()
+
+
+def _schedule_sweep() -> None:
+    """Every call of this is followed by _SWEEP_ROUNDS full collections, SWEEP_DELAY_S apart, the
+    first at least SWEEP_DELAY_S later. Never more than one collection per SWEEP_DELAY_S however
+    often it is called: with a timer pending it only extends the series (one extra round, because
+    the pending one may fire right away). Callable from any thread (event loop, sync endpoint
+    worker, a finalizer)."""
+    global _sweep_rounds_left, _sweep_loop
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        loop = None
+    with _sweep_lock:
+        if loop is not None:
+            _sweep_loop = loop
+        if _sweep_timer is None:
+            _sweep_rounds_left = _SWEEP_ROUNDS
+            _start_sweep_timer()
+        else:
+            _sweep_rounds_left = _SWEEP_ROUNDS + 1
+
+
+def _sweep() -> None:
+    """Timer thread. The collection itself runs on the event loop thread when there is one: it
+    finalizes loop-bound objects (abandoned streams, their connections)."""
+    global _sweep_timer, _sweep_rounds_left
+    with _sweep_lock:
+        _sweep_rounds_left -= 1
+        _sweep_timer = None
+        if _sweep_rounds_left > 0:
+            _start_sweep_timer()
+        loop = _sweep_loop
+        # only requests that ended a full delay ago (a later round always follows the others)
+        cutoff = time.monotonic() - SWEEP_DELAY_S * 0.9
+        due = [c for t, c in _ended if t <= cutoff]
+        _ended[:] = [(t, c) for t, c in _ended if t > cutoff]
+    for ctx in due:
+        ctx.credentials = None
+        ctx.request = None
+    del due
+    if loop is not None:
+        try:
+            loop.call_soon_threadsafe(gc.collect)
+            return
+        except RuntimeError:   # that loop is closed
+            pass
+    gc.collect()
+
+
+async def _translating_stream(stream, purpose, provider, client=None, ctx=None, api_key=None,
+                              dropped=()):
+    """`dropped`: the weakref.finalize that forgets the key if this generator is thrown away
+    without being run to its end (an unstarted generator's `finally` never runs)."""
+    raw = _provider_stream_parts(stream)   # now: a cancelled read tears the generators down
     try:
         async for chunk in stream:
+            if raw == (None, None):   # some shapes (Gemini) only open the response on first read
+                raw = _provider_stream_parts(stream)
             yield chunk
     except Exception as e:  # noqa: BLE001
         raise _translate(e, purpose, provider, {}, ctx) from None
     finally:
+        for f in dropped:
+            f.detach()
         try:
             close = getattr(stream, "aclose", None)
             if close is not None:
                 await close()
         finally:
-            await _aclose_client(client)
+            try:
+                await _close_provider_stream(raw)
+            finally:
+                await _release_async(client, api_key)
+
+
+def _provider_stream_parts(stream) -> tuple:
+    """(generator, response) inside litellm's stream wrapper: the async generator that reads the
+    provider's response, and the httpx response itself. litellm closes the response of an
+    OpenAI-SDK stream but not the SDK's generator; for its own iterators (Anthropic / Gemini /
+    DeepSeek shapes) it closes nothing and keeps no handle on the response — the response is only
+    the `self` of the `response.aiter_lines()` generator they iterate."""
+    import inspect
+
+    import httpx
+
+    inner = getattr(stream, "completion_stream", None)
+    gen = getattr(inner, "_iterator", None) or getattr(inner, "streaming_response", None)
+    if not inspect.isasyncgen(gen):
+        gen = None
+    response = getattr(inner, "response", None)
+    if response is None:
+        response = getattr(getattr(gen, "ag_frame", None), "f_locals", {}).get("self")
+    # Only ever this call's own response: whatever else a future litellm keeps there (a shared
+    # http client has an `aclose` too) is not ours to close.
+    return gen, response if isinstance(response, httpx.Response) else None
+
+
+async def _close_provider_stream(parts: tuple) -> None:
+    """Close the provider's response for good when the stream ends early (visitor gone, cancelled,
+    failed midway): otherwise the suspended generators and the response (request headers = the
+    key) are only released through a chain of garbage-collector finalizers, several collections
+    long, and aiohttp reports the connection as never closed. No-op on a stream read to its end."""
+    import anyio
+
+    with anyio.move_on_after(_CLOSE_TIMEOUT_S, shield=True):
+        for obj in parts:
+            if obj is not None:
+                try:
+                    await obj.aclose()
+                except Exception as e:  # noqa: BLE001 — an already broken stream; the client close follows
+                    log.warning("byok_provider_stream_close_failed", error_type=type(e).__name__)
 
 
 def _translate(e: Exception, purpose: str, provider: str, kw: dict, ctx=None) -> Exception:

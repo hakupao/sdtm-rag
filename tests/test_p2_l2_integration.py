@@ -366,7 +366,9 @@ def test_private_default_installs_nothing(engines):
     app = FastAPI()
     install_security(app, base)
     names = [m.cls.__name__ for m in app.user_middleware]
-    assert names == ["SecurityHeadersMiddleware"]
+    # no L2 (quota) middleware. ForgetKeyMiddleware (L1, outermost) is on every instance: it only
+    # acts on a request that carried a user's API key header, and passes everything else through.
+    assert names == ["ForgetKeyMiddleware", "SecurityHeadersMiddleware"]
 
 
 def test_declared_oversized_body_is_refused_without_reading_it():
