@@ -6,7 +6,11 @@
 > 给免费模型定不了价；`.work/10_split_and_public/evidence/checkpoints/p3_stageDE_first_public_deploy.md`）；把价格固定进代码之后第二次
 > （run id 221）成功，部署后公开容器是「已更新、保持停止」，人工 `docker start sdtm-rag-public-api` 之后做了第 5 步的只读核对、5a、5b
 > 和一次隔离复核，结果都与预期一致，记录在 `.work/10_split_and_public/evidence/checkpoints/p3_stageDE_second_attempt.md`。
-> 现在公开实例运行中、没有入口（没有连接器、没有 token、没有隧道），env 文件里那行旧的可信代理设置已经删掉。**第 6 步起未执行**。
+> env 文件里那行旧的可信代理设置已经删掉。
+> **第 6 步已于 2026-11-29 做完**（含可选验证）：隧道 `sdtm-rag-public`（id `983d07d1-26d1-4871-aca9-448458e1aa65`）和 token 文件由协调方代主人建好、放好
+> （操作说明第 1、2 步），连接器由执行会话启动，结果都与预期一致，记录在 `.work/10_split_and_public/evidence/checkpoints/p3_step6_connector.md`。
+> 一处方案没有写到的情况：连接器的 QUIC（UDP 7844）连接建不起来（原因没有查清），每次启动约 2 分 20 秒后才自动改用 http2 连上（那份记录的「发现」第 1 条）。
+> 现在公开实例运行中，连接器在线（4 条连接，http2），**没有任何路由，公开站仍访问不到**。**第 7 步起未执行**。
 > 所以第 1 步「预期」里写的是执行之前的现状，现在的现状见该步末尾的补充。
 > 每一步都会动虚拟机，执行前由协调方取得主人同意。
 > 主人在 Cloudflare 后台做的部分见 `docs/plans/P3_4_tunnel_owner_steps.md`（下称「操作说明」）。
@@ -91,6 +95,8 @@ VM "sudo ufw status"
 nft 是 docker 的 5 张表加 `inet sdtm_rag_public_isolation`；`nftables.service` 仍是 `disabled`，`ufw` 仍是 inactive。
 
 第 5 步执行之后（2026-11-28）：公开容器 `Up`（`healthy`），镜像是与私有站相同的 `66cb55d…`；其余不变。
+
+第 6 步执行之后（2026-11-29）：`docker ps -a --filter name=sdtm-rag-public` 多出一行连接器 `sdtm-rag-public-cloudflared`（`Up`，镜像 `cloudflare/cloudflared:2026.11.2`）；其余不变。
 
 ## 第 2 步：重建公开网络
 
@@ -333,8 +339,14 @@ VM "docker run --rm --network sdtm-rag-public --entrypoint python $IMG -c \"impo
 ```
 
 预期：`running 10.201.8.2 ro=true cap_drop=[ALL] user=65532:65532`，没有发布端口；三处 `grep -c eyJ` 都是 `0`
-（token 不在配置、容器元数据和日志里）；日志里有隧道连接建立的记录（具体措辞未核实），没有读 token 文件失败或权限错误；最后一条打印 `200`。
+（token 不在配置、容器元数据和日志里）；日志里有隧道连接建立的记录，没有读 token 文件失败或权限错误；最后一条打印 `200`。
 后台里这条隧道显示已连接。
+
+2026-11-29 实测的补充：连接建立的记录是 `INF Registered tunnel connection connIndex=N … location=<接入点> protocol=http2`，正常 4 条。
+**它不是马上出现的**：连接器先试 QUIC（UDP 7844），这次两次启动都没有建起来（原因没有查清），日志里先是约 9 条 `ERR Failed to dial a quic connection`，
+约 2 分 20 秒后 `Switching to fallback protocol http2`，随后几秒内 4 条连接注册成功。所以 `up -d`（或 `docker start`）之后要等 3 分钟左右再看日志；
+这段时间里的 QUIC 报错和启动自检表里的 `UDP Connectivity … FAIL` 是预期内的。没有路由时还会有一条 `WRN No ingress rules were defined`，也是预期内的。
+取 inspect 那一行时隔二三十秒看两次启动时间和重启次数（`{{.State.StartedAt}} {{.RestartCount}}`）：带重启策略的容器起不来时会在 `running` / `restarting` 之间跳。
 
 ```bash
 # 连接器在跑的时候, 它的地址不能被别的容器占用
@@ -362,6 +374,10 @@ VM "docker start sdtm-rag-public-cloudflared"
 
 如果中途断了：规则文件还没挪回去的话，定时器下一次触发时重装会失败，连接器会被停掉（或保持停止）——方向是安全的。
 回来先执行「复原」那三行，再 `docker start`。
+
+2026-11-29 做过一次，结果与上面的预期一致（巡检日志里是两条 `Could not open file`，然后 `isolation ruleset reload failed twice: stopping the tunnel connector`）。
+当时用的是整段在虚拟机里执行、复原挂在 `trap` 上的脚本（`.work/10_split_and_public/evidence/checkpoints/p3_step6_optional_watchdog.sh`），
+比上面逐条从本机发命令稳妥：预期失败的那一步不会打断后面的复原，本机会话断了文件也会被挪回去。`docker start` 之后同样要等约 2 分半才重新连上。
 
 上线后留意巡检日志：`VM "journalctl -u sdtm-rag-public-isolation-watch.service --since -1d --no-pager"` 里如果零星出现
 `reload failed twice`（而规则文件没人动过），说明重装和 docker 自己改规则撞上了、重试一次还不够，报给协调方。

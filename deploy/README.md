@@ -153,23 +153,26 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
 
 ## 公开实例与隧道
 
-> **状态（2026-11-28）：公开实例已部署并启动，但没有对外入口；演练方案做到第 5 步（含 5a、5b）。**
+> **状态（2026-11-29）：公开实例和隧道连接器都在运行，但没有任何路由，公开站仍访问不到；演练方案做到第 6 步。**
 > 已经做完的：公开网络重建为固定网段 `10.201.8.0/24`（网桥 `br-sdtmpub`），隔离规则（nft 表 `inet sdtm_rag_public_isolation`）
 > 和每分钟一次的巡检定时器已装并启用（`.work/10_split_and_public/evidence/checkpoints/p3_stageB_network_isolation.md`）；
 > 公开部署开关 `SDTM_RAG_PUBLIC_DEPLOY` **已打开**，kb-sync 公开腿建出过闸的候选（`p3_stageC_public_candidate.md`）；
 > 第一次公开部署试了两次：第一次（run id 219）在「临时容器验收」失败（没有网络的临时容器里，公开档的启动自检给免费模型定不了价；
 > `p3_stageDE_first_public_deploy.md`），把价格固定进代码之后（`public_price_pin.md`、`public_price_pin_ext.md`）第二次（run id 221）成功：
 > 候选已换入、公开容器换成新镜像，随后人工启动并做完第 5 步的核对（`p3_stageDE_second_attempt.md`）。
-> **现在**：公开容器 `sdtm-rag-public-api` 运行中（`healthy`，镜像与私有站相同），公开线上 chroma 是 `kb-2026.11.28`；
-> 没有发布端口、没有连接器、没有 token、没有隧道——只有虚拟机本机连得到它。它的重启策略是 `unless-stopped`：
-> 虚拟机或 docker 重启后会自己起来，重启之后要重跑隔离探测（见本节末尾「网络隔离」一条）。
-> 还没有做的：连接器和隧道（第 6 步起）；公开站一次真答题都还没有发过（Anthropic key 只验了有效性，没有验额度）。
+> 2026-11-29 做了第 6 步（`p3_step6_connector.md`）：隧道 `sdtm-rag-public` 和虚拟机里的 token 文件由协调方代主人建好、放好，
+> 连接器 `sdtm-rag-public-cloudflared` 已启动并连上 Cloudflare（4 条连接；它的 QUIC 连接建不起来、原因没有查清，每次启动约 2 分 20 秒后自动改用 http2）；
+> 「规则装不回去时巡检会停掉连接器」实测过一次并已复原。
+> **现在**：公开容器 `sdtm-rag-public-api` 运行中（`healthy`，镜像与私有站相同），公开线上 chroma 是 `kb-2026.11.28`；连接器在线；
+> 两个容器都没有发布端口。**后台没有配任何路由、没有 DNS 记录**——从外面访问不到，只有虚拟机本机连得到公开容器。
+> 两个容器的重启策略都是 `unless-stopped`：虚拟机或 docker 重启后会自己起来，重启之后要重跑隔离探测（见本节末尾「网络隔离」一条）。
+> 还没有做的：后台的重定向规则、限速规则、访问限制和路由（第 7 步起）；公开站一次真答题都还没有发过（Anthropic key 只验了有效性，没有验额度）。
 > ⚠ 开关开着：头提交不带 `[skip ci]`、又命中部署路径过滤的 main push，以及手动运行 `sdtm-rag` 时没有取消勾选 `deploy`，
 > 都会在私有部署之后带上公开部署（公开实例在运行时：临时验收 → key 探测 → 换新镜像 → 复验；这条路还没有在真机上走过）；
 > 只改文档或测试的提交必须带 `[skip ci]`。私有站要回滚到这次之前的镜像时先关开关（原因见那份记录的「回滚办法」）。
-> 所以本节里凡是讲连接器、隧道、Cloudflare 一侧的内容，描述的都是按演练方案做完之后的样子。
+> 所以本节里凡是讲路由、访客怎么进来、Cloudflare 后台规则的内容，描述的都是按演练方案做完之后的样子。
 > 「网络隔离」这一条现在成立的范围以阶段 B 的记录为准（只验了 TCP、7 个内网目标；规则先于容器装入的开机顺序还没有验），
-> 2026-11-28 公开容器启动之后又探测过一次，结论 PASS。
+> 2026-11-28 公开容器启动之后、2026-11-29 连接器启动之后各又探测过，结论都是 PASS。
 > 上线后把这段状态说明改掉。
 
 本节讲入口这一侧。公开数据怎么来、公开部署每一步做什么（红线检查、镜像下限、临时容器验收、失败后停机、中断兜底）
@@ -186,7 +189,7 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
 | 连接器 | 容器 `sdtm-rag-public-cloudflared`，静态地址 `10.201.8.2`，独立 compose 项目 `sdtm-rag-public-tunnel` | `container/compose.tunnel.yml` |
 | 可信代理 | `SDTM_RAG_QUOTA_TRUSTED_PROXIES=10.201.8.2`，写在公开实例的 `environment`，压过 `.env` 里的同名键 | `container/compose.public.yml` |
 | 全局限流 | 每个访客 IP 每分钟 60 个请求、突发 20；不计 `/`、`/static/*`、`/api/health`。三个 `SDTM_RAG_RATE_LIMIT_*` 键写在公开实例的 `environment` | `container/compose.public.yml` |
-| 隧道 token | 虚拟机内 `/opt/sdtm-rag-public/cloudflared/tunnel-token`（属主 `65532:65532`，权限 `400`；所在目录 `root` `700`） | 主人手工放置 |
+| 隧道 token | 虚拟机内 `/opt/sdtm-rag-public/cloudflared/tunnel-token`（属主 `65532:65532`，权限 `400`；所在目录 `root` `700`） | 手工放置（2026-11-29 由协调方代主人经管道写入） |
 | 隔离规则 | nft 表 `inet sdtm_rag_public_isolation`，由 systemd 单元在 docker 之前装入；另有每分钟一次的巡检 | `public-net/isolation.nft`、`public-net/sdtm-rag-public-isolation*.{service,timer}` |
 
 子网、连接器地址、可信代理、规则里的网段和网桥名是同一组事实，改一处必须同时改其余几处（`tests/test_deploy_public_tunnel.py` 逐处核对）。

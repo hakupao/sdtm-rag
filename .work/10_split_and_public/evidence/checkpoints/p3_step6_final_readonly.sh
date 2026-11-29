@@ -1,0 +1,23 @@
+# 演练方案第 6 步: 可选验证复原之后的逐条只读确认 + 连接器日志的分类计数。在 VM 内执行; 只读。
+# 时间字面量是这一次执行的时刻 (2026-11-29; journalctl 用虚拟机本地时间 JST, docker logs 用 UTC), 复跑时换成当次的。
+c=sdtm-rag-public-cloudflared; W=sdtm-rag-public-isolation-watch.service; F=/etc/sdtm-rag-public/isolation.nft
+echo "a 规则文件: [$(sudo ls -A /etc/sdtm-rag-public | tr '\n' ' ')] sha256=$(sudo sha256sum $F | cut -c1-64) $(sudo stat -c '%a %U:%G %s 字节' $F)"
+echo "b 巡检服务: is-failed=$(systemctl is-failed $W) Result=$(systemctl show $W -p Result --value); 定时器 $(systemctl is-active sdtm-rag-public-isolation-watch.timer)/$(systemctl is-enabled sdtm-rag-public-isolation-watch.timer); 隔离单元 $(systemctl is-active sdtm-rag-public-isolation.service)/$(systemctl is-enabled sdtm-rag-public-isolation.service); nftables.service=$(systemctl is-enabled nftables.service); ufw: $(sudo ufw status | head -1)"
+echo "c nft 表: $(sudo nft list tables | tr '\n' ';') drop=$(sudo nft list table inet sdtm_rag_public_isolation | grep -c drop)"
+echo "d 内核里的规则与文件一致? 重装检查 (nft -c 只做语法检查, 不改内核): rc=$(sudo nft -c -f $F >/dev/null 2>&1; echo $?)"
+echo "e 巡检日志 (复原之后, 12:47:17 起):"; sudo journalctl -u $W --since "2026-11-29 12:47:17.5" --no-pager -o short-iso | grep -E 'Finished|Failed|failed|missing|Error' | sed 's/^/    /'
+echo "  自然触发次数(Finished)=$(sudo journalctl -u $W --since '2026-11-29 12:47:30' --no-pager | grep -c Finished) 失败=$(sudo journalctl -u $W --since '2026-11-29 12:47:30' --no-pager | grep -ciE 'failed|Error')"
+echo "f 连接器: $(sudo docker inspect $c --format 'status={{.State.Status}} started={{.State.StartedAt}} finished={{.State.FinishedAt}} exit={{.State.ExitCode}} restarts={{.RestartCount}} oom={{.State.OOMKilled}}')"
+echo "  摘要行: $(sudo docker inspect $c --format '{{.State.Status}} {{(index .NetworkSettings.Networks "sdtm-rag-public").IPAddress}} ro={{.HostConfig.ReadonlyRootfs}} cap_drop={{.HostConfig.CapDrop}} user={{.Config.User}} ports={{.NetworkSettings.Ports}} PortBindings={{.HostConfig.PortBindings}}')"
+I=$(sudo docker inspect $c); L=$(sudo docker logs $c 2>&1)
+echo "g inspect: lines=$(printf '%s\n' "$I" | wc -l) eyJ=$(printf '%s\n' "$I" | grep -c eyJ) | logs: lines=$(printf '%s\n' "$L" | wc -l) eyJ=$(printf '%s\n' "$L" | grep -c eyJ) 长串=$(printf '%s\n' "$L" | grep -cE '[A-Za-z0-9+/=_-]{100,}')"
+echo "h 日志分类: Registered=$(printf '%s\n' "$L" | grep -c 'Registered tunnel connection') Unregistered=$(printf '%s\n' "$L" | grep -c 'Unregistered tunnel connection') ERR 总数=$(printf '%s\n' "$L" | grep -c ' ERR ') 其中 quic 拨号失败=$(printf '%s\n' "$L" | grep -c 'ERR Failed to dial a quic connection') Connection terminated=$(printf '%s\n' "$L" | grep -c 'ERR Connection terminated') no more connections=$(printf '%s\n' "$L" | grep -c 'ERR no more connections') WRN 总数=$(printf '%s\n' "$L" | grep -c ' WRN ') 其中 No ingress rules=$(printf '%s\n' "$L" | grep -c 'WRN No ingress rules') quic 提示=$(printf '%s\n' "$L" | grep -c 'WRN If this log occurs') | token/permission/denied/read-only 字样的行=$(printf '%s\n' "$L" | grep -v 'TUNNEL_TOKEN_FILE:/etc' | grep -ciE 'token|permission|denied|read-only|operation not permitted')"
+echo "  其余 ERR/WRN (不属于以上几类):"; printf '%s\n' "$L" | grep -E ' (ERR|WRN) ' | grep -vE 'Failed to dial a quic|Connection terminated|no more connections|No ingress rules|If this log occurs' | cut -c1-200 | sed 's/^/    /'
+echo "  最近一次启动之后的注册: $(printf '%s\n' "$L" | awk '/2026-11-29T03:47:18Z INF Starting tunnel/{f=1} f' | grep 'Registered tunnel connection' | sed -E 's/.*connIndex=([0-9]).*location=([a-z0-9]+) protocol=([a-z0-9]+).*/\1:\2:\3/' | tr '\n' ' ')"
+echo "  最近一次注册之后的日志行数: $(sudo docker logs --since 2026-11-29T03:49:48Z $c 2>&1 | wc -l)"
+echo "i 公开网络: [$(sudo docker network inspect sdtm-rag-public --format '{{range .Containers}}{{.Name}}={{.IPv4Address}} {{end}}')]"
+echo "j 公开容器: $(sudo docker inspect sdtm-rag-public-api --format '{{.State.Status}} {{.State.Health.Status}} started={{.State.StartedAt}} r{{.RestartCount}} PortBindings={{.HostConfig.PortBindings}}')"
+echo "k 私有站: $(sudo docker inspect -f '{{.State.Status}} {{.State.Health.Status}} started={{.State.StartedAt}} r{{.RestartCount}}' sdtm-rag-api) ui started=$(sudo docker inspect -f '{{.State.StartedAt}} r{{.RestartCount}}' sdtm-rag-ui) http=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 http://127.0.0.1:8000/api/health)"
+echo "l 同网络健康检查见另一条; 连接器内存: $(sudo docker stats --no-stream --format '{{.MemUsage}}' $c)"
+echo "m token 文件: $(sudo stat -c '%a %u:%g %s 字节' /opt/sdtm-rag-public/cloudflared/tunnel-token) 目录: $(sudo stat -c '%a %U:%G' /opt/sdtm-rag-public/cloudflared) [$(sudo ls -A /opt/sdtm-rag-public/cloudflared | tr '\n' ' ')]"
+echo "n 现在 (UTC): $(date -u +%FT%TZ)"
