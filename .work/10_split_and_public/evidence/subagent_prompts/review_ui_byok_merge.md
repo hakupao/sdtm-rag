@@ -8,7 +8,7 @@
 - 两条分支都从 `4fe4694` 拉出; 之后本地 main 又多了 3 个只有文档的提交, 到 `9480a90`。
 - 本地 main 上新增两个提交 (都没有 push):
   1. `9281c2b` = `hakupao/byok-key-retention` (HEAD `2bb093e`) 的 squash。服务端: `server/providers.py`、`server/request_context.py`、`server/auth.py` + 测试 + 文档。
-  2. `4cd7cb9` = `hakupao/public-productize` (HEAD `7b6d78d`) 的 squash。前端: `webchat/**` + 测试 + 文档 + 截图; 服务端一行没动。
+  2. `8f0c689` = `hakupao/public-productize` (HEAD `7b6d78d`) 的 squash。前端: `webchat/**` + 测试 + 文档 + 截图; 服务端一行没动。
 - 两条分支各自的内容已经各过了三轮以上独立审查, **不用重审**。这次只审合并本身。
 - 工作区里另有三个还没提交的新文件 (做合并的人写的, 一并看):
   `.work/10_split_and_public/evidence/checkpoints/p3_ui_byok_merge_{json3way,seam_probe,prepush_scan}.py`。

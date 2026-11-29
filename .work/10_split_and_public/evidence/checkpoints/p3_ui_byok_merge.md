@@ -32,7 +32,7 @@
 | 提交 | 内容 | 核对 |
 |---|---|---|
 | `9281c2b` | `hakupao/byok-key-retention` 的 squash (27 个文件) | 除两个留档文件外 25 个文件的 blob 与分支头相同; 红线闸 CLEAN |
-| `4cd7cb9` | `hakupao/public-productize` 的 squash (72 个文件; 两个 key 探针上一个提交已带入, 内容相同) | 除两个留档文件外 72 个文件的 blob 与分支头相同; 红线闸 CLEAN (37 个文本文件) |
+| `8f0c689` | `hakupao/public-productize` 的 squash (72 个文件; 两个 key 探针上一个提交已带入, 内容相同) | 除两个留档文件外 72 个文件的 blob 与分支头相同; 红线闸 CLEAN (37 个文本文件) |
 
 - 提交信息自己写的, 没有用 git 预填的 squash 信息 (里面有原分支全部提交的标题)。
 - `git diff --name-only 9480a90 HEAD` 正好等于两条分支改动路径的并集 (97 个文件)。
@@ -64,7 +64,7 @@
 **发现: 两条线的记录对不上一处** —— 3.4c 的裁定 P4 写「部署时用 `p3_4c_key_memory_probe.py` 复验」; 服务端 checkpoint (`byok_key_retention.md` §1) 写明这个探针**不能用来验收修正**: 它直接调 `litellm.acompletion`, 不经过 `server/providers.py`, 修正前后输出相同, 合并后再跑仍会报「缓存里有 key」。
 验收要用 `byok_key_retention_e2e.py` 或 `byok_key_retention_survey.py`。已记入 `todo_later`, 口径由协调方改。**这一段没有跑这两个脚本** (e2e 要一份删掉 study* 集合的 chroma 副本, 检索的 embedding 会带服务端的真 key 出站; 不在这一段的范围里), 跑的是测试和变异。
 
-## 第 3 步: 本机验收 (都在 `4cd7cb9` 上)
+## 第 3 步: 本机验收 (都在 `8f0c689` 上)
 
 | 条件 | `pytest -m "not slow"` | 说明 |
 |---|---|---|
@@ -90,7 +90,7 @@
 
 | # | 意见 | 处置 |
 |---|---|---|
-| LOW-1 | 三方合并脚本有两条路径会悄悄合并不报错 (基点是标量而两边改成不同的 dict; 一边删一项再补一项时按位置合并会挂错记录)。这次的产物没走到这两条路径 | **已改** (dict 分支要求基点是 dict 或没有这个键; 列表里两边都改了基点已有的同一项 → 报错)。改后的脚本重做两次合并, 输出与 `9281c2b`、`4cd7cb9` 里的两个文件逐字节相同; 审查者的两个反例现在都报错 |
+| LOW-1 | 三方合并脚本有两条路径会悄悄合并不报错 (基点是标量而两边改成不同的 dict; 一边删一项再补一项时按位置合并会挂错记录)。这次的产物没走到这两条路径 | **已改** (dict 分支要求基点是 dict 或没有这个键; 列表里两边都改了基点已有的同一项 → 报错)。改后的脚本重做两次合并, 输出与 `9281c2b`、`8f0c689` 里的两个文件逐字节相同; 审查者的两个反例现在都报错 |
 | LOW-2 | 接缝探针没有覆盖 `/api/ask_stream` (SSE) 和 `/api/flag`; 有一条断言基本永真 | 永真的断言**已删**, 没覆盖的范围写进探针文件头。没有补流式用例: 审查者自己用真 uvicorn 实测了 (流不被截断; 中间件的收尾在最后一个分块发出之后; 流开着时路由里读得到 key 头; 同一条长连接的下一个请求看不到; 首字节时间与不带头时相同), 走完整中间件栈的 SSE 用例也通过。记入 `todo_later` |
 | LOW-3 | `tests/test_webchat_page_claims.py` 里「接口地址是本站预设的」那条字面断言合并后证明力变弱: 把 `_own_openai_client` 的 `base_url=t["api_base"]` 改成 `None`, 这条仍绿, 是 `test_p2_l1_providers.py::test_operator_env_base_cannot_redirect_user_key` 红 5 条 | **没有改** (测试文件属于分支内容, 这一段不夹带改动); 承诺本身有行为测试守着。记入 `todo_later` |
 | LOW-4 | 推送前检查脚本: PNG 按净差异取文件名并从工作区读; 文件路径本身不参与扫描 | **已改** (PNG 逐提交用 `git show` 读; 路径也扫) |
@@ -121,7 +121,7 @@
 | `4fe4694` 连接器固定用 http2 | 是 | 1: `deploy/container/compose.tunnel.yml` |
 | `5ccffa8`、`6e2f9be`、`9480a90` 3.5 抽检 (文档) | 是 | 0 |
 | `9281c2b` 服务端 squash | 是 | 3: `server/auth.py`、`server/providers.py`、`server/request_context.py` |
-| `4cd7cb9` 界面 squash | 是 | 14: `webchat/app.js`、`index.html`、`style.css`、`js/{about,flag,i18n,notices,render,stream,ui}.js`、`tests/{app_tier,i18n,notices}.test.mjs`、`tests/zh_pre_3_4c.json` |
+| `8f0c689` 界面 squash | 是 | 14: `webchat/app.js`、`index.html`、`style.css`、`js/{about,flag,i18n,notices,render,stream,ui}.js`、`tests/{app_tier,i18n,notices}.test.mjs`、`tests/zh_pre_3_4c.json` |
 | 本提交 (登记 + checkpoint + 4 个脚本 + 任务书) | 是 | 0 |
 
 头提交 = 本提交 (带 `[skip ci]`)。路径过滤取自 `.gitea/workflows/sdtm-rag.yml` 的 `on.push.paths`。合计 18 个文件命中; 全部提交都带标记, push 本身不应触发运行 (推后照样观察)。
@@ -158,6 +158,21 @@
 - 线上两个站仍是镜像 `66cb55d`; 虚拟机、Gitea 变量、workflow 都没有动。
 - 两条分支 (`2bb093e`、`7b6d78d`) 和它们的子工作区都没有动, 留给协调方处理。
 
+## 推送前改写本地历史 (第二段开头, 2026-11-29; 协调方的决定)
+
+第二段的小修 (3 种完整形状的假 key 改成运行时拼接) 第一次做成了一个新提交 (`0f5c609`), 推送前检查仍在界面 squash 的新增行里数到那 7 行 —— 只改 HEAD 不改历史, 推上去照样进公开仓库。
+问协调方后 **选 B (协调方的决定)**: 把这 3 处改动折进界面 squash, 只改写 origin/main (`af076ba`) 之后的本地提交; 这些提交都没推送过, 不涉及强推。
+改写前的 HEAD 留了本地备份分支 `backup/pre-rewrite-0f5c609` (不推)。
+
+| 旧号 (没有推送过, 只在备份分支上) | 新号 | 差别 |
+|---|---|---|
+| `4cd7cb9` 界面 squash | `8f0c689` | 只差 3 个文件的假 key 拼接 (`webchat/tests/app_tier.test.mjs` 5 行 + 1 行常量、`tests/test_webchat_i18n_browser.py` 1 行、`p3_4c_shots.py` 1 行), 拼出来的字符串逐字相同; 提交信息与作者时间照旧 |
+| `559efe4` 登记提交 | `48023b9` | 父提交换了; 内容只差同样那 3 个文件 |
+| `0f5c609` (小修, 已并入上两行) | — | 不再单独存在; 其中 `docs/PROGRESS.md` 的改动进了改写后的头提交 |
+
+- `45c63d7` … `9281c2b` 这 6 个提交没有改写。本文件及 `_progress.json`、`trace.jsonl`、审查任务书里的旧号已全部换成新号; **上文第 3 / 4 / 5 步的测试、审查、扫描都是在旧号上做的**, 新旧只差这 3 处测试与脚本里的字符串拼接。
+- 核对见第二段 checkpoint `p3_ui_byok_deploy.md`。
+
 ## 复跑命令
 
 ```sh
@@ -170,7 +185,7 @@ python3 $C/p3_ui_byok_merge_json3way.py jsonl <临时>/base.jsonl <临时>/ours.
 git add $P $T && git commit -F <信息>
 # squash 是否忠实
 for f in $(git diff --name-only 4fe4694..<B>); do case $f in *_progress.json|*trace.jsonl) continue;; esac; [ "$(git rev-parse <提交>:$f)" = "$(git rev-parse <B>:$f)" ] || echo DIFF $f; done
-diff <(git diff --name-only 9480a90 4cd7cb9 | sort) <(cat <(git diff --name-only 4fe4694 hakupao/byok-key-retention) <(git diff --name-only 4fe4694 hakupao/public-productize) | sort -u)   # 空
+diff <(git diff --name-only 9480a90 8f0c689 | sort) <(cat <(git diff --name-only 4fe4694 hakupao/byok-key-retention) <(git diff --name-only 4fe4694 hakupao/public-productize) | sort -u)   # 空
 # 主仓全量 (前后各记一次 data/)
 find data -type f -print0 | sort -z | xargs -0 stat -f '%N|%z|%m' > <临时>/before.txt
 $PY -m pytest -m "not slow" -q -o addopts="" -rs -p no:cacheprovider
@@ -209,7 +224,7 @@ python3 $C/p3_ui_byok_merge_prepush_scan.py origin/main..HEAD --show
 | PNG: 元数据块 (IHDR / IDAT / IEND 之外) | 0 | — |
 | PNG: 原始字节里有本机标识 | 0 | — |
 
-- 密钥形状 8 行 = 上文第 5 步列的 3 种假值 7 行 (都在 `4cd7cb9`) + 检查脚本自己的正则里列举口径名称的 1 行。
+- 密钥形状 8 行 = 上文第 5 步列的 3 种假值 7 行 (都在 `8f0c689`) + 检查脚本自己的正则里列举口径名称的 1 行。
 - 8 个提交都带 `[skip ci]`。
 - 贴入本节之后又跑了一趟: 各口径的计数相同 (新增行数多出本节这几行); 最终一趟的数字在向协调方的汇报里。
 
