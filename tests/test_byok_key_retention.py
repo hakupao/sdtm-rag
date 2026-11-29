@@ -191,6 +191,78 @@ def test_scanner_finds_planted_key_in_each_kind_of_holder_and_nothing_when_remov
     assert ks.find_key_holders(parts, collect=False) == []
 
 
+def test_scanner_skips_only_the_asyncio_module_and_only_before_3_13():
+    """扫描器只在 Python < 3.13 跳过 _asyncio 模块本身 (CPython 3.12 的遍历缺陷, 见 _unsafe_to_traverse);
+    3.13 起一个都不跳。条件放宽 (别的对象、别的版本) 都会让这条红。"""
+    import _asyncio
+    import sys
+
+    for v in [(3, 13, 0), (3, 13, 9), (3, 14, 4), (3, 15), (4, 0)]:
+        assert ks._unsafe_to_traverse(v) == set(), v
+    for v in [(3, 11, 9), (3, 12, 0), (3, 12, 3)]:
+        assert ks._unsafe_to_traverse(v) == {id(_asyncio)}, v
+    assert ks._unsafe_to_traverse() == ({id(_asyncio)} if sys.version_info < (3, 13) else set())
+
+
+def test_scanner_still_finds_a_key_held_by_a_suspended_asyncio_task():
+    """跳过 _asyncio 模块之后, asyncio 任务里拿着的 key 仍然找得到 (任务、协程帧都是被 gc 跟踪的对象);
+    任务挂起之后再在协程里 await 一批 future (扫描时空闲链表里有东西), 再做一次会命中的扫描 (_any_holder 命中 → _slow_scan,
+    连扫两次)。在 3.12.3 上去掉跳过, 这条会在扫描或之后的 gc.collect 里卡死 / 吃满内存 —— 是挂死不是断言,
+    所以条件本身另由下面两条用例用断言钉住。"""
+    parts = ks.fresh_key_parts("task")
+
+    async def holder(fut):
+        k = ks.join(parts)   # noqa: F841 — 挂起的任务帧里的局部变量
+        await fut
+
+    async def warm():   # 在协程里真的 await future, 才会用到 FutureIter, 用完进空闲链表 (3.12 缺陷的前提)
+        for _ in range(20):
+            f = loop.create_future()
+            loop.call_soon(f.set_result, 1)
+            await f
+
+    loop = asyncio.new_event_loop()
+    try:
+        fut = loop.create_future()
+        task = loop.create_task(holder(fut))
+        loop.run_until_complete(asyncio.sleep(0))
+        loop.run_until_complete(warm())   # 放在任务挂起之后: 挂起的任务会取走空闲链表里的那一个, 预热要在它之后
+        found = ks.find_key_holders(parts, collect=False)
+        assert found, "挂起的 asyncio 任务里的 key 没有被找到"
+        fut.set_result(None)
+        loop.run_until_complete(task)
+        del task, fut
+    finally:
+        loop.close()
+    assert ks.find_key_holders(parts, collect=True) == []
+
+
+def test_both_scan_passes_leave_out_what_unsafe_to_traverse_names(monkeypatch):
+    """两个调用点 (_any_holder、_slow_scan) 都不把 _unsafe_to_traverse 点名的对象交给 gc.get_referents:
+    在任何 Python 版本上都假装 _asyncio 要跳过, 记下 get_referents 的每个参数, 断言它从没出现。"""
+    import _asyncio
+
+    monkeypatch.setattr(ks, "_unsafe_to_traverse", lambda version=None: {id(_asyncio)})
+    passed_in: list[int] = []
+    real = gc.get_referents
+
+    def spy(*objs):
+        passed_in.extend(id(o) for o in objs)
+        return real(*objs)
+
+    monkeypatch.setattr(ks.gc, "get_referents", spy)
+    # 没有命中: _any_holder 必须扫完全堆 (有命中时它会提前返回, 看不到排在后面的对象)
+    assert ks.find_key_holders(ks.fresh_key_parts("none"), collect=False, chains=False) == []
+    assert id(_asyncio) not in passed_in, "_any_holder 把 _asyncio 模块交给了 gc.get_referents"
+    parts = ks.fresh_key_parts("spy")
+    holder = [ks.join(parts)]   # 有命中: 两遍扫描都会走到 (用 list: 3.12 里只装 str 的 dict 不被 gc 跟踪, 扫描器经堆看不到)
+    found = ks.find_key_holders(parts, collect=False, chains=False)
+    del holder
+    assert found, "放好的 key 没有找到 (两遍扫描没有都走到, 这条就证明不了什么)"
+    assert len(passed_in) > 1000, "get_referents 几乎没被调用: 间谍没装上"
+    assert id(_asyncio) not in passed_in, "_slow_scan 把 _asyncio 模块交给了 gc.get_referents"
+
+
 def test_registry_prefixes_are_the_ones_these_tests_were_written_for():
     """下面按注册表逐形状跑; 这里钉住形状集合本身, 注册表多出一种 litellm 前缀时先红在这里。"""
     assert set(ks.registry_shapes()) == {"anthropic", "openai", "gemini", "deepseek"}

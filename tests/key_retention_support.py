@@ -45,6 +45,33 @@ def sha(parts) -> str:
 
 # ── 全堆扫描 ──────────────────────────────────────────────────────────────
 
+def _unsafe_to_traverse(version: tuple = sys.version_info) -> set[int]:
+    """不能交给 gc.get_referents 的对象的 id: 只有「Python < 3.13 且对象就是 _asyncio 模块本身」这一种。
+
+    根因 (CPython 3.12 早期补丁版本的 _asyncio; 3.12.3 / 3.12.4 实测复现, 3.12.8 起已修, 3.11 没有):
+    _asyncio 模块的遍历函数把 FutureIter 空闲链表里已经死掉、等着复用的对象也报出来; gc.get_referents
+    给它们加了引用, 返回的列表释放时它们又被放回空闲链表 (同一个对象进两次), 链表成环。之后对这个模块的
+    任何遍历都停不下来: 下一次 get_referents 会一次把内存吃满; gc.collect / gc.get_referrers 则卡住不返回。
+    扫描器先 _any_holder 再 _slow_scan, 正好对它调两次; CI 的 Linux runner 用系统 Python 3.12.3,
+    2 GB 上限下被杀 (run 223)。只要整个进程里没有人对 _asyncio 调过 get_referents, 链表就不会坏,
+    _chain 用的 gc.get_referrers 也就安全。
+    最小复现 (与本仓无关, 系统 python3 3.12.3):
+        import asyncio, gc, _asyncio
+        async def m():
+            loop = asyncio.get_running_loop()
+            f = loop.create_future(); loop.call_soon(f.set_result, 1); await f
+        asyncio.run(m())
+        gc.get_referents(_asyncio)   # 第 1 次: 21 个引用, 其中 1 个是死掉的 FutureIter
+        gc.get_referents(_asyncio)   # 第 2 次: 停不下来 (设了 RLIMIT_AS 时是 MemoryError)
+    条件按 < 3.13 写 (比必要的宽: 3.12 的后期补丁版本其实没事), 有意如此 —— 多跳过的只是这一个模块对象。
+    3.13 起不跳; 本机与线上镜像 (3.14) 返回空集合, 行为不变。
+    跳过它几乎不漏扫: 这个模块状态里的有效引用是类型和被 gc 跟踪的对象 (current_tasks 等, 它们各自就在
+    gc.get_objects() 里, 照常被扫), 另外只有一个放固定名字的常量元组 ('context',)。详见 checkpoint
+    p3_ui_byok_deploy.md。条件和两个调用点都由 test_byok_key_retention.py 里的用例钉住。"""
+    mod = sys.modules.get("_asyncio")
+    return {id(mod)} if mod is not None and tuple(version[:2]) < (3, 13) else set()
+
+
 def _name(o) -> str:
     t = type(o)
     return f"{t.__module__}.{t.__qualname__}"
@@ -145,7 +172,8 @@ def _in_dict_keys(d: dict, needle: str, nb: bytes) -> bool:
 def _any_holder(needle: str, nb: bytes, own: set) -> bool:
     """快速预检: 堆里有没有任何一个对象持有 needle (不记录是谁)。分批把引用对象交给 C 层取出来,
     比逐个对象在 Python 里走一遍快得多; 有命中才值得做下面带归属的慢扫描。"""
-    objs = gc.get_objects()
+    skip = _unsafe_to_traverse()
+    objs = [o for o in gc.get_objects() if id(o) not in skip]
     own = own | {id(objs)}
     seen: set[int] = set()
     try:
@@ -210,7 +238,7 @@ def _slow_scan(needle: str, nb: bytes, own: set, limit: int, chains: bool) -> li
     seen: set[int] = set()
     stack: list = []
     objs = gc.get_objects()
-    own = own | {id(objs), id(owners), id(paths), id(stack)}
+    own = own | {id(objs), id(owners), id(paths), id(stack)} | _unsafe_to_traverse()
     try:
         for o in objs:
             if id(o) in own:
