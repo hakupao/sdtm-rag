@@ -78,3 +78,62 @@
 - 发现: 查容器检出 `git status` 有改动、`git diff` 正是变异 A。处置: 按 PID 结束容器里所有测试进程 (`pkill -f <名字>` 会先匹配到执行它的 `bash -c` 自己, 第一次清理因此没生效), `git reset --hard` 到提交, 核对树哈希与本机相同,
   之后改用 `docker exec -d` 在容器里起脚本、每段前后记录「检出是否干净 + 树哈希 + 在跑的 pytest 数」, 不再靠 ssh 会话。终版的全量与 30 条变异都是在这种干净条件下跑的 (上表)。
 - selfmut (新用例自身的变异) 在 3.12 上没有跑完: 变异 A / B 会让挂起任务那条用例挂死, 而 selfmut 对子进程没有设超时。A / B 在 3.12.3 上的结论由审查者第 3 轮实测 (对应断言红或挂死); 本机 3.14 上 selfmut 7 条里 6 条红 (上表)。
+
+### 推送 (第 2 次)
+- 推送前检查 (`origin/main..HEAD`, 3 个提交 `e74278d` `01f382b` `515074d`, 新增文本行 477 行): 各口径全部 0 (含密钥形状 0)。
+- **16:48:34Z** `git push origin main` (非强推): 两个远端都是 `0ad7e33..515074d`; main = `515074d466c1741cccd991bc52c98c0fde268d39` (头提交带 `[skip ci]`)。推后 25 / 50 / 75 秒没有被触发的运行 (最新仍 223)。
+
+## 第 3 步 (第 2 次): 只构建 run 224 —— success
+- **16:50:05Z** 派发 (正文同第 1 次) → 204。**只派发了这一次。** run **224** (`run_number` 29), `head_sha` `515074d…`, 16:50:11Z → 16:53:36Z, `completed` / `success`。
+- `deploy` (job 474): checkout / 测试 / 登录 / 确定标签 (`部署标签：515074d466c1741cccd991bc52c98c0fde268d39`) / 构建并推送 success; 部署类步骤全部 skipped。**CI 测试 3722 passed / 0 failed / 62 skipped** (与 2 GB 容器里的数字相同)。
+- `deploy_public` (job 475) skipped。job 日志扫描: 密钥形状 0、JWT 0、带用户名的路径 0。
+- 镜像 `192.168.100.58/bojiang/sdtm-rag:515074d466c1741cccd991bc52c98c0fde268d39`, 镜像 ID / digest `sha256:9052b4d98ac04b7d56b9819190c26c7f92b62df8b2636db983407d2a3573f3a7` (基础镜像 `python:3.14.4-slim`)。
+- 只构建前后的线上快照机械 diff: 只有虚拟机本地 `sdtm-rag` 镜像数 2 → 3 (另一行差异是快照脚本这次没取连接器的镜像字段, 不是变化)。
+
+## 测试端口验证 (`p3_ui_byok_testport.sh`; 16:56:12Z – 16:57:16Z) —— PASS
+新镜像 `515074d` 对线上 `66cb55d`, 各用线上 chroma 的一份副本, 线上 meta 与生产 env 只读, 不发布端口。
+
+| 判据 | 新镜像 | 线上镜像 (对照) |
+|---|---|---|
+| 启动 | 7 秒内 health 200 | 10 秒内 |
+| freshness | OK `477bac3ce565…`, 4333 条 | 同 |
+| 容器里读到的数据 | 集合 4333 / 959 / 125; `model_defhome` 75 | 同 |
+| CDISC 140 题 | avg 0.9917, 满分 138, 非满分 q126、q38 | 同; **逐题 recall 0 差**; top5 不同 0 题 |
+| study 51 条 | avg 0.875, 满分 45 | 同; **逐题 recall 0 差**; top5 不同 4 题 (recall 不变, 同先例的波动) |
+| `/api/ask` 真答题 | 200 (`model_used` = `claude-sonnet-5-5`, 提示词 18671 token) | 200; 响应键集相同 |
+| `/api/info` | 19 个键, 无 tier / providers / quota | **键集相同** |
+| 生产 env 下的开关 | `instance=private`, 登录门关, 限流开, 安全头开, 限额不开 | 同 |
+| 私有档响应头 13 个探测 | — | **逐项相同** (状态码、头名集合、除 date / content-length / etag / last-modified 外的取值 —— 首页和 `app.js` 的 CSP 等也相同); HSTS 0 / 0; Set-Cookie 0 / 0 |
+| 界面 (U) | 首页 sha `afa0554c…`; 新增静态文件 `js/about.js`、`js/i18n.js` (都 200) | 首页 sha `bed417ef…` |
+
+- 预期之外的响应头差异: **没有** (预期「只多出新界面带来的差异」, 实际连取值都相同 —— 新界面没有改服务端的头)。
+- 私有档界面: 首页里只在新镜像出现的按钮是 `lang-btn` (语言切换)、`about-btn` (关于), 以及 `about-close` (关于对话框里的关闭)、`quota-badge` (默认 `hidden`, 只在公开档显示)、`byok-more` (只在实例开了自带 key 时显示); 新增的其它 id 是关于对话框的内部元素、`quota-note` / `byok-hint` (按档位填)、`side-backdrop` (窄屏抽屉的遮罩)。
+  **私有档上实际可见的新增只有语言切换和关于两个入口** —— 由浏览器用例 `test_private_tier_chinese_ui_is_the_baseline_plus_two_entry_points` 钉住 (中文与日语浏览器两种语言, 与 3.4c 之前的基线逐行比较; 下面在新镜像的容器实例上通过)。
+- 线上不受影响: 前后线上 api 镜像 `66cb55d`、启动时间 `2026-11-28T16:17:47.908311993Z` 不变, health 200; 临时容器与副本残留 0。
+
+### 浏览器用例在新镜像的容器实例上 (协调方要求)
+- 起了两个临时实例 (新镜像): 私有档 (线上 chroma 副本 + 生产 env 只读, 同测试端口) 和公开档 (公开线上 chroma / meta 的副本, 不带任何 key, 不读公开站的 env 文件; `tier=public`)。端口只绑虚拟机的 `lima0` 地址 (192.168.64.2, 只有 mini 本机能到), 本机经 ssh 转发访问; 用例的 `live` 夹具在临时克隆里改成指向这个地址 (不入库)。用完删掉容器、副本和转发, 残留 0。
+- 先查了本机 15 条超时的原因: **本机 playwright 的 headless shell (`chromium_headless_shell-1255`, 158.0.8127.18) 不出渲染帧** —— 元素静止、可见、没有动画, 但 click 和截图都超时; 在与本站无关的最小页面 (`data:` URL 里一个按钮) 上 click 同样 8 秒超时; 换系统 Chrome (`channel="chrome"`, 158.0.8127.88) 正常。
+
+| 浏览器 | 目标 | 结果 |
+|---|---|---|
+| 系统 Chrome | 本机 Live (真 `create_app()`, 提交 `515074d`) | `tests/test_webchat_i18n_browser.py` **73 passed** |
+| 系统 Chrome | 新镜像 · 私有档容器 | **73 passed** |
+| 系统 Chrome | 新镜像 · 公开档容器 | **73 passed** |
+| 系统 Chrome | 新镜像 · 私有档容器 · 关于 / 切换语言 / 窄屏侧栏 3 条 | 3 passed |
+| 本机 headless shell | 新镜像 · 私有档 / 公开档容器 · 同 3 条 | 各 3 failed (同样的点击超时) |
+| 本机 headless shell | 最小页面 (与本站无关) | click 超时 |
+
+字面上碰到了协调方写的停止条件 (「容器实例上也超时」), 但对照表明超时来自本机 headless shell 本身; 所以没有直接停, 而是把这组证据交给协调方确认后才派发部署 (见下)。
+
+### key 留存修正的验收 (新旧镜像对照)
+没有用 `p3_4c_key_memory_probe.py` (它直接调 litellm, 修正前后输出一样)。用的是 `byok_key_retention_survey.py` (全堆扫描的探针矩阵: 入口与线上相同 `server.outbound` → `providers.resolve` → litellm, 注册表官方地址改指本机假上游, 每个场景一把新的假 key, 解释器的自动回收关着)。
+- 运行方式: 探针、`tests/key_retention_support.py` (当前提交)、假上游打成 tar 经标准输入送进一次性容器 `docker run --rm -i --network none --cap-drop ALL --security-opt no-new-privileges --memory 1536m`, `SERVER_ROOT=/app` (= 镜像自己的 `server/`)。不挂数据、不带 env 文件、不发布端口; 没有任何请求出容器 (没有网络), 不向真实服务商发 key。先新后旧, 串行。
+- 为什么不是 `byok_key_retention_e2e.py`: 它要真应用 + 检索用的服务端 key 出站做 embedding、要一份删掉 study 集合的 chroma 副本, 在一次性容器里得给网络和服务端 key; survey 不需要这些。代价: survey 不经过 HTTP 层 (中间件 `ForgetKeyMiddleware`、uvicorn 的 keep-alive 连接), 那一层由 CI 里的 `tests/test_byok_key_retention.py` (真 uvicorn 用例) 和第一段的端到端记录覆盖, **没有在新镜像里另跑**。
+
+| 镜像 | 场景 | litellm 客户端缓存里有 key | 服务自己清扫后仍持有 | 探针再完整回收后仍持有 |
+|---|---|---|---|---|
+| 新 `515074d` | 95 (anthropic / openai / gemini / deepseek / 自定义 × 19 种路径与结局) | 0 / 95 | 0 / 95 | **0 / 95** |
+| 旧 `66cb55d` (对照) | 95 | openai 形与自定义形有 | — (旧代码没有清扫) | **95 / 95** (与修正前的记录一致) |
+
+逐条表: `p3_ui_byok_deploy_key_survey_new.md`、`p3_ui_byok_deploy_key_survey_old.md` (只有类型与计数, 不含 key)。
