@@ -177,6 +177,13 @@
       "date": "2026-11-28",
       "artifact": "evidence/checkpoints/p3_stageDE_second_attempt.md",
       "note": "main 45fc1c6 → 66cb55d (13 个提交, 头提交带 [skip ci], push 不触发); 合并后主仓全量 1 failed (守卫用例在有本机 .env 的检出里必红, failures/p3_stageDE2_merge_pytest_attempt_1.md) → 协调方定先修再 push, 独立审查三轮 PASS; 测试端口: CDISC 138/140 avg 0.9917、study avg 0.875 逐题 0 差, 13 个响应头探测相同, 11 个模型串的成本估算新旧相同; 离线自检对照 PASS (单轮上限 0.07 / 0.30); run 221 两个 job success; 公开容器 16:20:44Z 启动, healthy; 5b 行数 16 → 15, 权限 600 root:root; 隔离复核 PASS; 变量没有动"
+    },
+    {
+      "step": "P3 3.4c 产品化展示 (rag 侧): 公开档空状态说明 / 关于 / 中英界面 / 窄屏 / key 隐私文案按核实结果改写",
+      "status": "DONE_ON_BRANCH_AWAITING_OWNER_SCREENSHOT_REVIEW",
+      "date": "2026-11-29",
+      "artifact": "evidence/checkpoints/p3_4c_productize.md",
+      "note": "分支 hakupao/public-productize (从 4fe4694 拉出), 没有 push / 合并 / 部署; 代码终版 a186c7b; 服务端一行没动; key 路径核实发现 litellm 把 openai/ 前缀五家的明文 key 留在进程内存缓存里 (已报协调方, 服务端修正另开会话, 须与界面改动同一次部署); 独立审查三轮: code-reviewer REVISE → PASS-with-fixes → PASS, verifier (页面承诺核对) PASS-with-fixes → PASS-with-fixes → PASS; 变异 49 / 49; 截图 30 张在 docs/evidence/screenshots/p3_4c/; PLAN 的验收「用户审一版截图」还没有发生; 同日第二次派单: 协调方代裁 §9 的 12 条, 按 3.5 的抽检结果 (Haiku 5.5 五题过四题, 不达标) 保留并改写「未验证」提示 (两支各一句, 显示条件不动), deploy/README 加一行 Cloudflare 文案提醒; 代码终版 d45bb16; 变异 56 / 56; 两位审查者窄范围复核 PASS; 截图 30 张重拍 (联网开关与线上一致); 合并方式裁定为压成一个提交"
     }
   ],
   "recovery_hint": "新会话在 /Volumes/DevSSD/Project/sdtm-rag 打开: 读本文件 → PLAN.md §2 P1 1.8/1.9 → 续跑",
@@ -187,7 +194,7 @@
     "P4: VM 磁盘自动清理规则",
     "lan-services: deploy/caddy/Dockerfile:13 注释旧路径 (改了会触发 caddy 重建, 随下次 caddy 改动一起); /Volumes/DevSSD/mini-home/lan-services 是无远端老副本, 用户定去留; 确认 mini 上 com.sdtmrag.* launchd 未加载",
     "P4: 删 deploy/deploy.sh + deploy/.env.service.template (launchd 遗留)",
-    "P3.4c: 窄屏 (≤600px) 侧栏不收起, 公开档顶栏徽标挤压标题",
+    "(已处理 2026-11-29, 分支 hakupao/public-productize, checkpoints/p3_4c_productize.md; 未合并未部署) 原条目: P3.4c: 窄屏 (≤600px) 侧栏不收起, 公开档顶栏徽标挤压标题 → 侧栏在 ≤640px 改成盖在内容上的抽屉; 顶栏按主区宽度 (容器查询) 换成两行",
     "P3: 依赖残余 pip-audit 8 包 (均不在公开路径, 见 p2.9_fix.md)",
     "scripts/build_neo4j.py 文件头与 DEFHOME 注释里的过期数字 1541 / 18 / 62 → 1546 / 23 / 75 (随下一个会部署的提交改; kb_update_2026.11.28_review.md MINOR 1)",
     "eval/tests_support/gold_semantics_diff.py: load_old_impl 的 cwd=ROOT.parent 在拆仓后不是 git 仓库, 直接跑报错 → 改成 ROOT (现用 GIT_DIR=$PWD/.git 绕过)",
@@ -232,7 +239,10 @@
     "自带 key: 在线上容器的真实堆上量一次完整垃圾回收的耗时 (本机实例 57-99 毫秒 / 55.7 万对象); 太长就评估启动后 gc.freeze()",
     "自带 key: README / README_CN 里「BYOK 尚未实现」的说法过时 (README 在部署路径过滤里, 文案归界面那条线)",
     "litellm 行为 (与留存无关, 复核时量到): Gemini 形流式调用不受 timeout 约束; 上游 401 时仍按 byok_num_retries 重试一次 (一把错 key 打上游 2 次)",
-    "自带 key: 关闭上游响应的 5 秒上限是关生成器与关响应两步共用的, 可以各给一个; 关闭超时目前不打日志, 可以打一条只含类型名的告警 (byok_key_retention 审查第 3 轮建议 E、F)"
+    "自带 key: 关闭上游响应的 5 秒上限是关生成器与关响应两步共用的, 可以各给一个; 关闭超时目前不打日志, 可以打一条只含类型名的告警 (byok_key_retention 审查第 3 轮建议 E、F)",
+    "uvicorn 自己的日志处理器 (uvicorn / uvicorn.error / uvicorn.access, 各有自己的 handler、不向 root 传播) 没有挂 RedactFilter (server/providers.py install_log_redaction 只覆盖 root、第三方 logger 和 lastResort)。2026-11-29 查过的路径: 访问日志只有请求行, 不含请求头; /api/ask 和 /api/ask_stream 里自带 key 的调用失败都被 _translate 换成拒绝或被端点自己的 except 接住并经 structlog (已脱敏) 记录; 流打开之后的异常在生成器里被接住。没有找到能把带 key 的异常文本送进 uvicorn 日志的路径, 只有「端点里出现未被接住的异常且异常文本带 key」时才会发生。协调方裁定这次不改 (checkpoints/p3_4c_productize.md §3; 独立审查实测确认 handler 上确实没有过滤)",
+    "3.4c 留下的 (checkpoints/p3_4c_productize.md §9 / §10): ① (已处理 2026-11-29) 「未验证」那行提示按 3.5 的结果保留并改写; ② (已核对 2026-11-29, 协调方只读核对线上, 与页面一致) 线上公开站的保留天数 / cookie 有效期 / 免费提问不联网 / embedding 模型 —— 以后改线上这几个键时页面要跟着改; ③ 界面改动与服务端的 key 内存缓存修正要同一次部署, 部署时用 p3_4c_key_memory_probe.py 复验; ④ llm_config.fell_back 没有在真实服务商的流上实测过, 回退徽标能不能标出来没有把握 (私有站同样); ⑤ 私有档专属的检索范围控件、研读包 / 核验 / 画面页徽标没有英文; notices.js 的拒绝文案中文表没有进逐字快照; ⑥ 没有 favicon (/favicon.ico 404); /api/flag 的 storage_full 在界面上显示不出来; ⑦ 生成中 /api/info 才到且语言变了时侧栏和历史消息留在旧语言 (已知局限); ⑧ 没有在真手机、Firefox、Safari 上看过; ⑨ README.md「Status and roadmap」还写着公开演示站未实现, 开放时与 A 仓的「在线试用」入口一起改; ⑩ 服务端对免费池和自带 key 辅助池用完发同一个 code (site_cap_reached), 几种按天的上限借用 rate_limited —— 这次只在前端按情形换了文案, 要彻底分开得加 code (契约改动)",
+    "经验 (3.4c, 2026-11-29): ① 动 webchat/** 的改动, 提交前在工作区跑全量 pytest —— 读前端源码的静态闸散在名字不带 webchat 的测试文件里 (test_model_switching.py、test_sse_contract.py), 按文件名挑子集会漏 (failures/p3_4c_clone_pytest_attempt_1.md); ② 工作区里只有 data/study 的副本、没有索引时, 全量会多红一条 test_create_app_boots_through_lifespan (环境问题): 把主仓 data/chroma 复制一份, 用 SDTM_RAG_CHROMA_DIR_OVERRIDE 指过去再跑; ③ playwright 的 page.wait_for_function 传字符串会被本站 CSP (script-src 'self') 拦下, 用轮询 page.evaluate; ④ node 26 有全局 navigator (language 固定 en-US), 前端代码在 node 测试里读 navigator 要先判断是不是真浏览器"
   ],
   "decisions_1_9": "2026-11-25 用户: CI 检测+闸+报告, 升级提交由本地「KB 更新」双推; pyproject 作者→hakupao; mini-home/lan-services 改名 .archived-20261125",
   "log": [
@@ -531,6 +541,38 @@
         "../../docs/retrospectives/RETROSPECTIVE_byok_key_retention.md"
       ],
       "gates": "复核: 探针 95 个场景 (5 形状 x 19), 修正前 95/95 有回收不掉的持有者 → 修正后 0/95; 逐服务商缓存内容表 (8 家)。测试: tests/test_byok_key_retention.py 61 条 (全堆扫描, 关自动回收); 工作区全量 3702 passed / 61 skipped (7f6999b); 深度 1 克隆 + 独立 venv 全量 3706 passed / 61 skipped / 0 failed (71df58b); 带主仓 .env 的检出里相关 8 个文件 258 passed。变异 30 条: 第一次 27/28 (M07 存活, 补用例), 最终 30/30 被打红。端到端 (真应用公开档 + 真 uvicorn/uvloop + 本机假上游, 关自动回收) 35 个场景: 响应 / 日志 / 数据目录都没有 key, 进程里持有者 0。独立审查 (security-reviewer, opus): 第一轮 PASS-with-fixes (应修 2) → 第二轮 PASS → 第三轮 PASS (只看第二轮之后的 3 条加固); 三轮覆盖了 server/ 的全部改动。没有 push / 合并 / 部署; 没有向真实服务商发带 key 的请求 (服务端 key 的 embedding 调用约 150 次)。"
+    },
+    {
+      "date": "2026-11-29",
+      "step": "P3-3.4c-productize",
+      "status": "DONE_ON_BRANCH_AWAITING_OWNER_SCREENSHOT_REVIEW",
+      "evidence": [
+        "checkpoints/p3_4c_productize.md",
+        "checkpoints/p3_4c_mutations.py",
+        "checkpoints/p3_4c_mutations_output.txt",
+        "checkpoints/p3_4c_shots.py",
+        "checkpoints/p3_4c_local_public.sh",
+        "checkpoints/p3_4c_key_e2e.py",
+        "checkpoints/p3_4c_key_memory_probe.py",
+        "failures/p3_4c_clone_pytest_attempt_1.md",
+        "failures/p3_4c_mutation_M35_attempt_1.md",
+        "subagent_prompts/p3_4c_code_review.md",
+        "subagent_prompts/p3_4c_claims_review.md",
+        "subagent_prompts/p3_4c_review_round2.md",
+        "subagent_prompts/p3_4c_review_round3.md"
+      ],
+      "gates": "代码终版 a186c7b; 深度 1 克隆 + 独立 venv: CI 同款 (无 .env / data / playwright) 3657 passed / 62 skipped / 0 failed, 装 playwright 3735 passed / 59 skipped, 再带主仓 .env 的副本 3735 passed / 59 skipped; 本工作区 (研究数据副本 + 索引副本) 3794 passed / 0 failed; 前端 node 129 / 129 (基线 107); 变异 49 / 49 (中间两次没有全中, 已归档 / 已补测试); 私有档中文界面: 改动前录的基线逐字比对 (zh-CN / ja-JP × 5 个状态 + 开了自带 key 的设置面板), 只多语言切换和关于两个入口 (自带 key 的那句说明是有意的例外); 独立审查三轮 (code-reviewer opus: REVISE → PASS-with-fixes → PASS; verifier opus 核对页面承诺: PASS-with-fixes → PASS-with-fixes → PASS); 截图 30 张由脚本从本机公开档实例生成 (真答题、真实的 429); 没有 push / 合并 / 部署"
+    },
+    {
+      "date": "2026-11-29",
+      "step": "P3-3.4c-productize-followup",
+      "status": "DONE_ON_BRANCH_AWAITING_OWNER_SCREENSHOT_REVIEW",
+      "evidence": [
+        "checkpoints/p3_4c_productize.md (§5, §9, §12)",
+        "checkpoints/p3_4c_mutations_output.txt",
+        "subagent_prompts/p3_4c_review_round4.md"
+      ],
+      "gates": "代码终版 d45bb16; 深度 1 克隆 + 独立 venv: CI 同款 3658 passed / 62 skipped / 0 failed, 装 playwright + 主仓 .env 的副本 3736 passed / 59 skipped / 0 failed; 本工作区 3795 passed / 0 failed; 前端 node 130 / 130; 变异 56 / 56; 独立审查窄范围两轮: code-reviewer PASS → PASS, verifier PASS-with-fixes (用自己的 key 时那句不准) → PASS; 截图 30 张重拍 (manifest 提交 d45bb16); 分支头: 本分支新增或改过的文件里含系统用户名路径的 0 个 (整棵树 60 个, 全部是基线 4fe4694 原有的); 没有 push / 合并 / 部署"
     }
   ],
   "decisions_1_9_drill": "2026-11-26 用户: 正例不造演练改动, 用 pedia 下次真实发版 (A 本地 main 领先 67 提交/110 KB 文件, 未推)",
@@ -640,7 +682,29 @@
     "public_price_pin_2026_11_28": "阶段 D 失败后的修法「把公开档可选模型的价格固定进代码, 启动自检不依赖联网」是协调方受托代裁 (见 stage_d_failure_2026_11_28), 不是主人裁定; 由子工作区的会话在分支 hakupao/public-price-pin 上实现, 协调方预先同意在部署机用线上镜像起一次性的无网络容器做修之前 / 修之后的对照 (只调用成本自检函数; 不挂数据、不带 key)。实现里的四个取舍是实现者的判断, 已交独立审查, 协调方或主人可以改: ① Haiku 5.5 两档价都固定, 预留和启动自检的上限按高档, 结算拿到服务商回报的用量才按实际档; ② 公开档遇到没有固定价格的可选模型拒绝启动并报出模型, 私有档不变, 运行时遇到给不出价的模型仍按回退费率; ③ 检查只覆盖可选模型, 没有扩到内部四档和 embedding; ④ 表内模型只匹配本名或 -YYYYMMDD 后缀 (两档都生效)。合并、构建新镜像、部署都要等主人另行同意",
     "public_price_pin_ext_2026_11_28": "价格固定的汇报之后, 协调方对留下的两项的裁定 (bot 受托代裁, 不是主人逐条裁定): ① 启动自检扩到公开档会走服务端 key 的全部答题模型 —— 做: 内部四档 (default / hard / light / fallback) 的模型都要有固定价格, 单轮预留上限覆盖回退模型和它的输出上限 (做法由实现者判断并送审), 列全公开档一轮答题里走服务端 key 的模型调用, 会被调用又没有固定价格的纳入检查 (embedding 按 OpenAI 官方定价页固定), 根本不会被调用的写明依据不加检查; ② provider registry 的模型能力位依赖在线表 —— 这次不做, 记 todo_later; ③ tests/test_p3_4_public_https.py 的测试串扰 —— 修, 只改测试; ④ 合并方式: 快进合并、头提交带 [skip ci], push 不触发, 之后手动「只构建 → 测试端口验证 → 部署」, 分支上此后每个提交都带 [skip ci]。协调方只读看过部署机上公开站 env 里与模型有关的非密钥设置并转述给实现者 (四档与可选模型都是 anthropic/claude-haiku-5-5, 可选模型输出上限 16000, embedding text-embedding-3-small, 重排关, 只有 Anthropic 和 OpenAI 两把 key); SDTM_RAG_FALLBACK_MAX_OUTPUT_TOKENS 等几项的值没有读",
     "stage_de_second_guard_fix_2026_11_28": "合并后主仓全量测试 1 failed (分支新加的守卫用例在有本机 .env 的检出里必红; 测试自身的问题)。执行会话停在 push 之前列了三个选项, 协调方 (bot) 选 B: 先修再 push, 由执行会话修, 修完过独立审查 (协调方的决定, 不是主人逐条裁定)。理由: 改的只是一条测试, 代价是多一个提交; 换来 main 上不留一条「在有本机 .env 的检出里必红」的用例, 「主仓全量 0 failed」如实满足后再往下走; 镜像仍然是「验过的提交」。范围: 只改这一条守卫用例及它的夹具所在的测试文件; 变异验证; 三种条件 + 一行 .env 都要绿; 独立审查 (不同的 subagent_type)。结果: 提交 66cb55d, 镜像标签因此是 66cb55d 而不是 c3c13ee",
-    "byok_key_retention_2026_11_29": "2026-11-29 另一个会话做公开站界面文案时查到: 访客自带的 API key 会留在服务进程内存里 (litellm 客户端缓存), 上界是进程重启。协调方 (bot) 按主人 2026-11-27 的授权直接派出修正任务, 并代裁「在对所有人开放之前修掉」(不是主人逐条裁定); 范围: 只在分支上做, 不 push、不合并、不部署、不碰生产。复核结果比派单时大: 留存点共 6 个 —— ①litellm 客户端缓存 (只有模型串 openai/ 前缀的五家: OpenAI / 通义 / Kimi / 智谱 / 硅基流动; DeepSeek 不进, 派单写错了); ②模块全局变量 litellm.error_logs 每次调用都存下全部局部变量 (四种前缀全中, 所以「Anthropic 形不留」也不成立); ③访客断开时共用 http 客户端上被弃的上游连接不关; ④请求的 contextvars 上下文被长寿定时器抓住; ⑤只靠循环引用吊着的对象在空闲服务器上不回收 (含走不到接口的 422 请求); ⑥uvicorn 的 keep-alive 连接对象留着请求头 (独立审查找到)。没有变的: key 没有写进响应、日志、数据目录; 界面那句「服务器只在内存中使用, 不写入磁盘、不写入日志」修正前后都成立。修法 (实现者定, 取舍见 docs/design/BYOK_key_retention.md): 每次自带 key 的调用用自己的客户端并关闭; error_logs 换成写不进去的 dict; 流提前结束时显式关上游响应; 请求结束时把 key 头从连接的头列表里拿掉、稍后抹掉请求上下文上的 key、做两轮完整垃圾回收; 最外层加一个中间件 (所有实例都装, 含私有站)。代价: 自带 key 的调用不再复用连接 (每次多一次 TLS 握手); 每个带 key 头的请求结束后整个进程停两次, 每次约 60-100 毫秒 (本机实例上量的), 可被外部触发但每 2 秒最多一次。动了冻结的接缝文件 server/request_context.py (请求结束处加一个钩子, 契约记 v1.3)。上线约束 (协调方转达两位审查者的要求): 界面分支 hakupao/public-productize 要和这次修正在同一次部署里上线。"
+    "byok_key_retention_2026_11_29": "2026-11-29 另一个会话做公开站界面文案时查到: 访客自带的 API key 会留在服务进程内存里 (litellm 客户端缓存), 上界是进程重启。协调方 (bot) 按主人 2026-11-27 的授权直接派出修正任务, 并代裁「在对所有人开放之前修掉」(不是主人逐条裁定); 范围: 只在分支上做, 不 push、不合并、不部署、不碰生产。复核结果比派单时大: 留存点共 6 个 —— ①litellm 客户端缓存 (只有模型串 openai/ 前缀的五家: OpenAI / 通义 / Kimi / 智谱 / 硅基流动; DeepSeek 不进, 派单写错了); ②模块全局变量 litellm.error_logs 每次调用都存下全部局部变量 (四种前缀全中, 所以「Anthropic 形不留」也不成立); ③访客断开时共用 http 客户端上被弃的上游连接不关; ④请求的 contextvars 上下文被长寿定时器抓住; ⑤只靠循环引用吊着的对象在空闲服务器上不回收 (含走不到接口的 422 请求); ⑥uvicorn 的 keep-alive 连接对象留着请求头 (独立审查找到)。没有变的: key 没有写进响应、日志、数据目录; 界面那句「服务器只在内存中使用, 不写入磁盘、不写入日志」修正前后都成立。修法 (实现者定, 取舍见 docs/design/BYOK_key_retention.md): 每次自带 key 的调用用自己的客户端并关闭; error_logs 换成写不进去的 dict; 流提前结束时显式关上游响应; 请求结束时把 key 头从连接的头列表里拿掉、稍后抹掉请求上下文上的 key、做两轮完整垃圾回收; 最外层加一个中间件 (所有实例都装, 含私有站)。代价: 自带 key 的调用不再复用连接 (每次多一次 TLS 握手); 每个带 key 头的请求结束后整个进程停两次, 每次约 60-100 毫秒 (本机实例上量的), 可被外部触发但每 2 秒最多一次。动了冻结的接缝文件 server/request_context.py (请求结束处加一个钩子, 契约记 v1.3)。上线约束 (协调方转达两位审查者的要求): 界面分支 hakupao/public-productize 要和这次修正在同一次部署里上线。",
+    "p3_4c": {
+      "source": "协调 bot 受托代裁, 2026-11-29 (消息 msg_bb25aa4d9f70); 非主人逐条裁定。成品由主人看截图点头 (PLAN 3.4c 的验收), 尚未发生",
+      "Q1_key_in_memory": "A: 本分支只改文案 —— 写「服务器只在内存中使用, 不写入磁盘、不写入日志」, 不写「只在本次请求里使用」, 不写任何关于多久之后清除的话; 服务端修法另开会话, 与界面改动同一次部署; p3_4c_key_memory_probe.py / p3_4c_key_e2e.py 留在分支上, 路径不改",
+      "Q2_disclosure": "关于页如实列出本站会记录 / 会发送的东西, 写短, 用直白说法, 不替别人承诺",
+      "Q3_language": "浏览器首选语言中文 → 中文, 英文 → 英文; 其它语言: 公开档 → 英文, 私有档 → 中文; 私有档专属的研读包 / 核验 / 画面页徽标这次不译",
+      "uvicorn_log_handlers": "记入 todo_later, 这次不改",
+      "wording": "页面上不出现「绝不」「完全」这类绝对化的词",
+      "pending_owner_or_coordinator": "(2026-11-29 第二批已裁, 见 second_batch) 仍待主人: 看截图点头 (PLAN 3.4c 的验收)",
+      "second_batch": {
+        "source": "协调 bot 受托代裁, 2026-11-29 第二次派单 task_136ed1d85f75; 协调方已看过截图, 会转给主人审",
+        "P2_unverified_note": "3.5 抽检: Haiku 5.5 的 5 题过 4 题, 判据 5 题全过, 不达标 ⇒ 提示保留、显示条件不动; 措辞改成访客看得懂的话 (只说「还没有通过本站的抽检, 请对照回答下面的来源核实」, 不定性); 两档用同一句 (私有档中文界面的第二个有意例外)",
+        "P3_cloudflare_visible": "保留",
+        "P4_key_in_memory_copy": "不在页面上补内存留存那句; 界面改动与服务端 key 留存的修正同一次部署; 部署时用 p3_4c_key_memory_probe.py 复验",
+        "P5_P6_private_changes": "接受 (开了自带 key 时的 key 说明; 主区 ≤520px 顶栏两行)",
+        "P7_online_values": "协调方已只读核对线上公开站实际生效的值, 与页面一致: 计数保留 14 天; cookie 31536000 秒; quota_free_web_enabled=False 且 web_search_enabled=False; embedding text-embedding-3-small; 每访客每天 10 题; 每 IP 每天 50 题",
+        "P8_deploy_readme": "deploy/README.md「公开实例」加一行提醒 (公开档文案里的「经 Cloudflare」是按本站部署写的)",
+        "P9_P10": "接受现状",
+        "P11": "线上 selectable_models = haiku-5-5 / Claude Haiku 5.5, 与截图一致",
+        "P12": "开放时再改",
+        "merge": "这条分支合并时压成一个提交 (squash): 早期三个提交的留档文件里带含系统用户名的本机路径; 不改写分支历史"
+      }
+    }
   },
   "step_3_5_rule_a_audit": {
     "date": "2026-11-29",

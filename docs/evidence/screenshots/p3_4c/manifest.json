@@ -1,0 +1,203 @@
+{
+ "commit": "d45bb16",
+ "webchat_dirty": false,
+ "base": "http://localhost:8791/",
+ "free_per_day": 10,
+ "free_model": [
+  "Claude Haiku 5.5"
+ ],
+ "providers": [
+  "Anthropic",
+  "OpenAI",
+  "Google Gemini",
+  "DeepSeek",
+  "通义千问 (阿里云百炼)",
+  "Kimi (月之暗面)",
+  "智谱 GLM",
+  "硅基流动 SiliconFlow"
+ ],
+ "burn": "答了 1 题后又发了 9 次开流即断的请求, 下一次得到 429 free_quota_exhausted",
+ "problems": [],
+ "shots": [
+  {
+   "file": "01_desktop_zh_empty.png",
+   "what": "公开档 · 桌面 · 中文 · 空状态 (第一次打开看到的)",
+   "viewport": "1280px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "02_desktop_zh_about.png",
+   "what": "公开档 · 桌面 · 中文 · 关于 (打开时的第一屏)",
+   "viewport": "1280px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "03_desktop_zh_about_full.png",
+   "what": "公开档 · 桌面 · 中文 · 关于 —— 全文 (窗口临时拉高到能放下整段)",
+   "viewport": "1280px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "04_desktop_zh_settings.png",
+   "what": "公开档 · 桌面 · 中文 · 设置面板 (没选服务商 = 用本站额度)",
+   "viewport": "1280px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "05_desktop_zh_settings_own_key.png",
+   "what": "公开档 · 桌面 · 中文 · 设置面板 · 填了自己的 key (假 key, 没有发出去)",
+   "viewport": "1280px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "06_desktop_zh_answered.png",
+   "what": "公开档 · 桌面 · 中文 · 答完一题 (真答题; 徽标变成 9/10)",
+   "viewport": "1280px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "07_desktop_zh_answered_sources.png",
+   "what": "公开档 · 桌面 · 中文 · 同一题, 展开来源",
+   "viewport": "1280px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "08_desktop_zh_exhausted_empty.png",
+   "what": "公开档 · 桌面 · 中文 · 额度用完后再打开 (徽标 0/10 + 输入框下的提示)",
+   "viewport": "1280px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "09_desktop_zh_exhausted_refused.png",
+   "what": "公开档 · 桌面 · 中文 · 额度用完后再问一题 (服务端真实返回 429)",
+   "viewport": "1280px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "10_desktop_zh_quota_rules.png",
+   "what": "公开档 · 桌面 · 中文 · 点额度徽标 → 关于里的「免费额度」一节",
+   "viewport": "1280px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "11_mobile_zh_exhausted.png",
+   "what": "公开档 · 手机 390px · 中文 · 额度用完 (上一题被拒的会话)",
+   "viewport": "390px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "12_mobile_en_exhausted.png",
+   "what": "公开档 · 手机 390px · 英文 · 额度用完 (同一个会话, 切到英文)",
+   "viewport": "390px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "13_desktop_en_empty.png",
+   "what": "公开档 · 桌面 · 英文 · 空状态 (英文浏览器第一次打开)",
+   "viewport": "1280px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "14_desktop_en_about.png",
+   "what": "公开档 · 桌面 · 英文 · 关于 (第一屏)",
+   "viewport": "1280px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "15_desktop_en_about_full.png",
+   "what": "公开档 · 桌面 · 英文 · 关于 —— 全文 (窗口临时拉高到能放下整段)",
+   "viewport": "1280px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "16_desktop_en_settings.png",
+   "what": "公开档 · 桌面 · 英文 · 设置面板 (选了服务商, 还没填 key)",
+   "viewport": "1280px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "17_desktop_en_answered.png",
+   "what": "公开档 · 桌面 · 英文 · 答完一题 (真答题, 英文示例题)",
+   "viewport": "1280px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "18_mobile_zh_empty.png",
+   "what": "公开档 · 手机 390px · 中文 · 空状态",
+   "viewport": "390px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "19_mobile_zh_empty_scrolled.png",
+   "what": "公开档 · 手机 390px · 中文 · 空状态往下滑 (四段说明)",
+   "viewport": "390px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "20_mobile_zh_sidebar.png",
+   "what": "公开档 · 手机 390px · 中文 · 侧栏 (抽屉, 盖在内容上)",
+   "viewport": "390px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "21_mobile_zh_settings.png",
+   "what": "公开档 · 手机 390px · 中文 · 设置面板",
+   "viewport": "390px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "22_mobile_zh_about_key.png",
+   "what": "公开档 · 手机 390px · 中文 · 关于 · 从设置里点「详细说明」→ key 一节",
+   "viewport": "390px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "23_mobile_zh_about_full.png",
+   "what": "公开档 · 手机 390px · 中文 · 关于 —— 全文 (窗口临时拉高到能放下整段)",
+   "viewport": "390px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "24_mobile_zh_answered.png",
+   "what": "公开档 · 手机 390px · 中文 · 答完一题 (真答题)",
+   "viewport": "390px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "25_mobile_en_empty.png",
+   "what": "公开档 · 手机 390px · 英文 · 空状态",
+   "viewport": "390px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "26_mobile_en_empty_scrolled.png",
+   "what": "公开档 · 手机 390px · 英文 · 空状态往下滑 (四段说明)",
+   "viewport": "390px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "27_mobile_en_about_full.png",
+   "what": "公开档 · 手机 390px · 英文 · 关于 —— 全文 (窗口临时拉高到能放下整段)",
+   "viewport": "390px 宽",
+   "source": "本机公开档实例 (真实接口)"
+  },
+  {
+   "file": "28_private_stub_desktop_zh_empty.png",
+   "what": "私有档对照 · 桌面 · 中文 · 空状态 (只多了右上角的 EN 和关于两个入口)",
+   "viewport": "1280px 宽",
+   "source": "私有档对照: 真静态文件 + 浏览器侧假 /api/info"
+  },
+  {
+   "file": "29_private_stub_desktop_zh_about.png",
+   "what": "私有档对照 · 桌面 · 中文 · 关于 (没有额度 / key / 记录三节)",
+   "viewport": "1280px 宽",
+   "source": "私有档对照: 真静态文件 + 浏览器侧假 /api/info"
+  },
+  {
+   "file": "30_private_stub_mobile_ja-browser_empty.png",
+   "what": "私有档对照 · 手机 390px · 日文浏览器 (维持中文) · 空状态",
+   "viewport": "390px 宽",
+   "source": "私有档对照: 真静态文件 + 浏览器侧假 /api/info"
+  }
+ ]
+}

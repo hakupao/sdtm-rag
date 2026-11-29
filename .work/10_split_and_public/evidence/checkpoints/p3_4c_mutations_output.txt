@@ -1,0 +1,407 @@
+== 没有变异时 (三组都必须全绿) ==
+  node: node: tests 130 fail 0 (exit 0)
+  claims: pytest: 13 passed, 7 warnings in 1.32s (exit 0)
+  browser: pytest: 73 passed, 7 warnings in 42.02s (exit 0)
+  model: pytest: 76 passed, 6 warnings in 13.93s (exit 0)
+
+== 变异 ==
+M01 承诺: 删掉「不写入日志」
+   webchat/js/i18n.js  sha 27252330c7bc → c5f5b2cd0020 → 27252330c7bc (已还原)
+   node: tests 130 fail 2 (exit 1)
+   变红: ['承诺类文案: 该有的话在、不该有的话不在 (中英都查)', '承诺类文案的指纹: 任何一个字变了都要先重新核实']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: about.byok.k3 中文缺「不写入日志」: 服务器只在内存中使用它, 不写入磁盘。       at TestContext.<anonymous> (file://<检出根>/webchat/tests/i18n.test.mjs:123:62)
+   期望变红: ['承诺类文案: 该有的话在', '承诺类文案的指纹']
+   判定: RED (对)
+M02 承诺: 加一句「只在本次请求里使用」
+   webchat/js/i18n.js  sha 27252330c7bc → ab7a6e8fac4e → 27252330c7bc (已还原)
+   node: tests 130 fail 2 (exit 1)
+   变红: ['全表: 没有绝对化的词, 没有核实不了的承诺', '承诺类文案的指纹: 任何一个字变了都要先重新核实']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: byok.hintPublic: 出现了不该有的措辞 /只在本次请求/: key 保存在你这台设备的浏览器里 (未加密), 点「清除 key」即删除。用它提问时, key 随请求经 Cloudflare 发到本站服务器; 服务器只在本次请求里使用, 只在内存中使用, 用来调用你所选的服务商, 不写入磁盘、不写入日志。用自己的 key 提问不占免费额度, 模型调用的费用记在你的服务商账户上。       at TestContext.<anonymous
+   期望变红: ['全表: 没有绝对化的词', '承诺类文案的指纹']
+   判定: RED (对)
+M03 承诺: 关键词都不碰, 只改一个词 (服务商 → 第三方)
+   webchat/js/i18n.js  sha 27252330c7bc → 25efa749d88f → 27252330c7bc (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['承诺类文案的指纹: 任何一个字变了都要先重新核实']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: 承诺类文案变了。先对着代码重新核实 (checkpoint p3_4c_productize.md 的核实表), 更新 checkpoint, 再把新指纹填进本测试。   + actual - expected
+   期望变红: ['承诺类文案的指纹']
+   判定: RED (对)
+M04 承诺: 私有档的说明也写上经 Cloudflare
+   webchat/js/i18n.js  sha 27252330c7bc → 6c73f4ddc6f3 → 27252330c7bc (已还原)
+   node: tests 130 fail 3 (exit 1)
+   变红: ['key 的去向说明按档位选: 公开档说经 Cloudflare, 私有档 (开了自带 key) 不说; 关于里同理', '承诺类文案: 该有的话在、不该有的话不在 (中英都查)', '承诺类文案的指纹: 任何一个字变了都要先重新核实']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: key 保存在你这台设备的浏览器里 (未加密), 点「清除 key」即删除。用它提问时, key 随请求经 Cloudflare 发到本站服务器; 服务器只在内存中使用, 用来调用你所选的服务商, 不写入磁盘、不写入日志。模型调用的费用记在你的服务商账户上。       at TestContext.<anonymous> (file://<检出根>/webchat/tests/app_tier.test.mjs:465:12)
+   期望变红: ['承诺类文案: 该有的话在']
+   判定: RED (对)
+M05 英文版删掉 unencrypted
+   webchat/js/i18n.js  sha 27252330c7bc → 8b18f70094af → 27252330c7bc (已还原)
+   node: tests 130 fail 2 (exit 1)
+   变红: ['承诺类文案: 该有的话在、不该有的话不在 (中英都查)', '承诺类文案的指纹: 任何一个字变了都要先重新核实']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:   
+   期望变红: ['承诺类文案: 该有的话在']
+   判定: RED (对)
+M06 保留天数: 页面写 30 天
+   webchat/js/i18n.js  sha 27252330c7bc → 1286c7858db5 → 27252330c7bc (已还原)
+   pytest: 1 failed, 12 passed, 7 warnings in 5.79s (exit 1)
+   变红: ['test_counter_retention_days_match_the_page']
+   第一条失败信息: AssertionError: assert 30 == 14
+   期望变红: ['test_counter_retention_days_match_the_page']
+   判定: RED (对)
+M07 保留天数: 服务端默认改成 7 天
+   server/quota.py  sha aec66b6ae0bc → 701d23230b9c → aec66b6ae0bc (已还原)
+   pytest: 1 failed, 12 passed, 7 warnings in 3.52s (exit 1)
+   变红: ['test_counter_retention_days_match_the_page']
+   第一条失败信息: AssertionError: assert 14 == 7
+   期望变红: ['test_counter_retention_days_match_the_page']
+   判定: RED (对)
+M08 日志: ask_stream 记问题的前 200 个字符
+   server/router.py  sha 6a6c82a263aa → 0b07d360e687 → 6a6c82a263aa (已还原)
+   pytest: 1 failed, 12 passed, 7 warnings in 4.61s (exit 1)
+   变红: ['test_question_prefix_length_in_the_log_matches_the_page']
+   第一条失败信息: AssertionError: ['100', '200', '100', '100']
+   期望变红: ['test_question_prefix_length_in_the_log_matches_the_page']
+   判定: RED (对)
+M09 key: ⚑ 标记的请求也带上 key 头
+   webchat/js/flag.js  sha 28deac9354dd → 41220a20fe59 → 28deac9354dd (已还原)
+   pytest: 1 failed, 12 passed, 7 warnings in 4.51s (exit 1)
+   变红: ['test_key_leaves_the_browser_only_in_the_ask_stream_header']
+   第一条失败信息: AssertionError: assert ['js/byok.js', 'js/flag.js'] == ['js/byok.js']
+   期望变红: ['test_key_leaves_the_browser_only_in_the_ask_stream_header']
+   判定: RED (对)
+M10 「未验证」提示: 本站模型一律不显示
+   webchat/app.js  sha fa58d98e4020 → 5648a815c688 → fa58d98e4020 (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['「未验证」提示的显示条件没有变: 所选模型 verified 不为 true 或在用自己的 key 时显示, 否则隐藏 (两个方向)']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: 没验过的模型: 显示   
+   期望变红: ['「未验证」提示的显示条件没有变']
+   判定: RED (对)
+M11 「未验证」提示: 本站模型一律显示
+   webchat/app.js  sha fa58d98e4020 → 7a54eafdb38b → fa58d98e4020 (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['「未验证」提示的显示条件没有变: 所选模型 verified 不为 true 或在用自己的 key 时显示, 否则隐藏 (两个方向)']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: 验过的模型: 不显示   
+   期望变红: ['「未验证」提示的显示条件没有变']
+   判定: RED (对)
+M12 「未验证」提示: 用自己的 key 时不显示
+   webchat/app.js  sha fa58d98e4020 → feb0b057ab6e → fa58d98e4020 (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['「未验证」提示的显示条件没有变: 所选模型 verified 不为 true 或在用自己的 key 时显示, 否则隐藏 (两个方向)']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:   
+   期望变红: ['「未验证」提示的显示条件没有变']
+   判定: RED (对)
+M13 语言: 其它语言在私有档也给英文
+   webchat/js/i18n.js  sha 27252330c7bc → fb44a7011cd3 → 27252330c7bc (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['语言规则: 选过的优先; 浏览器首选语言 中文⇒zh 英文⇒en; 其它语言 公开档⇒en 私有档⇒zh']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: {"saved":null,"browser":"ja-JP","tier":"private"}   
+   期望变红: ['语言规则']
+   判定: RED (对)
+M14 语言: 其它语言在公开档也给中文
+   webchat/js/i18n.js  sha 27252330c7bc → 8c40742d5d06 → 27252330c7bc (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['语言规则: 选过的优先; 浏览器首选语言 中文⇒zh 英文⇒en; 其它语言 公开档⇒en 私有档⇒zh']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: {"saved":null,"browser":"ja-JP","tier":"public"}   
+   期望变红: ['语言规则']
+   判定: RED (对)
+M15 语言 (浏览器里): 其它语言在私有档也给英文
+   webchat/js/i18n.js  sha 27252330c7bc → fb44a7011cd3 → 27252330c7bc (已还原)
+   pytest: 4 failed, 69 passed, 7 warnings in 52.86s (exit 1)
+   变红: ['test_private_tier_chinese_ui_is_the_baseline_plus_two_entry_points[ja-JP]', 'test_private_tier_with_own_key_enabled_changes_only_the_key_note[ja-JP]', 'test_default_language_follows_the_browser_and_the_tier[private-ja-JP-zh]', 'test_default_language_follows_the_browser_and_the_tier[private-de-DE-zh]']
+   第一条失败信息: AssertionError: empty
+   期望变红: ['test_private_tier_chinese_ui_is_the_baseline_plus_two_entry_points[ja-JP]', 'test_default_language_follows_the_browser_and_the_tier[private-ja-JP-zh]']
+   判定: RED (对)
+M16 文案表: 删掉一条在用的
+   webchat/js/i18n.js  sha 27252330c7bc → 8e8c80792f19 → 27252330c7bc (已还原)
+   node: tests 130 fail 2 (exit 1)
+   变红: ['代码和 index.html 里用到的每个文案 key 都在表里; 表里的每个 key 都有人用', '3.4c 之前就有的中文文案一个字都没变']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: 代码里用了、表里没有的 key (界面上会直接显示 key 本身)   + actual - expected
+   期望变红: ['代码和 index.html 里用到的每个文案 key 都在表里']
+   判定: RED (对)
+M17 文案表: 英文格留空
+   webchat/js/i18n.js  sha 27252330c7bc → 55f4324083cc → 27252330c7bc (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['每条文案: 中文、英文两格都有字; 占位符两边一致; 英文那格没有中日文字符']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: copied: 第 2 格是空的       at TestContext.<anonymous> (file://<检出根>/webchat/tests/i18n.test.mjs:29:46)
+   期望变红: ['每条文案: 中文、英文两格都有字']
+   判定: RED (对)
+M18 额度数字写死成 10
+   webchat/js/i18n.js  sha 27252330c7bc → c5da97eb90ae → 27252330c7bc (已还原)
+   node: tests 130 fail 3 (exit 1)
+   变红: ['空状态: 公开档多四段说明 (额度数字取自 /api/info, 不是写死的); 私有档一段都没有', '每条文案: 中文、英文两格都有字; 占位符两边一致; 英文那格没有中日文字符', '承诺类文案的指纹: 任何一个字变了都要先重新核实']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: 免费额度每个浏览器每天可以免费问 10 题, 每天 09:00 重置。同一 IP 另有合计上限, 全站每天还有总预算; 任一用完, 免费提问会暂停到重置。       at TestContext.<anonymous> (file://<检出根>/webchat/tests/app_tier.test.mjs:300:12)
+   期望变红: ['空状态: 公开档多四段说明']
+   判定: RED (对)
+M19 私有档空状态也加四段说明
+   webchat/app.js  sha fa58d98e4020 → a6da04f89994 → fa58d98e4020 (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['空状态: 公开档多四段说明 (额度数字取自 /api/info, 不是写死的); 私有档一段都没有']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:   
+   期望变红: ['空状态: 公开档多四段说明']
+   判定: RED (对)
+M20 私有档的关于也列「本站会记录什么」
+   webchat/js/about.js  sha 4dd91cf2c4f9 → 1db9cc46666f → 4dd91cf2c4f9 (已还原)
+   node: tests 130 fail 2 (exit 1)
+   变红: ['关于: 公开档七节 (含额度 / 自己的 key / 本站记录什么), 私有档四节; 链接回 sdtm-pedia; 数字与名字取自 /api/info', 'key 的去向说明按档位选: 公开档说经 Cloudflare, 私有档 (开了自带 key) 不说; 关于里同理']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:   + actual - expected
+   期望变红: ['关于: 公开档七节']
+   判定: RED (对)
+M21 额度用完提示: 用自己的 key 时也显示
+   webchat/app.js  sha fa58d98e4020 → 685e92ff66a8 → fa58d98e4020 (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['额度用完提示: 公开档、剩余 0、没在用自己的 key 时常驻一行; 其余情形都不显示 (两个方向)']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:   
+   期望变红: ['额度用完提示']
+   判定: RED (对)
+M22 生成中也允许换语言
+   webchat/app.js  sha fa58d98e4020 → c220d912220f → fa58d98e4020 (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['语言切换: 点一下换成英文并记住, 再点换回; 存过的选择从第一帧起生效; 生成中不许换']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: 生成中点切换: 不换   
+   期望变红: ['语言切换']
+   判定: RED (对)
+M23 窄屏: 侧栏不再是抽屉
+   webchat/style.css  sha 3be7908f2518 → e249bfe51b4d → 3be7908f2518 (已还原)
+   pytest: 3 failed, 70 passed, 7 warnings in 56.69s (exit 1)
+   变红: ['test_narrow_screen_layout[zh-CN]', 'test_narrow_screen_layout[en-US]', 'test_drawer_focus_escape_and_selecting_a_conversation']
+   第一条失败信息: assert 130 == 390
+   期望变红: ['test_narrow_screen_layout[zh-CN]', 'test_narrow_screen_layout[en-US]']
+   判定: RED (对)
+M24 主区很窄时 (没有额度徽标的那条规则) 徽标不换到第二行
+   webchat/style.css  sha 3be7908f2518 → 9f9cb09576d0 → 3be7908f2518 (已还原)
+   pytest: 1 failed, 72 passed, 7 warnings in 28.02s (exit 1)
+   变红: ['test_topbar_keeps_everything_inside_at_medium_widths[private-zh-CN-False-641]']
+   第一条失败信息: AssertionError: 标题被截断: {'id': 'topbar-title', 'inside': True, 'clipped': True, 'rect': [308, 15, 414, 37]}
+   期望变红: ['test_topbar_keeps_everything_inside_at_medium_widths[private-zh-CN-False-641]']
+   判定: RED (对)
+M25 窄屏: 抽屉开合写进偏好
+   webchat/js/ui.js  sha eaad5f2625c5 → 3c0927836a4c → eaad5f2625c5 (已还原)
+   pytest: 2 failed, 71 passed, 7 warnings in 27.65s (exit 1)
+   变红: ['test_narrow_screen_layout[zh-CN]', 'test_narrow_screen_layout[en-US]']
+   第一条失败信息: assert True is False
+   期望变红: ['test_narrow_screen_layout[zh-CN]']
+   判定: RED (对)
+M26 英文界面漏翻一处 (发送钮的提示)
+   webchat/app.js  sha fa58d98e4020 → 7ce331bd0970 → fa58d98e4020 (已还原)
+   pytest: 1 failed, 72 passed, 7 warnings in 28.14s (exit 1)
+   变红: ['test_english_ui_has_no_chinese_left_in_any_public_state']
+   第一条失败信息: AssertionError: empty: 英文界面里还有中文
+   期望变红: ['test_english_ui_has_no_chinese_left_in_any_public_state']
+   判定: RED (对)
+M27 私有档中文界面改一个字 (重试 → 再试)
+   webchat/js/i18n.js  sha 27252330c7bc → dea9d6f3dbb3 → 27252330c7bc (已还原)
+   pytest: 2 failed, 71 passed, 7 warnings in 32.08s (exit 1)
+   变红: ['test_private_tier_chinese_ui_is_the_baseline_plus_two_entry_points[zh-CN]', 'test_private_tier_chinese_ui_is_the_baseline_plus_two_entry_points[ja-JP]']
+   第一条失败信息: AssertionError: error: 可见文字变了
+   期望变红: ['test_private_tier_chinese_ui_is_the_baseline_plus_two_entry_points[zh-CN]']
+   判定: RED (对)
+M28 两档的 key 说明对调 (审查 R8, 第一轮存活)
+   webchat/app.js  sha fa58d98e4020 → 4e3294b958ee → fa58d98e4020 (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['key 的去向说明按档位选: 公开档说经 Cloudflare, 私有档 (开了自带 key) 不说; 关于里同理']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: key 保存在你这台设备的浏览器里 (未加密), 点「清除 key」即删除。用它提问时, key 随请求发到本站服务器; 服务器只在内存中使用, 用来调用你所选的服务商, 不写入磁盘、不写入日志。模型调用的费用记在你的服务商账户上。       at TestContext.<anonymous> (file://<检出根>/webchat/tests/app_tier.test.mjs:453:12)
+   期望变红: ['key 的去向说明按档位选']
+   判定: RED (对)
+M29 私有档的 key 说明也用公开档那句 (审查 R1, 第一轮红错了原因)
+   webchat/app.js  sha fa58d98e4020 → f70de4d9b05d → fa58d98e4020 (已还原)
+   node: tests 130 fail 2 (exit 1)
+   变红: ['key 的去向说明按档位选: 公开档说经 Cloudflare, 私有档 (开了自带 key) 不说; 关于里同理', '代码和 index.html 里用到的每个文案 key 都在表里; 表里的每个 key 都有人用']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: key 保存在你这台设备的浏览器里 (未加密), 点「清除 key」即删除。用它提问时, key 随请求经 Cloudflare 发到本站服务器; 服务器只在内存中使用, 用来调用你所选的服务商, 不写入磁盘、不写入日志。用自己的 key 提问不占免费额度, 模型调用的费用记在你的服务商账户上。       at TestContext.<anonymous> (file://<检出根>/webchat/tests/app_tier.test.mjs:
+   期望变红: ['key 的去向说明按档位选']
+   判定: RED (对)
+M30 不在浏览器基线里的原有中文改一个字 (审查 R2, 第一轮存活)
+   webchat/js/i18n.js  sha 27252330c7bc → 50991cdc4c3d → 27252330c7bc (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['3.4c 之前就有的中文文案一个字都没变']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: web.s.failed 的中文变了   + actual - expected
+   期望变红: ['3.4c 之前就有的中文文案一个字都没变']
+   判定: RED (对)
+M31 选了会话不收抽屉 (审查 R5, 第一轮存活)
+   webchat/app.js  sha fa58d98e4020 → 0ce7f4e89d46 → fa58d98e4020 (已还原)
+   pytest: 1 failed, 72 passed, 7 warnings in 37.18s (exit 1)
+   变红: ['test_drawer_focus_escape_and_selecting_a_conversation']
+   第一条失败信息: AssertionError: getComputedStyle(document.getElementById('sidebar')).width 一直是 '280px'
+   期望变红: ['test_drawer_focus_escape_and_selecting_a_conversation']
+   判定: RED (对)
+M32 全站预算拒绝: 自带 key 的访客也看免费访客那句
+   webchat/js/notices.js  sha 996aa66323c2 → 8032c6db8b74 → 996aa66323c2 (已还原)
+   node: tests 130 fail 3 (exit 1)
+   变红: ['site_cap_reached: 免费访客给「去填 key」; 已在用自己的 key 的访客不给, 文案也换一句', '流内 error 事件的拒绝: 同样按「这次请求是否用了自己的 key」选文案和按钮; 服务商用显示名', 'site_cap_reached: 免费访客与自带 key 的访客看到的是两句话 (后者不再被劝「填自己的 key」)']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: ⚠ 本站今日免费总额度已用完, 免费提问暂停 (09:00 恢复); 填入自己的 API key 仍可使用。       at TestContext.<anonymous> (file://<检出根>/webchat/tests/app_tier.test.mjs:492:12)
+   期望变红: ['site_cap_reached: 免费访客与自带 key 的访客看到的是两句话', 'site_cap_reached: 免费访客给「去填 key」']
+   判定: RED (对)
+M34 按天的上限仍然说「请 N 秒后再试」
+   webchat/js/notices.js  sha 996aa66323c2 → 778070fb9ff0 → 996aa66323c2 (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['rate_limited: 等几十秒的说秒数; 等到下次重置的 (按天的上限) 说几点, 不说「太频繁」']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: 请求太频繁, 请 121 秒后再试。       at TestContext.<anonymous> (file://<检出根>/webchat/tests/notices.test.mjs:151:10)
+   期望变红: ['rate_limited: 等几十秒的说秒数']
+   判定: RED (对)
+M35 有额度徽标时顶栏换行的界线从主区 900px 收到 520px
+   webchat/style.css  sha 3be7908f2518 → 4c01cbf58c75 → 3be7908f2518 (已还原)
+   pytest: 9 failed, 64 passed, 7 warnings in 63.20s (0:01:03) (exit 1)
+   变红: ['test_topbar_keeps_everything_inside_at_medium_widths[public-zh-CN-False-800]', 'test_topbar_keeps_everything_inside_at_medium_widths[public-en-US-False-800]', 'test_topbar_keeps_everything_inside_at_medium_widths[public-en-US-False-900]', 'test_topbar_keeps_everything_inside_at_medium_widths[public-en-US-False-901]', 'test_topbar_keeps_everything_inside_at_medium_widths[public-en-US-True-800]', 'test_topbar_keeps_everything_inside_at_medium_widths[public-en-US-True-900]', 'test_topbar_keeps_everything_inside_at_medium_widths[public-en-US-True-901]', 'test_topbar_keeps_everything_inside_at_medium_widths[public-en-US-True-1024]', 'test_topbar_keeps_everything_inside_at_medium_widths[public-en-US-True-1100]']
+   第一条失败信息: AssertionError: 徽标被截断: ['topbar-model', 'quota-badge'] @ 800px [{'id': 'topbar-title', 'inside': True, 'clipped': False, 'rect': [314, 15, 444, 37]}, {'id': 'topbar-model', 'inside': True, 'clipped': True, 'rect': [454, 15, 536, 36]}, {'id': 'quota-badge', 'in
+   期望变红: ['test_topbar_keeps_everything_inside_at_medium_widths[public-en-US-False-901]', 'test_topbar_keeps_everything_inside_at_medium_widths[public-en-US-True-1024]']
+   判定: RED (对)
+M44 顶栏一行时让标题也能缩 (第一版的写法)
+   webchat/style.css  sha 3be7908f2518 → 081fb01c88eb → 3be7908f2518 (已还原)
+   pytest: 1 failed, 72 passed, 7 warnings in 63.90s (0:01:03) (exit 1)
+   变红: ['test_a_very_long_model_name_shrinks_the_badge_not_the_title']
+   第一条失败信息: AssertionError: 标题被截断: {'id': 'topbar-title', 'inside': True, 'clipped': True, 'rect': [314, 15, 393, 37]}
+   期望变红: ['test_a_very_long_model_name_shrinks_the_badge_not_the_title']
+   判定: RED (对)
+M36 抽屉打开时不把背后的主区设 inert
+   webchat/js/ui.js  sha eaad5f2625c5 → 028f82ebfb7e → eaad5f2625c5 (已还原)
+   pytest: 1 failed, 72 passed, 7 warnings in 27.40s (exit 1)
+   变红: ['test_drawer_focus_escape_and_selecting_a_conversation']
+   第一条失败信息: AssertionError: 抽屉盖着时背后的内容不该进 tab 序
+   期望变红: ['test_drawer_focus_escape_and_selecting_a_conversation']
+   判定: RED (对)
+M37 关于面板关闭后不还焦点
+   webchat/js/about.js  sha 4dd91cf2c4f9 → 93947ee6b1b8 → 4dd91cf2c4f9 (已还原)
+   pytest: 1 failed, 72 passed, 7 warnings in 27.99s (exit 1)
+   变红: ['test_about_dialog_traps_focus_and_returns_it']
+   第一条失败信息: AssertionError: 关闭后焦点回到打开它的按钮
+   期望变红: ['test_about_dialog_traps_focus_and_returns_it']
+   判定: RED (对)
+M38 没改名就失焦也照存标题
+   webchat/js/render.js  sha 35bac7445fa8 → abc72673b274 → 35bac7445fa8 (已还原)
+   pytest: 1 failed, 72 passed, 7 warnings in 27.93s (exit 1)
+   变红: ['test_untouched_rename_of_an_untitled_chat_does_not_freeze_its_title']
+   第一条失败信息: AssertionError: assert 'New chat' == '新对话'
+   期望变红: ['test_untouched_rename_of_an_untitled_chat_does_not_freeze_its_title']
+   判定: RED (对)
+M39 私有档 (开了自带 key) 的 key 说明写回旧句
+   webchat/js/i18n.js  sha 27252330c7bc → 19c7f8de933b → 27252330c7bc (已还原)
+   pytest: 2 failed, 71 passed, 7 warnings in 27.88s (exit 1)
+   变红: ['test_private_tier_with_own_key_enabled_changes_only_the_key_note[zh-CN]', 'test_private_tier_with_own_key_enabled_changes_only_the_key_note[ja-JP]']
+   第一条失败信息: AssertionError: assert ['SDTM Pedia'... Opus 5', ...] == ['SDTM Pedia'... Opus 5', ...]
+   期望变红: ['test_private_tier_with_own_key_enabled_changes_only_the_key_note[zh-CN]']
+   判定: RED (对)
+M40 ⚑ 标记的日志行多记备注 (前 500 个字符)
+   server/router.py  sha 6a6c82a263aa → 0c68bb993831 → 6a6c82a263aa (已还原)
+   pytest: 1 failed, 12 passed, 7 warnings in 1.00s (exit 1)
+   变红: ['test_flag_stores_question_answer_note_model_and_time']
+   第一条失败信息: assert 'log.info("flag", question=body.question[:100], note=note[:120], path=str(path))' in '"""API routes for SDTM RAG Q&A + Dataset Validation (Phase 1B + 1C)."""\nfrom __future__ import annotations\n\nimport...en(files), verdict=out["study_verdict"],\n     
+   期望变红: ['test_flag_stores_question_answer_note_model_and_time']
+   判定: RED (对)
+M41 重置时刻改成 UTC 8 点
+   server/quota.py  sha aec66b6ae0bc → 997cf7877f4b → aec66b6ae0bc (已还原)
+   pytest: 1 failed, 12 passed, 7 warnings in 0.92s (exit 1)
+   变红: ['test_reset_is_utc_midnight_as_the_page_says']
+   第一条失败信息: AssertionError: assert (False)
+   期望变红: ['test_reset_is_utc_midnight_as_the_page_says']
+   判定: RED (对)
+M42 回退徽标文案里的「已回退」删掉 (旧静态闸的新锚点)
+   webchat/js/i18n.js  sha 27252330c7bc → ecc25d956569 → 27252330c7bc (已还原)
+   pytest: 6 failed, 70 passed, 6 warnings in 4.68s (exit 1)
+   变红: ['test_badge_says_which_model_actually_answered_when_it_fell_back', 'test_badge_lists_every_model_that_answered', 'test_badge_text_reads_the_fell_back_field', 'test_archive_records_the_models_that_actually_answered', 'test_badge_at_first_paint_is_observed_not_only_after_the_label_table_loads', 'test_badge_is_amber_when_a_verified_model_fell_back']
+   第一条失败信息: AssertionError: 模型: Claude Sonnet 5.5 → 实际 deepseek-v4-pro · 验证状态未知
+   期望变红: ['test_badge_text_reads_the_fell_back_field']
+   判定: RED (对)
+M43 回退分支删掉 (旧静态闸的另一半锚点)
+   webchat/js/render.js  sha 35bac7445fa8 → 39d1f02d3daa → 35bac7445fa8 (已还原)
+   pytest: 6 failed, 70 passed, 6 warnings in 5.07s (exit 1)
+   变红: ['test_badge_says_which_model_actually_answered_when_it_fell_back', 'test_badge_lists_every_model_that_answered', 'test_badge_text_reads_the_fell_back_field', 'test_archive_records_the_models_that_actually_answered', 'test_badge_at_first_paint_is_observed_not_only_after_the_label_table_loads', 'test_badge_is_amber_when_a_verified_model_fell_back']
+   第一条失败信息: AssertionError: 模型: Claude Sonnet 5.5 · 验证状态未知
+   期望变红: ['test_badge_text_reads_the_fell_back_field']
+   判定: RED (对)
+M45 流内 error 事件的拒绝文案不带「是否用了自己的 key」(审查 N4, 存活过)
+   webchat/js/stream.js  sha 867775562726 → 653ad1fbb731 → 867775562726 (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['流内 error 事件的拒绝: 同样按「这次请求是否用了自己的 key」选文案和按钮; 服务商用显示名']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: ⚠ 本站今日免费总额度已用完, 免费提问暂停 (09:00 恢复); 填入自己的 API key 仍可使用。       at TestContext.<anonymous> (file://<检出根>/webchat/tests/app_tier.test.mjs:509:12)
+   期望变红: ['流内 error 事件的拒绝']
+   判定: RED (对)
+M46 拒绝文案里的服务商显示名传空 (审查 N1, 存活过)
+   webchat/js/stream.js  sha 867775562726 → d8aaaf136541 → 867775562726 (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['流内 error 事件的拒绝: 同样按「这次请求是否用了自己的 key」选文案和按钮; 服务商用显示名']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: ⚠ API key 无效或无权限 (deepseek)。请在设置里检查或清除 key。       at TestContext.<anonymous> (file://<检出根>/webchat/tests/app_tier.test.mjs:524:12)
+   期望变红: ['流内 error 事件的拒绝']
+   判定: RED (对)
+M47 跨过窄屏断点时不重算抽屉状态 (审查 N2, 存活过)
+   webchat/js/ui.js  sha eaad5f2625c5 → c3b75472d8ec → eaad5f2625c5 (已还原)
+   pytest: 1 failed, 72 passed, 7 warnings in 31.37s (exit 1)
+   变红: ['test_drawer_focus_escape_and_selecting_a_conversation']
+   第一条失败信息: AssertionError: document.getElementById('main').inert 一直是 True
+   期望变红: ['test_drawer_focus_escape_and_selecting_a_conversation']
+   判定: RED (对)
+M48 「去填 key」按钮看的是失败那一刻的设置, 不是这次请求
+   webchat/app.js  sha fa58d98e4020 → 00f5c2a88052 → fa58d98e4020 (已还原)
+   node: tests 130 fail 2 (exit 1)
+   变红: ['site_cap_reached: 免费访客给「去填 key」; 已在用自己的 key 的访客不给, 文案也换一句', '流内 error 事件的拒绝: 同样按「这次请求是否用了自己的 key」选文案和按钮; 服务商用显示名']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:   
+   期望变红: ['site_cap_reached: 免费访客给「去填 key」', '流内 error 事件的拒绝']
+   判定: RED (对)
+M49 从设置里的「详细说明」打开关于前不挪焦点
+   webchat/app.js  sha fa58d98e4020 → 44e05343ce2e → fa58d98e4020 (已还原)
+   pytest: 1 failed, 72 passed, 7 warnings in 27.83s (exit 1)
+   变红: ['test_about_dialog_traps_focus_and_returns_it']
+   第一条失败信息: AssertionError: assert 'about-close' == 'settings-btn'
+   期望变红: ['test_about_dialog_traps_focus_and_returns_it']
+   判定: RED (对)
+M50 关于页重新写上「回答下方会标明」(没有实测依据的话)
+   webchat/js/i18n.js  sha 27252330c7bc → 5649cdb1494b → 27252330c7bc (已还原)
+   pytest: 1 failed, 12 passed, 7 warnings in 0.93s (exit 1)
+   变红: ['test_free_questions_can_fall_back']
+   第一条失败信息: AssertionError: assert ('标明' not in '免费提问使用的模型: ...明。免费提问不联网检索。'
+   期望变红: ['test_free_questions_can_fall_back']
+   判定: RED (对)
+M51 「未验证」提示写回原来的内部用语
+   webchat/js/i18n.js  sha 27252330c7bc → 59978e2602f3 → 27252330c7bc (已还原)
+   node: tests 130 fail 4 (exit 1)
+   变红: ['「未验证」提示的显示条件没有变: 所选模型 verified 不为 true 或在用自己的 key 时显示, 否则隐藏 (两个方向)', 'index.html: 带 data-i18n 的元素里写的默认文字 = 表里的中文 (脚本没跑起来时看到的也是对的)', '承诺类文案的指纹: 任何一个字变了都要先重新核实', '「未验证」提示: 只说核实得了的事 (还没有通过本站的抽检 + 请对照来源核实), 不定性、不用内部用语']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:   + actual - expected
+   期望变红: ['「未验证」提示: 只说核实得了的事', '承诺类文案的指纹']
+   判定: RED (对)
+M52 「未验证」提示加一句定性 (可能编造)
+   webchat/js/i18n.js  sha 27252330c7bc → 3164148d6693 → 27252330c7bc (已还原)
+   node: tests 130 fail 4 (exit 1)
+   变红: ['「未验证」提示的显示条件没有变: 所选模型 verified 不为 true 或在用自己的 key 时显示, 否则隐藏 (两个方向)', 'index.html: 带 data-i18n 的元素里写的默认文字 = 表里的中文 (脚本没跑起来时看到的也是对的)', '承诺类文案的指纹: 任何一个字变了都要先重新核实', '「未验证」提示: 只说核实得了的事 (还没有通过本站的抽检 + 请对照来源核实), 不定性、不用内部用语']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:   + actual - expected
+   期望变红: ['「未验证」提示: 只说核实得了的事']
+   判定: RED (对)
+M53 「未验证」提示的英文说过头 (unreliable)
+   webchat/js/i18n.js  sha 27252330c7bc → 234c3ea8ee90 → 27252330c7bc (已还原)
+   node: tests 130 fail 2 (exit 1)
+   变红: ['承诺类文案的指纹: 任何一个字变了都要先重新核实', '「未验证」提示: 只说核实得了的事 (还没有通过本站的抽检 + 请对照来源核实), 不定性、不用内部用语']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: 承诺类文案变了。先对着代码重新核实 (checkpoint p3_4c_productize.md 的核实表), 更新 checkpoint, 再把新指纹填进本测试。   + actual - expected
+   期望变红: ['「未验证」提示: 只说核实得了的事']
+   判定: RED (对)
+M54 私有档里这行提示还是旧句 (index.html 的默认文字不算, 看的是浏览器里实际显示的)
+   webchat/js/i18n.js  sha 27252330c7bc → 59978e2602f3 → 27252330c7bc (已还原)
+   pytest: 2 failed, 71 passed, 7 warnings in 28.08s (exit 1)
+   变红: ['test_private_tier_chinese_ui_is_the_baseline_plus_two_entry_points[zh-CN]', 'test_private_tier_chinese_ui_is_the_baseline_plus_two_entry_points[ja-JP]']
+   第一条失败信息: AssertionError: answered: 旧的内部用语还在
+   期望变红: ['test_private_tier_chinese_ui_is_the_baseline_plus_two_entry_points[zh-CN]']
+   判定: RED (对)
+M55 verified 的含义在配置里被改了 (提示要跟着核对)
+   server/config.py  sha 5e6024103d6f → d55127fa9ec9 → 5e6024103d6f (已还原)
+   pytest: 1 failed, 12 passed, 7 warnings in 0.96s (exit 1)
+   变红: ['test_unverified_note_says_what_the_verified_flag_means']
+   第一条失败信息: AssertionError: verified 的含义变了: 这行提示要跟着核对
+   期望变红: ['test_unverified_note_says_what_the_verified_flag_means']
+   判定: RED (对)
+M56 用自己的 key 时也显示「这个模型还没有通过…」那一句 (独立审查第四轮指出的不准之处)
+   webchat/app.js  sha fa58d98e4020 → 172a1d69d5c8 → fa58d98e4020 (已还原)
+   node: tests 130 fail 2 (exit 1)
+   变红: ['「未验证」提示的显示条件没有变: 所选模型 verified 不为 true 或在用自己的 key 时显示, 否则隐藏 (两个方向)', '代码和 index.html 里用到的每个文案 key 都在表里; 表里的每个 key 都有人用']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:   + actual - expected
+   期望变红: ['「未验证」提示的显示条件没有变']
+   判定: RED (对)
+M57 清掉 key 之后提示不换回本站模型那一句
+   webchat/app.js  sha fa58d98e4020 → 866e3a093017 → fa58d98e4020 (已还原)
+   node: tests 130 fail 1 (exit 1)
+   变红: ['「未验证」提示的显示条件没有变: 所选模型 verified 不为 true 或在用自己的 key 时显示, 否则隐藏 (两个方向)']
+   第一条失败信息: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:   + actual - expected
+   期望变红: ['「未验证」提示的显示条件没有变']
+   判定: RED (对)
+
+== 合计 56 个变异, 判 RED (对) 56 个 ==
+
+== 还原之后再跑一遍 (必须回到全绿) ==
+  node: node: tests 130 fail 0 (exit 0)
+  claims: pytest: 13 passed, 7 warnings in 0.83s (exit 0)
+  browser: pytest: 73 passed, 7 warnings in 28.15s (exit 0)
+  model: pytest: 76 passed, 6 warnings in 4.52s (exit 0)

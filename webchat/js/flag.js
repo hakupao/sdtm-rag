@@ -3,6 +3,7 @@ import { save, modelLabelById } from "./store.js";
 import { $ } from "./ui.js";
 import { pdfPagesSummary } from "./pdfpages.js";
 import { groundingFlagLine } from "./grounding.js";
+import { t } from "./i18n.js";
 
 // server/router.py `FlagRequest.note` 的上限。**不是**截断而是 422 ⇒ 用户点了 ⚑ 却什么都
 // 没记下 (规则 B: backlog 是本项目最贵的数据)。
@@ -12,9 +13,9 @@ export function flagButton(question, msgObj, mount) {
   const btn = document.createElement("button");
   btn.className = "tool-btn flag-btn"; btn.type = "button";
   if (msgObj && msgObj.flagged) {
-    btn.textContent = "✓ 已记录"; btn.disabled = true; btn.classList.add("done");
+    btn.textContent = t("flag.done"); btn.disabled = true; btn.classList.add("done");
   } else {
-    btn.textContent = "⚑ 标记"; btn.onclick = () => openFlag(mount, btn, question, msgObj);
+    btn.textContent = t("flag.btn"); btn.onclick = () => openFlag(mount, btn, question, msgObj);
   }
   return btn;
 }
@@ -25,9 +26,9 @@ function openFlag(mount, btn, question, msgObj) {
   const box = document.createElement("div");
   box.className = "flag-box";
   const ta = document.createElement("textarea");
-  ta.placeholder = "哪里答错/答弱? 期望是什么? (可留空)"; ta.rows = 2;
-  const send = document.createElement("button"); send.textContent = "记录"; send.className = "flag-send"; send.type = "button";
-  const cancel = document.createElement("button"); cancel.textContent = "取消"; cancel.className = "flag-cancel"; cancel.type = "button";
+  ta.placeholder = t("flag.placeholder"); ta.rows = 2;
+  const send = document.createElement("button"); send.textContent = t("flag.send"); send.className = "flag-send"; send.type = "button";
+  const cancel = document.createElement("button"); cancel.textContent = t("flag.cancel"); cancel.className = "flag-cancel"; cancel.type = "button";
   cancel.onclick = () => { box.remove(); btn.hidden = false; };
   send.onclick = async () => {
     send.disabled = true; cancel.disabled = true; send.textContent = "...";
@@ -35,11 +36,11 @@ function openFlag(mount, btn, question, msgObj) {
     if (ok) {
       if (msgObj) { msgObj.flagged = true; save(); }
       box.remove();
-      btn.textContent = "✓ 已记录"; btn.disabled = true; btn.classList.add("done"); btn.hidden = false;
+      btn.textContent = t("flag.done"); btn.disabled = true; btn.classList.add("done"); btn.hidden = false;
     } else {
-      send.disabled = false; cancel.disabled = false; send.textContent = "记录";
+      send.disabled = false; cancel.disabled = false; send.textContent = t("flag.send");
       if (!box.querySelector(".err")) {
-        const e = document.createElement("span"); e.className = "err"; e.textContent = " 记录失败"; box.appendChild(e);
+        const e = document.createElement("span"); e.className = "err"; e.textContent = t("flag.failed"); box.appendChild(e);
       }
     }
   };

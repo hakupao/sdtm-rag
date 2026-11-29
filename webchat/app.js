@@ -13,11 +13,17 @@ import { $, initScrollFollow, initSettings, initSidebar, selectedCorpus, webEnab
          dossierMode, autoGrow } from "./js/ui.js";
 import { normalizeInfo, validQuota, byokRequest, webState, loadKey, saveKey, clearKey,
          loadSelection, saveSelection, requestModel } from "./js/byok.js";
-import { quotaText, renderDowngrades, isQuotaRefusal } from "./js/notices.js";
+import { quotaText, renderDowngrades, isQuotaRefusal, refusalText } from "./js/notices.js";
+import { t, initLang, noteTier, chooseLang, getLang, applyStatic } from "./js/i18n.js";
+import { aboutSections, initAbout } from "./js/about.js";
+
+// 界面语言先定下来再画第一帧 (此时还不知道档位; /api/info 回来后 applyTierInfo 里再按档位校一次)。
+initLang();
+applyStatic();
 
 // ── 渲染回调 (侧栏/消息需要的动作) ──
 const sidebarHandlers = {
-  onSelect: (id) => { store.currentId = id; save(); paintAll(); },
+  onSelect: (id) => { store.currentId = id; save(); paintAll(); sidebarUI.closeIfDrawer(); },
   onDelete: (id) => {
     // 删的正是在途那条 ⇒ 先掐流: 落点马上要被丢掉, 让 LLM 继续吐完只是白烧 token。
     if (busy && id === store.currentId) stop();
@@ -31,6 +37,10 @@ const sidebarHandlers = {
 const messageHandlers = {
   onPickExample: (q) => send(q),
   onRetry: (c) => retry(c),
+  // 公开档的空状态多四段说明 (js/about.js publicNotes); 私有档 / 档位还没拿到 ⇒ null ⇒ 空状态与 3.4c 之前相同。
+  get publicView() {
+    return tierView.tier === "public" ? { quota: quotaState, onAbout: () => about.open() } : null;
+  },
 };
 function paintAll() { renderSidebar(sidebarHandlers); renderMessages(messageHandlers); }
 
@@ -43,9 +53,10 @@ let currentAbort = null; // AbortController for the in-flight stream
 function setSending(on) {
   const b = $("send");
   b.classList.toggle("stop", on);
-  b.title = on ? "停止生成" : "发送 (Enter)"; b.setAttribute("aria-label", on ? "停止" : "发送");
+  b.title = on ? t("send.stopTitle") : t("send.title"); b.setAttribute("aria-label", on ? t("send.stopAria") : t("send.aria"));
   b.disabled = false; // stay clickable while streaming so it can Stop
   $("show-citations").disabled = on; // 生成中切换会触发整体重渲染, 抹掉在途气泡 (spec §5)
+  $("lang-btn").disabled = on;       // 同上: 换语言也要整体重画
 }
 function stop() { if (currentAbort) currentAbort.abort(); }
 
@@ -167,11 +178,14 @@ async function runGeneration(c) {
     renderFirstAnswer(turn, firstAnswer, regenReasons);
     return r.content;
   };
-  const fail = (msg, detail) => {
+  // rctx = stream.js 给的 { byok }: **这次请求**是否用了访客自己的 key (发请求那一刻定的)。文案也按它选, 两边同一个来源:
+  // 请求在途时访客改了设置, 按钮和文案也不会对不上。没给 (连接中断 / 停止 这些本地情形) 时不是额度类拒绝, 用不到。
+  const fail = (msg, detail, rctx) => {
     appendErr(bubble, msg);
     // 额度类拒绝: 不给"重试" (照样被拒), 给"去设置填 key"。
     if (!isQuotaRefusal(detail)) appendRetry(turn, () => retry(c));
-    else if (tierView.providers.length) appendOpenSettings(turn);
+    // 这次请求已经在用自己的 key (被拒的是自带 key 那一份预算): 不再劝他去填 key。
+    else if (tierView.providers.length && !(rctx && rctx.byok)) appendOpenSettings(turn);
   };
 
   const ctrl = new AbortController();
@@ -187,7 +201,7 @@ async function runGeneration(c) {
                                       gotDowngrades = (ev || {}).downgrades ?? null;
                                       setSources(turn, s, routed);
                                       renderDowngrades(turn, gotDowngrades); },
-      onToken: (t) => { acc += t; dirty = true; if (!rafId) rafId = requestAnimationFrame(paint); },
+      onToken: (tok) => { acc += tok; dirty = true; if (!rafId) rafId = requestAnimationFrame(paint); },
       onToolCall: (d) => onToolCallUI(turn, d),
       onToolResult: (d) => onToolResultUI(turn, d),
       // 自动续写是服务端行为, 正文照旧从 token 事件流进同一个气泡 ⇒ 流中不画任何东西。
@@ -233,19 +247,19 @@ async function runGeneration(c) {
         renderDossierBadge(turn, gotDossier);
         renderGroundingBadge(turn, gotGrounding, gotDossier);
         const settled = settle(false);
-        const content = settled.trim() ? settled : "(无内容)"; renderFinal(content); persist(content);
+        const content = settled.trim() ? settled : t("answer.empty"); renderFinal(content); persist(content);
       },
-      onError: (msg, detail) => {
+      onError: (msg, detail, rctx) => {
         // 免费题用完 (§2.3): 额度徽章跟着归零, 不必等下一次 /api/info。
         if (detail && detail.code === "free_quota_exhausted" && quotaState) {
           setQuota({ ...quotaState, free_remaining: 0, reset_at: detail.reset_at ?? quotaState.reset_at });
         }
-        const t = settle(true); if (t) { renderFinal(t); persist(t); } fail(msg, detail);
+        const kept = settle(true); if (kept) { renderFinal(kept); persist(kept); } fail(msg, detail, rctx);
       },
       // 干净 EOF 但无 done/error: 内容已在屏上, 落盘防刷新丢失 (规则 D HIGH 修复)。
-      onClose: () => { const t = settle(true); if (t) { renderFinal(t); persist(t); fail("连接中断（已保留已生成内容）"); } else fail("连接中断"); },
+      onClose: () => { const kept = settle(true); if (kept) { renderFinal(kept); persist(kept); fail(t("err.interruptedKept")); } else fail(t("err.interrupted")); },
       // 用户点「停止」: 保留已生成部分, 不报错样式, 给重试入口。
-      onAbort: () => { const t = settle(true); if (t) { renderFinal(t); persist(t); } fail("已停止"); },
+      onAbort: () => { const kept = settle(true); if (kept) { renderFinal(kept); persist(kept); } fail(t("err.stopped")); },
       signal: ctrl.signal,
     });
   } finally {
@@ -272,8 +286,9 @@ async function loadModelName() {
       const o = document.createElement("option");
       o.value = m.id;
       // 未验证的在文字上标出来: 用户选之前就该看见, 而不是选完才知道
-      o.textContent = m.verified ? m.label : `${m.label} ⚠未验证`;
+      o.dataset.label = m.label;
       o.dataset.verified = String(m.verified);
+      o.textContent = modelOptionText(o);
       sel.appendChild(o);
       modelLabelById[m.id] = m.label; // 供 renderModelBadge 查表, 把历史消息里的原始 id 换成人话
     });
@@ -283,6 +298,7 @@ async function loadModelName() {
     const syncWarning = () => {
       const o = sel.selectedOptions[0];
       $("model-warning").hidden = !o || o.dataset.verified === "true";
+      $("model-warning").textContent = t("model.warning");   // 只换字, 上一行的显示条件没有动
       if (o) tm.textContent = modelLabelById[o.value] || o.value; // 顶栏显示当前所选模型
     };
     sel.addEventListener("change", () => {
@@ -300,6 +316,34 @@ async function loadModelName() {
   } catch (_) {}
 }
 
+// 下拉里一项的文字, 跟界面语言。标「未验证」的条件: verified 不是布尔 true (与下面 syncWarning 同一个判据;
+// 3.4c 之前这里写的是真值判断 `m.verified ? …`, 服务端发的一直是布尔值, 两种写法在布尔值上等价)。
+function modelOptionText(o) {
+  const label = o.dataset.label || o.value;
+  return o.dataset.verified === "true" ? label : t("model.unverifiedOption", { label });
+}
+
+// ── 3.4c: 界面语言 / 关于 ──
+// 换语言 = 静态文字重填 + 所有由 JS 生成的文字重画。生成中不许换 (语言按钮此时是 disabled): 重画会抹掉在途气泡。
+// 语言钮上写的是「另一种语言」的名字: 给它标上那种语言, 读屏才会用对的发音去读 (英文界面里的「中文」两个字)。
+function syncLangBtn() { $("lang-btn").setAttribute("lang", getLang() === "en" ? "zh" : "en"); }
+function applyLang() {
+  applyStatic();
+  syncLangBtn();
+  [...($("model-select").options || [])].forEach((o) => { o.textContent = modelOptionText(o); });
+  setSending(busy);
+  refreshTierUI();
+  if (!busy) paintAll();
+  about.refresh();
+}
+const about = initAbout({
+  modal: $("about"), body: $("about-body"), closeBtn: $("about-close"), inertRoot: $("app"),
+  build: () => aboutSections({
+    view: tierView, quota: quotaState, federation: !$("scope").hidden,
+    modelLabels: tierView.selectable.map((id) => modelLabelById[id] || id),
+  }),
+});
+
 // ── P2: 实例档位 / BYOK / 剩余额度 (契约 docs/design/P2_request_context.md §2) ──
 // /api/info 缺 tier/providers/quota/web_search 时 (私有档 / 旧服务端) 界面与 P2 前一致。
 let tierView = normalizeInfo(null);
@@ -312,7 +356,7 @@ function currentByok() {
 }
 function appendOpenSettings(turn) {
   const btn = document.createElement("button");
-  btn.type = "button"; btn.className = "retry open-settings"; btn.textContent = "在设置里填自己的 API key";
+  btn.type = "button"; btn.className = "retry open-settings"; btn.textContent = t("byok.openSettings");
   btn.onclick = (e) => {
     if (e && e.stopPropagation) e.stopPropagation();   // 否则冒泡到 document 的"点外面关面板"
     $("settings-panel").hidden = false; $("settings-btn").setAttribute("aria-expanded", "true");
@@ -321,8 +365,15 @@ function appendOpenSettings(turn) {
 }
 function setQuota(q) {
   quotaState = validQuota(q) ? q : null;
-  const el = $("quota-badge"), t = quotaText(quotaState, !!currentByok());
-  el.hidden = !t; el.textContent = t || "";
+  const byok = !!currentByok();
+  const el = $("quota-badge"), text = quotaText(quotaState, byok);
+  el.hidden = !text; el.textContent = text || "";
+  // 今日免费题已用完、又没在用自己的 key: 输入框下常驻一行 (不必等发一题被拒才知道)。文案与拒绝时的那句同一条。
+  const out = !!quotaState && tierView.tier === "public" && !byok && quotaState.free_remaining <= 0;
+  const note = $("quota-note");
+  note.hidden = !out;
+  note.textContent = out ? refusalText({ code: "free_quota_exhausted", reset_at: quotaState.reset_at }) : "";
+  el.classList.toggle("exhausted", out);
 }
 function refreshTierUI() {
   const byok = currentByok();
@@ -332,18 +383,20 @@ function refreshTierUI() {
   web.disabled = w.disabled;
   if (w.disabled) web.checked = false;
   opt.classList.toggle("disabled", w.disabled);
-  opt.title = w.disabled ? "免费额度不联网; 在设置里填入自己的 API key 后可用"
-                         : "让模型自行决定是否搜索公开网络 (业界实践参考, 非标准依据)";
+  opt.title = w.disabled ? t("web.titleFree") : t("web.title");
   // BYOK 时答题模型由设置面板决定, 输入框旁的本站模型下拉不生效 ⇒ 置灰, 顶栏写实际用的。
   const sel = $("model-select");
   sel.disabled = !!byok;
   if (byok) {
     $("topbar-model").textContent = `${byok.providerLabel} · ${byok.modelLabel}`;
     $("model-warning").hidden = false;   // BYOK 模型的反捏造边界未在本站验证
+    $("model-warning").textContent = t("model.warningOwnKey");   // 自带 key 时是另一句 (见 i18n.js); 显示条件同上一行, 没有动
   } else syncServerModelUI();
   setQuota(quotaState);
   const st = $("byok-status"), p = loadSelection().provider;
-  st.textContent = byok ? "已启用自己的 key" : (p ? "未填 key · 仍使用本站额度" : "");
+  st.textContent = byok ? t("byok.statusOn") : (p ? t("byok.statusNoKey") : "");
+  // key 的去向说明: 公开档的请求经 Cloudflare, 私有档 (实例开了自带 key 时) 不经。
+  $("byok-hint").textContent = t(tierView.tier === "public" ? "byok.hintPublic" : "byok.hintPrivate");
 }
 function fillModels(providerId) {
   const msel = $("byok-model");
@@ -383,18 +436,39 @@ function applyTierInfo(info) {
     key.addEventListener("input", () => {
       const ok = saveKey(psel.value, key.value);
       refreshTierUI();
-      if (!ok) $("byok-status").textContent = "key 含空格或非 ASCII 字符, 未保存";
+      if (!ok) $("byok-status").textContent = t("byok.badKey");
     });
     $("byok-clear").addEventListener("click", () => {
       clearKey(); key.value = ""; refreshTierUI();
-      $("byok-status").textContent = "已清除 key";
+      $("byok-status").textContent = t("byok.cleared");
     });
   }
   refreshTierUI();
+  // 档位到手: 「其它语言」的浏览器在公开档改用英文 (js/i18n.js pickLang); 语言没变也要把公开档的空状态补画出来
+  // (loadModelName 那次重画发生在 tierView 还是默认值的时候)。
+  if (noteTier(tierView.tier)) applyLang();
+  else {
+    const c = store.conversations.find((x) => x.id === store.currentId);
+    if (tierView.tier === "public" && c && !c.messages.length && !busy) renderMessages(messageHandlers);
+  }
 }
 
 // ── 事件绑定 ──
-$("new-chat").onclick = () => { newConversation(); paintAll(); $("input").focus(); };
+$("lang-btn").addEventListener("click", () => {
+  if (busy) return;
+  chooseLang(getLang() === "en" ? "zh" : "en");
+  applyLang();
+});
+$("about-btn").addEventListener("click", () => about.open());
+// 额度徽标: 点开「关于」里对应的一节 (在用自己的 key ⇒ key 那一节, 否则额度那一节)。
+$("quota-badge").addEventListener("click", () => about.open(currentByok() ? "byok" : "quota"));
+$("byok-more").addEventListener("click", () => {
+  $("settings-panel").hidden = true; $("settings-btn").setAttribute("aria-expanded", "false");
+  // 先把焦点挪到齿轮上: 关于面板关闭后要把焦点还给「打开它的东西」, 而这个链接随设置面板一起藏起来了。
+  if (typeof $("settings-btn").focus === "function") $("settings-btn").focus();
+  about.open("byok");
+});
+$("new-chat").onclick = () => { newConversation(); paintAll(); sidebarUI.closeIfDrawer(); $("input").focus(); };
 $("composer").onsubmit = (e) => {
   e.preventDefault();
   if (busy) { stop(); return; } // button is in "停止" mode while streaming
@@ -412,7 +486,8 @@ $("input").addEventListener("keydown", (e) => {
 $("input").addEventListener("input", (e) => autoGrow(e.target));
 
 initSettings($("settings-btn"), $("settings-panel"));
-initSidebar({ sidebar: $("sidebar"), collapseBtn: $("collapse-side"), expandBtn: $("expand-side"), prefs, savePrefs });
+const sidebarUI = initSidebar({ sidebar: $("sidebar"), collapseBtn: $("collapse-side"), expandBtn: $("expand-side"),
+                                backdrop: $("side-backdrop"), main: $("main"), prefs, savePrefs });
 $("show-citations").checked = prefs.showCitations;
 $("show-citations").addEventListener("change", (e) => {
   prefs.showCitations = e.target.checked; savePrefs();
@@ -420,6 +495,8 @@ $("show-citations").addEventListener("change", (e) => {
 });
 
 // ── 启动 ──
+syncLangBtn();
+setSending(false);   // 发送钮的 title / aria-label 按当前语言填 (index.html 里写的是中文默认值)
 if (!store.conversations.length) newConversation();
 paintAll();
 loadModelName();

@@ -7,16 +7,23 @@ import { pdfAttachView } from "./pdfpages.js";
 import { renderDossierBadge } from "./dossier.js";
 import { renderGroundingBadge, regenerateDividerLabel } from "./grounding.js";
 import { renderDowngrades } from "./notices.js";
+import { t } from "./i18n.js";
+import { publicNotes } from "./about.js";
 
 // Plan B 联邦: 库标签 (日文 UI)。map 里没有的值 (null / 未知) 一律不渲染徽章 —— 联邦关时零变化。
 const CORPUS_LABEL = { cdisc: "標準", study: "本研究", both: "両方" };
 
+// 示例题的文案在 i18n.js (ex.1 … ex.4); 点了就按当前界面语言的那一句发出去。
 const EXAMPLES = [
-  { q: "AE 域中 AESER 与 AESEV 的区别是什么?", study: false },
-  { q: "SUPPQUAL 什么情况下使用? 举一个 AE 的例子", study: false },
-  { q: "--DTC 变量的 ISO 8601 部分日期 (只知道年月) 怎么写?", study: false },
-  { q: "本研究 ST01 的 VS 域有哪些测试项?", study: true },
+  { key: "ex.1", study: false },
+  { key: "ex.2", study: false },
+  { key: "ex.3", study: false },
+  { key: "ex.4", study: true },
 ];
+
+// 会话标题: 没起过名的会话存的是字面量「新对话」(store.js newConversation), 显示时换成当前语言。
+const UNTITLED = "新对话";
+function convTitle(c) { return c.title && c.title !== UNTITLED ? c.title : t("chat.untitled"); }
 
 // ── 侧栏 ──
 export function renderSidebar({ onSelect, onDelete, onRename }) {
@@ -25,29 +32,35 @@ export function renderSidebar({ onSelect, onDelete, onRename }) {
   for (const c of store.conversations) {
     const li = document.createElement("li");
     if (c.id === store.currentId) li.className = "active";
-    const t = document.createElement("span");
-    t.className = "title";
-    t.textContent = c.title || "新对话";
-    t.title = "双击重命名";
+    const title = document.createElement("span");
+    title.className = "title";
+    title.textContent = convTitle(c);
+    title.title = t("chat.rename");
     // e.detail > 1 = 双击的第二/三下: 不切会话。否则第一下 onSelect → renderSidebar 重建 <li>,
     // dblclick 落在已脱离文档的 span 上 (input 建在 DOM 外, focus 无效果), 重命名静默失效。
-    t.onclick = (e) => { if (e.detail > 1) return; onSelect(c.id); };
-    t.ondblclick = (e) => { e.preventDefault(); inlineRename(t, c.title || "新对话", (v) => onRename(c.id, v)); };
+    title.onclick = (e) => { if (e.detail > 1) return; onSelect(c.id); };
+    // 没起过名的会话: 输入框里的初值是当前语言的「新对话 / New chat」。原样提交 (只是点进去又点出来) 不算改名 ——
+    // 否则英文界面下会把 "New chat" 当成标题存下来, 切回中文后它就不再跟着语言变。
+    title.ondblclick = (e) => { e.preventDefault(); inlineRename(title, convTitle(c), (v) => {
+      if (convTitle(c) === t("chat.untitled") && String(v).trim() === t("chat.untitled")) return;
+      onRename(c.id, v);
+    }); };
     const del = document.createElement("button");
-    del.className = "del"; del.type = "button"; del.textContent = "✕"; del.title = "删除";
-    del.onclick = (e) => { e.stopPropagation(); armDelete(del, () => onDelete(c.id)); };
-    li.append(t, del);
+    del.className = "del"; del.type = "button"; del.textContent = "✕"; del.title = t("chat.delete");
+    del.onclick = (e) => { e.stopPropagation(); armDelete(del, () => onDelete(c.id), { label: t("chat.deleteConfirm") }); };
+    li.append(title, del);
     ul.appendChild(li);
   }
 }
 
 // ── 消息列表 ──
-export function renderMessages({ onPickExample, onRetry }) {
+// publicView: 公开档时由 app.js 传 { quota, onAbout } (空状态多出四段说明); 私有档 / 档位还没拿到时不传。
+export function renderMessages({ onPickExample, onRetry, publicView }) {
   const box = $("messages");
   box.innerHTML = "";
   const c = store.conversations.find((x) => x.id === store.currentId);
   if (!c) return;
-  if (!c.messages.length) { box.appendChild(emptyState(onPickExample)); return; }
+  if (!c.messages.length) { box.appendChild(emptyState(onPickExample, publicView)); return; }
   let lastUserQ = "";
   for (const m of c.messages) {
     const el = messageEl(m);
@@ -58,22 +71,26 @@ export function renderMessages({ onPickExample, onRetry }) {
   box.scrollTop = box.scrollHeight;
 }
 
-function emptyState(onPick) {
+function emptyState(onPick, publicView) {
   const wrap = document.createElement("div");
   wrap.className = "empty";
-  const h = document.createElement("h1"); h.textContent = "SDTM 知识库助手";
+  const h = document.createElement("h1"); h.textContent = t("app.title");
   const p = document.createElement("p");
-  p.textContent = "基于 CDISC SDTM IG / Model / 术语表的检索增强问答。回答附来源, 请以标准原文为准。";
+  p.className = "lead";
+  p.textContent = t("empty.lead");
   const grid = document.createElement("div"); grid.className = "examples";
   const federation = !$("scope").hidden;
   for (const ex of EXAMPLES) {
     if (ex.study && !federation) continue;
     const card = document.createElement("button");
-    card.type = "button"; card.className = "example"; card.textContent = ex.q;
-    card.onclick = () => onPick(ex.q);
+    const q = t(ex.key);
+    card.type = "button"; card.className = "example"; card.textContent = q;
+    card.onclick = () => onPick(q);
     grid.appendChild(card);
   }
   wrap.append(h, p, grid);
+  // 公开档: 能问什么 / 不包含什么 / 免费额度 / 自己的 key。私有档这里什么都不加 (DOM 与 3.4c 之前相同)。
+  if (publicView) { wrap.classList.add("has-notes"); wrap.appendChild(publicNotes(publicView)); }
   return wrap;
 }
 
@@ -147,8 +164,8 @@ function decorateCodeBlocks(bubble) {
   bubble.querySelectorAll("pre").forEach((pre) => {
     if (pre.querySelector(".code-copy")) return;
     const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "code-copy"; btn.textContent = "复制";
-    btn.onclick = async () => flash(btn, (await copyText(pre.querySelector("code")?.innerText ?? pre.innerText)) ? "已复制" : "复制失败");
+    btn.type = "button"; btn.className = "code-copy"; btn.textContent = t("copy");
+    btn.onclick = async () => flash(btn, (await copyText(pre.querySelector("code")?.innerText ?? pre.innerText)) ? t("copied") : t("copyFailed"));
     pre.appendChild(btn);
   });
 }
@@ -159,7 +176,7 @@ export function appendErr(bubble, msg) {
 }
 export function appendRetry(turn, onClick) {
   const btn = document.createElement("button");
-  btn.type = "button"; btn.className = "retry"; btn.textContent = "重试";
+  btn.type = "button"; btn.className = "retry"; btn.textContent = t("retry");
   btn.onclick = onClick;
   turn.appendChild(btn);
 }
@@ -169,8 +186,8 @@ export function attachTools(turn, question, msgObj) {
   const tools = turn.querySelector(".turn-tools");
   if (!tools || tools.childElementCount) return;
   const copy = document.createElement("button");
-  copy.type = "button"; copy.className = "tool-btn"; copy.textContent = "复制";
-  copy.onclick = async () => flash(copy, (await copyText(msgObj.content || "")) ? "已复制" : "复制失败");
+  copy.type = "button"; copy.className = "tool-btn"; copy.textContent = t("copy");
+  copy.onclick = async () => flash(copy, (await copyText(msgObj.content || "")) ? t("copied") : t("copyFailed"));
   tools.append(copy, flagButton(question, msgObj, tools));
 }
 
@@ -213,12 +230,12 @@ export function modelBadgeText(modelId, verified, modelsUsed, fellBack) {
   // 只可能是 null|bool|number|string|array|plain object 六种, `Array.isArray` 恰好把前五种
   // 全挡在外面 —— 这也是"`join` 被改写成别的东西"那类畸形同样不会抛的原因。
   if (fellBack === true && Array.isArray(modelsUsed) && modelsUsed.length) {
-    return { text: `模型: ${label} → 实际 ${modelsUsed.join("、")}（已回退）· 验证状态未知`,
+    return { text: t("badge.modelFellBack", { label, used: modelsUsed.join(t("list.sep")) }),
              unverified: true };
   }
-  if (verified === true) return { text: `模型: ${label}`, unverified: false };
-  if (verified === false) return { text: `模型: ${label} ⚠未验证`, unverified: true };
-  return { text: `模型: ${label} · 验证状态未知`, unverified: false };
+  if (verified === true) return { text: t("badge.model", { label }), unverified: false };
+  if (verified === false) return { text: t("badge.modelUnverified", { label }), unverified: true };
+  return { text: t("badge.modelUnknown", { label }), unverified: false };
 }
 
 // 答案实际用的模型 (spec §6 产物自证)。modelId 为空 (生成中占位 / 未流完就中断 / 旧历史
@@ -279,7 +296,7 @@ export function renderContinuation(turn, continueRounds, truncated) {
     if (turn.querySelector(":scope > .turn-note.warn")) return;
     const note = document.createElement("div");
     note.className = "turn-note warn";
-    note.textContent = `⚠ 已达自动续写上限 (${n} 轮), 回答可能不完整`;
+    note.textContent = t("cont.capped", { n });
     // 挂在气泡**正后方**而不是 turn 末尾: 警告说的是这段正文的成色, 隔着来源折叠区和
     // 工具条就读不出这层关系了。
     const bubble = turn.querySelector(":scope > .bubble");
@@ -290,7 +307,7 @@ export function renderContinuation(turn, continueRounds, truncated) {
   if (n <= 0) return;
   const meta = metaBox(turn);
   if (!meta || meta.querySelector(".chip.continue")) return;
-  meta.appendChild(chip(`自动续写 ×${n}`, "continue"));
+  meta.appendChild(chip(t("cont.chip", { n }), "continue"));
 }
 
 // ── C2R 画面 PDF 旁路 (I2-4) ──
@@ -350,7 +367,7 @@ function sourcesEl(sources) {
   const d = document.createElement("details");
   d.className = "sources";
   const s = document.createElement("summary");
-  s.textContent = `来源 (${sources.length})`;
+  s.textContent = t("sources", { n: sources.length });
   d.appendChild(s);
   for (const src of sources) {
     const div = document.createElement("div");
@@ -389,7 +406,7 @@ export function onToolCallUI(turn, d) {
   const row = document.createElement("div");
   row.className = "web-row";
   row.dataset.callId = d.id || "";
-  row.textContent = `🔍 搜索 "${d.query || ""}"`;
+  row.textContent = t("web.searching", { q: d.query || "" });
   ensureWebPanel(turn).appendChild(row);
 }
 
@@ -402,13 +419,15 @@ export function onToolResultUI(turn, d) {
   note.className = "web-note";
   // tool_result.status 有 6 个值, 其中 bad_query/unknown_tool 是**模型**出错不是联网出错,
   // 措辞必须区分 —— 把模型的失误显示成"联网失败"会让人去查网络而不是查模型。
+  // ⚠ 下面这张表的写法 (对象字面量, 一行一个 status, 末尾按 d.status 取) 被 tests/test_sse_contract.py 当作
+  // 「前端认得哪些 status」来抽取, 改写法要连那边一起改。(这条注释里故意不照抄那行代码: 抽取是按字面切的。)
   note.textContent = {
-    ok: ` — 找到 ${d.count} 个来源`,
-    failed: " — 搜索失败",
-    quota_exceeded: " — 已达搜索次数上限",
-    disabled: " — 服务端未启用联网",
-    bad_query: " — 跳过 (模型给出的查询无效)",
-    unknown_tool: " — 跳过 (模型调用了不存在的工具)",
+    ok: t("web.r.ok", { n: d.count }),
+    failed: t("web.r.failed"),
+    quota_exceeded: t("web.r.quota_exceeded"),
+    disabled: t("web.r.disabled"),
+    bad_query: t("web.r.bad_query"),
+    unknown_tool: t("web.r.unknown_tool"),
   }[d.status] || ` — ${d.status}`;
   (row || p).appendChild(note);
 }
@@ -422,13 +441,13 @@ export function renderWebStatus(turn, status, searchesOk) {
   if (!status || status === "off") return;
   // ok + 0 次成功检索: 联网开着、一次网都没打成 (模型净吐畸形工具调用能耗光轮数)
   const msg = status === "ok"
-    ? (searchesOk > 0 ? null : "ℹ 已开启联网, 但本次未实际检索到内容, 以下回答基于知识库")
+    ? (searchesOk > 0 ? null : t("web.s.none"))
     : {
-        partial: "⚠ 部分搜索失败, 联网参考可能不完整 (逐条状态见上方搜索过程)",
-        failed: "⚠ 本次未联网: 搜索请求失败, 以下回答仅基于知识库",
-        quota_exceeded: "⚠ 本次未联网: 已达搜索配额上限, 以下回答仅基于知识库",
-        disabled: "⚠ 本次未联网: 服务端未启用联网, 以下回答仅基于知识库",
-      }[status] || `⚠ 本次未联网 (${status})`;
+        partial: t("web.s.partial"),
+        failed: t("web.s.failed"),
+        quota_exceeded: t("web.s.quota_exceeded"),
+        disabled: t("web.s.disabled"),
+      }[status] || t("web.s.other", { status });
   if (!msg) return;
   const warn = document.createElement("div");
   warn.className = status === "ok" ? "web-note-block" : "web-warn";

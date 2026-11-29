@@ -13,6 +13,8 @@ import { dirname, resolve, join } from "node:path";
 const WEBCHAT = process.env.PROBE_WEBCHAT_DIR || resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KEY_LS = "sdtm_byok_key_v1";
 const SEL_LS = "sdtm_byok_sel_v1";
+// 假 key 运行时拼出来: 源码里不留完整的密钥形状, 免得公开仓库的密钥扫描器报警 (拼出来的串与原来写死的逐字相同)。
+const FAKE_KEY = "sk-" + "abc123";
 
 class El {
   constructor(tag) {
@@ -280,4 +282,253 @@ test("非法 key (含空格 / 全角) ⇒ 不保存, 出提示, 请求不带 key
     await app.send("q");
     assert.ok(!("X-LLM-Api-Key" in app.calls[0].headers));
   } finally { app.cleanup(); }
+});
+
+// ── 3.4c: 公开档空状态说明 / 「未验证」提示的显示条件 / 语言切换 / 额度用完提示 / 关于 ──
+const LANG_LS = "sdtm_ui_lang";
+const PRIVATE_INFO = { default_model: "anthropic/claude-opus-5", federation: false,
+  selectable_models: [{ id: "opus-5", label: "Claude Opus 5", verified: true },
+                      { id: "sonnet-5-5", label: "Claude Sonnet 5.5", verified: false }] };
+const texts = (root, cls) => root.querySelectorAll(cls).map((e) => e.textContent);
+
+test("空状态: 公开档多四段说明 (额度数字取自 /api/info, 不是写死的); 私有档一段都没有", async () => {
+  // 7 题 / 天: 故意不用默认的 10 —— 文案里写死 10 的实现在这组数据上会露馅 (规则 6-D)
+  const pub = await boot({ info: { ...PUBLIC_INFO, quota: { ...PUBLIC_INFO.quota, free_per_day: 7 } },
+                           askResp: () => fakeStream([DONE_OK]) });
+  try {
+    const notes = pub.root.querySelectorAll(".note");
+    assert.deepEqual(notes.map((n) => n.dataset.note), ["ask", "scope", "quota", "byok"]);
+    const quota = notes[2].textContent;
+    assert.ok(quota.includes("免费问 7 题"), quota);
+    assert.ok(!quota.includes("10 题"), quota);
+    assert.ok(/每天 \d\d:\d\d 重置/.test(quota), quota);
+    assert.ok(notes[1].textContent.includes("不含任何真实临床研究的数据"), notes[1].textContent);
+    assert.equal(pub.root.querySelectorAll(".notes-more").length, 1);
+    assert.equal(pub.root.querySelectorAll(".example").length, 3, "公开档没有研究那道示例题");
+  } finally { pub.cleanup(); }
+  const priv = await boot({ info: { ...PRIVATE_INFO, federation: true }, askResp: () => fakeStream([DONE_OK]) });
+  try {
+    assert.equal(priv.root.querySelectorAll(".note").length, 0);
+    assert.equal(priv.root.querySelectorAll(".notes-more").length, 0);
+    assert.equal(priv.root.querySelectorAll(".example").length, 4);
+    assert.equal(priv.root.querySelectorAll(".empty")[0].children.length, 3, "私有档空状态 = 标题 + 一句说明 + 示例题, 与 3.4c 之前相同");
+  } finally { priv.cleanup(); }
+});
+
+test("「未验证」提示的显示条件没有变: 所选模型 verified 不为 true 或在用自己的 key 时显示, 否则隐藏 (两个方向)", async () => {
+  const priv = await boot({ info: PRIVATE_INFO, askResp: () => fakeStream([DONE_OK]) });
+  try {
+    const sel = priv.$("model-select"), warn = priv.$("model-warning");
+    assert.equal(sel.value, "opus-5");
+    assert.equal(warn.hidden, true, "验过的模型: 不显示");
+    sel.value = "sonnet-5-5"; sel.fire("change");
+    assert.equal(warn.hidden, false, "没验过的模型: 显示");
+    assert.equal(warn.textContent, "⚠ 这个模型还没有通过本站的抽检, 请对照回答下面的「来源」核实。");
+    sel.value = "opus-5"; sel.fire("change");
+    assert.equal(warn.hidden, true, "换回验过的: 收起");
+    assert.deepEqual(sel.options.map((o) => o.textContent), ["Claude Opus 5", "Claude Sonnet 5.5 ⚠未验证"]);
+  } finally { priv.cleanup(); }
+  // 公开档, 本站模型是验过的: 不用自己的 key ⇒ 隐藏; 用自己的 key ⇒ 显示 (自带 key 的模型没有在本站验过)
+  const info = { ...PUBLIC_INFO, selectable_models: [{ id: "free-ds", label: "DeepSeek v4 Pro (free)", verified: true }] };
+  const pub = await boot({ info, askResp: () => fakeStream([DONE_OK]) });
+  try {
+    const warn = pub.$("model-warning");
+    assert.equal(warn.hidden, true);
+    pub.$("byok-provider").value = "deepseek"; pub.$("byok-provider").fire("change");
+    assert.equal(warn.hidden, true, "选了服务商但没填 key: 还是本站模型");
+    pub.$("byok-key").value = FAKE_KEY; pub.$("byok-key").fire("input");
+    assert.equal(warn.hidden, false);
+    // 用自己的 key 时是另一句: 不对「这个模型」下结论 (自带 key 可选的模型里有本站验过的)
+    assert.equal(warn.textContent, "⚠ 用自己的 key 时可选的模型, 本站没有逐个抽检过, 请对照回答下面的「来源」核实。");
+    pub.$("byok-clear").fire("click");
+    assert.equal(warn.hidden, true);
+  } finally { pub.cleanup(); }
+  // 公开档, 本站模型没验过 (线上现状): 两句随「是否在用自己的 key」来回换, 提示一直显示
+  const live = await boot({ info: PUBLIC_INFO, askResp: () => fakeStream([DONE_OK]) });
+  try {
+    const warn = live.$("model-warning");
+    assert.equal(warn.hidden, false);
+    assert.ok(warn.textContent.startsWith("⚠ 这个模型还没有通过本站的抽检"), warn.textContent);
+    live.$("byok-provider").value = "deepseek"; live.$("byok-provider").fire("change");
+    live.$("byok-key").value = FAKE_KEY; live.$("byok-key").fire("input");
+    assert.ok(warn.textContent.startsWith("⚠ 用自己的 key 时可选的模型"), warn.textContent);
+    live.$("lang-btn").fire("click");                       // 换语言: 仍是自带 key 那一句的英文, 不被静态文案盖回去
+    assert.ok(warn.textContent.startsWith("⚠ The models available with your own key"), warn.textContent);
+    live.$("lang-btn").fire("click");
+    live.$("byok-clear").fire("click");
+    assert.equal(warn.hidden, false);
+    assert.ok(warn.textContent.startsWith("⚠ 这个模型还没有通过本站的抽检"), warn.textContent);
+  } finally { live.cleanup(); }
+});
+
+test("语言切换: 点一下换成英文并记住, 再点换回; 存过的选择从第一帧起生效; 生成中不许换", async () => {
+  const app = await boot({ info: PUBLIC_INFO, askResp: () => fakeStream([DONE_OK]) });
+  try {
+    const { $, root, mem } = app;
+    assert.equal(mem.has(LANG_LS), false, "没点过切换 ⇒ 不写选择");
+    assert.equal(root.querySelectorAll(".empty")[0].children[0].textContent, "SDTM 知识库助手");
+    $("lang-btn").fire("click");
+    assert.equal(mem.get(LANG_LS), "en");
+    assert.equal(root.querySelectorAll(".empty")[0].children[0].textContent, "SDTM Knowledge Assistant");
+    assert.ok($("quota-badge").textContent.startsWith("Free today: 3/10"), $("quota-badge").textContent);
+    assert.equal($("send").title, "Send (Enter)");
+    assert.equal($("model-select").options[0].textContent, "DeepSeek v4 Pro (free) ⚠ unverified");
+    // 说明里写的是每天的总数 (10), 不是剩余数 (3)。不查「不含 3」: 重置时刻按本机时区显示, 里面可以有任何数字。
+    assert.ok(/ask 10 free questions per day/.test(texts(root, ".note")[2]) && !/ask 3 free/.test(texts(root, ".note")[2]), texts(root, ".note")[2]);
+    assert.ok($("byok-hint").textContent.startsWith("The key is stored in this device's browser"), $("byok-hint").textContent);
+    $("lang-btn").fire("click");
+    assert.equal(mem.get(LANG_LS), "zh");
+    assert.ok($("quota-badge").textContent.startsWith("今日免费 3/10 题"));
+    assert.equal($("send").title, "发送 (Enter)");
+  } finally { app.cleanup(); }
+  const saved = await boot({ info: PUBLIC_INFO, stored: { [LANG_LS]: "en" }, askResp: () => new Promise(() => {}) });
+  try {
+    assert.equal(saved.root.querySelectorAll(".empty")[0].children[0].textContent, "SDTM Knowledge Assistant");
+    await saved.send("q");                       // 流永远不回来 ⇒ 一直在生成中
+    assert.equal(saved.$("lang-btn").disabled, true);
+    saved.$("lang-btn").fire("click");
+    assert.equal(saved.mem.get(LANG_LS), "en", "生成中点切换: 不换");
+    assert.equal(saved.$("send").title, "Stop generating");
+  } finally { saved.cleanup(); }
+});
+
+test("额度用完提示: 公开档、剩余 0、没在用自己的 key 时常驻一行; 其余情形都不显示 (两个方向)", async () => {
+  const zero = { ...PUBLIC_INFO, quota: { ...PUBLIC_INFO.quota, free_remaining: 0 } };
+  const out = await boot({ info: zero, askResp: () => fakeStream([DONE_OK]) });
+  try {
+    const note = out.$("quota-note");
+    assert.equal(note.hidden, false);
+    assert.ok(note.textContent.startsWith("今日免费额度已用完"), note.textContent);
+    assert.ok(out.$("quota-badge").classList.contains("exhausted"));
+    // 填了自己的 key ⇒ 这行收起 (额度用完不妨碍用自己的 key 提问)
+    out.$("byok-provider").value = "deepseek"; out.$("byok-provider").fire("change");
+    out.$("byok-key").value = FAKE_KEY; out.$("byok-key").fire("input");
+    assert.equal(note.hidden, true);
+    assert.equal(out.$("quota-badge").classList.contains("exhausted"), false);
+  } finally { out.cleanup(); }
+  const some = await boot({ info: PUBLIC_INFO, askResp: () => fakeStream([DONE_OK]) });
+  try { assert.equal(some.$("quota-note").hidden, true, "还有剩余: 不显示"); } finally { some.cleanup(); }
+  const priv = await boot({ info: PRIVATE_INFO, askResp: () => fakeStream([DONE_OK]) });
+  try { assert.equal(priv.$("quota-note").hidden, true, "私有档: 不显示"); } finally { priv.cleanup(); }
+});
+
+test("关于: 公开档七节 (含额度 / 自己的 key / 本站记录什么), 私有档四节; 链接回 sdtm-pedia; 数字与名字取自 /api/info", async () => {
+  const secs = (app) => app.$("about-body").children.map((s) => s.dataset.sec);
+  const hrefs = (app) => app.$("about-body").querySelectorAll(".ext").map((a) => a.href);
+  const pub = await boot({ info: { ...PUBLIC_INFO, quota: { ...PUBLIC_INFO.quota, free_per_day: 7 } },
+                           askResp: () => fakeStream([DONE_OK]) });
+  try {
+    pub.$("about").hidden = true;            // index.html 里它带 hidden 属性; 这里的假 DOM 没有读 HTML
+    pub.$("about-btn").fire("click");
+    assert.equal(pub.$("about").hidden, false);
+    assert.deepEqual(secs(pub), ["what", "source", "official", "quota", "byok", "records", "feedback"]);
+    assert.ok(hrefs(pub).includes("https://github.com/hakupao/sdtm-pedia"), hrefs(pub).join(" "));
+    assert.ok(hrefs(pub).includes("https://github.com/hakupao/sdtm-rag/issues"));
+    const body = pub.$("about-body").children;
+    assert.ok(body[3].textContent.includes("免费问 7 题"), body[3].textContent);
+    assert.ok(body[3].textContent.includes("DeepSeek v4 Pro (free)"), "免费题用的模型名取自 selectable_models");
+    assert.ok(body[4].textContent.includes("DeepSeek、Anthropic"), "可选服务商取自 providers");
+    assert.ok(body[5].textContent.includes("计数保留约 14 天"), body[5].textContent);
+    assert.ok(body[3].textContent.includes("中途出错或你点了停止也算"), body[3].textContent);
+    assert.ok(body[5].textContent.includes("最多 100 个字符"));
+    pub.$("about-close").fire("click");
+    assert.equal(pub.$("about").hidden, true);
+    // 额度徽标也是入口
+    pub.$("quota-badge").fire("click");
+    assert.equal(pub.$("about").hidden, false);
+  } finally { pub.cleanup(); }
+  const priv = await boot({ info: PRIVATE_INFO, askResp: () => fakeStream([DONE_OK]) });
+  try {
+    priv.$("about-btn").fire("click");
+    assert.deepEqual(secs(priv), ["what", "source", "official", "feedback"]);
+    assert.ok(hrefs(priv).includes("https://github.com/hakupao/sdtm-pedia"));
+    const all = priv.$("about-body").textContent;
+    for (const s of ["免费", "Cloudflare", "公开演示站", "不含任何真实临床研究的数据"]) assert.ok(!all.includes(s), `私有档的关于里不该有「${s}」`);
+  } finally { priv.cleanup(); }
+});
+
+// 独立审查 H2: 两档的 key 说明开头相同, 只断开头分不出「两档对调」(规则 6-D)。两个方向各钉绝对值。
+test("key 的去向说明按档位选: 公开档说经 Cloudflare, 私有档 (开了自带 key) 不说; 关于里同理", async () => {
+  const pub = await boot({ info: PUBLIC_INFO, askResp: () => fakeStream([DONE_OK]) });
+  try {
+    const hint = pub.$("byok-hint").textContent;
+    assert.ok(hint.includes("经 Cloudflare 发到本站服务器"), hint);
+    assert.ok(hint.includes("不占免费额度"), "公开档的说明要讲额度");
+    pub.$("about-btn").fire("click");
+    const byok = pub.$("about-body").children.find((s) => s.dataset.sec === "byok").textContent;
+    assert.ok(byok.includes("经 Cloudflare 再到本站服务器") && byok.includes("不能改"), byok);
+  } finally { pub.cleanup(); }
+  // 私有档实例开了自带 key: /api/info 有 providers, 没有 tier / quota
+  const priv = await boot({ info: { ...PRIVATE_INFO, providers: PUBLIC_INFO.providers }, askResp: () => fakeStream([DONE_OK]) });
+  try {
+    assert.equal(priv.$("byok-section").hidden, false);
+    const hint = priv.$("byok-hint").textContent;
+    assert.ok(hint.startsWith("key 保存在你这台设备的浏览器里"), hint);
+    assert.ok(!hint.includes("Cloudflare") && !hint.includes("免费额度"), hint);
+    assert.ok(hint.includes("只在内存中使用") && hint.includes("不写入磁盘、不写入日志"), hint);
+    priv.$("about-btn").fire("click");
+    assert.deepEqual(priv.$("about-body").children.map((s) => s.dataset.sec), ["what", "source", "official", "byok", "feedback"]);
+    const byok = priv.$("about-body").children[3].textContent;
+    assert.ok(!byok.includes("Cloudflare") && !byok.includes("不能改") && !byok.includes("免费"), byok);
+  } finally { priv.cleanup(); }
+});
+
+// 承诺核对指出: 全站预算用完的拒绝, 对已经在用自己的 key 的访客不能再给「去填 key」的按钮和文案。
+test("site_cap_reached: 免费访客给「去填 key」; 已在用自己的 key 的访客不给, 文案也换一句", async () => {
+  const refuse = () => ({ ok: false, status: 429, headers: { get: () => null },
+    json: async () => ({ detail: { code: "site_cap_reached", message: "x", reset_at: "2026-11-27T00:00:00Z" } }) });
+  const free = await boot({ info: PUBLIC_INFO, askResp: refuse });
+  try {
+    await free.send("q");
+    assert.ok(free.$("messages").querySelector(".err").textContent.includes("填入自己的 API key 仍可使用"));
+    assert.equal(free.root.querySelectorAll(".open-settings").length, 1);
+    assert.equal(free.root.querySelectorAll(".retry").length, 1, "只有「去填 key」这一个按钮 (它带 retry 样式)");
+  } finally { free.cleanup(); }
+  const own = await boot({ info: PUBLIC_INFO, askResp: refuse,
+    stored: { [KEY_LS]: JSON.stringify({ provider: "deepseek", key: FAKE_KEY }),
+              [SEL_LS]: JSON.stringify({ provider: "deepseek", model: "deepseek-v4-pro" }) } });
+  try {
+    await own.send("q");
+    assert.ok("X-LLM-Api-Key" in own.calls[0].headers, "前提: 这次请求用的是自己的 key");
+    const err = own.$("messages").querySelector(".err").textContent;
+    assert.ok(err.includes("自带 key") && !err.includes("填入自己的 API key"), err);
+    assert.equal(own.root.querySelectorAll(".open-settings").length, 0);
+    assert.equal(own.root.querySelectorAll(".retry").length, 0, "额度类拒绝: 也不给重试");
+  } finally { own.cleanup(); }
+});
+
+// 独立审查第二轮 M-a / L-d: 拒绝也会在**流打开之后**以 error 事件到达 (服务端在预留额度时才发现预算用完);
+// 那条路径同样要知道这次请求是不是用了自己的 key、选的是哪家。
+test("流内 error 事件的拒绝: 同样按「这次请求是否用了自己的 key」选文案和按钮; 服务商用显示名", async () => {
+  const own = { [KEY_LS]: JSON.stringify({ provider: "deepseek", key: FAKE_KEY }),
+                [SEL_LS]: JSON.stringify({ provider: "deepseek", model: "deepseek-v4-pro" }) };
+  const sse = (data) => () => fakeStream([`event: error\ndata: ${JSON.stringify(data)}\n\n`]);
+  const cap = { code: "site_cap_reached", message: "x", reset_at: "2026-11-27T00:00:00Z" };
+  const a = await boot({ info: PUBLIC_INFO, stored: own, askResp: sse(cap) });
+  try {
+    await a.send("q");
+    const err = a.$("messages").querySelector(".err").textContent;
+    assert.ok(err.includes("自带 key") && !err.includes("填入自己的 API key"), err);
+    assert.equal(a.root.querySelectorAll(".open-settings").length, 0);
+  } finally { a.cleanup(); }
+  const b = await boot({ info: PUBLIC_INFO, askResp: sse(cap) });        // 免费访客走同一条路径: 还是原来那句 + 按钮
+  try {
+    await b.send("q");
+    assert.ok(b.$("messages").querySelector(".err").textContent.includes("填入自己的 API key 仍可使用"));
+    assert.equal(b.root.querySelectorAll(".open-settings").length, 1);
+  } finally { b.cleanup(); }
+  // 服务端给的是 id ("deepseek"), 界面上说显示名 —— 这里把显示名改得与 id 不同, 才分得出用的是哪个 (规则 6-D)
+  const info = { ...PUBLIC_INFO, providers: [{ ...PUBLIC_INFO.providers[0], label: "深度求索 DS" }, PUBLIC_INFO.providers[1]] };
+  const c = await boot({ info, stored: own, askResp: sse({ code: "byok_key_invalid", message: "x", provider: "deepseek" }) });
+  try {
+    await c.send("q");
+    const err = c.$("messages").querySelector(".err").textContent;
+    assert.ok(err.includes("(深度求索 DS)") && !err.includes("(deepseek)"), err);
+  } finally { c.cleanup(); }
+  const d = await boot({ info, stored: own, askResp: () => ({ ok: false, status: 502, headers: { get: () => null },
+    json: async () => ({ detail: { code: "byok_provider_error", message: "x", provider: "deepseek", upstream_status: 500 } }) }) });
+  try {
+    await d.send("q");
+    assert.ok(d.$("messages").querySelector(".err").textContent.startsWith("⚠ 深度求索 DS 返回错误"), d.$("messages").querySelector(".err").textContent);
+  } finally { d.cleanup(); }
 });

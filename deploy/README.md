@@ -74,6 +74,7 @@ push 到 Gitea `main` (路径过滤见 workflow) → 自动部署, 镜像标签 
 kbsync 每次调用只接受一个数据根，复制和改名都在这个数据根之内，没有从私有数据根到公开数据根的数据通道。
 本小节讲数据和部署流程（kb-sync 公开腿、`deploy_public`）；入口这一侧（隧道、可信代理、限流、HTTPS、网络隔离、起停连接器）
 见下文「公开实例与隧道」。
+界面文案提醒：公开档界面上「经 Cloudflare」的几句（`webchat/js/i18n.js` 的 `byok.hintPublic`、`about.byok.k2pub`、`about.records.6`）是按本站的部署写的；别人用公开档部署这份代码而不走 Cloudflare 时，要把这几句改掉。
 
 1. **kb-sync 公开腿**（`kb-sync.yml` 的 `public` job，排在私有腿之后；私有腿失败不挡它，它失败也不影响私有腿）。
    与私有腿走同一段代码（`kbsync.py candidate`），另加：

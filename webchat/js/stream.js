@@ -1,5 +1,6 @@
 // SSE 流式客户端。不读 DOM: 检索范围 / 联网 / 模型 / BYOK 由调用方算好传进来。
 import { httpErrorView, refusalText } from "./notices.js";
+import { t } from "./i18n.js";
 export function parseSSE(raw) {
   let event = "message", data = "";
   for (const line of raw.split("\n")) {
@@ -15,6 +16,9 @@ export async function streamAsk({ question, history, corpus, web, model, dossier
                                 { onSources, onToken, onToolCall, onToolResult, onContinue, onGrounding, onRegenerate,
                                   onDone, onError, onClose, onAbort, signal }) {
   let resp;
+  // 拒绝文案要知道这次请求是不是用了访客自己的 key、选的是哪家 (js/notices.js refusalText 的 ctx)。
+  const usedByok = !!(byok && byok.provider && byok.headers);
+  const rctx = { byok: usedByok, providerLabel: usedByok ? byok.providerLabel : "" };
   try {
     const payload = { question, history, corpus, web, dossier };
     // spec §5 裁定: UI **永远发显式 id**, 绝不依赖默认值落到 default 组 ——
@@ -36,7 +40,7 @@ export async function streamAsk({ question, history, corpus, web, model, dossier
     });
   } catch (e) {
     if (signal?.aborted) { onAbort?.(); return; }
-    onError("无法连接服务"); return;
+    onError(t("err.noConnect")); return;
   }
   if (!resp.ok) {
     // §2.3: detail 对象带 code ⇒ 按表出文案, 第二参交出 detail (额度显示要用); 其余形态见 httpErrorView。
@@ -45,8 +49,8 @@ export async function streamAsk({ question, history, corpus, web, model, dossier
     // 读错误体时用户点了停止 ⇒ 是停止, 不是服务错误 (json() 会以 AbortError 抛, 上面吞掉了)
     if (signal?.aborted) { onAbort?.(); return; }
     try { retryAfter = resp.headers?.get?.("Retry-After") ?? null; } catch (_) {}
-    const v = httpErrorView(resp.status, body, retryAfter);
-    onError(v.text, v.detail); return;
+    const v = httpErrorView(resp.status, body, retryAfter, undefined, rctx);
+    onError(v.text, v.detail, rctx); return;
   }
   const reader = resp.body.getReader();
   const dec = new TextDecoder();
@@ -73,8 +77,8 @@ export async function streamAsk({ question, history, corpus, web, model, dossier
     else if (ev.event === "error") {
       terminal = true;
       const d = ev.data || {};
-      if (typeof d.code === "string" && d.code) onError(refusalText(d), d);
-      else onError(d.message || "生成失败");
+      if (typeof d.code === "string" && d.code) onError(refusalText(d, undefined, null, rctx), d, rctx);
+      else onError(d.message || t("err.genFailed"));
     }
   };
   try {
@@ -91,7 +95,7 @@ export async function streamAsk({ question, history, corpus, web, model, dossier
   } catch (e) {
     // User hit Stop -> AbortError on the pending read. Treat as a clean stop (keep partial).
     if (signal?.aborted) { onAbort?.(); return; }
-    onError("连接中断"); return; // genuine network drop mid-stream
+    onError(t("err.interrupted")); return; // genuine network drop mid-stream
   }
   // A terminal frame cut exactly at EOF (no trailing \n\n) would otherwise be lost.
   if (!terminal && buf.trim()) dispatch(parseSSE(buf));

@@ -1,17 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pickLang, refusalText, httpErrorView, downgradeLines, renderDowngrades, quotaText } from "../js/notices.js";
+import { refusalText, httpErrorView, downgradeLines, renderDowngrades, quotaText, DAILY_LIMIT_MIN_S } from "../js/notices.js";
 
 const hhmm = (iso) => { const d = new Date(iso); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
 const RESET = "2026-11-27T00:00:00Z";
 
-test("pickLang: en* ⇒ en, 其它一律 zh (页面今天是 lang=zh)", () => {
-  assert.equal(pickLang("en"), "en");
-  assert.equal(pickLang("en-US"), "en");
-  assert.equal(pickLang("zh"), "zh");
-  assert.equal(pickLang(undefined), "zh");
-  assert.equal(pickLang("ja"), "zh");
-});
+// (3.4c: notices.pickLang 删掉了 —— 界面语言的规则搬到 js/i18n.js 的 pickLang, 由 i18n.test.mjs 钉住。)
 
 test("§2.3 每个 code 都有 zh 与 en 文案, 且不是 code 原样回显", () => {
   const codes = ["free_quota_exhausted", "site_cap_reached", "free_tier_disabled", "rate_limited",
@@ -129,4 +123,52 @@ test("quotaText: 缺失 = 不显示; 免费题显示剩余/总数/重置; BYOK �
   assert.equal(quotaText({ ...q, reset_at: undefined }, false, "zh"), "今日免费 3/10 题");
   assert.ok(quotaText(q, true, "zh").includes("不占免费额度"));
   assert.ok(quotaText({ ...q, byok: true }, false, "zh").includes("不占免费额度"));
+});
+
+// ── 3.4c 独立审查 (页面承诺核对) 指出的两处: 同一个 code 在两种情形下说的话不能一样 ──
+test("site_cap_reached: 免费访客与自带 key 的访客看到的是两句话 (后者不再被劝「填自己的 key」)", () => {
+  const d = { code: "site_cap_reached", reset_at: RESET };
+  for (const lang of ["zh", "en"]) {
+    const free = refusalText(d, lang, null, { byok: false });
+    const own = refusalText(d, lang, null, { byok: true });
+    assert.notEqual(free, own, lang);
+    assert.equal(refusalText(d, lang), free, "不给 ctx = 按免费访客 (与 3.4c 之前相同)");
+    assert.ok(own.includes(hhmm(RESET)), own);
+  }
+  assert.ok(refusalText(d, "zh", null, { byok: false }).includes("填入自己的 API key 仍可使用"));
+  const zh = refusalText(d, "zh", null, { byok: true });
+  assert.ok(zh.includes("自带 key") && !zh.includes("填入自己的 API key") && !zh.includes("免费"), zh);
+  const en = refusalText(d, "en", null, { byok: true });
+  assert.ok(en.includes("own-key") && !/still works|free budget/.test(en), en);
+});
+
+test("rate_limited: 等几十秒的说秒数; 等到下次重置的 (按天的上限) 说几点, 不说「太频繁」", () => {
+  const at = (s) => { const t = new Date(Date.now() + s * 1000); return `${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`; };
+  assert.equal(DAILY_LIMIT_MIN_S, 120);
+  // 边界两侧各钉一次
+  assert.equal(refusalText({ code: "rate_limited", retry_after_s: 120 }, "zh"), "请求太频繁, 请 120 秒后再试。");
+  const day = refusalText({ code: "rate_limited", retry_after_s: 121 }, "zh");
+  assert.ok(!day.includes("太频繁") && !day.includes("121") && day.includes("今日上限"), day);
+  // 43210 秒 ≈ 12 小时: 3.4c 之前显示「请 43210 秒后再试」
+  const far = 43210, want = at(far);
+  const zh = refusalText({ code: "rate_limited", retry_after_s: far }, "zh");
+  assert.ok(zh.includes(want) && !zh.includes(String(far)), zh);
+  const en = refusalText({ code: "rate_limited", retry_after_s: far }, "en");
+  assert.ok(en.includes(want) && en.startsWith("Today's limit has been reached") && !en.includes(String(far)), en);
+  // Retry-After 头兜底的那条路也一样
+  assert.ok(refusalText({ code: "rate_limited" }, "zh", String(far)).includes("今日上限"));
+  assert.equal(refusalText({ code: "rate_limited" }, "en", "7"), "Too many requests — please retry in 7s.");
+});
+
+test("拒绝文案里的服务商: 知道显示名就用显示名, 不知道才用服务端给的 id", () => {
+  const d = { code: "byok_provider_error", provider: "qwen", upstream_status: 500 };
+  assert.ok(refusalText(d, "zh", null, { byok: true, providerLabel: "通义千问 (阿里云百炼)" }).startsWith("通义千问 (阿里云百炼) 返回错误"));
+  assert.ok(refusalText(d, "zh").startsWith("qwen 返回错误"));
+  assert.ok(refusalText({ code: "byok_key_invalid", provider: "qwen" }, "en", null, { providerLabel: "Qwen" }).includes("(Qwen)"));
+});
+
+test("额度徽标 (自带 key): 中英都说了「不占免费额度」", () => {
+  const q = { free_remaining: 3, free_per_day: 10, reset_at: RESET, byok: true };
+  assert.equal(quotaText(q, true, "zh"), "使用自己的 API key · 不占免费额度");
+  assert.equal(quotaText(q, true, "en"), "Using your own API key · free quota not used");
 });

@@ -93,15 +93,42 @@ export function initSettings(btn, panel) {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) close(); });
 }
 
-// ── 侧栏折叠 (记进 prefs) ──
-export function initSidebar({ sidebar, collapseBtn, expandBtn, prefs, savePrefs }) {
+// ── 侧栏折叠 ──
+// 宽屏: 收起 / 展开记进 prefs (与 3.4c 之前相同)。
+// 窄屏 (≤640px, 与 style.css 的断点同值): 侧栏是盖在内容上的抽屉, 每次打开页面都先收着, 开合**不**写 prefs
+// (否则手机上点一下会把电脑上的偏好也改掉); 选了会话 / 新建对话 / 点遮罩都会收起。
+export const NARROW_MQ = "(max-width: 640px)";
+// 抽屉盖着内容时: 背后的主区设 inert (不进 tab 序、读屏不读), 焦点进抽屉; 收起后焦点回到「展开侧栏」钮; Esc 收起。
+// 宽屏不动焦点、不设 inert (与 3.4c 之前相同)。
+export function initSidebar({ sidebar, collapseBtn, expandBtn, backdrop, main, prefs, savePrefs }) {
+  const mq = typeof globalThis.matchMedia === "function" ? globalThis.matchMedia(NARROW_MQ) : null;
+  const narrow = () => !!(mq && mq.matches);
+  let drawerOpen = false;
+  const collapsed = () => (narrow() ? !drawerOpen : prefs.sidebarCollapsed);
+  const overlaid = () => narrow() && drawerOpen;
   const apply = () => {
-    sidebar.classList.toggle("collapsed", prefs.sidebarCollapsed);
-    expandBtn.hidden = !prefs.sidebarCollapsed;
+    sidebar.classList.toggle("collapsed", collapsed());
+    expandBtn.hidden = !collapsed();
+    if (backdrop) backdrop.hidden = !overlaid();
+    if (main) main.inert = overlaid();
   };
-  collapseBtn.addEventListener("click", () => { prefs.sidebarCollapsed = true; savePrefs(); apply(); });
-  expandBtn.addEventListener("click", () => { prefs.sidebarCollapsed = false; savePrefs(); apply(); });
+  const set = (isCollapsed) => {
+    const wasNarrow = narrow();
+    if (wasNarrow) drawerOpen = !isCollapsed;
+    else { prefs.sidebarCollapsed = isCollapsed; savePrefs(); }
+    apply();
+    if (wasNarrow) { const to = isCollapsed ? expandBtn : collapseBtn; if (typeof to.focus === "function") to.focus(); }
+  };
+  collapseBtn.addEventListener("click", () => set(true));
+  expandBtn.addEventListener("click", () => set(false));
+  if (backdrop) backdrop.addEventListener("click", () => set(true));
+  if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlaid()) set(true); });
+  }
+  // 旋转屏幕 / 拖窗口跨过断点: 抽屉回到收起, 宽屏回到 prefs 记的状态。
+  if (mq && typeof mq.addEventListener === "function") mq.addEventListener("change", () => { drawerOpen = false; apply(); });
   apply();
+  return { closeIfDrawer: () => { if (narrow() && drawerOpen) set(true); } };
 }
 
 // 检索范围 checkbox → 后端 corpus 字面量 (auto|cdisc|study|both)。

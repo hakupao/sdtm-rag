@@ -1,13 +1,14 @@
 // 拒绝 (§2.3) / 降级 (§2.4) / 剩余额度 (§2.5) 的文案 (zh + en) + 降级提示的一行渲染。
-// 语言: 跟页面 <html lang> 走 (今天固定 zh); 只有本模块的新文案有英文, 不翻既有界面。
+// 语言: 跟界面当前语言走 (js/i18n.js, 3.4c 起可切换; 默认 zh)。
+// ⚠ 界面文案有两处: 这里的三张表 (REFUSAL / CAPABILITY / REASON, 按服务端的 code 查, 中英各一份) 和 js/i18n.js 的文案表
+// (其余全部)。这里的没有搬过去, 是因为它们按 code 取、带各自的拼接逻辑; 两处都跟同一个当前语言。
 // ⚠ 形状校验全在这里: 字段经 SSE / localStorage 往返到达, 一抛异常死的是整段历史渲染。
+import { getLang, t } from "./i18n.js";
 
-export function pickLang(tag) { return String(tag || "").toLowerCase().startsWith("en") ? "en" : "zh"; }
-export function uiLang() {
-  try { return pickLang(globalThis.document?.documentElement?.lang); } catch (_) { return "zh"; }
-}
+export function uiLang() { return getLang(); }
 
-const fmtTime = (iso) => {
+// 重置时刻按访客设备的时区显示 (服务端给的是 UTC 时刻)。
+export const fmtTime = (iso) => {
   const d = new Date(iso);
   if (!iso || Number.isNaN(d.getTime())) return "";
   return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
@@ -18,14 +19,20 @@ const REFUSAL = {
   zh: {
     free_quota_exhausted: (d) => `今日免费额度已用完${d.reset ? ` (${d.reset} 重置)` : ""}。可在设置里填入自己的 API key 继续提问。`,
     site_cap_reached: (d) => `本站今日免费总额度已用完, 免费提问暂停${d.reset ? ` (${d.reset} 恢复)` : ""}; 填入自己的 API key 仍可使用。`,
+    // 同一个 code, 但这次请求用的是访客自己的 key: 用完的是「自带 key 提问的辅助调用」那一份预算 (server/quota.py 的 byok 池)。
+    // 不能再劝他「填自己的 key」。
+    site_cap_reached_byok: (d) => `本站今日留给自带 key 提问的辅助调用额度 (检索等) 已用完${d.reset ? `, ${d.reset} 恢复` : ""}。`,
     free_tier_disabled: () => "免费提问暂时关闭; 填入自己的 API key 仍可使用。",
     rate_limited: (d) => `请求太频繁, 请${d.retry ? ` ${d.retry} 秒后` : "稍后"}再试。`,
+    // 服务端把几种「按天」的上限也用 rate_limited 报 (自带 key 的辅助调用份额、错 key 次数), 等待时间是到下次重置的秒数:
+    // 那时不说「太频繁」, 说到几点。
+    daily_limit: (d) => `已达今日上限, 请在 ${d.retryAt} 之后再试。`,
     byok_key_invalid: (d) => `API key 无效或无权限${d.provider ? ` (${d.provider})` : ""}。请在设置里检查或清除 key。`,
     byok_provider_error: (d) => `${d.provider || "服务商"} 返回错误${d.upstream ? ` (HTTP ${d.upstream})` : ""}, 请稍后再试。`,
     model_not_allowed: (d) => `所选模型不可用${d.allowed ? `。可选: ${d.allowed}` : ""}`,
     custom_base_not_allowed: () => "本站不支持自定义 API 地址。",
     not_on_this_tier: (d) => `本站不提供该功能${d.feature ? ` (${d.feature})` : ""}。`,
-    request_too_large: (d) => `请求过大${d.limit ? ` (上限 ${d.limit})` : ""}, 请缩短问题或新开对话。`,
+    request_too_large: (d) => `请求过大${d.limit ? ` (上限 ${d.limit} 字节)` : ""}, 请缩短问题或新开对话。`,
     provider_required: () => "请在设置里选择这个 API key 对应的服务商。",
     byok_key_missing: (d) => `已选服务商${d.provider ? ` ${d.provider}` : ""}, 但没有填 API key。`,
     site_busy: (d) => `当前提问的人较多, 请${d.retry ? ` ${d.retry} 秒后` : "稍后"}再试。`,
@@ -33,15 +40,17 @@ const REFUSAL = {
   },
   en: {
     free_quota_exhausted: (d) => `Today's free questions are used up${d.reset ? ` (resets at ${d.reset})` : ""}. Add your own API key in Settings to keep going.`,
-    site_cap_reached: (d) => `The site's free budget for today is used up${d.reset ? ` (back at ${d.reset})` : ""}; your own API key still works.`,
+    site_cap_reached: (d) => `The site's free budget for today is used up, so free questions are paused${d.reset ? ` (back at ${d.reset})` : ""}; your own API key still works.`,
+    site_cap_reached_byok: (d) => `Today's budget for the supporting calls (such as retrieval) behind own-key questions is used up${d.reset ? `; back at ${d.reset}` : ""}.`,
     free_tier_disabled: () => "Free questions are temporarily off; your own API key still works.",
     rate_limited: (d) => `Too many requests — please retry${d.retry ? ` in ${d.retry}s` : " shortly"}.`,
-    byok_key_invalid: (d) => `API key rejected${d.provider ? ` (${d.provider})` : ""}. Check or clear it in Settings.`,
+    daily_limit: (d) => `Today's limit has been reached; please retry after ${d.retryAt}.`,
+    byok_key_invalid: (d) => `API key invalid or not authorized${d.provider ? ` (${d.provider})` : ""}. Check or clear it in Settings.`,
     byok_provider_error: (d) => `${d.provider || "The provider"} returned an error${d.upstream ? ` (HTTP ${d.upstream})` : ""}; please retry later.`,
     model_not_allowed: (d) => `That model is not available${d.allowed ? `. Allowed: ${d.allowed}` : ""}`,
     custom_base_not_allowed: () => "Custom API base URLs are not supported on this site.",
     not_on_this_tier: (d) => `This feature is not available on this site${d.feature ? ` (${d.feature})` : ""}.`,
-    request_too_large: (d) => `Request too large${d.limit ? ` (limit ${d.limit})` : ""}; shorten it or start a new chat.`,
+    request_too_large: (d) => `Request too large${d.limit ? ` (limit ${d.limit} bytes)` : ""}; shorten it or start a new chat.`,
     provider_required: () => "Pick the provider this API key belongs to in Settings.",
     byok_key_missing: (d) => `Provider${d.provider ? ` ${d.provider}` : ""} selected but no API key entered.`,
     site_busy: (d) => `The site is busy right now — please retry${d.retry ? ` in ${d.retry}s` : " shortly"}.`,
@@ -56,16 +65,32 @@ export function isQuotaRefusal(detail) {
   return !!detail && typeof detail === "object" && QUOTA_CODES.has(detail.code);
 }
 
+// 等待时间超过这么多秒的 rate_limited 不是「每分钟」那一类 (那类最多等几十秒), 是按天的上限 ⇒ 说到几点。
+export const DAILY_LIMIT_MIN_S = 120;
+
+// 同一个 code 在两种情形下要说不同的话时, 换成表里的另一条。ctx.byok = 这次请求用的是访客自己的 key。
+function variant(code, d, ctx, retry) {
+  if (code === "site_cap_reached" && ctx.byok) return "site_cap_reached_byok";
+  if (code === "rate_limited" && Number(retry) > DAILY_LIMIT_MIN_S) return "daily_limit";
+  return code;
+}
+
 // detail = §2.3 的 {code, message, ...}。未知 code ⇒ 服务端 message (再不行 code 原值)。
-export function refusalText(detail, lang = uiLang(), retryAfter = null) {
+// ctx (可选) = { byok: 这次请求是否用了访客自己的 key, providerLabel: 所选服务商的显示名 }: 由发请求的一方给 (js/stream.js)。
+export function refusalText(detail, lang = uiLang(), retryAfter = null, ctx = null) {
   const d = detail && typeof detail === "object" ? detail : {};
-  const code = typeof d.code === "string" ? d.code : "";
+  const c = ctx && typeof ctx === "object" ? ctx : {};
+  const raw = typeof d.code === "string" ? d.code : "";
+  const retry = str(d.retry_after_s ?? retryAfter);
+  const code = variant(raw, d, c, retry);
   const fn = (REFUSAL[lang] || REFUSAL.zh)[code];
-  if (!fn) return str(d.message) || code || (lang === "en" ? "Request refused" : "请求被拒绝");
+  if (!fn) return str(d.message) || raw || (lang === "en" ? "Request refused" : "请求被拒绝");
   return fn({
     reset: fmtTime(d.reset_at),
-    retry: str(d.retry_after_s ?? retryAfter),
-    provider: str(d.provider),
+    retry,
+    retryAt: fmtTime(new Date(Date.now() + (Number(retry) || 0) * 1000).toISOString()),
+    // 服务端给的是服务商的 id (qwen); 知道显示名就用显示名 (通义千问 …)
+    provider: str(c.providerLabel || d.provider),
     upstream: str(d.upstream_status),
     allowed: Array.isArray(d.allowed) ? d.allowed.join(", ") : "",
     feature: str(d.feature),
@@ -77,13 +102,14 @@ export function refusalText(detail, lang = uiLang(), retryAfter = null) {
 //   对象 + code   → 按表出文案
 //   字符串 detail → 「服务错误 N: <detail>」(私有档未知模型 422 的旧形态)
 //   其它 (FastAPI 校验错误数组 / 非 JSON) → 与 P2 前逐字相同的「服务错误 N」
-export function httpErrorView(status, body, retryAfter = null, lang = uiLang()) {
+export function httpErrorView(status, body, retryAfter = null, lang = uiLang(), ctx = null) {
   const det = body && typeof body === "object" ? body.detail : undefined;
   if (det && typeof det === "object" && !Array.isArray(det) && typeof det.code === "string") {
-    return { text: refusalText(det, lang, retryAfter), detail: det };
+    return { text: refusalText(det, lang, retryAfter, ctx), detail: det };
   }
-  if (typeof det === "string" && det) return { text: `服务错误 ${status}: ${det}`, detail: null };
-  return { text: `服务错误 ${status}`, detail: null };
+  // 这两条的 lang 形参只管上面按表出的文案; 「服务错误」跟界面当前语言 (t)。
+  if (typeof det === "string" && det) return { text: t("err.serverDetail", { status, detail: det }), detail: null };
+  return { text: t("err.server", { status }), detail: null };
 }
 
 const CAPABILITY = {
@@ -94,7 +120,7 @@ const REASON = {
   zh: { no_tool_calling: "所选模型不支持工具调用", no_vision: "所选模型不支持看图",
         context_too_small: "所选模型上下文太短", free_tier_no_web: "免费额度不联网, 填入自己的 API key 后可用" },
   en: { no_tool_calling: "the model has no tool calling", no_vision: "the model has no vision",
-        context_too_small: "the model's context window is too small", free_tier_no_web: "free questions don't search the web; add your own API key" },
+        context_too_small: "the model's context window is too small", free_tier_no_web: "free questions do not search the web; add your own API key" },
 };
 
 // 未知 capability / reason ⇒ 原值照显 (契约: 未知 reason 显示原值)。
@@ -126,7 +152,7 @@ export function renderDowngrades(turn, list) {
 // §2.5 剩余额度。缺失 / 形状坏 ⇒ null (= 不显示; 私有档无限额)。
 export function quotaText(q, byokActive = false, lang = uiLang()) {
   if (!q || typeof q !== "object" || !Number.isFinite(q.free_remaining) || !Number.isFinite(q.free_per_day)) return null;
-  if (byokActive || q.byok === true) return lang === "en" ? "Using your own API key" : "使用自己的 API key · 不占免费额度";
+  if (byokActive || q.byok === true) return lang === "en" ? "Using your own API key · free quota not used" : "使用自己的 API key · 不占免费额度";
   const reset = fmtTime(q.reset_at);
   if (lang === "en") return `Free today: ${q.free_remaining}/${q.free_per_day}${reset ? ` · resets ${reset}` : ""}`;
   return `今日免费 ${q.free_remaining}/${q.free_per_day} 题${reset ? ` · ${reset} 重置` : ""}`;

@@ -965,6 +965,7 @@ def test_ask_stream_actually_dispatches_the_selected_model():
 _WEBCHAT = Path(__file__).resolve().parents[1] / "webchat"
 FLAG_JS = _WEBCHAT / "js" / "flag.js"
 RENDER_JS = _WEBCHAT / "js" / "render.js"
+I18N_JS = RENDER_JS.parent / "i18n.js"
 _FLAG_PROBE = Path(__file__).resolve().parent / "fixtures" / "flag_attribution_probe.mjs"
 
 
@@ -1093,7 +1094,12 @@ def test_badge_text_reads_the_fell_back_field():
     assert re.search(r"\bmodelsUsed\b", body), "徽章文案没读 modelsUsed"
     assert re.search(r"fellBack\s*===\s*true", body), \
         "回退判据不是全等 —— 老后端发 undefined 时会落错分支 (spec §5 B1)"
-    assert "已回退" in body, "回退分支没了 —— 徽章不会再说出实际答题的模型"
+    # 3.4c (2026-11-29) 起界面文案搬进 js/i18n.js, 分支体里留下的是文案 key。锚点跟着拆成两半, 两半都要在:
+    # 分支体里引用 `badge.modelFellBack` (分支存在), 且文案表里这条的中文仍含「已回退」(用户可见串没被改没)。
+    assert re.search(r't\(\s*"badge\.modelFellBack"', body), "回退分支没了 —— 徽章不会再说出实际答题的模型"
+    entry = re.search(r'^\s*"badge\.modelFellBack":\s*\[\s*"([^"]*)"', I18N_JS.read_text(encoding="utf-8"), re.M)
+    assert entry, "文案表里没有 badge.modelFellBack"
+    assert "已回退" in entry.group(1) and "{used}" in entry.group(1), entry.group(1)
 
 
 def test_archive_records_the_models_that_actually_answered(flag_probe):
