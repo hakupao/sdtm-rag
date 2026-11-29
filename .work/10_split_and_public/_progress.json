@@ -481,6 +481,18 @@
         "subagent_prompts/review_tunnel_http2_pin.md"
       ],
       "gates": "官方文档 Tunnel run parameters / protocol (查阅 2026-11-29); tests/test_deploy_public_tunnel.py 84 passed; 主仓全量 3704 passed / 0 failed / 2 skipped (最终工作区); 变异 22/22 killed; 独立审查 (security-reviewer, opus) 第一轮 PASS-with-fixes → 第二轮 PASS; 应用后约 3 秒连上, 4 条 http2, QUIC 拨号失败 0, 三处 eyJ 0, 同网络 health 200, 隔离判定 PASS, 公开容器与私有站没有被重启"
+    },
+    {
+      "date": "2026-11-29",
+      "step": "P3.5-rule-a-haiku-5q",
+      "status": "DONE_PENDING_COORDINATOR_RULING",
+      "evidence": [
+        "audit_matrix.md",
+        "checkpoints/p3_5_haiku_audit_spotcheck_report.md",
+        "subagent_prompts/step_3.5_haiku_audit_spotcheck.md"
+      ],
+      "gates": "89 条陈述逐条核对; 75 个来源块与知识库文件逐字相同 (probes/p3_5_haiku_audit_chunks.py list); 独立抽查 31 条 (verifier, opus)",
+      "note": "事实错 0 / 引用不可追溯 0 / 带引用无依据 0 / 存疑 3; Haiku 5.5 维持「未验证」直到协调方裁定; 没有改代码、测试、eval、知识库, 没有动虚拟机和线上站"
     }
   ],
   "decisions_1_9_drill": "2026-11-26 用户: 正例不造演练改动, 用 pedia 下次真实发版 (A 本地 main 领先 67 提交/110 KB 文件, 未推)",
@@ -590,5 +602,23 @@
     "public_price_pin_2026_11_28": "阶段 D 失败后的修法「把公开档可选模型的价格固定进代码, 启动自检不依赖联网」是协调方受托代裁 (见 stage_d_failure_2026_11_28), 不是主人裁定; 由子工作区的会话在分支 hakupao/public-price-pin 上实现, 协调方预先同意在部署机用线上镜像起一次性的无网络容器做修之前 / 修之后的对照 (只调用成本自检函数; 不挂数据、不带 key)。实现里的四个取舍是实现者的判断, 已交独立审查, 协调方或主人可以改: ① Haiku 5.5 两档价都固定, 预留和启动自检的上限按高档, 结算拿到服务商回报的用量才按实际档; ② 公开档遇到没有固定价格的可选模型拒绝启动并报出模型, 私有档不变, 运行时遇到给不出价的模型仍按回退费率; ③ 检查只覆盖可选模型, 没有扩到内部四档和 embedding; ④ 表内模型只匹配本名或 -YYYYMMDD 后缀 (两档都生效)。合并、构建新镜像、部署都要等主人另行同意",
     "public_price_pin_ext_2026_11_28": "价格固定的汇报之后, 协调方对留下的两项的裁定 (bot 受托代裁, 不是主人逐条裁定): ① 启动自检扩到公开档会走服务端 key 的全部答题模型 —— 做: 内部四档 (default / hard / light / fallback) 的模型都要有固定价格, 单轮预留上限覆盖回退模型和它的输出上限 (做法由实现者判断并送审), 列全公开档一轮答题里走服务端 key 的模型调用, 会被调用又没有固定价格的纳入检查 (embedding 按 OpenAI 官方定价页固定), 根本不会被调用的写明依据不加检查; ② provider registry 的模型能力位依赖在线表 —— 这次不做, 记 todo_later; ③ tests/test_p3_4_public_https.py 的测试串扰 —— 修, 只改测试; ④ 合并方式: 快进合并、头提交带 [skip ci], push 不触发, 之后手动「只构建 → 测试端口验证 → 部署」, 分支上此后每个提交都带 [skip ci]。协调方只读看过部署机上公开站 env 里与模型有关的非密钥设置并转述给实现者 (四档与可选模型都是 anthropic/claude-haiku-5-5, 可选模型输出上限 16000, embedding text-embedding-3-small, 重排关, 只有 Anthropic 和 OpenAI 两把 key); SDTM_RAG_FALLBACK_MAX_OUTPUT_TOKENS 等几项的值没有读",
     "stage_de_second_guard_fix_2026_11_28": "合并后主仓全量测试 1 failed (分支新加的守卫用例在有本机 .env 的检出里必红; 测试自身的问题)。执行会话停在 push 之前列了三个选项, 协调方 (bot) 选 B: 先修再 push, 由执行会话修, 修完过独立审查 (协调方的决定, 不是主人逐条裁定)。理由: 改的只是一条测试, 代价是多一个提交; 换来 main 上不留一条「在有本机 .env 的检出里必红」的用例, 「主仓全量 0 failed」如实满足后再往下走; 镜像仍然是「验过的提交」。范围: 只改这一条守卫用例及它的夹具所在的测试文件; 变异验证; 三种条件 + 一行 .env 都要绿; 独立审查 (不同的 subagent_type)。结果: 提交 66cb55d, 镜像标签因此是 66cb55d 而不是 c3c13ee"
+  },
+  "step_3_5_rule_a_audit": {
+    "date": "2026-11-29",
+    "scope": "规则 A 抽检只做了 Haiku 5.5 的 5 题 (主人 2026-11-29 的选择, 经协调方待办项转达); 其余服务商没有抽检, 页面保持「未验证」",
+    "criterion": "协调方预先登记: 5 题全部满足「每条带引用的陈述都能在所引来源里找到依据, 且没有事实错误」才去掉 Haiku 5.5 的「未验证」",
+    "result": "PENDING_COORDINATOR_RULING —— 89 条陈述: 确认的事实错 0, 引用不可追溯 0, 带引用而无依据 0; 存疑 3 条落在 3 题 (Q3-S13 两位审查者都存疑, 核对者倾向事实错; Q2-S02、Q4-S11 抽查者存疑, 核对者倾向不算错); 没有存疑的只有 Q1、Q5。裁定前按保守处理: Haiku 5.5 维持「未验证」。三条都裁为不算错 → 5/5 达标; 任一条裁为事实错 → 不达标",
+    "beyond_criterion": "5 题里 2 题 (Q2、Q5) 没有给出知识库里现成的明确答案, 都是检索没取到 (ch04#26 即 4.4.2; DM/spec 里 Core = Req 的 7 个变量块); Q5 等于没答。判据不覆盖这一点",
+    "spot_check": "oh-my-claudecode:verifier (opus), 任务书不含核对者结论, 固定种子每题 3 条加指定条目共 31 / 89 条: 28 条判定相同, 1 条两边都存疑, 2 条抽查者存疑而核对者原判通过 (已改列存疑), 抽查者判事实错 0 条",
+    "quota_exhausted": "「额度用完」(429 free_quota_exhausted) 由协调方在线上验过, 见输入文件末尾; 核对者没有重验",
+    "evidence": [
+      "evidence/audit_matrix.md「3.5 规则 A 抽检 —— Haiku 5.5, 5 题」",
+      "evidence/audit_input_haiku_20261129.md",
+      "evidence/probes/p3_5_haiku_audit_chunks.py",
+      "evidence/probes/p3_5_haiku_audit_chunks_output.txt",
+      "evidence/subagent_prompts/step_3.5_haiku_audit_spotcheck.md",
+      "evidence/checkpoints/p3_5_haiku_audit_spotcheck_report.md"
+    ],
+    "not_done": "其余 4 家服务商各 5 题; 3.5 的其余验收项 (各服务商自带 key / 封顶 / 紧急开关); 线上实际上下文没有采集, 按 chunk_id 用本机索引复原"
   }
 }

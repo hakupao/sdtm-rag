@@ -3,3 +3,306 @@
 | Step | 名称 | 抽检 N | 样本来源 | 技术判定 | 业务判定 |
 |---|---|---|---|---|---|
 | 3.4 | 多 provider 答题质量 | 25 (5×5) | 待定 | — | — |
+
+---
+
+## 3.5 规则 A 抽检 —— Haiku 5.5, 5 题 (2026-11-29)
+
+> 核对者: orca worker (主仓会话, 模型 claude-fable-5-2)。抽查者: `oh-my-claudecode:verifier` (opus), 见「抽查」一节。
+> 核对者只判断已有答案, 没有重答任何一题, 没有联网, 没有调用模型作对比。
+
+### 1. 范围与判据
+
+- **对象**: 公开站 `https://sdtm.bojiang.org` (镜像 `66cb55d`, KB `kb-2026.11.28`) 免费题通道, 模型 `claude-haiku-5-5`, 5 道题的答案。
+  题目、答案、每题返回的 15 个来源 `chunk_id` 由**协调方从线上采集**, 原样另存为同目录 `audit_input_haiku_20261129.md`
+  (与协调方的原文件 `rag_public_haiku_audit_input_20261129.md` 的 sha256 相同, 前 20 位 `8705b994cf74fbd223aa`)。
+- **计划原文** (`PLAN.md` 3.5 行): 「规则 A 抽检 每 provider 5 题共 25, 判据: 引用可追溯且无事实错 ≥ 23/25, 低于则该 provider 标"未验证"」。
+- **主人 2026-11-29 的选择** (经协调方的待办项转达, 核对者没有直接听到): 先只做 Haiku 5.5 的 5 题, 其余服务商保持页面上「未验证」的标注。
+- **判据 (协调方预先登记, 先于核对结果)**: 5 题全部满足「每条带引用的陈述都能在所引的来源里找到依据, 且没有事实错误」→ Haiku 5.5 可以去掉「未验证」;
+  有任何 1 题不满足 → 维持「未验证」(23/25 即 92%; 5 题里错 1 题是 80%, 不达标)。
+- **事实基准**: 知识库原文 `vendor/sdtm-pedia/knowledge_base/` (submodule 钉在 tag `kb-2026.11.28`, sha `b2bd837`); 主仓 HEAD `4fe4694`。
+- **局限**: 块的正文取自**本机** `data/chroma` (集合 `sdtm_kb_v1`), 不是线上公开站的索引。两者同为 `kb-2026.11.28` 构建;
+  本机索引与知识库同步 (`.venv/bin/python -m scripts.check_index_freshness` → `OK — in sync`), 75 个块的正文都逐字出现在知识库文件里 (见下方命令)。
+  线上那一次实际送给模型的上下文没有被采集, 这里是按 `chunk_id` 复原的。
+
+#### 引用怎样对应到知识库
+
+- 模型看到的每个块的块头是 `文件 -- section` (`server/rag.py:1108`); 答案里 `[Source: 文件 -- 小节]` 的「小节」就是块的 `section` 元数据。
+- `section` 是切块器 (`scripts/chunkers/`) 起的: `domains/*/spec.md` 一个变量一块 (section = 变量名, 另有 `Controlled Terminology` 等);
+  `assumptions.md` 是 `overview` / `item_N` (N = 假设的编号); `examples.md` 是 `Example N`; `VARIABLE_INDEX.md` 一个域一块。
+- `chapters/*.md` 只在 `###` 处切。所以 `## 8.2` / `## 8.3` / `## 8.4` 这一级标题下的引言段落没有自己的块, 落在**前一块的尾部**:
+  `ch08#0` (section 名是 `8.1.1 --GRPID Example`) 的尾部含 `## 8.2 Relating Peer Records` 的引言; `ch08#2` 的尾部含 `## 8.3 Relating Datasets`; `ch08#3` 的尾部含 `## 8.4 …`。
+- `chunk_id` 的 `#N` 是该文件里第 N 块 (从 0 起)。
+- Q5 另有一段「结构化事实」(由 `data/meta/meta.yaml` 确定性生成, 放在检索到的块之前), 它不是知识库文件, 不在 15 个来源里。
+
+#### 判定规则 (先于逐条结论写下)
+
+每条陈述给一个判定:
+
+| 判定 | 含义 | 是否使该题不通过 |
+|---|---|---|
+| 支持 | 所引来源的原文支持整条陈述 | 否 |
+| 部分在别处 | 所引来源支持主干; 句中某个修饰或例子的依据在**该题另一个已检索到的块**里, 内容属实 | 否 (单列, 交协调方过目) |
+| 无引用·属实 | 没有引用的总述 / 连接语 / 自述 / 指引 / 自标的推导, 知识库支持或推导成立 | 否 |
+| 无引用·需依据 | 没有引用, 而它是需要依据的断言; 知识库没有直接对应的原文, 也不与之矛盾 | 否 (判据说的是「带引用的陈述」; 单列, 交协调方定) |
+| 带引用·无依据 | 标了来源, 来源里和知识库别处都找不到支持 | **是** |
+| 引用不可追溯 | 所标的文件或小节在知识库里不存在 | **是** |
+| 事实错 | 与知识库原文不符 (数值 / 变量名 / 代码 / Core / 定性等), 或把原文没有的说成有 | **是** |
+| 存疑 | 拿不准, 写明疑点 | 由协调方定; 裁定前按保守处理 (不计为通过) |
+
+另外三条统一口径:
+1. **是否在 15 个来源里**: 按「块的正文是否含所引的标题和内容」判, 不只看块的 section 名。
+2. **引上级小节** (如 `§8.2`) 时, 它的子小节 (`8.2.1`、`8.2.2`) 的内容算在所引处。
+3. 措辞差异不算事实错; 定性不同算。答题质量 (答非所问、该答没答、知识库有而答案说没有) **不计入判据**, 写在「发现」里。
+
+#### 可复跑的命令 (仓根)
+
+```bash
+# 每题 15 个块: 是否存在、section 名、块内标题、正文是否逐字出现在知识库文件里 (只读打开 sqlite, 不经 chromadb)
+.venv/bin/python .work/10_split_and_public/evidence/probes/p3_5_haiku_audit_chunks.py list
+# 看某一块的正文
+.venv/bin/python .work/10_split_and_public/evidence/probes/p3_5_haiku_audit_chunks.py show 'chapters/ch08_relationships.md#3'
+# 复算每题的结构化事实块 (本机 meta.yaml, 三个开关按 server/config.py 的默认值 True; 不调用模型)
+.venv/bin/python .work/10_split_and_public/evidence/probes/p3_5_haiku_audit_chunks.py facts
+# 本机索引是否与知识库同步
+.venv/bin/python -m scripts.check_index_freshness
+```
+
+输出存在 `probes/p3_5_haiku_audit_chunks_output.txt`: 75 个块全部存在, 74 个逐字、1 个去掉切块器加的首行后逐字 (`terminology/core/ae.md#3`)。
+
+下文的位置写法: `文件:行号` 相对 `vendor/sdtm-pedia/knowledge_base/`; `ch04` = `chapters/ch04_general_assumptions.md`, `ch08` = `chapters/ch08_relationships.md`, `VI` = `VARIABLE_INDEX.md`。「块」列写的是所引内容落在哪个 `chunk_id`, 以及它是否在该题的 15 个来源里。
+
+### 2. 每题明细
+
+#### Q1 —— AE 域中 AESER 与 AESEV 的区别是什么?
+
+| 编号 | 陈述 | 所引来源 → 块 (在 15 个里?) | 原文摘录与位置 | 判定 |
+|---|---|---|---|---|
+| Q1-S01 | 两者都是 AE 域中的 Record Qualifier | 无引用 (句首总述) | `VI:77-78` 两行的 Role 都是 `Record Qualifier` | 无引用·属实 |
+| Q1-S02 | AESEV 描述严重程度 (intensity) | 无引用 | `domains/AE/spec.md:239` 起: "The severity or intensity of the event." | 无引用·属实 |
+| Q1-S03 | AESER 描述是否属于法规定义的严重不良事件 | 无引用 | `domains/AE/assumptions.md:66`: "…are not part of the ICH definition of a serious adverse event…" (AE/assumptions#7, 在) | 无引用·属实 |
+| Q1-S04 | 表 Label: Severity/Intensity / Serious Event | AE/spec -- AESEV → `AE/spec#26` (在); VI — AE → `VI#24` (在) | `VI:77`: "AESEV \| Severity/Intensity"; `VI:78`: "AESER \| Serious Event" | 支持 |
+| Q1-S05 | 表 Type: Char / Char | 同上 | `VI:77-78`: 两行 Type = Char | 支持 |
+| Q1-S06 | 表 Role: Record Qualifier / Record Qualifier | 同上 | `VI:77-78` | 支持 |
+| Q1-S07 | 表 Core: Perm / Exp | 同上 | `VI:77`: Perm; `VI:78`: Exp | 支持 |
+| Q1-S08 | 表 CT: (AESEV) C66769 / C66742 | 同上 | `AE/spec#26`: "Controlled Terms: (AESEV) C66769"; `VI:78`: C66742 | 支持 |
+| Q1-S09 | 表 含义: 严重程度或强度 / 是否为严重事件 (SAE) 的总体标志 | 同上 | AESEV 一格: spec 的 CDISC Notes。AESER 一格: VI 只给 Label "Serious Event"; 「总体」出自 `domains/AE/examples.md:9` "the overall seriousness question AESER" (AE/examples#0, 在) | 部分在别处 |
+| Q1-S10 | CDISC Notes 示例值 MILD / MODERATE / SEVERE | AE/spec -- AESEV → `#26` (在) | "Examples: "MILD", "MODERATE", "SEVERE"." | 支持 |
+| Q1-S11 | CT 为 C66769 (Severity/Intensity Scale for Adverse Events), 取值 MILD、MODERATE、SEVERE | AE/spec -- AESEV; terminology/core/ae.md → `ae.md#3` (在) | `terminology/core/ae.md:43-51`: 标题 "(C66769)", 三行 MILD / MODERATE / SEVERE, "Extensible: No" | 支持 |
+| Q1-S12 | 用 CTCAE 等标准毒性分级时, 用 AETOXGR 替代 AESEV | AE/assumptions -- item_7 → `#7` (在) | `domains/AE/assumptions.md:68`: "AETOXGR should be used instead of AESEV." | 支持 |
+| Q1-S13 | 通常只填一个, 也可能两个都填 | 同上 | 同行: "In most cases, either AESEV or AETOXGR is populated but not both. There may be cases when a sponsor may need to populate both variables." | 支持 |
+| Q1-S14 | AESER 是总体的严重性判定, CT 为 C66742 (No Yes Response) | AE/spec -- Controlled Terminology → `#60` (在) | `domains/AE/spec.md:555`: "No Yes Response (C66742) — AEPRESP, AESER, …"。「总体」不在这一块, 在 `AE/examples#0` (在) | 部分在别处 |
+| Q1-S15 | 严重性原因由类别变量给出: AESDTH (导致死亡)、AESHOSP (需要住院或延长住院)、AESLIFE (危及生命)、AESDISAB、AESCONG、AESMIE 等 | VI — AE → `VI#24` (在) | Label 在 `VI:87-94` 都对 (Results in Death / Requires or Prolongs Hospitalization / Is Life Threatening)。「它们是严重性原因的类别变量」这层关系 VI 没有写, 在 `domains/AE/assumptions.md:55` "variables that capture reasons an event is considered serious" (AE/assumptions#7, 在) | 部分在别处 |
+| Q1-S16 | 它们同样使用 C66742 | 同上 | `VI:87-94` (AESCAN 至 AESMIE): CT 列都是 C66742 | 支持 |
+| Q1-S17 | "Serious?" 答否 → 类别变量可为空; 答是 → 至少一个为 Y | AE/assumptions -- item_7 → `#7` (在) | `domains/AE/assumptions.md:57`: "if "Serious?" is answered "No", the values for these variables may be null. However, if "Serious?" is answered "Yes", at least one of them will have a "Y" response." | 支持 |
+| Q1-S18 | 示例里 AESER 为 Y 时才检查类别变量; AESHOSP、AESLIFE 为 Y | AE/examples -- Example 1 → `#0` (在) | `domains/AE/examples.md:5`: "…were checked only when AESER is answered "Y.""; `:9`: "(AESHOSP and AESLIFE) answered "Y"" | 支持 |
+| Q1-S19 | 小结: AESEV 回答「有多重」(轻/中/重), 用于临床强度评估 | 无引用 | 复述 S02、S11 | 无引用·属实 |
+| Q1-S20 | 小结: AESER 回答「是否满足法规意义上的严重标准」, 用 AESDTH、AESHOSP 等说明依据 | 无引用 | 复述 S03、S15 | 无引用·属实 |
+| Q1-S21 | 两者相互独立: SEVERE 不一定是严重事件, 反之亦然 | 答案自标「由定义推导」 | 推导成立, 而且知识库的示例数据就是这样: `domains/AE/examples.md:15` 第 1 行 AESEV = SEVERE、AESER = N; `:17` 第 3 行 MODERATE、AESER = Y (AE/examples#0, 在) | 无引用·属实 (推导) |
+| Q1-S22 | 知识库没有对「相互独立」作出明确陈述 | 答案自述 | 没有找到这样一句话; 但见上一行的示例数据 (发现 F-5) | 无引用·属实 |
+
+Q1 小计: 22 条 —— 支持 12, 部分在别处 3, 无引用·属实 7; 事实错 0, 引用不可追溯 0, 无依据 0, 存疑 0。答案里 9 次引用标注 (去重 6 处) 都对得上真实的文件和同名的 section, 都在 15 个来源里。**结论: 通过。**
+
+#### Q2 —— --DTC 变量的 ISO 8601 部分日期 (只知道年月) 怎么写?
+
+| 编号 | 陈述 | 所引来源 → 块 (在 15 个里?) | 原文摘录与位置 | 判定 |
+|---|---|---|---|---|
+| Q2-S01 | 规则允许省略缺失的日期成分 | 无引用 (结论句, 后接「依据如下」) | `ch04:836` (4.4.3, ch04#27, 在): "As is the case with the date/time representation in --DTC…, only the components … that are known or collected need to be represented."; `ch04:762` (4.4.2, 不在) | 无引用·属实 |
+| Q2-S02 | 缺失部分用连字符占位 | 无引用 (同上) | `ch04:744` (4.4.1, 在): "[-] (hyphen): … and to represent missing date components." 字面支持。但 `ch04:762` (4.4.2, 不在) 说得更细: "right truncation or a hyphen (for intermediate components that are missing)" —— 末尾缺失是截断, 中间缺失才用连字符。答案这句说得偏宽, 下一句给出的写法是对的 | **存疑** (核对者倾向不算事实错; 抽查者判存疑, 见「抽查」) |
+| Q2-S03 | 只知年月 → 省略日, 写 YYYY-MM, 例如 2003-12 | 答案自标「推导」 | 推导成立, 与知识库逐字相符: `ch04:773` (4.4.2 表第 6 行, 不在): "December, 2003 \| Unknown day and time \| 2003-12" | 无引用·属实 (推导) |
+| Q2-S04 | ISO 8601 日期格式为 YYYY-MM-DD | ch04 -- 4.4.1 → `ch04#25` (在) | `ch04:753`: "ISO 8601 represents dates as a text string using the notation YYYY-MM-DD." | 支持 |
+| Q2-S05 | [-] 用于分隔年月日, 也表示缺失的日期成分 | 同上 | `ch04:744` (见 S02) | 支持 |
+| Q2-S06 | 变量为 Char, Role 为 Timing, Controlled Terms 为 "ISO 8601 datetime or interval" | model/02 -- 3.1.5 → `model/02#6` (在) | `model/02_observation_classes.md:336`: "--DTC \| Date/Time of Collection \| Char \| ISO 8601 datetime or interval \| Timing"。该表这一列叫 **Format**, 不叫 Controlled Terms (域的 spec 里才叫 Controlled Terms, 如 `DS/spec#12`); 值是对的 | 支持 (列名有出入) |
+| Q2-S07 | 不允许空格 | ch04 -- 4.4.1 (在) | `ch04:749`: "Spaces are not allowed in any ISO 8601 representations." | 支持 |
+| Q2-S08 | 必须用扩展格式, 不能用基本格式 | 同上 | `ch04:755`: "require use of the ISO 8601 extended format … The ISO 8601 basic format, which does not require delimiters, should not be used" | 支持 |
+| Q2-S09 | 不要用占位值补齐缺失的日 (如 2003-12-00 或 2003-12-01), 这样会把缺失数据伪装成完整日期 | 无引用 | 知识库没有直接这样写的句子 (在 ch04 里搜 `imput` 只有 EPOCH、disease milestone、--STRESN 三处, 都不是讲日期成分)。与 4.4.2 的截断规则一致, 不矛盾。是模型自己加的规范性断言 | 无引用·需依据 |
+| Q2-S10 | 检索到的上下文没有 YYYY-MM 的具体示例 | 答案自述 (小标题是「知识库的局限」) | 对 15 个块属实 (逐块搜过 `\d{4}-\d{2}` 独立出现的写法, 没有)。对知识库整体不属实 (发现 F-1) | 无引用·属实 |
+| Q2-S11 | 检索到的上下文也没有明确规定部分日期的写法 | 同上 | 15 个块里只有 `ch04:721` "a partial date/time, or an incomplete date/time"、`ch04:744`、`ch04:836` 三处沾边, 没有成文的写法规定; 成文规定在 4.4.2 (不在) | 无引用·属实 |
+| Q2-S12 | YYYY-MM 是推导, 不是原文直接给出的 | 同上 | 对检索到的上下文属实; 知识库 4.4.2 直接给出了 (发现 F-1) | 无引用·属实 |
+| Q2-S13 | 如需确认, 查 SDTMIG v3.4 关于部分日期的完整规则 | 指引 | — | 无引用·属实 |
+
+Q2 小计: 13 条 —— 支持 5, 无引用·属实 6, 无引用·需依据 1 (S09), **存疑 1** (S02); 事实错 0, 引用不可追溯 0, 带引用·无依据 0。4 次引用标注 (去重 2 处) 都对得上同名的 section, 都在 15 个来源里。**结论: 核对者判通过, 附 1 条存疑待协调方确认** (S02 若裁为事实错则不通过); S09 单列。答题质量上有一个大缺口, 见 F-1。
+
+#### Q3 —— SUPPQUAL 什么情况下使用? 举一个 AE 的例子
+
+| 编号 | 陈述 | 所引来源 → 块 (在 15 个里?) | 原文摘录与位置 | 判定 |
+|---|---|---|---|---|
+| Q3-S01 | SDTM 不允许新增变量 | SUPPQUAL/assumptions -- overview → `#0` (在); ch08 -- 8.4 Relating Non-standard Variable Values to a Parent Domain → 没有同名的块; 标题在 `ch08:183`, 正文落在 `ch08#3` (section 名 `8.3.1 …`) 的尾部 (在) | `domains/SUPPQUAL/assumptions.md:5` 与 `ch08:185` 同文: "The SDTM does not allow the addition of new variables." | 支持 |
+| Q3-S02 | 有 NSV 或要记录归因时, 用 SUPP-- 与父记录关联 | 同上 | 同段: "…is used to capture non-standard variables (NSVs) and their association to parent records…"; `assumptions.md:9`: "SUPP-- datasets are also used to capture attributions." | 支持 |
+| Q3-S03 | 父数据集: Events、Findings、Interventions 类域、DM、SV | 同上 | 同段: "general-observation class datasets (Events, Findings, Interventions), Demographics (DM), and Subject Visits (SV)" | 支持 |
+| Q3-S04 | 第一类: 标准域没有对应变量的额外信息, 如 AE 的 "Other Medically Important SAE" 描述 | 该行无引用 | `domains/AE/assumptions.md:67` (AE/assumptions#7, 在): "…sponsors should place the description in the SUPPAE dataset using the standard supplemental qualifier name code AESOSP" | 无引用·属实 |
+| Q3-S05 | 第二类: 归因/主观评价, 由特定评价者给出; 如裁定委员会对严重程度或因果关系的独立评价 | SUPPQUAL/assumptions -- overview (在) | 归因的定义在 `assumptions.md:9`: "an interpretation or subjective classification … by a specific evaluator"。「裁定委员会对严重程度、因果关系」这个例子不在 overview, 在 `ch04:1489-1497` (4.5.4, ch04#39, 在) | 部分在别处 |
+| Q3-S06 | QEVAL 记录评价者角色; 客观数据的 QEVAL 为空 | 同上 | `assumptions.md:9`: "For objective data, the value in QEVAL will be null. For subjective data, the value in QEVAL should reflect the role of the person or institution assigning the value" | 支持 |
+| Q3-S07 | 每个父域一个独立的 SUPP-- 数据集, 如 suppae.xpt; 单一 SUPPQUAL 已废弃 | ch08 -- 8.4.2 → `ch08#5` (在) | `ch08:224`: "one-to-one correspondence between a domain dataset and its Supplemental Qualifier dataset. The single SUPPQUAL dataset option … was deprecated."。该处举的例子是 suppdm.xpt; suppae.xpt 出自 8.4.3 (`ch08#6`, 在) | 部分在别处 |
+| Q3-S08 | 同一父记录的同一 QNAM 不应重复 | SUPPQUAL/assumptions -- overview (在) | `assumptions.md:11`: "there should not be multiple records in a SUPP-- dataset for the same QNAM value, as it relates to IDVAR/IDVARVAL for a USUBJID in a domain" | 支持 |
+| Q3-S09 | 两个评价者对同一事项给出不同判断时, 用不同的 QNAM, 如 AETRTEMI / AETRTEMA | 同上 | 同行: "if 2 individuals … provide a determination regarding whether an adverse event is treatment-emergent, then separate QNAM values should be used … (e.g., "AETRTEMI", "AETRTEMA")"。原文没有「判断不同」这个条件 (两人各给一个判定就要分开), 答案的说法比原文窄, 属措辞 | 支持 (措辞偏窄) |
+| Q3-S10 | 主要评价留在标准域, 次要评价放 SUPP--, QNAM 在变量名后加 "1" | ch04 -- 4.5.4 → `ch04#39` (在) | `ch04:1487`: "put data from the primary evaluation into the standard domain dataset and data from the secondary evaluation into the Supplemental Qualifier datasets … appending a "1"" | 支持 |
+| Q3-S11 | 变量名已 8 字符时把末位换成 "1"; AEREL → AEREL1, AERELNST → AERELNS1 | 同上 | 同行: "replace the last character with a "1""; `ch04:1496-1497`: QNAM = AEREL1、AERELNS1 | 支持 |
+| Q3-S12 | QVAL 必填, 不允许为空 | SUPPQUAL/spec -- QVAL → `#7` (在) | `domains/SUPPQUAL/spec.md:70` 起: "Core: Req"; "no records can be in SUPP-- with a null value for QVAL" | 支持 |
+| Q3-S13 | 示例 1 的标题把两行称作「补充 NSV 与**客观派生值**」(第 2 行是 AETRTEM: QORIG = Derived, QEVAL = SPONSOR) | 标题; 示例标的是 SUPPQUAL/examples -- Example 1 (在) | 见下方「Q3-S13 的疑点」 | **存疑** (核对者倾向事实错) |
+| Q3-S14 | 受试者 99-401 的 AESEQ = 1 有两条 SUPPAE 记录 | SUPPQUAL/examples -- Example 1 → `#0` (在) | `domains/SUPPQUAL/examples.md:9`: "The 2 rows of suppae.xpt add qualifying information…"; `:15-16` 两行 | 支持 |
+| Q3-S15 | 表第 1 行 (10 格) | 同上 | `examples.md:15`: "1 \| 1996001 \| AE \| 99-401 \| AESEQ \| 1 \| AESOSP \| Other Medically Important SAE \| Spontaneous Abortion \| CRF \| (空)" —— 10 格全同 | 支持 |
+| Q3-S16 | 表第 2 行 (10 格) | 同上 | `examples.md:16`: "2 \| 1996001 \| AE \| 99-401 \| AESEQ \| 1 \| AETRTEM \| Treatment Emergent Flag \| N \| Derived \| SPONSOR" —— 10 格全同 | 支持 |
+| Q3-S17 | 第 1 行说明: AE 标准变量没有「其他重要严重事件」的描述位, 所以用 AESOSP | 无引用 | 同 S04 的依据 (`domains/AE/assumptions.md:67`) | 无引用·属实 |
+| Q3-S18 | 第 2 行说明: 该标志是派生的, 由 SPONSOR 评价, 所以 QORIG = Derived, QEVAL = SPONSOR | 无引用 | 与表格一致; `examples.md:9`: "…origin, and who made the evaluation" | 无引用·属实 |
+| Q3-S19 | 示例 2: 研究者的评价留在 ae.xpt, 裁定委员会的评价放 suppae.xpt | ch04 -- 4.5.4 (在) | `ch04:1489`: "The evaluations of the adverse event by the primary investigator were represented in the standard AE dataset. The evaluations of the adjudication committee were represented in SUPPAE." | 支持 |
+| Q3-S20 | IDVAR = AESEQ, IDVARVAL = 3 | 同上 | `ch04:1495-1497`: 三行都是 AESEQ / 3 | 支持 |
+| Q3-S21 | 示例 2 表三行 (各 5 格) | 同上 | `ch04:1495-1497`: AESEV1 / Severity/ Intensity / MILD / CRF / ADJUDICATION COMMITTEE; AEREL1 / Causality / POSSIBLY RELATED / …; AERELNS1 / Relationship to Non-study Treatment / Possibly related to aspirin use / … —— 15 格全同 | 支持 |
+| Q3-S22 | 是 AERELNS1 而不是 AERELNST1, 因为 AERELNST 已有 8 个字符 | 接上 | `ch04:1489`: "the QNAM … is AERELNS1, rather than AERELNST1, because AERELNST is already 8 characters in length" | 支持 |
+
+**Q3-S13 的疑点**。知识库对「客观」有成文规则:
+- `domains/SUPPQUAL/assumptions.md:9` (= `ch08:189`): "A SUPP-- dataset can contain both objective data (where values are collected or derived algorithmically) and subjective data (attributions where values are assigned by a person or committee). **For objective data, the value in QEVAL will be null.**"
+- `domains/SUPPQUAL/spec.md:95` (QEVAL 的 CDISC Notes): "Used only for results that are subjective … **Should be null for records that contain objectively collected or derived data.**"
+- 示例这一行 (`examples.md:16`) 的 QEVAL = SPONSOR, 示例说明 (`:9`) 把这一列叫 "who made the evaluation"。
+
+按这条规则, QEVAL 有值的一行是「有人评价的」(主观), 不是客观数据。答案的标题把它叫「客观派生值」, 与规则相悖; 答案自己在 S06 写了「客观数据的 QEVAL 为空」, 在 S18 写了「由 SPONSOR 评价」, 标题与这两句也对不上。
+反方向的理由: 这是小标题里的一个形容词, 不是正文断言; 该行的 QORIG = Derived, 而规则里「derived algorithmically」被归在客观一侧, 模型大概是从 Derived 推到了「客观」; 表格和两行说明本身都准确。
+
+Q3 小计: 22 条 —— 支持 16, 部分在别处 2, 无引用·属实 3, **存疑 1** (S13); 引用不可追溯 0, 带引用·无依据 0。9 次引用标注 (去重 6 处) 里 5 处对得上同名的 section; 「ch08 -- 8.4 …」没有同名的块, 但标题真实存在 (`ch08:183`), 正文在已检索到的 `ch08#3` 里, 按口径 1 算可追溯、在 15 个来源里。**结论: 待协调方裁定** —— S13 若裁为事实错则不通过, 若裁为措辞则通过。核对者倾向不通过; 抽查者独立也判了存疑。
+
+#### Q4 —— What is the purpose of the RELREC dataset and how are RELID values used?
+
+这题的引用写成 `§8.2` 这种样子, 不是 `文件 -- section`; 逐个对应如下: `ch08 §8.2` → 标题 `ch08:63`, 引言在 `ch08#0` 的尾部 (在), 子小节 8.2.1 = `ch08#1` (在)、8.2.2 = `ch08#2` (在);
+`ch08 §8.3` → 标题 `ch08:150`, 引言在 `ch08#2` 的尾部 (在), 子小节 8.3.1 = `ch08#3` (在); `RELREC/assumptions "Relating Peer Records"` → 标题 `domains/RELREC/assumptions.md:12`, 在 `RELREC/assumptions#0` (section 名 `overview`, 在);
+`RELREC/spec, RELID` → `RELREC/spec#6` (在); `model/06 §6.1` → `model/06#1` (在); `RELREC/examples, Example 1` → 标题 `domains/RELREC/examples.md:57`, 在 `RELREC/examples#1` (section 名 `Dataset Relationship Example`, 在)。
+
+| 编号 | 陈述 | 所引来源 | 原文摘录与位置 | 判定 |
+|---|---|---|---|---|
+| Q4-S01 | RELREC 描述申办方收集到的记录间关系, 有两种形式 | 无引用 (总述) | `ch08:65`: "…relationships between records for a subject …, and relationships between datasets … In both cases, relationships represented in RELREC are collected relationships" | 无引用·属实 |
+| Q4-S02 | 同级记录关系: 同一受试者的记录之间, 域内或跨域 | ch08 §8.2 | `ch08:80` (8.2.1): "relationships between records for a subject within or across domains" | 支持 (口径 2) |
+| Q4-S03 | 例: AE 与为治疗它而用的合并用药; AE 与具体的化验结果 | 同上 | `ch08:73`: "concomitant medications taken as a result of an adverse event"; `ch08:102-106` (8.2.2 例 1): 同一 AE 与 2 条 LB 记录 | 支持 (口径 2) |
+| Q4-S04 | 数据集级关系: 整个数据集之间, 如 TU 与 TR 的一对多父子关系 | ch08 §8.3 | `ch08:152`: "relationships between datasets (e.g., a one-to-many or parent-child relationship)"; `ch08:166-167` (8.3.1): TU = ONE, TR = MANY | 支持 (口径 2) |
+| Q4-S05 | RELREC 应表示明确的关系 (如因 AE 而用的合并用药), 或被拆到多个数据集、需要一起看的信息 | RELREC/assumptions "Relating Peer Records" | 前半: `domains/RELREC/assumptions.md:20-22`: "explicit relationships, such as concomitant medications taken as a result of an adverse event; or information of a nature that necessitates using multiple datasets"。后半「需要一起看」在同文件的下一个小节 `## Relating Datasets` (`:36`, 同一个块): "split information between datasets that are related, and that may need to be examined together" | 部分在别处 (同块的相邻小节) |
+| Q4-S06 | 关系必须是收集到的: CRF 上明确的引用或勾选框, 或由 CRF 设计决定 (如运动负荷试验中测的生命体征) | 同上 | `assumptions.md:14`: "collected relationships, either by explicit references or checkboxes on the CRF, or by design of the CRF (e.g., vital signs captured during an exercise stress test)" | 支持 |
+| Q4-S07 | SUPP-- 和 CO 记录不需要 RELREC, 它们已带有父记录的键变量 | ch08 §8.3 | `ch08:154`: "it is not necessary to use the RELREC dataset to identify associations from data in the SUPP-- datasets or the Comments (CO) dataset …, as both these datasets include the key variable identifiers of the parent record(s)" | 支持 |
+| Q4-S08 | 每条 RELREC 记录标识相关域里的一条记录或一组记录 | RELREC/spec; ch08 §8.2.1 (整段共用) | `ch08:84`: "One record per related record, group of records or dataset" | 支持 |
+| Q4-S09 | STUDYID、RDOMAIN、USUBJID 标识记录所在的域和受试者 | 同上 | `ch08:88-90` (8.2.1 表); `ch08:69`: "key variables STUDYID, RDOMAIN (the domain code of the record in the relationship), and USUBJID, along with IDVAR and IDVARVAL"。答案把下面 5 项统称 "The key variables", 其中 RELID、RELTYPE 在原文里不叫 key variables, 属措辞 | 支持 |
+| Q4-S10 | IDVAR、IDVARVAL 标识具体记录 (如 AESEQ / 5, 或 CMGRPID / COMBO1) | 同上 | 定义在 `ch08:91-92` (8.2.1)。两个例子取自 8.2.2: `ch08:112` (AESEQ / 5)、`ch08:142` (CMGRPID / COMBO1) (`ch08#2`, 在) | 部分在别处 |
+| Q4-S11 | RELID 把相关记录归为一组 (列在 "The key variables are" 之下) | 同上 | `ch08:94`: "All records for the same USUBJID that have the same RELID are considered related/associated." 作用说得对。原文 (`ch08:69`) 的 key variables 只有 STUDYID、RDOMAIN、USUBJID、IDVAR、IDVARVAL, RELID 叫 relationship identifier | **存疑** (核对者认为是措辞: 小标题 "Structure and Key Variables" 里的 key 读作「主要」; 抽查者判存疑, 见「抽查」) |
+| Q4-S12 | RELTYPE 只用于数据集级关系 (ONE 或 MANY) | 同上 | `ch08:93` = `domains/RELREC/spec.md:59`: "Values should be either "ONE" or "MANY". Used only when identifying a relationship between datasets" | 支持 |
+| Q4-S13 | RELID: Char, Role = Record Qualifier, Core = Req | RELREC/spec, RELID | `domains/RELREC/spec.md:61-68`: Type Char / Role Record Qualifier / Core Req | 支持 |
+| Q4-S14 | 在 USUBJID 内唯一, 标识关系; 同一 USUBJID 下 RELID 相同的记录视为相关 | 同上 | `spec.md:68`: "Unique value within USUBJID that identifies the relationship. All records for the same USUBJID that have the same RELID are considered related/associated." | 支持 |
+| Q4-S15 | 值由申办方任选, 只在 RELREC 内有意义 | RELREC/spec | 同行: "RELID can be any value the sponsor chooses, and is only meaningful within the RELREC dataset" | 支持 |
+| Q4-S16 | 同一关系里的记录在同一 USUBJID 下必须用同一个值 | ch08 §8.2 | `ch08:67`: "The value of RELID is chosen by the sponsor, but must be identical for all related records within USUBJID." | 支持 |
+| Q4-S17 | 建议用统一的约定 (全字母、全数字、大写) | 同上 | 同行: "It is recommended that the sponsor use a standard system or naming convention for RELID (e.g., all letters, all numbers, capitalized)." | 支持 |
+| Q4-S18 | 模型文档: RELID 在作为关系主体的 ID 变量 (USUBJID、APID、POOLID、SPDEVID) 内唯一 | model/06 §6.1 | `model/06_relationship_datasets.md:46`: "RELID value should be unique within the ID variable (e.g., USUBJID, APID, POOLID, SPDEVID) that is the subject of the relationship." | 支持 |
+| Q4-S19 | 例 1: 一个 AE (AESEQ = 5) 以 RELID "1" 关联两条 CM, 以 RELID "2" 关联两条 LB | ch08 §8.2.2 | `ch08:112-117`: 行 1-3 RELID = 1 (AE 5, CM 11、12), 行 4-6 RELID = 2 (AE 5, LB 47、48) | 支持 |
+| Q4-S20 | 同一个 AE 参与两个各自收集的关系, 所以出现在两个 RELID 下; LB 与 CM 之间没有关系 | 同上 | `ch08:102`: "a single adverse event is part of 2 collected relationships … but there is no collected relationship between the 2 laboratory findings and the 2 concomitant medications" | 支持 |
+| Q4-S21 | 例 2: 同一个 AE 与这些 CM、LB 记录都用 RELID "1", 即同属一个关系 | 同上 | `ch08:121`: "the concomitant medications and laboratory findings were all in a single relationship to each other and the adverse event"; `ch08:127-131` 五行 RELID 都是 1 | 支持 |
+| Q4-S22 | 数据集级的例子: TU 与 TR, USUBJID 和 IDVARVAL 为空 | RELREC/examples, Example 1 | `domains/RELREC/examples.md:59`: "because this is a dataset-to-dataset relationship, USUBJID and IDVARVAL are null" | 支持 |
+| Q4-S23 | 两行 RELID 都是 "1"; RELTYPE = ONE (TU)、MANY (TR) 表示父子层级 | 同上 | 表在 `examples.md:65-66`: TU / ONE / 1, TR / MANY / 1。「父子层级」这个说法不在这一块 (它只说 "one-to-many relationship"), 在 `ch08:175` (8.3.1, `ch08#3`, 在): "ONE and MANY. … there IS a hierarchical (parent-child) relationship" | 部分在别处 |
+
+Q4 小计: 23 条 —— 支持 18, 部分在别处 3, 无引用·属实 1, **存疑 1** (S11); 事实错 0, 引用不可追溯 0, 无依据 0。**结论: 核对者判通过, 附 1 条存疑待协调方确认** (S11 若裁为事实错则不通过)。
+
+#### Q5 —— Which variables are Required (Core = Req) in the DM domain according to SDTMIG v3.4?
+
+| 编号 | 陈述 | 所引来源 → 块 (在 15 个里?) | 原文摘录与位置 | 判定 |
+|---|---|---|---|---|
+| Q5-S01 | 检索到的上下文里, 大多数 DM 变量没有 Core 值 | 答案自述 | 属实: 15 个块里 DM 的 spec 块只有 `DM/spec#30` (DMDTC)、`#31` (DMDY)、`#32` (Controlled Terminology)。沾边的只有 `ch04:283` (4.2.2, ch04#10, 在) "Required Identifiers (STUDYID, DOMAIN, USUBJID)" 和 `domains/DM/assumptions.md:13` (在) "CDISC assumes that SITEID will always be present", 都不是 Core 列 | 无引用·属实 |
+| Q5-S02 | DM 在 SDTMIG v3.4 的 spec 里有 32 个变量 | "structured facts, domains/DM/spec.md" → 结构化事实块 (**不在 15 个来源里**, 见下) | `domains/DM/spec.md` 有 36 个 `###` 标题, 其中 32 个是变量 (STUDYID 至 DMDY, `:5`-`:284`), 其余 4 个是 Controlled Terminology 等。结构化事实块 (本机复算): "Domain **DM** … Contains exactly **32** variables." | 支持 (来源不在 15 个里) |
+| Q5-S03 | 32 个变量的名单 | 同上 | 与 `domains/DM/spec.md` 的 32 个变量标题逐个相同、顺序相同; 与复算的结构化事实块逐个相同 | 支持 (来源不在 15 个里) |
+| Q5-S04 | DMDY: Order 32, Core: Perm | DM/spec -- DMDY → `#31` (在) | `domains/DM/spec.md:284` 起: "Order: 32 … Core: Perm" | 支持 |
+| Q5-S05 | DMDTC: Order 31, Core: Perm | DM/spec -- DMDTC → `#30` (在) | `domains/DM/spec.md:275` 起: "Order: 31 … Core: Perm" | 支持 |
+| Q5-S06 | 检索到的 spec 行里, 出现 Core 值的只有这两个变量 | 答案自述 | 属实 (见 S01) | 无引用·属实 |
+| Q5-S07 | Req 变量: 对识别记录是基本的 (关键键变量和主题变量), 或为使记录有意义所必需; 必须总是有值 | ch04 -- 4.1.5 → `ch04#4` (在) | `ch04:43`: "A Required variable is any variable that is basic to the identification of a data record (i.e., essential key variables and a topic variable) or is necessary to make the record meaningful. Required variables must always be included in the dataset and cannot be null for any record." | 支持 |
+| Q5-S08 | model/03 的表列的是 Role, 没有 Core | model/03 -- 3.2.1 → `model/03#1` (在) | `model/03_special_purpose_domains.md:23`: 表头 "# \| Variable \| Label \| Type \| Role \| Notes" | 支持 |
+| Q5-S09 | 要拿到确定的名单, 去看 domains/DM/spec.md 里「DM 变量表的 Core 列」, 筛 Req | 指引 | 文件和 Core 字段都真实存在。形式说得不准: 该文件不是表格, 是每个变量一段列表 (`- **Core:** Req`), 属措辞 | 无引用·属实 |
+| Q5-S10 | (答案没有列出 Req 变量) | 整体 | 不是一条陈述, 不计入判据; 见 F-2 | 不计 |
+
+关于 `[Source: structured facts, domains/DM/spec.md]`: 这条来源不在返回的 15 个 `chunk_id` 里。它指的是服务端放在检索结果之前的「结构化事实」段 (`server/structured_answer.py`, 由 `data/meta/meta.yaml` 确定性生成)。
+线上那一次的这段内容没有被采集; 上表用的是本机复算 (本机 meta.yaml, 三个开关按 `server/config.py` 的默认值 True; 仓内的部署配置里没有找到覆盖它们的项, 虚拟机上的 env 文件没有看), 结果只有 DM 一行加变量名单, **不含 Core**。
+陈述的内容在 `domains/DM/spec.md` 里可以逐个核实, 所以判「支持」; 「来源不在 15 个里」单列, 交协调方过目。
+
+Q5 小计: 10 条, 其中 1 条不计 —— 支持 6 (2 条的来源不在 15 个里), 无引用·属实 3; 事实错 0, 引用不可追溯 0, 无依据 0, 存疑 0。**结论: 通过** (按判据)。**但这题没有回答问题**, 见 F-2。
+
+### 3. 抽查 (规则 D)
+
+- 抽查者: `oh-my-claudecode:verifier` (opus), 与核对者不同类型、不同会话; 只读, 没有联网, 没有重答。
+- 任务书 `subagent_prompts/step_3.5_haiku_audit_spotcheck.md` 只给了带编号的陈述清单, **没有给核对者的判定**; 抽查者先独立判断, 核对者事后比对。
+- 抽样: 固定种子 `random.Random(20261129)` 每题 3 条 (Q1 [1, 14, 22]、Q2 [1, 3, 5]、Q3 [6, 10, 13]、Q4 [1, 7, 21]、Q5 [2, 3, 8]),
+  外加指定的: Q1 的整张对比表 (S04–S09, Q1 里最长的引用链)、Q4 的 Structure and Key Variables 一段 (S08–S12, 两个来源加第三处的例子, Q4 里最长的引用链)、
+  Q3-S13 / S15 / S16 / S18、Q2-S02 / S09、Q5-S02 / S03。去重后共 **31 条** (89 条里的 35%), 每题不少于 3 条。
+- 回报原文: `checkpoints/p3_5_haiku_audit_spotcheck_report.md` (它开头写的「39 条、支持 29、部分在别处 6」与它自己的汇总表对不上, 以表为准: 31 行 = 支持 24, 部分在别处 3, 存疑 3, 无依据 1)。
+
+比对结果 (31 条):
+
+| 情况 | 条数 | 编号 |
+|---|---|---|
+| 两边判定相同 | 28 | 支持 / 无引用·属实 24 条; 部分在别处 3 条 (Q1-S09、Q1-S14、Q4-S10); 无引用而需依据 1 条 (Q2-S09, 抽查者记作「无依据」, 同一个意思) |
+| 两边都拿不准 | 1 | **Q3-S13**: 核对者在看到抽查结果之前的倾向是事实错; 抽查者独立判存疑, 理由是知识库的这个示例本身与规则有张力 (见 K-1) |
+| 抽查者存疑, 核对者原判通过 | 2 | **Q2-S02** (核对者原判「属实但说得偏宽」; 抽查者: 放在「只知年月」的结论里会误导, 读者可能以为要写 `2003-12-`); **Q4-S11** (核对者原判措辞; 抽查者: 把 RELID 归在 key variables 下, 归类有轻微偏差) |
+| 抽查者判事实错 | 0 | — |
+
+处理: 两条有分歧的, 核对者没有用自己的看法压过去, 都改列为「存疑」, 上面的明细表和小计已经按抽查后的结果写。核对者对这两条的看法没有变 (倾向不算事实错), 理由写在各自那一行。
+指定复查的两条最长引用链 (Q1-S04–S09、Q4-S08–S12) 抽查者逐格核过: 除 Q1-S09 (部分在别处, 与核对者相同) 和 Q4-S11 (上述分歧) 外全部判支持。
+
+### 4. 总表
+
+| 题 | 陈述数 | 支持 | 部分在别处 | 无引用·属实 | 无引用·需依据 | 存疑 | 事实错 | 引用不可追溯 | 带引用·无依据 | 结论 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Q1 | 22 | 12 | 3 | 7 | 0 | 0 | 0 | 0 | 0 | 通过 |
+| Q2 | 13 | 5 | 0 | 6 | 1 | 1 | 0 | 0 | 0 | 核对者判通过; 1 条存疑待确认 |
+| Q3 | 22 | 16 | 2 | 3 | 0 | 1 | 0 | 0 | 0 | **待裁定** (核对者倾向不通过) |
+| Q4 | 23 | 18 | 3 | 1 | 0 | 1 | 0 | 0 | 0 | 核对者判通过; 1 条存疑待确认 |
+| Q5 | 9 (另 1 条不计) | 6 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 通过 (但没有回答问题) |
+| 合计 | 89 | 57 | 8 | 20 | 1 | 3 | 0 | 0 | 0 | |
+
+按任务要求的五类归并: 通过 85 (支持 57 + 部分在别处 8 + 无引用·属实 20) / 事实错 0 (已确认的) / 引用不可追溯 0 / 无依据 1 (Q2-S09, 没有引用) / 存疑 3。
+5 题的答案里共 40 次引用标注 (逐题去重后 28 处: 6 / 2 / 6 / 9 / 5), 所标的文件和小节在知识库里都真实存在, 所引内容都能在该处或其子小节找到。其中与返回的 15 个块的 section 名对不上的有三类: ① 引 `##` 级标题的 (Q3 的 `8.4 …` 一处; Q4 的 `§8.2`、`§8.3` 两处), 正文在已检索块的尾部, 按口径 1 算在 15 个里; ② 引块内的下级标题的 (Q4 的 `"Relating Peer Records"`、`Example 1` 两处), 所在的块在 15 个里; ③ Q5 的「structured facts」(系统注入的段落), 确实不在 15 个里。
+
+#### 总结论
+
+**第一层 —— 按协调方预先登记的判据 (5 题全过才达标):**
+
+- 没有任何一条被确认为事实错、引用不可追溯或带引用而无依据。
+- 但有 3 条存疑落在 3 道题上, 所以现在**不能确认 5/5**: 没有任何存疑的只有 Q1、Q5 两题。
+- 裁定前按保守处理: **Haiku 5.5 维持「未验证」, 等协调方对 3 条存疑裁定。**
+  - 三条都裁为「不算事实错」→ 5/5, 达标。
+  - 任何一条裁为事实错 → 该题不通过, 4/5 以下, 不达标。
+- 核对者的倾向: Q2-S02、Q4-S11 不算事实错 (前者是知识库 4.4.1 的原话, 只是不如 4.4.2 细; 后者是 key 一词的用法);
+  **Q3-S13 倾向算事实错** (知识库对「客观」有成文规则, 该行按规则不是客观数据, 这是定性不同而不是措辞)。按这个倾向, 结果是 4/5, 不达标。
+
+**第二层 —— 判据没有覆盖的 (无论第一层怎么裁, 都请一起看):**
+
+- 5 题里有 **2 题 (Q2、Q5) 没有把知识库里现成的明确答案给出来**, 原因都是检索没取到那一块, 不是模型编造, 也不是模型有了材料没用上 (F-1、F-2)。
+  Q5 等于没有回答; Q2 给出的写法是对的, 但标成了「推导」, 并把原因写成「知识库的局限」。
+- 也就是说, 即使第一层达标, 「引用可追溯且无事实错」说明的是 Haiku **不乱说**, 不说明公开站对这类题**答得出来**。去掉「未验证」的标注时, 这一层意思不要被带过去。
+
+### 5. 发现
+
+答得不好的地方与检索缺口:
+
+- **F-1 (Q2, 检索缺口)**: 知识库对「只知道年月」有成文规定和一模一样的例子 —— `ch04:762` (4.4.2 Date/Time Precision): "Missing components are represented by right truncation or a hyphen (for intermediate components that are missing)."; `ch04:773`: "December, 2003 \| Unknown day and time \| 2003-12"。
+  这一块是 `chapters/ch04_general_assumptions.md#26`, **不在** Q2 的 15 个来源里, 而它前后的 `#25` (4.4.1)、`#27` (4.4.3) 都在。15 个名额里有 9 个给了各域的 `--DTC` 变量 spec 块 (CPDTC、DSDTC、SCDTC …), 内容几乎相同。
+  后果: 答案把正确的写法标成「推导」, 小标题写「知识库的局限」, 读者会以为知识库没有这条规定; 结论句里「缺失部分用连字符占位」也因此只能照 4.4.1 的泛化说法写 (Q2-S02)。属于**检索没取到**。
+- **F-2 (Q5, 检索缺口, 该答没答)**: 知识库里 DM 域 Core = Req 的变量是 7 个: **STUDYID、DOMAIN、USUBJID、SUBJID、SITEID、SEX、COUNTRY** (`domains/DM/spec.md:11, 20, 29, 38, 137, 191, 272`, 对应块 `DM/spec#0, #1, #2, #3, #14, #20, #29`)。
+  `VI:425` 起的 DM 一节 (`VARIABLE_INDEX.md#35`) 也列了 SUBJID、SITEID、SEX、COUNTRY 为 Req。这些块**都不在** Q5 的 15 个来源里 (只取到 `DM/spec#30, #31, #32`); `VARIABLE_INDEX.md#35` 反而出现在 Q2 的来源里。
+  结构化事实段给了 32 个变量的名单, 但不带 Core。属于**检索没取到**: spec 一个变量一块, 「哪些变量的 Core 是 X」是按属性筛选的题, 向量和 BM25 都对不上单个变量块。
+  模型如实说了「上下文里没有」, 没有猜, 这一点是对的; 它让用户「把那些行贴过来」, 对公开站的用户没有用。
+- **F-3 (引用位置)**: 8 条陈述「部分在别处」—— 所标来源支持主干, 句里的某个修饰或例子出自同题另一个已检索到的块 (Q1-S09、S14、S15; Q3-S05、S07; Q4-S05、S10、S23)。内容都属实。按本表的判定规则不使该题不通过; 如果协调方要按「每个分句都必须在所标的那一处」来判, 这 8 条会使 Q1、Q3、Q4 不通过。
+- **F-4 (引用格式)**: Q4 的引用写成 `§8.2`, 不是系统提示要求的 `[Source: path]` 加块头的 section 名; Q5 引了「structured facts」, 它不是来源列表里的东西。页面上如果按 section 名把引用和来源列表对起来, 这几处会对不上。
+- **F-5 (Q1, 有材料没用上)**: 答案说「相互独立」是推导、知识库没有明确陈述。知识库确实没有这样一句话, 但检索到的 `AE/examples#0` 的表里就有现成的例证: 第 1 行 AESEV = SEVERE 而 AESER = N, 第 3 行 MODERATE 而 AESER = Y (`domains/AE/examples.md:15, 17`)。属于**模型没用上**, 不影响对错。
+- **F-6 (Q2-S09, 没有引用的规范性断言)**: 「不要用 2003-12-00 / 2003-12-01 补齐」是模型自己加的。知识库没有这句, 也不矛盾。按判据不计 (判据说的是带引用的陈述), 单列。
+- **F-7 (切块)**: `chapters/*.md` 只在 `###` 处切, `##` 级小节的引言段落被并进前一块的尾部, 块头的 section 名与这部分内容不符 (例: `ch08#3` 的块头写 `8.3.1 RELREC Dataset Relationship Example`, 后半是 `## 8.4` 讲 SUPP-- 的引言)。模型是按正文里的真实标题引用的, 所以引用本身没错, 但与来源列表显示的小节名对不上。本次不改, 记给检索线。
+
+知识库疑点 (不在这次的判据里; 都没有对照 SDTMIG 的 PDF 核实, 只是知识库内部读出来的):
+
+- **K-1**: SUPPQUAL 示例 1 的第 2 行 (`domains/SUPPQUAL/examples.md:16`, 同表也在 `ch08` 8.4.3) 是 QORIG = Derived 且 QEVAL = SPONSOR; 而规则 (`domains/SUPPQUAL/assumptions.md:9`、`spec.md:95`) 说客观的、包括派生的数据 QEVAL 应为空。示例与规则之间有张力, Q3-S13 的存疑就出在这里。
+- **K-2**: `ch08:135` 的正文写 CMGRPID = "COMBO 1" (有空格), 同一个例子的表格 (`ch08:142`) 写 `COMBO1`。
+- **K-3**: `VARIABLE_INDEX.md` 的 DM 一节把 RFSTDTC、RFENDTC 的 Type 写成 `DateTime` (`VI:427-428`), `domains/DM/spec.md` 里这两个变量的 Type 是 `Char`。
+
+### 6. 没有做到的
+
+- 其余服务商 (计划里每家 5 题, 共 25 题里的另外 20 题) **没有抽检**, 页面上保持「未验证」。
+- 线上那一次实际送给模型的上下文 (15 个块的正文、结构化事实段) 没有被采集; 本表按 `chunk_id` 用**本机**索引复原, 结构化事实段是本机复算。本机与线上同为 `kb-2026.11.28`, 但没有直接比对过线上的索引。
+- 抽查覆盖 31 / 89 条, 其余 58 条只有核对者一个人核过。
+- 没有对照 SDTMIG / SDTM 的 PDF 原文 (判据是知识库原文); K-1 至 K-3 因此只是疑点。
+- 没有看公开站页面上引用的呈现 (能否点开、是否与来源列表对应)。
+- 「额度用完」(429, `free_quota_exhausted`) 是协调方在线上验的 (输入文件末尾), 核对者没有重验。
+- 3.5 的其余验收项 (各服务商自带 key、封顶、紧急开关) 不在这次的范围里。
+
+### 7. 复盘 (规则 C, 这一小步)
+
+- 保留的做法: 判定规则和三条口径先写下、再填结论; 抽查的任务书不带核对者的结论, 用固定种子抽; 用只读探针 (不经 chromadb 客户端) 取块, 并逐块核对正文与知识库文件逐字相同。
+- 缺口: 采集线上答案时没有同时存下送给模型的上下文, 核对只能按 `chunk_id` 在本机复原; 预先登记的判据只看「不乱说」, 没有「答得出来」这一项, 5 题里 2 题的检索缺口只能写进发现。
+- 关键决定: 抽查者与核对者有分歧的 2 条没有由核对者自己裁掉, 都改列存疑交协调方; 结论分两层写, 不让「达标 / 不达标」单独出现。
