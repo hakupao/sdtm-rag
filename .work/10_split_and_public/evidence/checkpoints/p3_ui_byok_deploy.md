@@ -137,3 +137,131 @@
 | 旧 `66cb55d` (对照) | 95 | openai 形与自定义形有 | — (旧代码没有清扫) | **95 / 95** (与修正前的记录一致) |
 
 逐条表: `p3_ui_byok_deploy_key_survey_new.md`、`p3_ui_byok_deploy_key_survey_old.md` (只有类型与计数, 不含 key)。
+
+## 第 4 步: 正式部署 —— run 225, 两个 job 都 success
+**协调方的决定 (照此登记)**: 浏览器那条停止条件字面上触发 (headless shell 在新镜像容器实例上也超时), 经对照判定为浏览器环境问题 (同一个 headless shell 在与本站无关的最小页面上也点不动; 系统 Chrome 在本机 / 新镜像私有档 / 公开档容器各 73/73), 协调方放行 (选 A)。
+
+### 派发前的只读预检 (17:2xZ) —— 都满足
+| # | 项 | 结论 |
+|---|---|---|
+| 1 | tag 非空时 job checkout 的提交 | Gitea main = `515074d…`; `.gitea/workflows/sdtm-rag.yml`、`kbsync.py`、`compose.public.yml`、`compose.yml`、`image_floor_check.py`、`isolation_probe.py` 在 Gitea main 上的 blob 与本地逐个相同 (与 run 221 时也相同); 自 `66cb55d` 起 `.gitea/` 与这几个目录只有 `compose.tunnel.yml` 改过 (连接器用, 不在部署路径里) |
+| 2 | `deploy_public` 的 `if` | 手动派发 + deploy=true + 变量 `true` → 为真; `tests/test_workflow_conditions.py` 165 passed |
+| 3 | 镜像 | 仓库里 (包接口 200) 与虚拟机本地都在, `sha256:9052b4d9…`, `WorkingDir` `/app`; 镜像下限 `image-floor: ok`; Python 3.14.4; `webchat/js` 里有 `i18n.js`、`about.js`; 内置 KB 与线上 chroma 一致 (测试端口里 freshness OK) |
+| 4 | 基线快照 | 与只构建后的快照机械 diff 无差异; 没有运行中的 Actions / job 容器; 私有站 `66cb55d` healthy 200; 变量 `true` |
+| 5 | 公开站与入口 | 公开容器 running / healthy (`66cb55d`, 启动于 `2026-11-29T07:26:23Z`); 连接器 running、重启 0; 不带登录 `curl https://sdtm.bojiang.org/` → **302 到 `*.cloudflareaccess.com`** |
+
+### 派发与结果
+- 派发前在虚拟机里起每秒一次的只读轮询 (公开容器 Id / 状态 / 健康 / 镜像、经网桥直连 `/api/health`、私有 api、连接器)。
+- **17:25:08Z** `POST …/dispatches` 正文 `{"ref":"main","inputs":{"tag":"515074d466c1741cccd991bc52c98c0fde268d39","deploy":"true","force_data_mismatch":"false"}}` → 204。**只派发了这一次。**
+- run **225** (`run_number` 30), `head_sha` `515074d…`, 17:25:09Z → 17:26:35Z, `completed` / **`success`**。
+
+`deploy` (job 476, 17:25:09Z → 17:25:34Z) —— 与预期一致:
+checkout (`515074d…`) / 测试、构建 skipped (tag 非空) / 确定标签 `515074d…` / 记录线上镜像 `部署前线上镜像标签：66cb55d…` / KB 对齐 `{"prod_fp12": "477bac3ce565", "target_fp12": "477bac3ce565", "decision": "same"}` /
+部署: `sdtm-rag-api` Recreate → Started (17:25:22.7Z) → Healthy (17:25:33.2Z, 约 10.5 秒), `sdtm-rag-ui` Recreated / Started; 两个容器的运行镜像都是 `…:515074d…` / 健康检查 `172.18.0.1:8000/api/health 返回 200` / 新鲜度、换数据收尾、两个退回步骤 skipped。
+
+`deploy_public` (job 477, 17:25:36Z → 17:26:35Z) —— **阶段 G 第一次在真机上走**, 与预期一致:
+```
+[deploy-public] KB 对齐检查：{"prod_fp12": "477bac3ce565", "target_fp12": "477bac3ce565", "decision": "same"}
+[deploy-public] 部署前：正式容器 运行中，镜像 192.168.100.58/bojiang/sdtm-rag:66cb55d288ccae318dee79c2310aa698f51a7f1a
+[deploy-public] 公开网络 sdtm-rag-public 的子网是 10.201.8.0/24，与 compose 一致
+[deploy-public] 隔离核对：PASS          隔离侧源地址 10.201.8.129 在 10.201.8.0/24 里
+  (7 个内网目标: 隔离侧 timeout / 对照侧 open; 3 个外网目标可达; 结论: PASS)
+[deploy-public] 网络隔离核对通过
+[deploy-public] 临时容器 sdtm-rag-public-accept-api 已启动（数据 = chroma 的副本，不联网、无端口）
+[deploy-public] 临时容器验收通过，已清理临时容器与数据副本
+[deploy-public] 答题 key 探测通过（只列模型，未发答题请求）
+[deploy-public] 成功：公开实例已换成镜像 192.168.100.58/bojiang/sdtm-rag:515074d466c1741cccd991bc52c98c0fde268d39 并通过复验；数据未变（KB 指纹一致）。
+```
+步骤: checkout / 登录 / 公开实例预检 (镜像) / 临时容器验收，通过后才换正式容器 success; 中断时停掉公开实例 skipped (没有失败); 清理 / 退出 success。
+两份 job 日志 (309 / 213 行) 只计数的扫描: 密钥形状 0、JWT 0、带用户名的路径 0、研究集合名 0; `readonly` 2 + 2 行都是 runner 打印的容器 HostConfig 字段名。
+
+### 公开站实际中断了多久 (每秒轮询的样本)
+| 时刻 (UTC) | 公开容器 | 经网桥直连 `/api/health` |
+|---|---|---|
+| 17:26:25.796 | 旧 `50ba94ed` running / healthy / `66cb55d` | 200 (旧容器最后一个 200) |
+| 17:26:26.870 | 旧容器 (已在停) | 无响应 |
+| 17:26:27.939 | 新 `48cb0da5` running / starting / `515074d`, 启动于 17:26:27.108Z | 无响应 |
+| 17:26:32.199 | 新, starting | **200** |
+| 17:26:33.286 | 新, **healthy** | 200 |
+
+⇒ **没有 200 的时间在 4.3 – 6.4 秒之间** (样本间隔约 1.07 秒); 从旧容器停到新容器 healthy 不超过约 7.5 秒。比主人同意时说的「约 10–20 秒」短。
+**连接器全程 `running`、重启计数 0、没有被重启** (启动时间仍是 `2026-11-29T04:13:20Z`); 新的公开容器拿到的仍是 `10.201.8.128`。经隧道的访问在这几秒里是什么样 (Cloudflare 返回什么) 没有观测 (有 Access, 本会话进不去)。
+
+## 第 5 步: 部署后核对 (只读) —— 全部符合
+| 侧 | 项 | 结果 |
+|---|---|---|
+| 私有 | 镜像 / 健康 | api 与 ui 都是 `515074d…`; api `healthy`、重启 0、启动于 `17:25:22.66Z`; health 200 |
+| 私有 | freshness / `/api/info` | OK `477bac3ce565…`; 19 个键, 无 tier / providers / quota, `chunk_count` 4333, `index_fresh` True |
+| 私有 | 新界面的静态文件 | `webchat/js` 有 `i18n.js`、`about.js`; 首页 sha256 前 16 位 `afa0554ce76e3350` (旧 `bed417efd2c018a1`) |
+| 私有 | 数据 | 部署前后快照里私有数据根 (stamp、meta、chroma 清单、study) **0 行变化** |
+| 公开 (虚拟机内, 不经 Cloudflare) | 镜像 / 健康 | `515074d…`, `healthy`, 重启 0, 重启策略 `unless-stopped`, 容器 Id `48cb0da5…` |
+| 公开 | 档位 / 内部接口 / freshness | `tier = public` (7 个键, 可选模型 `haiku-5-5`); `/openapi.json` 404; freshness OK |
+| 公开 | 演练方案第 5 步的原样命令 | 只在 `sdtm-rag-public` 网络 (`10.201.8.128`), `PortBindings` 为空; 可信代理 环境变量 / 应用实际用的 都是 `10.201.8.2`; `FORWARDED_ALLOW_IPS = ''`; HSTS `max-age=31536000`; cookie `sdtm_visitor` 属性 `Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax; Secure` (没有打印值) |
+| 公开 | 全局限流设置 (5a, 只打印设置) | `True 60 20`; 健康检查 200 |
+| 公开 | 隔离判定 (`isolation_probe.py`: 虚拟机对照 + 公开网络里的一次性容器 → judge) | **PASS** (源 `10.201.8.129`; 7 个内网目标 timeout / open; 3 个外网目标可达); 规则表 1 张 5 条 `drop`, 巡检定时器与隔离单元 `active` |
+| 公开 | 数据 | 线上 chroma inode 56800 不变、stamp `477bac3ce565…` / 4333; 只有 `chroma.sqlite3` 的修改时间和内容摘要变了、大小不变 (chromadb 打开索引时自己改写, 同先例); `quota.sqlite` 的 WAL 在旧容器停机时合并回主文件; 数据根里没有 journal / guard / cand / failed, `*_prev_f863e45445a6_20261128T161813Z` 两份旧副本照旧 |
+| 连接器 | | running, 重启 0, 启动时间不变 |
+| 经 Cloudflare | 访问限制 | 不带登录 `GET /` 与 `GET /static/js/i18n.js` 都 **302 到 `*.cloudflareaccess.com`** —— Access 仍在 |
+| 机器 | | 没有运行中的 job 容器; 本次起过的临时容器 (测试端口、UI 实例、复现容器、隔离探测) 残留 0; 可用内存 4842 MB |
+
+新界面在线上的样子由协调方用主人的浏览器看 (本会话进不了 Access)。
+
+## 回滚办法
+- **私有站回到 `66cb55d`**: 先关公开部署开关 (`DELETE …/actions/variables/SDTM_RAG_PUBLIC_DEPLOY` 或 `PUT` `{"value":"false"}`, 再 `GET` 读回; 要主人或协调方定), 再手动运行 `sdtm-rag` (`tag=66cb55d288ccae318dee79c2310aa698f51a7f1a`, deploy=true)。KB 指纹相同, 预检判 same, 不换数据。
+  为什么要先关: 同一个 tag 也作用于公开站; 开着的话公开站也会被换回 `66cb55d` (它过得了镜像下限和临时验收, 但界面与 key 留存修正都会一起退掉)。如果就是要两站一起退, 开着也行 —— 那就是一次普通的「运行中」部署 (中断约 5–7 秒)。
+- **只退公开站**: 不能靠给 `sdtm-rag` 填 tag 单独退 (同一个 tag 两站都用)。立即下线: `docker stop sdtm-rag-public-api` (连接器还在, 访客会看到 Cloudflare 的错误页; 恢复 `docker start`)。
+- **本仓回退**: 对 `9281c2b` (服务端) 与 `8f0c689` (界面) 做 `git revert` (带 `[skip ci]`), 再走只构建 → 测试端口 → 部署。测试修正 `01f382b` 与小修 (假 key 拼接) 不用退。
+- 本次没有换数据, 没有数据要退。
+
+## 仍未验证的事项
+1. **自带 key 的成功路径没有用真 key 走过**; 公开站一次真答题都还没有发过 (Anthropic key 只验了有效性)。
+2. key 留存在新镜像上只用 survey (经 `server.outbound`) 验了; HTTP 层 (中间件、keep-alive) 在新镜像里没有另跑, 靠 CI 里的真 uvicorn 用例。带 key 头的请求结束后两次各约 60–100 毫秒的停顿在线上容器里是多少, 没有量。
+3. 中断那几秒经 Cloudflare 的访客看到什么、连接器有没有短暂报错 —— 没有观测 (连接器日志没看; 它没有重启)。
+4. 新界面在真浏览器 (主人的浏览器 / Firefox / Safari / 手机) 上的样子 —— 由协调方看; 本机只有系统 Chrome 与坏掉的 headless shell。
+5. CI 用 Python 3.12、线上 3.14 (todo_later); 3.12 早期补丁版本的 `_asyncio` 缺陷只在测试的全堆扫描里碰到, 生产代码不调 `gc.get_referents`。
+6. 本机 headless shell 不出帧的原因没有查 (todo_later)。
+7. 审查覆盖: 测试修正经过独立审查 (三轮, PASS); **这份部署记录本身没有独立审查** (自审 = 无审, 规则 D 的缺口; 快照 diff、日志、轮询样本都能机械复核)。
+
+## 小结 (规则 C)
+- **保留下来的做法**: 推送前检查发现「只改 HEAD 挡不住历史里的内容」后, 先问再改写未推送的历史并留备份分支与对照表; CI 失败后不重跑, 先在与 CI 相同的镜像和内存上限里复现, 一层层缩小 (组合 → 阶段 → 单个对象 → 与本仓无关的最小复现);
+  变异在 CI 实际用的 Python 版本上重跑; 部署前起每秒一次的只读轮询, 中断时长用样本说话; 碰到字面触发的停止条件时先补决定性的对照 (最小页面), 再交给协调方定, 不自行越过。
+- **必须补上的缺口**:
+  1. **远端命令的生命周期**: 停掉本机的 ssh 不等于停掉远端的命令串 —— 第 3 轮的残余和第 4 轮在同一个检出里并发, 变异没还原, 污染了一轮全量和两次「复现」。⇒ 长任务一律在远端用 `docker exec -d` / `nohup` 起、写日志文件、每段前后记录「检出是否干净 + 树哈希 + 在跑的进程数」; 停的时候按 PID 停, 并核对。`pkill -f <名字>` 会先匹配到执行它的 `bash -c` 自己。
+  2. 自己写的变异小脚本对子进程没设超时, 在会挂死的变异上卡住 —— 变异脚本必须给每次运行设超时并把超时算作「红」。
+  3. 测试写在本机 3.14 上、CI 跑 3.12: 只装字符串的 dict 在 3.12 不被 gc 跟踪, 新用例在 3.14 绿、3.12 红; 是独立审查用 3.12 venv 抓到的。⇒ 涉及解释器内部行为的测试要在 CI 的解释器版本上跑。
+  4. 合并会话「仍未验证」第 1 条 (新测试没在 Linux runner 上跑过) 正好兑现成了 run 223 的失败; 这类风险在推送前就可以用 runner 镜像 + 同样的内存上限预跑一遍。
+- **关键决策复盘**: (1) run 223 失败后没有重跑、没有调内存上限, 先查根因; (2) 修法会缩小扫描覆盖面, 停下来问, 并把「漏掉的到底是什么」逐项核对给协调方; (3) 污染发现后没有把卡住归咎于修法, 先查检出状态, 清干净重跑, 并把事故写进记录;
+  (4) 浏览器停止条件字面触发时没有自行放行, 补了最小页面的对照后交协调方裁定。
+
+## 结束状态
+- 私有站与公开站都是镜像 `515074d466c1741cccd991bc52c98c0fde268d39`; 公开站运行中、经 `sdtm.bojiang.org` 可达、Access 只放行主人; 连接器运行中; 变量 `SDTM_RAG_PUBLIC_DEPLOY` = `true` (没有动)。
+- 本地备份分支 `backup/pre-rewrite-0f5c609` 留着 (不推); 两条已合并的分支和它们的子工作区没有动。
+- 收尾的文档提交带 `[skip ci]`, 提交号见向协调方的最终汇报; 结束时 main = origin/main。
+
+## 复跑命令
+```sh
+R=<本仓根>; cd $R; C=.work/10_split_and_public/evidence/checkpoints; TAG=515074d466c1741cccd991bc52c98c0fde268d39; IMG=192.168.100.58/bojiang/sdtm-rag:$TAG
+VMS() { ssh <mini 主机> 'export PATH=/opt/homebrew/bin:$PATH LIMA_HOME=/Volumes/DevSSD/lima; limactl shell deploy -- bash -s'; }
+API=https://git.bojiang.org/api/v1/repos/bojiang/sdtm-rag   # 账号口令取自 git credential, 经标准输入交给 curl -K -
+# 推送前检查
+python3 $C/p3_ui_byok_merge_prepush_scan.py origin/main..HEAD --show
+# 复现 OOM (部署虚拟机里的一次性容器; CI 同款镜像与内存上限)
+sudo docker run -d --name kr-oom --memory=2g --memory-swap=2g --cpus=2 docker.gitea.com/runner-images:ubuntu-latest sleep 14400
+#   容器里: git clone --depth 1 <GitHub 仓库> repo && git checkout <提交> && git submodule update --init --depth 1
+#           curl -LsSf https://astral.sh/uv/0.11.17/install.sh | sh && uv sync --frozen --extra dev
+#           .venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs ; cat /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.events
+#           LITELLM_MODE=PRODUCTION .venv/bin/python $C/byok_key_retention_mutations.py <输出.md>   # 30 条变异
+#   最小复现: tests/key_retention_support.py 里 _unsafe_to_traverse 的注释
+# 只构建 / 部署 (各一次; 会改状态)
+curl -s -K - -H 'Content-Type: application/json' -X POST "$API/actions/workflows/sdtm-rag.yml/dispatches" -d '{"ref":"main","inputs":{"tag":"","deploy":"false","force_data_mismatch":"false"}}'
+curl -s -K - -H 'Content-Type: application/json' -X POST "$API/actions/workflows/sdtm-rag.yml/dispatches" -d "{\"ref\":\"main\",\"inputs\":{\"tag\":\"$TAG\",\"deploy\":\"true\",\"force_data_mismatch\":\"false\"}}"
+# 测试端口
+{ echo "NEW_TAG=$TAG"; cat $C/p3_ui_byok_testport.sh; } | VMS
+# key 留存 survey (一次性容器, 无网络): 把 tests/__init__.py、tests/key_retention_support.py、tests/fixtures/byok_stub_upstream.py、$C/byok_key_retention_survey.py 按仓库相对路径打成 tar,
+#   tar 经标准输入送进: docker run --rm -i --network none --cap-drop ALL --security-opt no-new-privileges --memory 1536m -e LITELLM_MODE=PRODUCTION -e SERVER_ROOT=/app --entrypoint sh <镜像> -c 'mkdir -p /tmp/kr && tar -x --no-same-owner -C /tmp/kr && cd /tmp/kr && PATH=/tmp/kr/bin:$PATH python .work/10_split_and_public/evidence/checkpoints/byok_key_retention_survey.py'
+#   (容器里没有 git: tar 里放一个只 echo 的 bin/git)
+# 浏览器用例: tests/fixtures/webchat_ui_probe.py 的 launch 改用 channel="chrome" (临时), live 夹具指向容器实例的地址
+# 部署后核对与隔离
+VMS < $C/p3_stageC_snapshot.sh; python3 deploy/public-net/isolation_probe.py judge --isolated <after.json> --control <control.json> --isolated-net 10.201.8.0/24
+curl -s -o /dev/null -D - https://sdtm.bojiang.org/ | grep -iE '^HTTP|^location'     # 302 → *.cloudflareaccess.com
+```

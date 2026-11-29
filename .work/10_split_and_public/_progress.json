@@ -1,9 +1,9 @@
 {
   "project": "10_split_and_public",
   "tier": 3,
-  "status": "P3_UI_BYOK_MERGED_LOCAL_UNPUSHED_AWAITING_PUSH_BUILD_DEPLOY",
-  "current_step": "P3: 3.1/3.2/3.3 完成; 1.9 私有正例完成; 3.4 / 3.4b 的配置与代码 + 公开腿实现 + 价格固定的修正都在 main。2026-11-28 公开站上线演练做到阶段 E (= 隧道方案第 5 步, 含 5a、5b): 阶段 B (公开网络 10.201.8.0/24 + 隔离规则 + 巡检) → 阶段 C (开变量 + kb-sync 公开腿建出过闸候选) → 阶段 D 第一次 (run id 219) 在临时容器验收失败 → 价格固定的分支快进合入 main, 外加一个守卫用例的修正 (main = 66cb55d) → 只构建 run id 220 (CI 3642 passed / 0 failed / 61 skipped) → 测试端口验证 PASS → 正式部署 run id 221: 私有站换成镜像 66cb55d (KB 对齐 same, 数据不变, 容器重建一次), 公开站第一次部署做成 (隔离核对 PASS → 没有网络的临时容器验收通过, 启动到 healthy 不超过约 8 秒 → Anthropic key 探测通过 → 换入候选 → up --no-start) → 人工 docker start, 启动后的核对、5a、5b、隔离复核全部符合预期。记录: evidence/checkpoints/p3_stageDE_second_attempt.md。2026-11-29 隧道方案第 6 步 (含可选验证) 做完: 隧道 sdtm-rag-public (id 983d07d1-26d1-4871-aca9-448458e1aa65, 后台管理) 和虚拟机里的 token 文件由协调方代主人建好、放好 (操作说明第 1、2 步); 执行会话 up -d 启动连接器 sdtm-rag-public-cloudflared (镜像摘要与 compose 钉的一致; running, 10.201.8.2, 只读根文件系统, 去掉全部 capability, 65532, 没有发布端口; 配置 / inspect / 日志三处 eyJ 都是 0), 连上 Cloudflare (4 条连接, http2; 默认设置下 QUIC 走不通, 每次启动约 2 分 20 秒后才自动回退); 同网络健康检查 200; 连接器在跑时别的容器占不了 10.201.8.2 (Address already in use); 隔离判定 PASS (可选验证前后各一次); 可选验证「规则文件挪开 → 巡检失败 → 连接器被停」符合预期, 已复原并逐条确认。同日按协调方的决定把连接器固定为 http2 (compose.tunnel.yml 加 TUNNEL_TRANSPORT_PROTOCOL: http2; 官方文档核对过; 测试 + 变异 22/22 + 独立审查两轮 PASS), 重建连接器: 约 3 秒连上, 4 条 http2, 没有 QUIC 拨号失败, 其余核对与隔离判定不变。后台里隧道的状态协调方用只读接口看过, 是 healthy。**main 上有 2 个本地提交没有推送** (本机会话里 git 连不上 Gitea, 协调方定等主人给应用开「本地网络」权限); 虚拟机里的连接器已按本地提交的配置运行。现在: 公开容器 sdtm-rag-public-api 运行中 (healthy, 镜像 66cb55d, 线上 stamp 477bac3ce565 / 4333 条; 旧数据在 chroma_prev_f863e45445a6_20261128T161813Z), 连接器在线, 后台没有任何路由、没有 DNS 记录, 公开站仍访问不到; 私有站 = 镜像 66cb55d + 指纹 477bac3ce565 / 4333 条 (这次没有被重启)。变量 SDTM_RAG_PUBLIC_DEPLOY = true (开着)。记录: evidence/checkpoints/p3_step6_connector.md → 2026-11-29 合并 (第一段, 只在本机): 两条分支各压成一个提交合进本地 main —— 9281c2b = hakupao/byok-key-retention (服务端: 自带 key 的请求结束后进程里不再留着 key), 8f0c689 = hakupao/public-productize (前端: 公开站首页说明 / 关于 / 中英界面 / 窄屏); 冲突只在 _progress.json 与 trace.jsonl (各方新增都保留), 代码与测试文件没有冲突; 主仓全量 3778 passed / 0 failed / 3 skipped, 深度 1 克隆 + 独立 venv 3719 passed / 0 failed / 62 skipped, 同一克隆装 playwright + 一行 .env 3797 passed / 0 failed / 59 skipped, 前端 node 130 / 130; 独立审查 (code-reviewer, opus) PASS; 推送前检查拦截项 0。没有 push、没有构建、没有部署, 线上两个站仍是镜像 66cb55d。记录: evidence/checkpoints/p3_ui_byok_merge.md",
-  "next_step": "**先接着做合并的第二段** (主人 2026-11-29 已同意, 见 decisions_p3.owner_2026_11_29_merge_build_deploy): push → 只构建 → 测试端口验证 → 正式部署 (私有站换新镜像; 公开站第一次在运行中的状态下部署)。要点: ① main 领先 origin 的提交全部带 [skip ci], push 不触发运行 (推后照样观察); 本机 git 连不上 Gitea 的问题没解决前不要 push (两个 push URL 要一起推); ② 这两个提交的新测试 (tests/test_byok_key_retention.py: 单独进程的假上游 + 真 uvicorn + 回收时机; tests/test_webchat_page_claims.py) 从没有在 Linux runner 里跑过, 只构建是第一次 —— 上次合并就有一条只在 runner 里红的用例; ③ 部署时复验 key 留存要用 byok_key_retention_e2e.py / byok_key_retention_survey.py (走 server 真实入口), 不要用 p3_4c_key_memory_probe.py (它直接调 litellm, 修正前后输出一样; 3.4c 裁定 P4 写的是它, 与服务端 checkpoint §1 对不上, 待协调方改口径); ④ 每个带 key 头的请求结束后进程会停两次, 各约 60–100 毫秒 (本机实例上量的; 线上没量过); ⑤ 仓库根 README 里「自带 key 尚未实现」的说法过时, 留到开放时一起改 (README 在部署路径过滤里)。之后: 隧道 (演练方案 docs/plans/P3_4_tunnel_drill.md 第 7 步起: 在 Cloudflare 后台建 HTTPS 跳转规则 / 限速规则 / 访问限制, 然后加路由 (先只放行主人) → 隧道层验收 → 放开), 每一步都要主人另行同意。**先推送**: main 领先 origin 2 个本地提交 (都带 [skip ci]; 第 6 步的文档 + 固定 http2), 等主人在 系统设置 > 隐私与安全性 > 本地网络 里给运行会话的应用开权限后 git push origin main (两个 push URL 一起推, 不要只推一个), 推后确认两个远端一致、没有被触发的运行; 推送之前不要用远端的 compose.tunnel.yml 重做 up -d (会把连接器重建回默认的 auto)。注意: ① 开关开着, 下一次带部署的运行会第一次走「公开容器在运行」的那条路 (临时验收 → key 探测 → up -d 换镜像 → 复验), 只改文档 / 测试的提交必须带 [skip ci]; ② 公开容器和连接器现在都是 unless-stopped 且已启动过, 虚拟机或 docker 重启后会自己起来, 重启后立刻重跑隔离探测 (开机顺序没有实测); ③ 公开站还没有发过真答题 (Anthropic key 只验了有效性); ④ 私有站要回滚到 613f048 时先关开关; ⑤ 分支 hakupao/public-price-pin (c3c13ee, 已全部在 main 里) 和它的子工作区留给协调方清理; ⑥ 公开 env 目录里协调方留的 .env.bak-20261127 还在 (key 的有效性已验证通过)。回滚办法见 p3_stageDE_second_attempt.md; 连接器的回退见 p3_step6_connector.md「回退办法」。",
+  "status": "P3_UI_BYOK_DEPLOYED_BOTH_SITES_515074D",
+  "current_step": "P3: 3.1/3.2/3.3 完成; 3.4 / 3.4b / 3.4c 与自带 key 留存修正都已上线。2026-11-29~30 合并第二段 (checkpoints/p3_ui_byok_deploy.md): 小修 (假 key 运行时拼接, 推送前改写未推送历史 4cd7cb9→8f0c689 / 559efe4→48023b9) → 推送 → 只构建 run 223 失败 (CI 测试被 2 GB 内存上限 OOM: CPython 3.12 早期补丁版本 _asyncio 遍历缺陷 + 全堆扫描测试; CI runner 用系统 Python 3.12) → 只改 tests/ 的修正 01f382b (Python<3.13 跳过 _asyncio 模块本身; 2 GB/3.12 容器全量 3722/0 峰值 1000 MB; 30 条变异 30/30; 审查 PASS) → 只构建 run 224 success (CI 3722/0) → 测试端口 PASS (两闸逐题 0 差, 私有档响应头逐项相同) → key 留存验收 新 0/95 vs 旧 95/95 → 正式部署 run 225 success: 私有站与公开站都是镜像 515074d466c1741cccd991bc52c98c0fde268d39; 公开站第一次走「运行中」部署路径 (阶段 G), 无 200 的时间 4.3–6.4 秒, 连接器没重启; 部署后核对全部符合; 公开站经 sdtm.bojiang.org 可达, Cloudflare Access 只放行主人 (不带登录 302), 尚未对所有人开放。",
+  "next_step": "每一步都要主人另行同意: ① 对所有人开放 (去掉只放行主人的访问限制; 开放前改仓库根 README 的「自带 key 尚未实现」); ② 公开站第一次真答题 / 自带 key 成功路径用真 key 走一遍 (3.5 冒烟); ③ todo_later 里本次新增: CI 用 Python 3.12 而线上 3.14 (要不要让 CI 用与镜像相同的版本, 属 workflow 改动); 本机 playwright headless shell 不出帧; _frame_holders 盲区。注意: 部署开关 SDTM_RAG_PUBLIC_DEPLOY 开着, 只改文档 / 测试的提交必须带 [skip ci]; 私有站回滚到旧镜像前先关开关 (p3_ui_byok_deploy.md「回滚办法」)。",
   "completed": [
     {
       "step": "recon",
@@ -602,6 +602,22 @@
       ],
       "gates": "squash 9281c2b + 8f0c689: 除两个留档文件外每个文件与分支头逐字节相同, 改动路径集合 = 两条分支路径的并集 (97 个文件); 主仓全量 3778 passed / 0 failed / 3 skipped (8f0c689, 有本机 .env 和数据); 深度 1 克隆 + 独立 venv 3719 passed / 0 failed / 62 skipped; 同一克隆装 playwright + 一行 .env 3797 passed / 0 failed / 59 skipped (浏览器用例真的在跑); node 130 / 130; 接缝探针 PASS, 探针变异 5/5; 合并后的变异重跑: 服务端 M13 / M15 / M16 / M21 / M23 / M27 6/6, 界面 56/56; 独立审查 oh-my-claudecode:code-reviewer (opus) PASS, CRITICAL / HIGH / MEDIUM 0, LOW 4; 推送前检查 (逐提交, 新增文本行与提交信息): home 路径 / 账号名 / 全名 / 邮箱 / .env 取值 0, 密钥形状 7 行 (3 种假值), PNG 35 张无元数据块",
       "note": "没有 push / 构建 / 部署, 没有动虚拟机、线上站、Gitea 变量; 两条分支和子工作区没有删。主仓 data/ 只有 data/chroma 下 9 个文件修改时间变了 (chromadb 打开索引时自己改写), data/study、data/meta 无变化, freshness OK"
+    },
+    {
+      "date": "2026-11-30",
+      "step": "P3-ui-byok-deploy",
+      "status": "DONE",
+      "evidence": [
+        "checkpoints/p3_ui_byok_deploy.md",
+        "checkpoints/p3_ui_byok_testport.sh",
+        "checkpoints/p3_ui_byok_deploy_mutations_py312.md",
+        "checkpoints/p3_ui_byok_deploy_key_survey_new.md",
+        "checkpoints/p3_ui_byok_deploy_key_survey_old.md",
+        "failures/p3_ui_byok_build_attempt_1.md",
+        "subagent_prompts/review_scanner_asyncio_skip.md"
+      ],
+      "gates": "push 0ad7e33 (改写后) 与 515074d; run 223 只构建失败 (OOM, 已归档); 测试修正 01f382b: 2 GB/3.12 容器全量 3722 passed / 0 failed 峰值 1000 MB, 变异 30/30 (3.12), 本机主仓 3781/0, 深度 1 克隆 3722/0, 审查 PASS; run 224 只构建 success (CI 3722/0); 测试端口 PASS; key 留存 survey 新 0/95 旧 95/95; 浏览器用例系统 Chrome 本机/私有档容器/公开档容器各 73/73 (headless shell 不出帧, 协调方放行); run 225 部署 success (私有 + 公开阶段 G), 中断 4.3–6.4 s, 部署后核对全部符合, Access 仍在",
+      "decisions": "协调方: 改写未推送历史 (B); 只修 tests/ 查根因 (a); 跳过 _asyncio 缩小覆盖面 (A); 浏览器停止条件字面触发、判定为浏览器环境问题后放行 (A)。主人: 合并、构建、部署到两站 (经待办项转达)"
     }
   ],
   "decisions_1_9_drill": "2026-11-26 用户: 正例不造演练改动, 用 pedia 下次真实发版 (A 本地 main 领先 67 提交/110 KB 文件, 未推)",
