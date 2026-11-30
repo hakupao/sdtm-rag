@@ -11,7 +11,9 @@
 > （操作说明第 1、2 步），连接器由执行会话启动，结果都与预期一致，记录在 `.work/10_split_and_public/evidence/checkpoints/p3_step6_connector.md`。
 > 一处方案没有写到的情况：连接器的 QUIC（UDP 7844）连接建不起来（原因没有查清），默认设置下每次启动约 2 分 20 秒后才自动改用 http2 连上（那份记录的「发现」第 1 条）；
 > 同日按协调方的决定在 `compose.tunnel.yml` 里把传输协议固定为 http2 并重建了连接器，现在启动后约 3 秒连上（那份记录的「之后：连接器固定用 http2」）。
-> 现在公开实例运行中，连接器在线（4 条连接，http2），**没有任何路由，公开站仍访问不到**。**第 7 步起未执行**。
+> **第 7、8 步已于 2026-11-29 做完**：后台规则、访问限制和路由由协调方在主人的 Chrome 里代建，隧道这一层的验收也由协调方做，记录在
+> `.work/10_split_and_public/evidence/checkpoints/p3_tunnel_validation_owner_scope.md`。
+> **第 9 步（对所有人开放）已于 2026-11-30 做完**：删除了 Access 应用 `sdtm`，记录在 `.work/10_split_and_public/evidence/checkpoints/p3_public_open.md`。现在公开站对所有人开放。
 > 所以第 1 步「预期」里写的是执行之前的现状，现在的现状见该步末尾的补充。
 > 每一步都会动虚拟机，执行前由协调方取得主人同意。
 > 主人在 Cloudflare 后台做的部分见 `docs/plans/P3_4_tunnel_owner_steps.md`（下称「操作说明」）。
@@ -482,25 +484,27 @@ curl -s -o /dev/null -w '%{http_code}\n' -H "Cookie: CF_Authorization=<从浏览
 
 ```js
 (async () => {
-  const one = () => fetch('/api/info').then(async r => {
+  // 每个请求带不同的查询串: 地址完全相同时浏览器会排队逐个发, 测不出突发上限 (隧道验收记录「发现」第 1 条)
+  const one = (i) => fetch('/api/info?burst=' + i).then(async r => {
     if (r.status === 200) return '放行';
     if (r.status !== 429) return '其他 (' + r.status + ')';
     return (await r.text()).startsWith('Too Many Requests') ? '应用拒绝 (429)' : 'Cloudflare 挡 (429)';
   });
-  const rs = await Promise.all([...Array(80)].map(one));
+  const rs = await Promise.all([...Array(80)].map((_, i) => one(i)));
   const n = {}; rs.forEach(x => n[x] = (n[x] || 0) + 1); console.log(n);
 })()
 ```
 
-预期：`放行` 不超过 20 个（应用里的全局限流：突发 20）；有一批 `应用拒绝 (429)`；总数过了 50 之后的那一批是 `Cloudflare 挡 (429)`
-（操作说明第 5 步的规则：10 秒 50 次，挡 10 秒）；**没有 `其他`**。前三类的确切个数会有出入（Cloudflare 的计数不是逐个精确的），
-看的是三类都出现、放行的没有超过 20。之后 10 秒内主人访问 `/api/` 下的地址都会被挡，属于预期。
+预期：`放行` 不超过 20 个（应用里的全局限流：突发 20）；有一批 `应用拒绝 (429)`；**没有 `其他`**。
+Cloudflare 那一层（操作说明第 5 步的规则：10 秒 50 次，挡 10 秒）不是即时的，这样一次突发它往往一个都不挡；
+要看它，就把上面的脚本改成持续灌几秒（比如 8 秒内每秒 15 个），过一会儿之后的那几批应是整批 `Cloudflare 挡 (429)`。之后 10 秒内主人访问 `/api/` 下的地址都会被挡，属于预期。
+2026-11-29 验收时用这个写法：80 个请求约 2 秒内发完，放行 20 / 应用拒绝 60，Cloudflare 一个都没挡——它不是即时的，要持续灌几秒才开始整批挡（验收时 8 秒内每秒 15 个，第 4 秒起被挡；「发现」第 2 条）（记录：`.work/10_split_and_public/evidence/checkpoints/p3_tunnel_validation_owner_scope.md`）。
 
 - 出现 `其他 (…)`：不能算通过。那是别的原因造成的非 200（源站出错的 502 / 520 / 524、Access 登录过期的跳转等），先查清楚再重做。
   例外：如果 Cloudflare 的限速规则挡人时用的不是 429（它返回什么状态码未核实），这里会全部落进 `其他 (同一个状态码)`；
   那就把这个状态码记下来，确认页面是 Cloudflare 的限速提示后，按「Cloudflare 挡」算。
 - `放行` 明显多于 20：应用里的全局限流没生效，回第 5 步的 5a 查。
-- 没有任何 `Cloudflare 挡`：限速规则没生效（没部署，或匹配条件没写对），让主人回操作说明第 5 步查。
+- 持续灌了几秒仍没有任何 `Cloudflare 挡`：限速规则没生效（没部署，或匹配条件没写对），让主人回操作说明第 5 步查。
 
 全局限流是不是按访客各算各的（而不是所有人共用一个桶）：这一项**不在演练里验**。从容器内发请求看不出来 —— 即使所有访客都被错算成连接器的地址，
 容器内的请求（按 `127.0.0.1` 计）也还是另一个桶，照样放行。它由测试守着：`test_public_compose_turns_on_the_global_rate_limit`

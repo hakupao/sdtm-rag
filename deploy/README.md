@@ -154,27 +154,17 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
 
 ## 公开实例与隧道
 
-> **状态（2026-11-29）：公开实例和隧道连接器都在运行，但没有任何路由，公开站仍访问不到；演练方案做到第 6 步。**
-> 已经做完的：公开网络重建为固定网段 `10.201.8.0/24`（网桥 `br-sdtmpub`），隔离规则（nft 表 `inet sdtm_rag_public_isolation`）
-> 和每分钟一次的巡检定时器已装并启用（`.work/10_split_and_public/evidence/checkpoints/p3_stageB_network_isolation.md`）；
-> 公开部署开关 `SDTM_RAG_PUBLIC_DEPLOY` **已打开**，kb-sync 公开腿建出过闸的候选（`p3_stageC_public_candidate.md`）；
-> 第一次公开部署试了两次：第一次（run id 219）在「临时容器验收」失败（没有网络的临时容器里，公开档的启动自检给免费模型定不了价；
-> `p3_stageDE_first_public_deploy.md`），把价格固定进代码之后（`public_price_pin.md`、`public_price_pin_ext.md`）第二次（run id 221）成功：
-> 候选已换入、公开容器换成新镜像，随后人工启动并做完第 5 步的核对（`p3_stageDE_second_attempt.md`）。
-> 2026-11-29 做了第 6 步（`p3_step6_connector.md`）：隧道 `sdtm-rag-public` 和虚拟机里的 token 文件由协调方代主人建好、放好，
-> 连接器 `sdtm-rag-public-cloudflared` 已启动并连上 Cloudflare（4 条连接；它的 QUIC 连接建不起来、原因没有查清，所以在 `compose.tunnel.yml` 里把传输协议固定成了 http2，启动后约 3 秒连上）；
-> 「规则装不回去时巡检会停掉连接器」实测过一次并已复原。
-> **现在**：公开容器 `sdtm-rag-public-api` 运行中（`healthy`，镜像与私有站相同），公开线上 chroma 是 `kb-2026.11.28`；连接器在线；
-> 两个容器都没有发布端口。**后台没有配任何路由、没有 DNS 记录**——从外面访问不到，只有虚拟机本机连得到公开容器。
+> **状态（2026-11-30）：公开站 `https://sdtm.bojiang.org` 已对所有人开放。** 做法是删除只放行主人的 Cloudflare Access 应用 `sdtm`；
+> 隧道、路由、限速规则、跳转规则都没动。开放前的隧道层验收与开放前后的核对见
+> `.work/10_split_and_public/evidence/checkpoints/p3_tunnel_validation_owner_scope.md`、`p3_public_open.md`（都由协调方记录）。
+> 公开容器 `sdtm-rag-public-api`（镜像与私有站相同，公开线上 chroma 是 `kb-2026.11.28`）和连接器 `sdtm-rag-public-cloudflared` 运行中，
+> 两个容器都没有发布端口。之前各步的记录：网络隔离 `p3_stageB_network_isolation.md`，公开候选 `p3_stageC_public_candidate.md`，
+> 第一次公开部署 `p3_stageDE_first_public_deploy.md`、`p3_stageDE_second_attempt.md`，连接器 `p3_step6_connector.md`，
+> 公开实例在运行时的部署路径（run 225 第一次走通，中断 4.3–6.4 秒，连接器没重启）`p3_ui_byok_deploy.md`。
 > 两个容器的重启策略都是 `unless-stopped`：虚拟机或 docker 重启后会自己起来，重启之后要重跑隔离探测（见本节末尾「网络隔离」一条）。
-> 还没有做的：后台的重定向规则、限速规则、访问限制和路由（第 7 步起）；公开站一次真答题都还没有发过（Anthropic key 只验了有效性，没有验额度）。
 > ⚠ 开关开着：头提交不带 `[skip ci]`、又命中部署路径过滤的 main push，以及手动运行 `sdtm-rag` 时没有取消勾选 `deploy`，
-> 都会在私有部署之后带上公开部署（公开实例在运行时：临时验收 → key 探测 → 换新镜像 → 复验；这条路还没有在真机上走过）；
-> 只改文档或测试的提交必须带 `[skip ci]`。私有站要回滚到这次之前的镜像时先关开关（原因见那份记录的「回滚办法」）。
-> 所以本节里凡是讲路由、访客怎么进来、Cloudflare 后台规则的内容，描述的都是按演练方案做完之后的样子。
-> 「网络隔离」这一条现在成立的范围以阶段 B 的记录为准（只验了 TCP、7 个内网目标；规则先于容器装入的开机顺序还没有验），
-> 2026-11-28 公开容器启动之后、2026-11-29 连接器启动之后各又探测过，结论都是 PASS。
-> 上线后把这段状态说明改掉。
+> 都会在私有部署之后带上公开部署。只改文档或测试的提交必须带 `[skip ci]`。私有站要回滚到之前的镜像时先关开关（原因见 `p3_ui_byok_deploy.md` 的「回滚办法」）。
+> 「网络隔离」这一条现在成立的范围以阶段 B 的记录为准（只验了 TCP、7 个内网目标；规则先于容器装入的开机顺序还没有验）。
 
 本节讲入口这一侧。公开数据怎么来、公开部署每一步做什么（红线检查、镜像下限、临时容器验收、失败后停机、中断兜底）
 见上文「KB 同步」里的「公开实例」小节。
@@ -206,11 +196,13 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
   这三个键是 `Settings` 字段，环境变量名不分大小写：公开站的 `.env` 里如果有取值不同的大小写变体，会压过部署配置里的值，
   所以公开档启动时发现这种冲突就拒绝启动（报错只列键名），私有站不做这项检查。
 - **首次上线先只放行主人**（主人 2026-11-28 定）：先建 Cloudflare Access 应用，再加路由；隧道层的验收全部通过后才放开。
-  撤入口配置时顺序相反：先删路由，再删 Access 应用（路由还在时删 Access 应用 = 对所有人开放）。
+  2026-11-30 已放开（删除了 Access 应用 `sdtm`），现在对所有人开放。要临时收回到只放行主人时，按 `docs/plans/P3_4_tunnel_owner_steps.md` 第 6 步重建 Access 应用，或直接停连接器。
+  撤入口配置时：先删路由（Access 应用已经不在了）。
 - **HTTPS**：公开档的 cookie 一律带 `Secure`（显式关掉会拒绝启动），响应带 `Strict-Transport-Security: max-age=31536000`。
   「只信连接器」的两条和这里的两条合起来就是镜像下限的第 1 级（`server/auth.py` 的 `PUBLIC_EDGE_LEVEL = 1`）；
   公开部署的预检按这个标记拒绝更早的镜像，判法见上文「公开实例」小节。
   这个头由应用自己发，只对 `sdtm.bojiang.org` 生效；不要打开 Cloudflare 的全域 HSTS 和 Always Use HTTPS 开关（会影响同域名的其他子域名）。
+  （核实结果：该账户的 Always Use HTTPS 在接入前就已经开着，不是这次开的；全域 HSTS 没有启用。见隧道验收记录。）
   明文跳转用一条只匹配该主机名的重定向规则。私有站不受这些影响（局域网里走 HTTP）。
 - **token**：连接器通过 `TUNNEL_TOKEN_FILE` 读只读挂载的文件。不要改成环境变量、命令行参数或 `env_file`，那样 token 会出现在
   `docker inspect` 和 `docker compose config` 的输出里。轮换：后台刷新 token → 覆盖文件 → `up -d --force-recreate`。

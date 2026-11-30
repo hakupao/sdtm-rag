@@ -32,6 +32,7 @@ sdtm-rag 是一个面向 CDISC SDTM（Study Data Tabulation Model，研究数据
   - 上传研究数据集后做跨 domain 校验，结果只作提示（`server/graph_validator.py`，`POST /api/validate-study`）；
   - 离线单文件 KG 查看器（源码在 `viewer/`，生成到 `viewer/dist/kg_viewer.html`）。
 - **评测工具**：用标准题集评测，可以只评检索（不调用 LLM 回答），也可以用 LLM 当裁判评回答（`eval/run_eval.py`）。
+- **公开档**：实例开关，公开档不带研究数据和内部接口（`server/instance.py`）；按访客和按 IP 计的免费额度，以及服务端 key 每日花费上限（`server/quota.py`）；多家回答模型服务商的自带 key（`server/providers.py`、`server/provider_registry.yaml`）。
 - **共享部署加固**：可选的共享口令登录和限流（默认关闭），以及 CSP 等安全响应头（默认开启）（`server/auth.py`）。
 
 ## 架构
@@ -80,7 +81,7 @@ node --test webchat/tests/*.test.mjs
 |---|---|---|
 | CDISC 题集 140 题，只评检索，出处召回率（source recall） | **0.9917**（未达 1.0 的是 q126、q38） | `.venv/bin/python -m eval.run_eval eval/test_set_v3.yml --retrieval-only --hybrid --structured-lookup --output <out.json>` |
 | 私有研究题集 48 题，只评检索，出处召回率 | **0.875**（需要本机的研究数据，不在 git 里） | `.venv/bin/python -m eval.run_eval data/study/st01/eval/test_set_study_v2.yml --retrieval-only --hybrid --study-lookup --collection study_st01 --kb-root data/study/st01/cards --output <out.json>` |
-| 单元测试（`-m "not slow"`） | 本机有 `data/`：2610 通过，2 跳过（都需要 playwright）。全新 clone / CI（无 `data/`）：2551 通过，61 跳过（`local_data` 测试跳过）。实测于 `dcdee7f` | `.venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs` |
+| 单元测试（`-m "not slow"`） | 本机有 `data/`：2610 通过，2 跳过（都需要 playwright）。全新 clone / CI（无 `data/`）：2551 通过，61 跳过（`local_data` 测试跳过）。实测于提交 `dcdee7f`（2026-11-25）；之后测试已增加，这不是当前数量 | `.venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs` |
 
 证据：[p0_baseline.md](.work/10_split_and_public/evidence/checkpoints/p0_baseline.md) 是 2026-11-25 冻结的基线；[r1_reorg.md](.work/10_split_and_public/evidence/checkpoints/r1_reorg.md) 记录了目录重组后的复跑结果：逐题召回率与基线一致，测试数即上表数字。只评检索时不调用 LLM 回答，只需要向量模型的 key。q126 是已记录的永久局限（[s4_full_eval_closure.md](docs/evidence/checkpoints/s4_full_eval_closure.md)）。
 
@@ -88,12 +89,17 @@ node --test webchat/tests/*.test.mjs
 
 ## 部署
 
-生产环境以容器方式运行（`deploy/container/`）。推送到 `main` 且改动涉及运行时路径时，CI 会依次测试、构建、部署和健康检查；健康检查不通过时自动回滚。具体步骤和回滚方法见 [deploy/README.md](deploy/README.md)。
+生产环境以容器方式运行（`deploy/container/`）。推送到 `main` 且改动涉及运行时路径时，CI 会依次测试、构建、部署和健康检查；健康检查不通过时自动回滚。公开部署开关开着时，同一次运行接着还会部署公开演示站。具体步骤和回滚方法见 [deploy/README.md](deploy/README.md)。
 
 ## 现状与计划
 
-- **现在**：作为私有服务在公司局域网内运行。本仓于 2026-11 从 sdtm-pedia 单体仓拆出，当前进度见 `docs/PROGRESS.md`。
-- **计划中（P2）**：公开演示站，包括按访客和全站计的额度、用户自带 API key（BYOK），以及更多回答模型提供商。这些都还没有实现。
+- **公开演示站**：[https://sdtm.bojiang.org](https://sdtm.bojiang.org)，2026-11-30 起对所有人开放。它用与私有站相同的镜像，以公开档运行，经 Cloudflare 隧道对外。
+  - 免费提问：每位访客（每个浏览器）每天 10 题，每个 IP 每天合计 50 题，UTC 0 点重置；本站自己的 API 花费每天上限 5 美元。免费提问由 Claude Haiku 5.5 作答，不联网检索。
+  - 自带 key（BYOK）：在设置里填自己的 API key，可选 Anthropic、OpenAI、Google Gemini、DeepSeek、通义千问（阿里云百炼）、Kimi（月之暗面）、智谱 GLM、硅基流动。这样提问不占免费额度，费用记在你的服务商账户上。key 保存在你浏览器的 localStorage 里；服务器只在那次提问的内存中使用它，不写入磁盘和日志。
+  - 内容：只有根据 CDISC 公开发布的标准（SDTM v2.0、SDTMIG v3.4、受控术语）整理的知识库，不含私有的研究资料。
+  - 不是官方产品：本站与 CDISC 没有隶属、赞助或背书关系。回答由模型生成，可能有错，正式依据请查 CDISC 发布的原文。
+- **私有站**：带研究资料的局域网内部服务照常运行。
+- 本仓于 2026-11 从 sdtm-pedia 单体仓拆出，当前进度见 `docs/PROGRESS.md`。
 
 ## 目录结构
 

@@ -1,9 +1,9 @@
 {
   "project": "10_split_and_public",
   "tier": 3,
-  "status": "P3_UI_BYOK_DEPLOYED_BOTH_SITES_515074D",
-  "current_step": "P3: 3.1/3.2/3.3 完成; 3.4 / 3.4b / 3.4c 与自带 key 留存修正都已上线。2026-11-29~30 合并第二段 (checkpoints/p3_ui_byok_deploy.md): 小修 (假 key 运行时拼接, 推送前改写未推送历史 4cd7cb9→8f0c689 / 559efe4→48023b9) → 推送 → 只构建 run 223 失败 (CI 测试被 2 GB 内存上限 OOM: CPython 3.12 早期补丁版本 _asyncio 遍历缺陷 + 全堆扫描测试; CI runner 用系统 Python 3.12) → 只改 tests/ 的修正 01f382b (Python<3.13 跳过 _asyncio 模块本身; 2 GB/3.12 容器全量 3722/0 峰值 1000 MB; 30 条变异 30/30; 审查 PASS) → 只构建 run 224 success (CI 3722/0) → 测试端口 PASS (两闸逐题 0 差, 私有档响应头逐项相同) → key 留存验收 新 0/95 vs 旧 95/95 → 正式部署 run 225 success: 私有站与公开站都是镜像 515074d466c1741cccd991bc52c98c0fde268d39; 公开站第一次走「运行中」部署路径 (阶段 G), 无 200 的时间 4.3–6.4 秒, 连接器没重启; 部署后核对全部符合; 公开站经 sdtm.bojiang.org 可达, Cloudflare Access 只放行主人 (不带登录 302), 尚未对所有人开放。",
-  "next_step": "每一步都要主人另行同意: ① 对所有人开放 (去掉只放行主人的访问限制; 开放前改仓库根 README 的「自带 key 尚未实现」); ② 公开站第一次真答题 / 自带 key 成功路径用真 key 走一遍 (3.5 冒烟); ③ todo_later 里本次新增: CI 用 Python 3.12 而线上 3.14 (要不要让 CI 用与镜像相同的版本, 属 workflow 改动); 本机 playwright headless shell 不出帧; _frame_holders 盲区。注意: 部署开关 SDTM_RAG_PUBLIC_DEPLOY 开着, 只改文档 / 测试的提交必须带 [skip ci]; 私有站回滚到旧镜像前先关开关 (p3_ui_byok_deploy.md「回滚办法」)。",
+  "status": "P3_PUBLIC_OPEN_TO_EVERYONE",
+  "current_step": "P3: 3.1/3.2/3.3 完成; 3.4 / 3.4b / 3.4c 与自带 key 留存修正都已上线。2026-11-29~30 合并第二段 (checkpoints/p3_ui_byok_deploy.md): 小修 (假 key 运行时拼接, 推送前改写未推送历史 4cd7cb9→8f0c689 / 559efe4→48023b9) → 推送 → 只构建 run 223 失败 (CI 测试被 2 GB 内存上限 OOM: CPython 3.12 早期补丁版本 _asyncio 遍历缺陷 + 全堆扫描测试; CI runner 用系统 Python 3.12) → 只改 tests/ 的修正 01f382b (Python<3.13 跳过 _asyncio 模块本身; 2 GB/3.12 容器全量 3722/0 峰值 1000 MB; 30 条变异 30/30; 审查 PASS) → 只构建 run 224 success (CI 3722/0) → 测试端口 PASS (两闸逐题 0 差, 私有档响应头逐项相同) → key 留存验收 新 0/95 vs 旧 95/95 → 正式部署 run 225 success: 私有站与公开站都是镜像 515074d466c1741cccd991bc52c98c0fde268d39; 公开站第一次走「运行中」部署路径 (阶段 G), 无 200 的时间 4.3–6.4 秒, 连接器没重启; 部署后核对全部符合; 3.4 隧道验收 2026-11-29 通过 (协调方); 2026-11-30 日本时间下午 (17:00 前不久, 分钟没有记下) 协调方删除 Access 应用 sdtm, 公开站对所有人开放, 开放前后的核对见 evidence/checkpoints/p3_public_open.md。",
+  "next_step": "每一步都要主人另行同意: ① (已做: 2026-11-30 对所有人开放; README 现状段已改, 本地提交未推送) 3.5 上线验收的其余项与 3.6 上线后观察; ② (已做: 公开站真答题 2026-11-29 隧道验收时做过; 主人 2026-11-30 自带 key 冒烟回答「都正常」, 哪几家没有记录) 3.5 其余: 各服务商规则 A 抽检、封顶、紧急开关; ③ todo_later 里本次新增: CI 用 Python 3.12 而线上 3.14 (要不要让 CI 用与镜像相同的版本, 属 workflow 改动); 本机 playwright headless shell 不出帧; _frame_holders 盲区。注意: 部署开关 SDTM_RAG_PUBLIC_DEPLOY 开着, 只改文档 / 测试的提交必须带 [skip ci]; 私有站回滚到旧镜像前先关开关 (p3_ui_byok_deploy.md「回滚办法」)。",
   "completed": [
     {
       "step": "recon",
@@ -191,6 +191,27 @@
       "date": "2026-11-29",
       "artifact": "evidence/checkpoints/p3_ui_byok_merge.md",
       "note": "9281c2b (hakupao/byok-key-retention @ 2bb093e 的 squash) + 8f0c689 (hakupao/public-productize @ 7b6d78d 的 squash), 都带 [skip ci]; 冲突只在 _progress.json / trace.jsonl; 三种条件 0 failed; 两条线接缝探针 PASS (探针自己的变异 5/5); 合并后重跑变异: 服务端中间件相关 6/6, 界面 56/56; 独立审查 PASS (4 条 LOW); 推送前检查拦截项 0, 完整形状的假密钥 3 种 7 行报协调方; 线上没有动"
+    },
+    {
+      "step": "P3 3.4 隧道这一层的验收 (演练方案第 8 步, 只放行主人的状态下)",
+      "status": "DONE_PASS",
+      "date": "2026-11-29",
+      "artifact": "evidence/checkpoints/p3_tunnel_validation_owner_scope.md",
+      "note": "协调方执行并记录 (原样复制进仓库): 访客 IP 由 CF-Connecting-IP 传对; 伪造单条被 Cloudflare 边缘 403; 提问限额 5 并发 200×3 / 429×2; 全局限流 80 并发 (不同查询串) 放行 20 / 拒绝 60; Cloudflare 限速持续灌 4 秒后起作用; 流式逐段到达; 真答题 1 题成功; 重启公开容器连接器不用重启。两条 CF-Connecting-IP 当时没做 (要 Access 凭据), 开放后补测 403。演练方案限流脚本按「发现」第 1 条改成每个请求带不同查询串"
+    },
+    {
+      "step": "P3 3.4c 主人审截图",
+      "status": "DONE_OWNER_APPROVED",
+      "date": "2026-11-29",
+      "artifact": "evidence/checkpoints/p3_ui_byok_merge.md",
+      "note": "主人看过截图回答「可以」(经协调方待办项转达); 界面已随 run 225 上线"
+    },
+    {
+      "step": "P3 对所有人开放 (删除只放行主人的 Cloudflare Access 应用 sdtm)",
+      "status": "DONE_OPEN",
+      "date": "2026-11-30",
+      "artifact": "evidence/checkpoints/p3_public_open.md",
+      "note": "主人 2026-11-30 待办项同意「可以，现在开放」; 协调方在 Zero Trust 删除应用 sdtm, 隧道 / 路由 / 限速 / 跳转规则没动; 时间 = 日本时间下午 17:00 前不久 (分钟没有记下, 以 Cloudflare 后台删除时间为准)。开放前核对: 隧道验收、主人审截图、key 留存 0/95 vs 95/95、run 225 部署后核对、主人自带 key 冒烟「都正常」(哪几家没记)、免费题与额度用完提示。开放后核对 (不带登录): / 200 + HSTS; http 301→https; /api/info 200 tier=public 只 haiku-5-5 免费 10/10 web_search=false; 访客 cookie HttpOnly Secure SameSite=Lax; /openapi.json /docs 404; /api/health 200; 伪造一条 / 两条 CF-Connecting-IP 都 403; 两容器 healthy 重启 0。没做: 从另一个网络真答一题"
     }
   ],
   "recovery_hint": "新会话在 /Volumes/DevSSD/Project/sdtm-rag 打开: 读本文件 → PLAN.md §2 P1 1.8/1.9 → 续跑",
@@ -618,6 +639,17 @@
       ],
       "gates": "push 0ad7e33 (改写后) 与 515074d; run 223 只构建失败 (OOM, 已归档); 测试修正 01f382b: 2 GB/3.12 容器全量 3722 passed / 0 failed 峰值 1000 MB, 变异 30/30 (3.12), 本机主仓 3781/0, 深度 1 克隆 3722/0, 审查 PASS; run 224 只构建 success (CI 3722/0); 测试端口 PASS; key 留存 survey 新 0/95 旧 95/95; 浏览器用例系统 Chrome 本机/私有档容器/公开档容器各 73/73 (headless shell 不出帧, 协调方放行); run 225 部署 success (私有 + 公开阶段 G), 中断 4.3–6.4 s, 部署后核对全部符合, Access 仍在",
       "decisions": "协调方: 改写未推送历史 (B); 只修 tests/ 查根因 (a); 跳过 _asyncio 缩小覆盖面 (A); 浏览器停止条件字面触发、判定为浏览器环境问题后放行 (A)。主人: 合并、构建、部署到两站 (经待办项转达)"
+    },
+    {
+      "date": "2026-11-30",
+      "step": "P3-public-open-docs",
+      "status": "DONE_LOCAL_UNPUSHED",
+      "evidence": [
+        "checkpoints/p3_tunnel_validation_owner_scope.md",
+        "checkpoints/p3_public_open.md"
+      ],
+      "gates": "README / README_CN 现状段、deploy/README 状态说明、PROGRESS、CLAUDE.md 改成已对所有人开放; 推送前检查见提交汇报",
+      "note": "只改文档, 本地提交带 [skip ci], 没有 push / 部署"
     }
   ],
   "decisions_1_9_drill": "2026-11-26 用户: 正例不造演练改动, 用 pedia 下次真实发版 (A 本地 main 领先 67 提交/110 KB 文件, 未推)",
