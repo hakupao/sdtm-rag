@@ -154,7 +154,9 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
 
 ## 公开实例与隧道
 
-> **状态（2026-11-30）：公开站 `https://sdtm.bojiang.org` 已对所有人开放。** 做法是删除只放行主人的 Cloudflare Access 应用 `sdtm`；
+对外使用 `https://sdtm.itms.work`。2026-12-07 起，新旧域名指向同一公开实例。
+
+> **首次开放（2026-11-30）：公开站 `https://sdtm.bojiang.org` 已对所有人开放。** 做法是删除只放行主人的 Cloudflare Access 应用 `sdtm`；
 > 隧道、路由、限速规则、跳转规则都没动。开放前的隧道层验收与开放前后的核对见
 > `.work/10_split_and_public/evidence/checkpoints/p3_tunnel_validation_owner_scope.md`、`p3_public_open.md`（都由协调方记录）。
 > 公开容器 `sdtm-rag-public-api`（镜像与私有站相同，公开线上 chroma 是 `kb-2026.11.28`）和连接器 `sdtm-rag-public-cloudflared` 运行中，
@@ -169,7 +171,7 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
 本节讲入口这一侧。公开数据怎么来、公开部署每一步做什么（红线检查、镜像下限、临时容器验收、失败后停机、中断兜底）
 见上文「KB 同步」里的「公开实例」小节。
 
-公开站 `sdtm.bojiang.org` 的入口只有 Cloudflare 隧道：访客 → Cloudflare → 连接器容器（cloudflared）→ 公开实例。
+公开站的入口只有 Cloudflare 隧道：访客 → Cloudflare → 连接器容器（cloudflared）→ 公开实例。
 公开实例和连接器都不发布宿主端口。上线步骤见 `docs/plans/P3_4_tunnel_owner_steps.md`（主人在 Cloudflare 后台做的部分）
 和 `docs/plans/P3_4_tunnel_drill.md`（虚拟机里的部分，含每一步的回退）。
 
@@ -191,7 +193,7 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
   公开实例的 `FORWARDED_ALLOW_IPS` 置空：uvicorn 默认会采信来自回环的 `X-Forwarded-For` 并改写连接对端，置空后谁的都不信。不要放宽它。
 - **限流有两层**（主人 2026-11-28 定）。应用里的一层就是上表的全局限流，按连接器传来的访客 IP 计；它比提问接口自己的限额宽
   （每 IP 每分钟 20 题、突发 6，另有每访客的），正常用户先碰到的是提问限额那条带说明的拒绝，全局这一层只挡对便宜接口的灌水。
-  Cloudflare 的一层是主人在后台建的一条限速规则（`/api/` 前缀，同一 IP 10 秒超过 50 次挡 10 秒；免费套餐只能建 1 条、不能限定主机名）。
+  Cloudflare 在新域名上对 `sdtm.itms.work` 的 `/api/` 路径限流。同一 IP 在 10 秒内超过 50 次请求后会被拦截 10 秒。旧域名使用原有规则。
   要调其中一层时两边一起看：Cloudflare 的阈值要高于应用在 10 秒内会放行的数量（现在是 30）。
   这三个键是 `Settings` 字段，环境变量名不分大小写：公开站的 `.env` 里如果有取值不同的大小写变体，会压过部署配置里的值，
   所以公开档启动时发现这种冲突就拒绝启动（报错只列键名），私有站不做这项检查。
@@ -201,9 +203,7 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
 - **HTTPS**：公开档的 cookie 一律带 `Secure`（显式关掉会拒绝启动），响应带 `Strict-Transport-Security: max-age=31536000`。
   「只信连接器」的两条和这里的两条合起来就是镜像下限的第 1 级（`server/auth.py` 的 `PUBLIC_EDGE_LEVEL = 1`）；
   公开部署的预检按这个标记拒绝更早的镜像，判法见上文「公开实例」小节。
-  这个头由应用自己发，只对 `sdtm.bojiang.org` 生效；不要打开 Cloudflare 的全域 HSTS 和 Always Use HTTPS 开关（会影响同域名的其他子域名）。
-  （核实结果：该账户的 Always Use HTTPS 在接入前就已经开着，不是这次开的；全域 HSTS 没有启用。见隧道验收记录。）
-  明文跳转用一条只匹配该主机名的重定向规则。私有站不受这些影响（局域网里走 HTTP）。
+  应用在两个公开域名的 HTTPS 响应中都发送这个头。新域名通过专属规则将 HTTP 请求以 301 跳转到 HTTPS，保留路径和查询参数。
 - **token**：连接器通过 `TUNNEL_TOKEN_FILE` 读只读挂载的文件。不要改成环境变量、命令行参数或 `env_file`，那样 token 会出现在
   `docker inspect` 和 `docker compose config` 的输出里。轮换：后台刷新 token → 覆盖文件 → `up -d --force-recreate`。
 - **起停连接器**（compose 文件经标准输入传入，虚拟机上不落文件）：

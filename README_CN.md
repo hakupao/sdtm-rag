@@ -93,7 +93,7 @@ node --test webchat/tests/*.test.mjs
 
 ## 现状与计划
 
-- **公开演示站**：[https://sdtm.bojiang.org](https://sdtm.bojiang.org)，2026-11-30 起对所有人开放。它用与私有站相同的镜像，以公开档运行，经 Cloudflare 隧道对外。
+- **公开演示站**：[https://sdtm.itms.work](https://sdtm.itms.work)，2026-11-30 起对所有人开放。它用与私有站相同的镜像，以公开档运行，经 Cloudflare 隧道对外。
   - 免费提问：每位访客（每个浏览器）每天 10 题，每个 IP 每天合计 50 题，UTC 0 点重置；本站自己的 API 花费每天上限 5 美元。免费提问由 Claude Haiku 5.5 作答，不联网检索。
   - 自带 key（BYOK）：在设置里填自己的 API key，可选 Anthropic、OpenAI、Google Gemini、DeepSeek、通义千问（阿里云百炼）、Kimi（月之暗面）、智谱 GLM、硅基流动。这样提问不占免费额度，费用记在你的服务商账户上。key 保存在你浏览器的 localStorage 里；服务器只在那次提问的内存中使用它，不写入磁盘和日志。
   - 内容：只有根据 CDISC 公开发布的标准（SDTM v2.0、SDTMIG v3.4、受控术语）整理的知识库，不含私有的研究资料。
