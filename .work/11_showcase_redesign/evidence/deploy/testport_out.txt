@@ -1,0 +1,49 @@
+NEW=bec18c11ab71369e0fe4ca819b97bc99f0966a73 OLD=515074d466c1741cccd991bc52c98c0fde268d39
+NEW image id=sha256:05fceadcac6ff05eccb74779bbeb8d86b87d58de75a50c23cec2694066567a8e OLD image id=sha256:9052b4d98ac04b7d56b9819190c26c7f92b62df8b2636db983407d2a3573f3a7
+new health ok (起容器后 7 秒内)
+new freshness: [index] OK — in sync with knowledge_base (477bac3ce565…), source 路径格式 OK 
+new stamp: kb_fingerprint=477bac3ce565aa810c38aeb14a35bf22f2c760c13a7e0b5f7d3bcf6ee24e3236 total_chunks=4333 
+new collections {'study_st01_docs': 125, 'sdtm_kb_v1': 4333, 'study_st01': 959}
+new meta model_defhome 75 EPOCH -> model/02_observation_classes.md
+new info keys 19 bad [] chunk_count 4333 index_fresh True
+new 开关 (只有布尔与档位): {'instance': 'private', 'auth_enabled': False, 'rate_limit_enabled': True, 'security_headers_enabled': True, 'quota_app_enabled': False}
+old health ok (起容器后 10 秒内)
+old freshness: [index] OK — in sync with knowledge_base (477bac3ce565…), source 路径格式 OK 
+old stamp: kb_fingerprint=477bac3ce565aa810c38aeb14a35bf22f2c760c13a7e0b5f7d3bcf6ee24e3236 total_chunks=4333 
+old collections {'study_st01_docs': 125, 'sdtm_kb_v1': 4333, 'study_st01': 959}
+old meta model_defhome 75 EPOCH -> model/02_observation_classes.md
+old info keys 19 bad [] chunk_count 4333 index_fresh True
+old 开关 (只有布尔与档位): {'instance': 'private', 'auth_enabled': False, 'rate_limit_enabled': True, 'security_headers_enabled': True, 'quota_app_enabled': False}
+/api/info 键集 new/old: 19 19 相同
+/api/info 键: ['chunk_count', 'collection_name', 'compare_models', 'default_model', 'dossier_auto_attach_models', 'dossier_gate', 'dossier_prompt_cache', 'fallback_model', 'federation', 'hybrid', 'hybrid_fusion', 'index_fresh', 'index_freshness_reason', 'judge_model', 'prompt_guardrail', 'selectable_models', 'structured_lookup', 'top_k', 'web_search']
+cdisc n new/old 140 140 avg new/old 0.9917 0.9917 full new/old 138 138 ids_equal True recall_diff_ids [] notperfect_new ['q126', 'q38'] notperfect_old ['q126', 'q38'] top5_sources_diff_count 0 top5_nonempty_new 140
+study48 n new/old 51 51 avg new/old 0.875 0.875 full new/old 45 45 ids_equal True recall_diff_ids [] notperfect_new ['st01_v11_q23r', 'st01_v2_q03', 'st01_v2_q06', 'st01_v2_q08', 'st01_v2_q18', 'st01_v2_q22'] notperfect_old ['st01_v11_q23r', 'st01_v2_q03', 'st01_v2_q06', 'st01_v2_q08', 'st01_v2_q18', 'st01_v2_q22'] top5_sources_diff_count 1 top5_nonempty_new 51
+H 探测数 13
+  GET /                        status new/old 200/200  头 13/13  cookie 0/0  相同
+  GET /api/health              status new/old 200/200  头 9/9  cookie 0/0  相同
+  GET /api/info                status new/old 200/200  头 9/9  cookie 0/0  相同
+  GET /static/app.js           status new/old 200/200  头 13/13  cookie 0/0  相同
+  GET /openapi.json            status new/old 200/200  头 9/9  cookie 0/0  相同
+  GET /docs                    status new/old 200/200  头 9/9  cookie 0/0  相同
+  GET /no-such-path            status new/old 404/404  头 9/9  cookie 0/0  相同
+  GET /login                   status new/old 404/404  头 9/9  cookie 0/0  相同
+  POST /login                  status new/old 404/404  头 9/9  cookie 0/0  相同
+  POST /api/ask                status new/old 422/422  头 9/9  cookie 0/0  相同
+  POST /api/flag               status new/old 200/200  头 9/9  cookie 0/0  相同
+  GET /api/info +fwd           status new/old 200/200  头 9/9  cookie 0/0  相同
+  POST /api/ask +q             status new/old 200/200  头 9/9  cookie 0/0  相同
+H 新镜像出现过的全部响应头名: ['accept-ranges', 'cache-control', 'connection', 'content-length', 'content-security-policy', 'content-type', 'date', 'etag', 'last-modified', 'referrer-policy', 'server', 'x-content-type-options', 'x-frame-options']
+H strict-transport-security 出现次数 new/old: 0 0
+H Set-Cookie 条数 new/old: 0 0 | 带 secure 属性的 new/old: 0 0
+H 逐项不同的探测数: 0 | 真答题 status new/old: 200 200
+真答题 new: {'model_used': 'claude-sonnet-5-5', 'usage': {'prompt_tokens': 18671, 'completion_tokens': 1650, 'total_tokens': 20321}, 'answer_chars': 3140} | 响应键集与旧相同: True
+真答题 old: {'model_used': 'claude-sonnet-5-5', 'usage': {'prompt_tokens': 18671, 'completion_tokens': 1710, 'total_tokens': 20381}, 'answer_chars': 3163}
+U index.html sha new/old: 4add08bbcdadab83 afa0554ce76e3350
+U 按钮 只在新: ['lang-opt-auto', 'lang-opt-en', 'lang-opt-ja', 'lang-opt-zh', 'theme-dark', 'theme-light', 'theme-system'] 只在旧: []
+U 全部 id 只在新: ['lang-menu', 'lang-name', 'lang-opt-auto', 'lang-opt-en', 'lang-opt-ja', 'lang-opt-zh', 'lang-short', 'side-foot', 'theme-dark', 'theme-light', 'theme-section', 'theme-system'] 只在旧: []
+U 静态文件 只在新: ['favicon.svg', 'js/site.js', 'js/sources.js', 'js/theme-boot.js', 'js/theme.js'] 只在旧: []
+U 新镜像静态文件状态码: {'app.js': 200, 'js/i18n.js': 200, 'js/about.js': 200, 'js/site.js': 200, 'js/sources.js': 200, 'js/theme.js': 200, 'js/theme-boot.js': 200, 'favicon.svg': 200} | 旧: {'app.js': 200, 'js/i18n.js': 200, 'js/about.js': 200}
+U /api/info 里有自带 key / 额度字段 new/old: False False
+线上未受影响: 之前 [sdtm-rag:515074d466c1741cccd991bc52c98c0fde268d39 running 2026-12-04T12:10:04.388848786Z] 之后 [sdtm-rag:515074d466c1741cccd991bc52c98c0fde268d39 running 2026-12-04T12:10:04.388848786Z] ; 线上 stamp kb_fingerprint=477bac3ce565 ; health 200
+残留检查: 容器 [] 副本 []
+TPDONE
