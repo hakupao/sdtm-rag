@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SDTM 知识库助手</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/static/vendor/highlight.github.min.css" />
   <link rel="stylesheet" href="/static/style.css" />
 </head>
@@ -18,6 +19,8 @@
       </div>
       <button id="new-chat" type="button" data-i18n="side.new">＋ 新对话</button>
       <ul id="conv-list"></ul>
+      <!-- 公开档: 项目主页 + 作者 (js/render.js renderSideFoot, 内容取自 js/site.js); 私有档保持 hidden。 -->
+      <div id="side-foot" hidden></div>
     </aside>
     <!-- 窄屏 (≤640px) 侧栏是盖在内容上的抽屉, 这层是它的遮罩 (点一下收起); 宽屏永远不显示。 -->
     <div id="side-backdrop" hidden></div>

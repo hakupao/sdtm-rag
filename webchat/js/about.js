@@ -3,7 +3,8 @@
 //   公开档: 这是什么 / 数据来源 / 不是官方产品 / 免费额度 / 自己的 key / 本站会记录什么 / 反馈
 //   私有档: 这是什么 / 数据来源 / 不是官方产品 / (实例开了自带 key 才有) 自己的 key / 反馈
 // 额度数字、重置时间、模型名、服务商名都来自 /api/info (view / quota), 不写死。
-import { t, LINKS, RETENTION_DAYS } from "./i18n.js";
+import { t, getLang, LINKS, RETENTION_DAYS } from "./i18n.js";
+import { AUTHOR, HOME_URL } from "./site.js";
 import { fmtTime } from "./notices.js";
 
 function el(tag, cls, text) {
@@ -61,8 +62,12 @@ export function publicNotes({ quota, onAbout }) {
   const more = el("button", "notes-more", t("notes.more"));
   more.type = "button";
   more.onclick = (e) => { if (e && e.stopPropagation) e.stopPropagation(); onAbout(); };
+  // 首屏只留一行: 四段说明收在折叠里 (点开才展开), 「关于」入口常驻。
+  const det = el("details", "notes-fold");
+  const sum = el("summary", "", q ? `${t("site.notesQuota", { n: q.n })} · ${t("site.notes")}` : t("site.notes"));
+  det.append(sum, wrap);
   const box = el("div", "notes-wrap");
-  box.append(wrap, more);
+  box.append(det, more);
   return box;
 }
 
@@ -72,7 +77,7 @@ export function aboutSections({ view, quota, federation, modelLabels }) {
   const out = [];
   out.push(section("what", t("about.what.h"), [
     el("p", "", t("about.what.p")), pub ? el("p", "", t("about.what.public")) : null,
-    links([[t("about.what.code"), LINKS.rag]]),
+    links(pub ? [[t("about.what.home"), HOME_URL], [t("about.what.code"), LINKS.rag]] : [[t("about.what.code"), LINKS.rag]]),
   ]));
   out.push(section("source", t("about.source.h"), [
     el("p", "", t("about.source.p")),
@@ -106,6 +111,13 @@ export function aboutSections({ view, quota, federation, modelLabels }) {
       t("about.records.1"), t("about.records.2", { days: RETENTION_DAYS }), t("about.records.3"),
       t("about.records.4"), view.webVisible ? t("about.records.5") : null, t("about.records.6"), t("about.records.7"),
     ])]));
+  }
+  if (pub) {
+    const lang = getLang();
+    out.push(section("author", t("about.author.h"), [
+      el("p", "", `${AUTHOR.name[lang] || AUTHOR.name.en} · ${AUTHOR.role[lang] || AUTHOR.role.en}`),
+      links([[t("about.author.home"), AUTHOR.homepage], [t("about.author.github"), AUTHOR.github]]),
+    ]));
   }
   out.push(section("feedback", t("about.feedback.h"), [
     el("p", "", t("about.feedback.p")),

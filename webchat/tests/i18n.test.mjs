@@ -198,7 +198,8 @@ test("3.4c 之前就有的中文文案一个字都没变", () => {
     assert.equal(entry(k)[0], pinned[k], `${k} 的中文变了`);
   }
   // 表里的每条要么在快照里, 要么属于 3.4c 新增的那几组 —— 防止把一条原有文案从快照里悄悄拿掉。
-  const NEW = ["about.", "notes.", "lang.", "quota.rules", "byok.hint", "byok.more", "list.sep", "model.warning"];
+  // 2026-12 换皮新增: src.* (来源卡片) / site.* (公开档首屏、侧栏作者区)。
+  const NEW = ["about.", "notes.", "lang.", "quota.rules", "byok.hint", "byok.more", "list.sep", "model.warning", "src.", "site."];
   const unaccounted = keys().filter((k) => !(k in pinned) && !NEW.some((p) => k.startsWith(p)));
   assert.deepEqual(unaccounted, []);
 });

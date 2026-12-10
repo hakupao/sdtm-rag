@@ -3,7 +3,7 @@ import { store, save, current, newConversation, deleteConversation, renameConver
          prefs, savePrefs, modelLabelById, HISTORY_TURNS } from "./js/store.js";
 import { renderSidebar, renderMessages, messageEl, finalizeBubble, appendErr, appendRetry,
          attachTools, setSources, renderWebStatus, renderModelBadge, refreshModelBadgeLabels,
-         renderContinuation, renderPdfPages, renderFirstAnswer,
+         renderContinuation, renderPdfPages, renderFirstAnswer, setSourcesOpenByDefault, renderSideFoot,
          onToolCallUI, onToolResultUI } from "./js/render.js";
 import { renderMarkdown } from "./js/markdown.js";
 import { streamAsk } from "./js/stream.js";
@@ -297,7 +297,8 @@ async function loadModelName() {
     if (saved && [...sel.options].some((o) => o.value === saved)) sel.value = saved;
     const syncWarning = () => {
       const o = sel.selectedOptions[0];
-      $("model-warning").hidden = !o || o.dataset.verified === "true";
+      // 公开档 (2026-12 换皮): 输入框下不常驻; 「未验证」落在下拉选项文字和每条回答的模型徽标上 (proposal §2.3)。
+      $("model-warning").hidden = !o || o.dataset.verified === "true" || tierView.tier === "public";
       $("model-warning").textContent = t("model.warning");   // 只换字, 上一行的显示条件没有动
       if (o) tm.textContent = modelLabelById[o.value] || o.value; // 顶栏显示当前所选模型
     };
@@ -333,6 +334,7 @@ function applyLang() {
   [...($("model-select").options || [])].forEach((o) => { o.textContent = modelOptionText(o); });
   setSending(busy);
   refreshTierUI();
+  renderSideFoot(tierView.tier === "public");
   if (!busy) paintAll();
   about.refresh();
 }
@@ -412,6 +414,9 @@ function fillModels(providerId) {
 function applyTierInfo(info) {
   tierView = normalizeInfo(info);
   quotaState = tierView.quota;
+  const pub = tierView.tier === "public";
+  setSourcesOpenByDefault(pub);
+  renderSideFoot(pub);
   const section = $("byok-section");
   section.hidden = !tierView.providers.length;
   if (tierView.providers.length && !section.dataset.wired) {

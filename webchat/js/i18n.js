@@ -218,6 +218,32 @@ const M = {
     "If an answer is wrong, click “⚑ Flag” under it and say what is wrong. Other problems and suggestions can go to GitHub:"],
   "about.feedback.rag": ["检索或回答的问题 (sdtm-rag issues)", "Retrieval or answer problems (sdtm-rag issues)"],
   "about.feedback.pedia": ["知识库内容的问题 (sdtm-pedia issues)", "Problems in the knowledge base content (sdtm-pedia issues)"],
+
+  // ── 2026-12 换皮 (11_showcase_redesign): 来源卡片 / 公开档首屏 / 作者 ──
+  "src.open": ["原文 ↗", "Original ↗"],
+  "src.snippet": ["检索到的片段", "Retrieved passage"],
+  "src.more": ["其余 {n} 条", "{n} more"],
+  "src.kind.spec": ["变量规格", "Variable spec"],
+  "src.kind.assumptions": ["假设", "Assumptions"],
+  "src.kind.examples": ["示例", "Examples"],
+  "src.kind.domain": ["域文件", "Domain file"],
+  "src.kind.ct": ["受控术语", "Controlled terminology"],
+  "src.kind.chapter": ["实施指南章节", "Implementation guide chapter"],
+  "src.kind.model": ["SDTM 模型", "SDTM model"],
+  "src.kind.varIndex": ["变量索引", "Variable index"],
+  "src.kind.index": ["知识库索引", "Knowledge base index"],
+  "site.eyebrow": ["公开演示 · 个人开源项目", "Public demo · personal open-source project"],
+  "site.tagline": ["把 CDISC SDTM 标准变成有出处的回答", "CDISC SDTM standards, answered with sources"],
+  "site.home": ["← 项目主页", "← Project home"],
+  "site.homeLong": ["项目主页 · 知识库", "Project home · knowledge base"],
+  "site.github": ["GitHub", "GitHub"],
+  "site.by": ["作者", "Author"],
+  "site.notes": ["免费额度、自己的 key 与收录范围", "Free quota, your own key and what is covered"],
+  "site.notesQuota": ["每天免费 {n} 题", "{n} free questions a day"],
+  "about.author.h": ["作者", "Author"],
+  "about.author.home": ["个人主页", "Homepage"],
+  "about.author.github": ["GitHub (hakupao)", "GitHub (hakupao)"],
+  "about.what.home": ["项目主页 (知识库站)", "Project home (knowledge base site)"],
 };
 
 // 关于页的外链。全部取自仓库里已有的文件 (README.md / vendor/sdtm-pedia/README.md / DISCLAIMER.md), 不是新编的。

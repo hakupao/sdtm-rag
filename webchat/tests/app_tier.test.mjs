@@ -343,21 +343,22 @@ test("「未验证」提示的显示条件没有变: 所选模型 verified 不�
     pub.$("byok-clear").fire("click");
     assert.equal(warn.hidden, true);
   } finally { pub.cleanup(); }
-  // 公开档, 本站模型没验过 (线上现状): 两句随「是否在用自己的 key」来回换, 提示一直显示
+  // 公开档, 本站模型没验过 (线上现状): 2026-12 换皮起输入框下不常驻 (proposal §2.3, 协调方受托代裁) ——
+  // 「未验证」由下拉选项文字和每条回答的模型徽标承担; 用自己的 key 时那一句照旧显示。
   const live = await boot({ info: PUBLIC_INFO, askResp: () => fakeStream([DONE_OK]) });
   try {
     const warn = live.$("model-warning");
-    assert.equal(warn.hidden, false);
-    assert.ok(warn.textContent.startsWith("⚠ 这个模型还没有通过本站的抽检"), warn.textContent);
+    assert.equal(warn.hidden, true, "公开档本站模型: 输入框下不常驻");
+    assert.deepEqual(live.$("model-select").options.map((o) => o.textContent), ["DeepSeek v4 Pro (free) ⚠未验证"]);
     live.$("byok-provider").value = "deepseek"; live.$("byok-provider").fire("change");
     live.$("byok-key").value = FAKE_KEY; live.$("byok-key").fire("input");
     assert.ok(warn.textContent.startsWith("⚠ 用自己的 key 时可选的模型"), warn.textContent);
     live.$("lang-btn").fire("click");                       // 换语言: 仍是自带 key 那一句的英文, 不被静态文案盖回去
     assert.ok(warn.textContent.startsWith("⚠ The models available with your own key"), warn.textContent);
     live.$("lang-btn").fire("click");
+    assert.equal(warn.hidden, false, "用自己的 key: 显示");
     live.$("byok-clear").fire("click");
-    assert.equal(warn.hidden, false);
-    assert.ok(warn.textContent.startsWith("⚠ 这个模型还没有通过本站的抽检"), warn.textContent);
+    assert.equal(warn.hidden, true, "清掉 key 回到本站模型: 收起");
   } finally { live.cleanup(); }
 });
 
@@ -366,10 +367,10 @@ test("语言切换: 点一下换成英文并记住, 再点换回; 存过的选�
   try {
     const { $, root, mem } = app;
     assert.equal(mem.has(LANG_LS), false, "没点过切换 ⇒ 不写选择");
-    assert.equal(root.querySelectorAll(".empty")[0].children[0].textContent, "SDTM 知识库助手");
+    assert.equal(root.querySelectorAll(".empty")[0].children.find((c) => c.tagName === "h1").textContent, "SDTM 知识库助手");
     $("lang-btn").fire("click");
     assert.equal(mem.get(LANG_LS), "en");
-    assert.equal(root.querySelectorAll(".empty")[0].children[0].textContent, "SDTM Knowledge Assistant");
+    assert.equal(root.querySelectorAll(".empty")[0].children.find((c) => c.tagName === "h1").textContent, "SDTM Knowledge Assistant");
     assert.ok($("quota-badge").textContent.startsWith("Free today: 3/10"), $("quota-badge").textContent);
     assert.equal($("send").title, "Send (Enter)");
     assert.equal($("model-select").options[0].textContent, "DeepSeek v4 Pro (free) ⚠ unverified");
@@ -383,7 +384,7 @@ test("语言切换: 点一下换成英文并记住, 再点换回; 存过的选�
   } finally { app.cleanup(); }
   const saved = await boot({ info: PUBLIC_INFO, stored: { [LANG_LS]: "en" }, askResp: () => new Promise(() => {}) });
   try {
-    assert.equal(saved.root.querySelectorAll(".empty")[0].children[0].textContent, "SDTM Knowledge Assistant");
+    assert.equal(saved.root.querySelectorAll(".empty")[0].children.find((c) => c.tagName === "h1").textContent, "SDTM Knowledge Assistant");
     await saved.send("q");                       // 流永远不回来 ⇒ 一直在生成中
     assert.equal(saved.$("lang-btn").disabled, true);
     saved.$("lang-btn").fire("click");
@@ -421,7 +422,9 @@ test("关于: 公开档七节 (含额度 / 自己的 key / 本站记录什么), 
     pub.$("about").hidden = true;            // index.html 里它带 hidden 属性; 这里的假 DOM 没有读 HTML
     pub.$("about-btn").fire("click");
     assert.equal(pub.$("about").hidden, false);
-    assert.deepEqual(secs(pub), ["what", "source", "official", "quota", "byok", "records", "feedback"]);
+    assert.deepEqual(secs(pub), ["what", "source", "official", "quota", "byok", "records", "author", "feedback"]);
+    assert.ok(hrefs(pub).includes("https://sdtm.bojiangz.com") && hrefs(pub).includes("https://bojiang.org")
+              && hrefs(pub).includes("https://github.com/hakupao"), hrefs(pub).join(" "));
     assert.ok(hrefs(pub).includes("https://github.com/hakupao/sdtm-pedia"), hrefs(pub).join(" "));
     assert.ok(hrefs(pub).includes("https://github.com/hakupao/sdtm-rag/issues"));
     const body = pub.$("about-body").children;

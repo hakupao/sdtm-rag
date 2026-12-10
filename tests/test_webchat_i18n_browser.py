@@ -309,6 +309,11 @@ def test_public_empty_state_explains_scope_quota_and_own_key(live, browser):
     try:
         P.stub(page, info)
         P.ready(page, live.url)
+        # 2026-12 换皮: 首屏只留一行折叠 (「每天免费 7 题 · …」), 四段说明点开才看得见
+        assert page.eval_on_selector(".notes-fold", "d => d.open") is False
+        assert page.inner_text(".notes-fold > summary").startswith("每天免费 7 题")
+        assert not page.locator(".note").first.is_visible()
+        page.click(".notes-fold > summary")
         notes = page.eval_on_selector_all(".note", "els => els.map(e => [e.dataset.note, e.innerText])")
         assert [n[0] for n in notes] == ["ask", "scope", "quota", "byok"]
         assert "不含任何真实临床研究的数据" in notes[1][1]
@@ -317,7 +322,7 @@ def test_public_empty_state_explains_scope_quota_and_own_key(live, browser):
         page.click(".notes-more")
         page.wait_for_selector("#about:not([hidden])")
         secs = page.eval_on_selector_all("#about-body > section", "els => els.map(e => e.dataset.sec)")
-        assert secs == ["what", "source", "official", "quota", "byok", "records", "feedback"]
+        assert secs == ["what", "source", "official", "quota", "byok", "records", "author", "feedback"]
         links = page.eval_on_selector_all("#about-body a", "els => els.map(a => [a.href, a.target, a.rel])")
         hrefs = [h for h, _t, _r in links]
         assert "https://github.com/hakupao/sdtm-pedia" in hrefs

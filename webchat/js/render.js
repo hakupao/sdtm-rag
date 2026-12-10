@@ -7,8 +7,10 @@ import { pdfAttachView } from "./pdfpages.js";
 import { renderDossierBadge } from "./dossier.js";
 import { renderGroundingBadge, regenerateDividerLabel } from "./grounding.js";
 import { renderDowngrades } from "./notices.js";
-import { t } from "./i18n.js";
+import { t, getLang, LINKS } from "./i18n.js";
+import { AUTHOR, HOME_URL } from "./site.js";
 import { publicNotes } from "./about.js";
+import { sourceUrl, sourceKind, sourceDomain, sourceTitle, SOURCES_PREVIEW } from "./sources.js";
 
 // Plan B 联邦: 库标签 (日文 UI)。map 里没有的值 (null / 未知) 一律不渲染徽章 —— 联邦关时零变化。
 const CORPUS_LABEL = { cdisc: "標準", study: "本研究", both: "両方" };
@@ -88,10 +90,46 @@ function emptyState(onPick, publicView) {
     card.onclick = () => onPick(q);
     grid.appendChild(card);
   }
-  wrap.append(h, p, grid);
-  // 公开档: 能问什么 / 不包含什么 / 免费额度 / 自己的 key。私有档这里什么都不加 (DOM 与 3.4c 之前相同)。
-  if (publicView) { wrap.classList.add("has-notes"); wrap.appendChild(publicNotes(publicView)); }
+  // 公开档: 顶上一行「公开演示」+ 一句话价值; 示例题下面是收起的额度 / key 说明, 再下面是项目主页 / GitHub / 作者。
+  // 私有档只有 标题 + 一句说明 + 示例题 (DOM 与 3.4c 之前相同)。
+  if (!publicView) { wrap.append(h, p, grid); return wrap; }
+  wrap.classList.add("has-notes");
+  const eb = document.createElement("span"); eb.className = "eyebrow"; eb.textContent = t("site.eyebrow");
+  const tag = document.createElement("p"); tag.className = "tagline"; tag.textContent = t("site.tagline");
+  wrap.append(eb, h, tag, p, grid, publicNotes(publicView), siteLinks());
   return wrap;
+}
+
+function siteLinks() {
+  const row = document.createElement("p"); row.className = "site-links";
+  const a = (label, href, cls) => {
+    const x = document.createElement("a"); x.textContent = label; x.href = href; x.className = cls || "";
+    x.target = "_blank"; x.rel = "noopener noreferrer"; return x;
+  };
+  const by = document.createElement("span"); by.className = "site-by";
+  const byLabel = document.createElement("span"); byLabel.textContent = t("site.by");
+  by.append(byLabel, a(AUTHOR.name[getLang()] || AUTHOR.name.en, AUTHOR.homepage));
+  row.append(a(t("site.homeLong"), HOME_URL, "home"), a(t("site.github"), LINKS.rag), by);
+  return row;
+}
+
+// 侧栏底部: 项目主页 + 作者 (只在公开档显示; 私有档保持 hidden, 界面与改版前相同)。
+export function renderSideFoot(show) {
+  const box = $("side-foot");
+  if (!box) return;
+  box.hidden = !show;
+  box.textContent = "";
+  if (!show) return;
+  const a = (label, href, cls) => {
+    const x = document.createElement("a"); x.textContent = label; x.href = href; x.className = cls || "";
+    x.target = "_blank"; x.rel = "noopener noreferrer"; return x;
+  };
+  const lang = getLang();
+  const who = document.createElement("div"); who.className = "side-author";
+  const role = document.createElement("span"); role.textContent = AUTHOR.role[lang] || AUTHOR.role.en;
+  const gh = a(t("site.github"), AUTHOR.github, "gh");
+  who.append(a(AUTHOR.name[lang] || AUTHOR.name.en, AUTHOR.homepage, "name"), role, gh);
+  box.append(a(t("site.home"), HOME_URL, "side-home"), who);
 }
 
 export function messageEl(m) {
@@ -363,27 +401,71 @@ function corpusBadge(corpus) {
   return b;
 }
 
+// 来源卡片: 编号 + 标题 (小节名) + 文件路径 · 种类 + 「原文 ↗」(只对 KB 公开文件) + 折叠的原始片段。
+// 公开档默认展开、前 SOURCES_PREVIEW 条直接可见, 其余收进「其余 n 条」; 私有档整块默认折叠 (与改版前一致)。
+// 片段只走 textContent, 不当 Markdown 渲染。
+let sourcesOpenByDefault = false;
+const KIND_TEXT = {
+  spec: () => t("src.kind.spec"), assumptions: () => t("src.kind.assumptions"), examples: () => t("src.kind.examples"),
+  domain: () => t("src.kind.domain"), ct: () => t("src.kind.ct"), chapter: () => t("src.kind.chapter"),
+  model: () => t("src.kind.model"), varIndex: () => t("src.kind.varIndex"), index: () => t("src.kind.index"),
+};
+export function setSourcesOpenByDefault(v) { sourcesOpenByDefault = !!v; }
+
+function sourceCard(src, i) {
+  const card = document.createElement("div");
+  card.className = "src";
+  const n = document.createElement("span"); n.className = "src-n"; n.textContent = String(i + 1);
+  const body = document.createElement("div"); body.className = "src-body";
+  const head = document.createElement("div"); head.className = "src-head";
+  const badge = corpusBadge(src.corpus);
+  if (badge) head.appendChild(badge);
+  const title = document.createElement("b"); title.className = "src-title"; title.textContent = sourceTitle(src);
+  head.appendChild(title);
+  const meta = document.createElement("div"); meta.className = "src-meta";
+  const path = document.createElement("code"); path.textContent = src.source || "";
+  meta.appendChild(path);
+  const kind = KIND_TEXT[sourceKind(src.source)];
+  const dom = sourceDomain(src);
+  const tags = [dom, kind && kind()].filter(Boolean).join(" · ");
+  if (tags) { const k = document.createElement("span"); k.className = "src-kind"; k.textContent = tags; meta.appendChild(k); }
+  body.append(head, meta);
+  if (src.text_preview) {
+    const det = document.createElement("details"); det.className = "src-snippet";
+    const sum = document.createElement("summary"); sum.textContent = t("src.snippet");
+    const pre = document.createElement("div"); pre.className = "src-preview"; pre.textContent = src.text_preview;
+    det.append(sum, pre);
+    body.appendChild(det);
+  }
+  card.append(n, body);
+  const url = sourceUrl(src);
+  if (url) {
+    const a = document.createElement("a");
+    a.className = "src-go"; a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.textContent = t("src.open");
+    card.appendChild(a);
+  }
+  return card;
+}
+
 function sourcesEl(sources) {
   const d = document.createElement("details");
   d.className = "sources";
+  if (sourcesOpenByDefault) d.open = true;
   const s = document.createElement("summary");
   s.textContent = t("sources", { n: sources.length });
   d.appendChild(s);
-  for (const src of sources) {
-    const div = document.createElement("div");
-    div.className = "src";
-    const head = document.createElement("div"); head.className = "src-head";
-    const badge = corpusBadge(src.corpus);
-    if (badge) head.appendChild(badge);
-    const name = document.createElement("b");
-    name.textContent = src.source + (src.section ? ` — ${src.section}` : "");
-    const sim = document.createElement("span"); sim.className = "sim";
-    sim.textContent = `sim ${(src.similarity ?? 0).toFixed(3)}`;
-    head.append(name, sim);
-    const p = document.createElement("div"); p.className = "src-preview";
-    p.textContent = src.text_preview || "";
-    div.append(head, p);
-    d.appendChild(div);
+  const list = document.createElement("div"); list.className = "src-list";
+  sources.slice(0, SOURCES_PREVIEW).forEach((src, i) => list.appendChild(sourceCard(src, i)));
+  d.appendChild(list);
+  if (sources.length > SOURCES_PREVIEW) {
+    const more = document.createElement("details"); more.className = "src-more";
+    const ms = document.createElement("summary");
+    ms.textContent = t("src.more", { n: sources.length - SOURCES_PREVIEW });
+    const rest = document.createElement("div"); rest.className = "src-list";
+    sources.slice(SOURCES_PREVIEW).forEach((src, i) => rest.appendChild(sourceCard(src, i + SOURCES_PREVIEW)));
+    more.append(ms, rest);
+    d.appendChild(more);
   }
   return d;
 }
