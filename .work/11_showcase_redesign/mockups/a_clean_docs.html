@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>样稿 A · 简洁产品文档风</title>
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f6f7fb; --ink:#0f172a; --ink-2:#475569; --ink-3:#94a3b8;
+  --line:#e2e8f0; --brand:#4f46e5; --brand-soft:#eef2ff; --ok:#059669; --warn:#b45309;
+  --radius:14px;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#4f46e5,#06b6d4);display:inline-block}
+nav .links{display:flex;gap:22px;font-size:14px;color:var(--ink-2);margin-left:auto}
+nav .links a:hover{color:var(--ink)}
+.lang{font-size:13px;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:11px 18px;font-weight:600;font-size:15px;transition:.15s}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 6px 20px -8px rgba(79,70,229,.7)}
+.btn.primary:hover{background:#4338ca}
+.btn.ghost{border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink-3)}
+/* hero */
+.hero{padding:72px 0 56px;background:radial-gradient(1200px 400px at 80% -10%,#eef2ff 0,transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--brand);background:var(--brand-soft);padding:4px 12px;border-radius:999px;font-weight:600}
+.eyebrow b{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px #d1fae5}
+h1{font-size:46px;line-height:1.15;letter-spacing:-.025em;margin:18px 0 16px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,#4f46e5,#0891b2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--ink-2);max-width:520px}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.trust{margin-top:22px;font-size:13px;color:var(--ink-3)}
+/* demo card */
+.demo{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -30px rgba(15,23,42,.25);overflow:hidden}
+.demo-top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.demo-top .dot{width:10px;height:10px;border-radius:50%;background:#e2e8f0}
+.demo-top .tag{margin-left:auto;font-size:12px;background:var(--bg-soft);border-radius:6px;padding:2px 8px}
+.demo-body{padding:18px 20px 20px}
+.q{margin-left:auto;max-width:80%;background:var(--bg-soft);border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:14.5px;width:fit-content}
+.a{margin-top:16px;font-size:14.5px}
+.a h4{font-size:15px;margin-bottom:6px}
+.a p{color:var(--ink-2)}
+.cite{display:inline-flex;font-size:11.5px;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:5px;padding:0 6px;margin-left:3px;vertical-align:2px}
+.srcs{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:8px}
+.src{display:flex;gap:10px;align-items:flex-start;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.src .n{flex:none;width:20px;height:20px;border-radius:6px;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:12px;display:grid;place-items:center}
+.src code{font-family:var(--mono);font-size:12px;color:var(--ink)}
+.src span{color:var(--ink-3)}
+.src .go{margin-left:auto;color:var(--brand);font-weight:600;white-space:nowrap}
+/* stats */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-soft)}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.stat{padding:26px 8px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}
+.stat span{font-size:13px;color:var(--ink-2)}
+section{padding:84px 0}
+.sec-h{max-width:640px;margin-bottom:40px}
+.sec-h small{font-size:13px;font-weight:700;color:var(--brand);letter-spacing:.06em}
+.sec-h h2{font-size:32px;letter-spacing:-.02em;line-height:1.25;margin:8px 0 10px}
+.sec-h p{color:var(--ink-2)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:#fff}
+.card .ic{width:40px;height:40px;border-radius:10px;background:var(--brand-soft);display:grid;place-items:center;color:var(--brand);font-weight:800;margin-bottom:14px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{font-size:14.5px;color:var(--ink-2)}
+/* KB explorer */
+.kb{background:var(--bg-soft)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--ink-2)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.domains{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.dom{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;transition:.15s}
+.dom:hover{border-color:var(--brand);transform:translateY(-1px)}
+.dom b{font-family:var(--mono);font-size:15px}
+.dom span{display:block;font-size:12px;color:var(--ink-2);line-height:1.35;margin-top:2px}
+.kb-note{margin-top:16px;font-size:13px;color:var(--ink-3)}
+/* arch */
+.arch{border:1px solid var(--line);border-radius:18px;padding:28px;background:#fff}
+.arch svg{width:100%;height:auto;display:block}
+/* eval */
+.evals{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+.bar{margin:14px 0}
+.bar .row{display:flex;justify-content:space-between;font-size:14px}
+.bar .track{height:10px;border-radius:99px;background:var(--bg-soft);margin-top:6px;overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#4f46e5,#06b6d4)}
+.big{font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.note{font-size:13px;color:var(--ink-3);margin-top:10px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14.5px;margin-top:18px}
+.kv dt{color:var(--ink-3)}
+/* author */
+.author{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:28px}
+.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#c7d2fe,#a5f3fc);display:grid;place-items:center;font-weight:800;color:#3730a3;font-size:22px}
+.links-row{display:flex;gap:10px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){
+  .hero .wrap,.evals{grid-template-columns:1fr}
+  h1{font-size:34px}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .stat{border-bottom:1px solid var(--line)}
+  .steps{grid-template-columns:1fr}
+  nav .links{display:none}
+  .author{grid-template-columns:auto 1fr}
+  .author .links-row{grid-column:1/-1}
+  section{padding:56px 0}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .hero{padding:40px 0}
+  .stat b{font-size:24px}
+  .demo-body{padding:14px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo"><i></i>SDTM Pedia</div>
+  <div class="links"><a href="#demo">在线演示</a><a href="#kb">知识库</a><a href="#how">怎么做的</a><a href="#eval">评测</a><a href="#author">作者</a></div>
+  <span class="lang">中 · EN · 日</span>
+  <a class="btn primary" style="padding:7px 14px;font-size:14px" href="https://sdtm.bojiang.org">试一试</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow"><b></b>公开演示运行中 · KB kb-2026.11.28</span>
+    <h1>把 CDISC SDTM 标准<br>变成<em>有出处的回答</em></h1>
+    <p class="lead">从 SDTMIG v3.4、SDTM v2.0 和受控术语逐条整理出的开放知识库, 加一套混合检索问答服务。每个回答都能点回标准原文。</p>
+    <div class="cta">
+      <a class="btn primary" href="https://sdtm.bojiang.org">在线提问 →</a>
+      <a class="btn ghost" href="#kb">浏览知识库</a>
+      <a class="btn ghost" href="https://github.com/hakupao/sdtm-rag">GitHub</a>
+    </div>
+    <p class="trust">个人开源项目 · 与 CDISC 无隶属关系 · 每天免费 10 题, 也可以用自己的 API key</p>
+  </div>
+  <div class="demo" id="demo">
+    <div class="demo-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;sdtm.bojiang.org<span class="tag">Claude Haiku 5.5</span></div>
+    <div class="demo-body">
+      <div class="q">AE 域中 AESER 与 AESEV 的区别是什么?</div>
+      <div class="a">
+        <h4>一个问「多严重」, 一个问「是不是 SAE」</h4>
+        <p>AESEV 记录事件的严重程度 (MILD / MODERATE / SEVERE), 绑定码表 C66769<span class="cite">1</span>; AESER 记录事件是否满足法规定义的严重不良事件, 取值 Y / N, 绑定 C66742<span class="cite">2</span>。两者互不推导: 一个 SEVERE 的头痛可以 AESER = N<span class="cite">3</span>。</p>
+      </div>
+      <div class="srcs">
+        <div class="src"><span class="n">1</span><div><code>domains/AE/spec.md</code> · AESEV<br><span>Severity/Intensity · Char · Perm</span></div><a class="go" href="#">原文 ↗</a></div>
+        <div class="src"><span class="n">2</span><div><code>terminology/core/general_part4.md</code> · C66742<br><span>No Yes Response</span></div><a class="go" href="#">原文 ↗</a></div>
+        <div class="src"><span class="n">3</span><div><code>domains/AE/examples.md</code> · Example 1</div><a class="go" href="#">原文 ↗</a></div>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<div class="stats"><div class="wrap">
+  <div class="stat"><b>63</b><span>个 SDTM 域</span></div>
+  <div class="stat"><b>1,917</b><span>个变量规格</span></div>
+  <div class="stat"><b>37,939</b><span>个受控术语</span></div>
+  <div class="stat"><b>99.02%</b><span>原子级逐字核验覆盖</span></div>
+  <div class="stat"><b>99.2%</b><span>140 题检索来源召回</span></div>
+</div></div>
+
+<section id="how"><div class="wrap">
+  <div class="sec-h"><small>怎么做的</small><h2>三层, 每层都留证据</h2><p>不是把 PDF 丢给模型, 而是先把标准拆成可核对的 Markdown, 再做检索, 最后要求回答写明出处。</p></div>
+  <div class="steps">
+    <div class="card"><div class="ic">1</div><h3>知识库</h3><p>xlsx 规格用程序转换, PDF 内容分 11 批抽取; 12,487 个 PDF 原子逐字对账, 0 条凭空生成; 两次不合格项公开记录。</p></div>
+    <div class="card"><div class="ic">2</div><h3>检索</h3><p>向量 + BM25 混合检索, 再用确定性查表补上 embedding 找不到的 CT 码和变量→域关系。140 题金标题集持续回归。</p></div>
+    <div class="card"><div class="ic">3</div><h3>回答</h3><p>模型只能依据检索到的段落作答并标注来源; 计数与图谱矛盾时自动追加更正; 换了备用模型会明说。</p></div>
+  </div>
+</div></section>
+
+<section class="kb" id="kb"><div class="wrap">
+  <div class="sec-h"><small>知识库</small><h2>63 个域, 每个都有规格、假设和示例</h2><p>按观察类筛选, 点一个域看它的变量表 (第二期接入真实页面)。</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="domains" id="domains"></div>
+  <p class="kb-note">另有 91 个术语文件、6 个模型章节、6 个实施指南章节、1,523 个变量的反向索引。</p>
+</div></section>
+
+<section id="arch"><div class="wrap">
+  <div class="sec-h"><small>技术架构</small><h2>一次提问经过哪些环节</h2></div>
+  <div class="arch">
+    <svg viewBox="0 0 1000 200" font-family="-apple-system,PingFang SC,sans-serif" font-size="14">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#94a3b8"/></marker></defs>
+      <g fill="#fff" stroke="#e2e8f0" stroke-width="1.5">
+        <rect x="10" y="70" width="140" height="60" rx="12"/><rect x="200" y="20" width="170" height="60" rx="12"/><rect x="200" y="120" width="170" height="60" rx="12"/>
+        <rect x="420" y="70" width="160" height="60" rx="12" fill="#eef2ff" stroke="#c7d2fe"/><rect x="630" y="70" width="150" height="60" rx="12"/><rect x="830" y="70" width="160" height="60" rx="12"/>
+      </g>
+      <g fill="#0f172a" text-anchor="middle" font-weight="600">
+        <text x="80" y="98">提问</text><text x="285" y="48">混合检索</text><text x="285" y="148">结构化直查</text>
+        <text x="500" y="98">上下文拼装</text><text x="705" y="98">答题模型</text><text x="910" y="98">回答 + 出处</text>
+      </g>
+      <g fill="#64748b" text-anchor="middle" font-size="12">
+        <text x="80" y="116">中 / 英 / 日</text><text x="285" y="66">Chroma + BM25 · RRF</text><text x="285" y="166">meta.yaml 图谱</text>
+        <text x="500" y="116">4,333 个切块</text><text x="705" y="116">8 家服务商可选</text><text x="910" y="116">计数闸 · 降级提示</text>
+      </g>
+      <g stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+        <path d="M150 100 C175 100 175 50 198 50"/><path d="M150 100 C175 100 175 150 198 150"/>
+        <path d="M370 50 C395 50 395 100 418 100"/><path d="M370 150 C395 150 395 100 418 100"/>
+        <path d="M580 100 H628"/><path d="M780 100 H828"/>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="kb" id="eval"><div class="wrap">
+  <div class="sec-h"><small>评测</small><h2>成绩带复跑命令, 不只是一个数</h2></div>
+  <div class="evals">
+    <div class="card">
+      <div class="big">99.2%</div>
+      <p style="color:var(--ink-2);margin-top:6px">CDISC 140 题 · 检索来源召回 (只测检索, 不含答题)</p>
+      <div class="bar"><div class="row"><span>单域 40 题</span><b>100%</b></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+      <div class="bar"><div class="row"><span>混合 25 题</span><b>100%</b></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+      <div class="bar"><div class="row"><span>跨域 50 题</span><b>99.0%</b></div><div class="track"><div class="fill" style="width:99%"></div></div></div>
+      <div class="bar"><div class="row"><span>概念 25 题</span><b>97.3%</b></div><div class="track"><div class="fill" style="width:97.3%"></div></div></div>
+      <p class="note">2026-12-10 复跑 · <code>python -m eval.run_eval eval/test_set_v3.yml --retrieval-only --hybrid --structured-lookup</code> · 未满分 2 题公开登记</p>
+    </div>
+    <div class="card">
+      <h3>知识库核验</h3>
+      <dl class="kv">
+        <dt>PDF 原子</dt><dd>12,487</dd><dt>KB 原子</dt><dd>10,435</dd>
+        <dt>覆盖率</dt><dd>99.02% (调整分母)</dd><dt>凭空生成</dt><dd>0</dd>
+        <dt>抽检误判</dt><dd>3.3% (2/60)</dd><dt>遗留</dt><dd>437 条未逐条裁定, 公开写明</dd>
+      </dl>
+      <h3 style="margin-top:22px">工程</h3>
+      <dl class="kv"><dt>后端测试</dt><dd>3,781 个</dd><dt>前端测试</dt><dd>130 个</dd><dt>部署</dt><dd>容器 + CI 自动部署与回滚</dd></dl>
+    </div>
+  </div>
+</div></section>
+
+<section id="author"><div class="wrap">
+  <div class="author">
+    <div class="avatar">作者</div>
+    <div><h3>[作者名]</h3><p style="color:var(--ink-2)">[一句话: 背景 / 方向。这里放主人自己写的介绍]</p></div>
+    <div class="links-row"><a class="btn ghost" href="https://github.com/hakupao/sdtm-pedia">sdtm-pedia</a><a class="btn ghost" href="https://github.com/hakupao/sdtm-rag">sdtm-rag</a><a class="btn primary" href="#">联系我</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>SDTM Pedia · 内容来自 CDISC 公开标准 · 不是官方产品, 正式依据请查 CDISC 原文</span><span>KB kb-2026.11.28 · CC BY 4.0 / MIT</span></div></footer>
+
+<script>
+const D=[["AE","Adverse Events","Events"],["AG","Procedure Agents","Interventions"],["BE","Biospecimen Events","Events"],["BS","Biospecimen Findings","Findings"],["CE","Clinical Events","Events"],["CM","Concomitant/Prior Medications","Interventions"],["CO","Comments","Special-Purpose"],["CP","Cell Phenotype Findings","Findings"],["CV","Cardiovascular System Findings","Findings"],["DA","Product Accountability","Findings"],["DD","Death Details","Findings"],["DM","Demographics","Special-Purpose"],["DS","Disposition","Events"],["DV","Protocol Deviations","Events"],["EC","Exposure as Collected","Interventions"],["EG","ECG Test Results","Findings"],["EX","Exposure","Interventions"],["FA","Findings About Events or Interventions","Findings About"],["FT","Functional Tests","Findings"],["GF","Genomics Findings","Findings"],["HO","Healthcare Encounters","Events"],["IE","Inclusion/Exclusion Criteria Not Met","Findings"],["IS","Immunogenicity Specimen Assessments","Findings"],["LB","Laboratory Test Results","Findings"],["MB","Microbiology Specimen","Findings"],["MH","Medical History","Events"],["MI","Microscopic Findings","Findings"],["MK","Musculoskeletal System Findings","Findings"],["ML","Meal Data","Interventions"],["MS","Microbiology Susceptibility","Findings"],["NV","Nervous System Findings","Findings"],["OE","Ophthalmic Examinations","Findings"],["OI","Non-host Organism Identifiers","Study Reference"],["PC","Pharmacokinetics Concentrations","Findings"],["PE","Physical Examination","Findings"],["PP","Pharmacokinetics Parameters","Findings"],["PR","Procedures","Interventions"],["QS","Questionnaires","Findings"],["RE","Respiratory System Findings","Findings"],["RELREC","Related Records","Relationship"],["RELSPEC","Related Specimens","Relationship"],["RELSUB","Related Subjects","Relationship"],["RP","Reproductive System Findings","Findings"],["RS","Disease Response and Clin Classification","Findings"],["SC","Subject Characteristics","Findings"],["SE","Subject Elements","Special-Purpose"],["SM","Subject Disease Milestones","Special-Purpose"],["SR","Skin Response","Findings About"],["SS","Subject Status","Findings"],["SU","Substance Use","Interventions"],["SUPPQUAL","Supplemental Qualifiers","Relationship"],["SV","Subject Visits","Special-Purpose"],["TA","Trial Arms","Trial Design"],["TD","Trial Disease Assessments","Trial Design"],["TE","Trial Elements","Trial Design"],["TI","Trial Inclusion/Exclusion Criteria","Trial Design"],["TM","Trial Disease Milestones","Trial Design"],["TR","Tumor/Lesion Results","Findings"],["TS","Trial Summary","Trial Design"],["TU","Tumor/Lesion Identification","Findings"],["TV","Trial Visits","Trial Design"],["UR","Urinary System Findings","Findings"],["VS","Vital Signs","Findings"]];
+const classes=["全部",...new Set(D.map(d=>d[2]))];
+const F=document.getElementById('filters'),G=document.getElementById('domains');
+function draw(c){G.innerHTML=D.filter(d=>c==="全部"||d[2]===c).map(d=>`<a class="dom" href="#"><b>${d[0]}</b><span>${d[1]}</span></a>`).join('');
+  F.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.c===c));}
+F.innerHTML=classes.map(c=>`<button class="chip" data-c="${c}">${c}${c==="全部"?" 63":" "+D.filter(d=>d[2]===c).length}</button>`).join('');
+F.onclick=e=>{if(e.target.dataset.c)draw(e.target.dataset.c)};draw("全部");
+</script>
+</body>
+</html>

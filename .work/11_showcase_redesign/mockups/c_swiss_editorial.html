@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>样稿 C · 瑞士网格 / 数据报道风</title>
+<style>
+:root{
+  --paper:#ffffff; --ink:#111111; --ink-2:#555555; --ink-3:#8a8a8a; --rule:#111111; --hair:#dddddd;
+  --red:#e2231a; --red-soft:#fde8e6;
+  --c-find:#111111; --c-evt:#e2231a; --c-int:#1f4fd8; --c-td:#0b8a5c; --c-sp:#b98900; --c-rel:#7a3fb0;
+  --sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+header.top{border-bottom:3px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.mast{font-weight:900;font-size:22px;letter-spacing:-.03em}
+.mast span{color:var(--red)}
+.top nav{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:600}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--red)}
+.issue{font-size:12px;color:var(--ink-3);font-weight:600;letter-spacing:.04em}
+/* hero */
+.hero{padding:56px 0 0}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--red);text-transform:uppercase}
+h1{font-size:86px;line-height:.98;letter-spacing:-.05em;font-weight:900;margin:14px 0 0;grid-column:1/10}
+h1 span{color:var(--red)}
+.dek{grid-column:1/7;font-size:21px;line-height:1.5;margin-top:26px;font-weight:500}
+.side{grid-column:8/13;margin-top:26px;border-top:3px solid var(--rule);padding-top:12px;font-size:14px;color:var(--ink-2)}
+.side b{color:var(--ink)}
+.acts{display:flex;gap:0;margin-top:30px;grid-column:1/13;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.acts a{flex:1;text-decoration:none;font-weight:800;font-size:15px;padding:18px 20px;border-right:1px solid var(--rule);display:flex;justify-content:space-between}
+.acts a:last-child{border-right:0}
+.acts a:first-child{background:var(--red);color:#fff}
+.acts a:hover:not(:first-child){background:var(--ink);color:#fff}
+/* big numbers */
+.nums{margin-top:56px}
+.num{grid-column:span 3;border-top:3px solid var(--rule);padding-top:10px}
+.num b{display:block;font-size:64px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.num b em{font-style:normal;color:var(--red)}
+.num span{display:block;font-size:14px;font-weight:600;margin-top:8px}
+.num small{display:block;font-size:12.5px;color:var(--ink-3);margin-top:2px}
+section{padding:72px 0}
+.sec-no{grid-column:1/3;font-size:64px;font-weight:900;color:var(--red);line-height:.9;letter-spacing:-.04em}
+.sec-body{grid-column:3/13}
+.sec-body h2{font-size:40px;letter-spacing:-.03em;line-height:1.1;font-weight:900}
+.sec-body > p.std{font-size:18px;color:var(--ink-2);max-width:720px;margin-top:12px}
+hr.thick{border:0;border-top:3px solid var(--rule)}
+/* demo */
+.demo{margin-top:30px;display:grid;grid-template-columns:7fr 5fr;gap:0;border:1px solid var(--rule)}
+.demo .qa{padding:26px 28px;border-right:1px solid var(--rule)}
+.demo .label{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
+.demo .q{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:6px 0 18px}
+.demo .a p{font-size:17px;line-height:1.7}
+.demo .a mark{background:none;color:var(--red);font-weight:800;font-size:12px;vertical-align:5px;margin-left:1px}
+.demo .src{padding:26px 24px;background:#fafafa}
+.demo ol{list-style:none;margin-top:10px;counter-reset:s}
+.demo li{counter-increment:s;border-top:1px solid var(--hair);padding:12px 0;display:grid;grid-template-columns:28px 1fr;font-size:14px}
+.demo li:before{content:counter(s);font-weight:900;color:var(--red);font-size:18px;line-height:1.2}
+.demo li code{font-family:var(--mono);font-size:12.5px}
+.demo li span{display:block;color:var(--ink-3);font-size:12.5px}
+.demo .open{display:block;margin-top:14px;font-weight:800;text-decoration:none;font-size:14px}
+.demo .open:hover{color:var(--red)}
+/* periodic */
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font-size:13px;font-weight:600}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.periodic{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:0;margin-top:18px;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.el{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 9px 10px;min-height:84px;text-decoration:none;display:flex;flex-direction:column;transition:background .12s}
+.el b{font-size:22px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.el span{font-size:10.5px;line-height:1.25;color:var(--ink-2);margin-top:auto}
+.el i{height:4px;width:22px;margin-bottom:6px}
+.el b.long{font-size:15px;letter-spacing:-.02em}
+.el:hover{background:var(--ink);color:#fff}
+.el:hover span{color:#ccc}
+/* method */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}
+.col{border-top:3px solid var(--rule);padding-top:12px}
+.col h3{font-size:20px;font-weight:900;letter-spacing:-.02em}
+.col p{font-size:15px;color:var(--ink-2);margin-top:8px}
+.col .stat{font-size:40px;font-weight:900;letter-spacing:-.04em;margin-top:14px}
+.col .stat em{font-style:normal;color:var(--red)}
+.pull{margin-top:40px;border-left:6px solid var(--red);padding:6px 0 6px 22px;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.35;max-width:880px}
+/* chart */
+.chart{margin-top:30px;border-top:1px solid var(--rule)}
+.chart .r{display:grid;grid-template-columns:160px 1fr 80px;align-items:center;gap:16px;border-bottom:1px solid var(--hair);padding:12px 0}
+.chart .r b{font-size:14px}
+.chart .bar{height:22px;background:var(--hair);position:relative}
+.chart .bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.chart .r.hl .bar i{background:var(--red)}
+.chart .v{font-weight:900;font-size:18px;text-align:right}
+.fine{font-size:12.5px;color:var(--ink-3);margin-top:12px}
+.fine code{font-family:var(--mono)}
+/* arch text */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);margin-top:30px;border:1px solid var(--rule)}
+.flow div{padding:16px 14px;border-right:1px solid var(--rule);font-size:13.5px;color:var(--ink-2)}
+.flow div:last-child{border-right:0;background:var(--red);color:#fff}
+.flow div b{display:block;color:var(--ink);font-size:16px;font-weight:900;margin-bottom:4px}
+.flow div:last-child b{color:#fff}
+.flow div small{font-weight:800;color:var(--red);font-size:12px;display:block;margin-bottom:6px}
+.flow div:last-child small{color:#fff}
+/* author */
+.author{display:grid;grid-template-columns:5fr 7fr;gap:24px;border-top:3px solid var(--rule);padding-top:20px;margin-top:10px}
+.author h3{font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.author p{font-size:17px;color:var(--ink-2)}
+.author .ln{display:flex;gap:24px;margin-top:16px;font-weight:800;flex-wrap:wrap}
+footer{border-top:3px solid var(--rule);padding:22px 0 40px;font-size:13px;color:var(--ink-3)}
+@media (max-width:960px){
+  h1{font-size:54px;grid-column:1/13}
+  .dek,.side{grid-column:1/13}
+  .num{grid-column:span 6}
+  .num b{font-size:46px}
+  .sec-no{grid-column:1/13;font-size:44px}
+  .sec-body{grid-column:1/13}
+  .demo{grid-template-columns:1fr}
+  .demo .qa{border-right:0;border-bottom:1px solid var(--rule)}
+  .cols3{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow div{border-bottom:1px solid var(--rule)}
+  .author{grid-template-columns:1fr}
+  .top nav{display:none}
+  .acts{flex-direction:column}
+  .acts a{border-right:0;border-bottom:1px solid var(--rule)}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .grid{gap:14px}
+  h1{font-size:40px}
+  .dek{font-size:18px}
+  .num b{font-size:36px}
+  .sec-body h2{font-size:30px}
+  .chart .r{grid-template-columns:90px 1fr 58px;gap:10px}
+  .pull{font-size:20px}
+  .demo .q{font-size:20px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span class="mast">SDTM<span>/</span>Pedia</span>
+  <span class="issue">KB 2026.11.28</span>
+  <nav><a href="#demo">演示</a><a href="#kb">知识库</a><a href="#method">方法</a><a href="#eval">评测</a><a href="#author">作者</a><a href="#">中 / EN / 日</a></nav>
+</div></header>
+
+<div class="wrap hero">
+  <div class="grid">
+    <div class="kicker" style="grid-column:1/13">开源项目 · 临床数据标准 × 检索增强问答</div>
+    <h1>535 页标准,<br>每句回答<span>都有出处</span>.</h1>
+    <p class="dek">SDTM Pedia 把 CDISC SDTMIG v3.4、SDTM v2.0 与受控术语整理成逐字核验过的开放知识库; sdtm-rag 在其上提供混合检索问答, 每个回答都能点回标准原文。</p>
+    <div class="side"><b>适合谁看</b> — 做临床数据管理、统计编程、标准治理的同行; 想了解 RAG 在受监管领域怎么做「可追溯」的技术读者。<br><br><b>不是什么</b> — 不是 CDISC 官方产品; 正式依据请查 CDISC 原文。</div>
+    <div class="acts"><a href="https://sdtm.bojiang.org">在线提问 <span>→</span></a><a href="#kb">浏览 63 个域 <span>↓</span></a><a href="#method">怎么核验的 <span>↓</span></a><a href="https://github.com/hakupao">GitHub <span>↗</span></a></div>
+  </div>
+  <div class="grid nums">
+    <div class="num"><b>63</b><span>SDTM 域</span><small>每域: 规格 · 假设 · 示例</small></div>
+    <div class="num"><b>37,939</b><span>受控术语</span><small>1,005 个 codelist</small></div>
+    <div class="num"><b>99.02<em>%</em></b><span>原子级逐字核验覆盖</span><small>12,487 个 PDF 原子 · 0 条凭空生成</small></div>
+    <div class="num"><b>99.2<em>%</em></b><span>检索来源召回</span><small>140 题金标题集 · 只测检索</small></div>
+  </div>
+</div>
+
+<section id="demo"><div class="wrap grid">
+  <div class="sec-no">01</div>
+  <div class="sec-body">
+    <h2>问一个真问题</h2>
+    <p class="std">下面是公开站对一道常见题的真实回答 (节选)。右侧每条来源都对应知识库里的一个文件位置。</p>
+    <div class="demo">
+      <div class="qa">
+        <div class="label">提问</div>
+        <div class="q">AE 域中 AESER 与 AESEV 的区别是什么?</div>
+        <div class="label">回答 · Claude Haiku 5.5</div>
+        <div class="a"><p>AESEV 描述事件<b>有多严重</b>, 取值 MILD / MODERATE / SEVERE<mark>1</mark>; AESER 描述事件<b>是否属于法规意义上的严重不良事件</b>, 取值 Y / N<mark>2</mark>。二者不能互推 —— 一次 SEVERE 的头痛可以 AESER = N<mark>3</mark>。</p></div>
+      </div>
+      <div class="src">
+        <div class="label">来源</div>
+        <ol>
+          <li><div><code>domains/AE/spec.md</code><span>AESEV · Severity/Intensity · C66769</span></div></li>
+          <li><div><code>terminology/core/general_part4.md</code><span>C66742 · No Yes Response</span></div></li>
+          <li><div><code>domains/AE/examples.md</code><span>Example 1</span></div></li>
+        </ol>
+        <a class="open" href="https://sdtm.bojiang.org">自己问一题 → 每天免费 10 题</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<div class="wrap"><hr class="thick"></div>
+
+<section id="kb"><div class="wrap grid">
+  <div class="sec-no">02</div>
+  <div class="sec-body">
+    <h2>63 个域, 一张表看完</h2>
+    <p class="std">像元素周期表一样按观察类着色。点任一格进入该域页面: 变量规格、实施假设、官方示例。</p>
+    <div class="legend"><span><i style="background:var(--c-find)"></i>Findings 32</span><span><i style="background:var(--c-evt)"></i>Events 7</span><span><i style="background:var(--c-int)"></i>Interventions 7</span><span><i style="background:var(--c-td)"></i>Trial Design 7</span><span><i style="background:var(--c-sp)"></i>Special-Purpose 5</span><span><i style="background:var(--c-rel)"></i>Relationship / Reference 5</span></div>
+    <div class="periodic" id="pt"></div>
+  </div>
+</div></section>
+
+<div class="wrap"><hr class="thick"></div>
+
+<section id="method"><div class="wrap grid">
+  <div class="sec-no">03</div>
+  <div class="sec-body">
+    <h2>不是把 PDF 丢给模型</h2>
+    <div class="cols3">
+      <div class="col"><h3>程序转换</h3><p>xlsx 规格表与受控术语全部由脚本转换, 不经模型改写; PDF 页码由程序建索引, 不靠模型「看」。</p><div class="stat">1,917<em>.</em></div><p>个变量规格行</p></div>
+      <div class="col"><h3>逐字对账</h3><p>把 PDF 与知识库都拆成「一句一个」的原子, 逐条字面比对, 不合格项公开记录 (NCR-001、NCR-002)。</p><div class="stat">12,487<em>.</em></div><p>个 PDF 原子</p></div>
+      <div class="col"><h3>持续回归</h3><p>140 题金标题集在每次知识库更新、每次检索改动后重跑; 未满分的 2 题公开登记原因。</p><div class="stat">140<em>.</em></div><p>道金标题</p></div>
+    </div>
+    <p class="pull">「写着 PASS」不等于完成: 作者与审核者分离, 每个数字附复跑命令。</p>
+  </div>
+</div></section>
+
+<div class="wrap"><hr class="thick"></div>
+
+<section id="eval"><div class="wrap grid">
+  <div class="sec-no">04</div>
+  <div class="sec-body">
+    <h2>检索做对了多少</h2>
+    <p class="std">CDISC 140 题, 检索来源召回 (正确的出处有没有被找回来; 不含模型答题)。</p>
+    <div class="chart">
+      <div class="r"><b>单域 · 40 题</b><div class="bar"><i style="width:100%"></i></div><span class="v">100%</span></div>
+      <div class="r"><b>混合 · 25 题</b><div class="bar"><i style="width:100%"></i></div><span class="v">100%</span></div>
+      <div class="r"><b>跨域 · 50 题</b><div class="bar"><i style="width:99%"></i></div><span class="v">99.0%</span></div>
+      <div class="r"><b>概念 · 25 题</b><div class="bar"><i style="width:97.3%"></i></div><span class="v">97.3%</span></div>
+      <div class="r hl"><b>全部 · 140 题</b><div class="bar"><i style="width:99.2%"></i></div><span class="v">99.2%</span></div>
+    </div>
+    <p class="fine">2026-12-10 复跑: <code>python -m eval.run_eval eval/test_set_v3.yml --retrieval-only --hybrid --structured-lookup</code></p>
+    <div class="flow">
+      <div><small>1</small><b>提问</b>中 / 英 / 日</div>
+      <div><small>2</small><b>混合检索</b>向量 + BM25</div>
+      <div><small>3</small><b>确定性查表</b>CT 码 · 变量→域</div>
+      <div><small>4</small><b>答题模型</b>8 家服务商可选</div>
+      <div><small>5</small><b>校验</b>计数闸 · 降级明示</div>
+      <div><small>6</small><b>回答 + 出处</b>可点回原文</div>
+    </div>
+  </div>
+</div></section>
+
+<div class="wrap"><hr class="thick"></div>
+
+<section id="author"><div class="wrap grid">
+  <div class="sec-no">05</div>
+  <div class="sec-body">
+    <div class="author">
+      <h3>[作者名]</h3>
+      <div><p>[一句话介绍: 背景 / 擅长 / 在找什么样的合作]</p>
+        <div class="ln"><a href="https://github.com/hakupao/sdtm-pedia">sdtm-pedia ↗</a><a href="https://github.com/hakupao/sdtm-rag">sdtm-rag ↗</a><a href="#">联系 ↗</a></div></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">内容来自 CDISC 公开发布的标准; 本站与 CDISC 无隶属、赞助或背书关系。知识库 CC BY 4.0 · 代码 MIT。</div></footer>
+<script>
+const col={"Findings":"var(--c-find)","Findings About":"var(--c-find)","Events":"var(--c-evt)","Interventions":"var(--c-int)","Trial Design":"var(--c-td)","Special-Purpose":"var(--c-sp)","Relationship":"var(--c-rel)","Study Reference":"var(--c-rel)"};
+const D=[["AE","Adverse Events","Events"],["AG","Procedure Agents","Interventions"],["BE","Biospecimen Events","Events"],["BS","Biospecimen Findings","Findings"],["CE","Clinical Events","Events"],["CM","Concomitant Meds","Interventions"],["CO","Comments","Special-Purpose"],["CP","Cell Phenotype","Findings"],["CV","Cardiovascular","Findings"],["DA","Product Accountability","Findings"],["DD","Death Details","Findings"],["DM","Demographics","Special-Purpose"],["DS","Disposition","Events"],["DV","Protocol Deviations","Events"],["EC","Exposure as Collected","Interventions"],["EG","ECG Results","Findings"],["EX","Exposure","Interventions"],["FA","Findings About","Findings About"],["FT","Functional Tests","Findings"],["GF","Genomics Findings","Findings"],["HO","Healthcare Encounters","Events"],["IE","Incl/Excl Not Met","Findings"],["IS","Immunogenicity","Findings"],["LB","Laboratory Results","Findings"],["MB","Microbiology Specimen","Findings"],["MH","Medical History","Events"],["MI","Microscopic Findings","Findings"],["MK","Musculoskeletal","Findings"],["ML","Meal Data","Interventions"],["MS","Microbiology Suscept.","Findings"],["NV","Nervous System","Findings"],["OE","Ophthalmic Exams","Findings"],["OI","Non-host Organism IDs","Study Reference"],["PC","PK Concentrations","Findings"],["PE","Physical Exam","Findings"],["PP","PK Parameters","Findings"],["PR","Procedures","Interventions"],["QS","Questionnaires","Findings"],["RE","Respiratory","Findings"],["RELREC","Related Records","Relationship"],["RELSPEC","Related Specimens","Relationship"],["RELSUB","Related Subjects","Relationship"],["RP","Reproductive","Findings"],["RS","Disease Response","Findings"],["SC","Subject Characteristics","Findings"],["SE","Subject Elements","Special-Purpose"],["SM","Disease Milestones","Special-Purpose"],["SR","Skin Response","Findings About"],["SS","Subject Status","Findings"],["SU","Substance Use","Interventions"],["SUPPQUAL","Supplemental Qualifiers","Relationship"],["SV","Subject Visits","Special-Purpose"],["TA","Trial Arms","Trial Design"],["TD","Disease Assessments","Trial Design"],["TE","Trial Elements","Trial Design"],["TI","Trial Incl/Excl","Trial Design"],["TM","Trial Milestones","Trial Design"],["TR","Tumor Results","Findings"],["TS","Trial Summary","Trial Design"],["TU","Tumor Identification","Findings"],["TV","Trial Visits","Trial Design"],["UR","Urinary System","Findings"],["VS","Vital Signs","Findings"]];
+document.getElementById('pt').innerHTML=D.map(d=>`<a class="el" href="#" title="${d[2]}"><i style="background:${col[d[2]]}"></i><b class="${d[0].length>4?'long':''}">${d[0]}</b><span>${d[1]}</span></a>`).join('');
+</script>
+</body>
+</html>

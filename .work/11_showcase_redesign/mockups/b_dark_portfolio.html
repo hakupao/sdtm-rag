@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>样稿 B · 深色技术作品集风</title>
+<style>
+:root{
+  --bg:#07090d; --bg-2:#0d1117; --panel:#111722; --line:#1f2937; --line-2:#2b3646;
+  --ink:#e6edf3; --ink-2:#9aa7b4; --ink-3:#5d6b7a;
+  --g:#3ddc97; --c:#38bdf8; --v:#a78bfa; --amber:#fbbf24;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.7 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--bg-2) 1px,transparent 1px),linear-gradient(90deg,var(--bg-2) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono)}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,9,13,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;height:58px;gap:26px;font-family:var(--mono);font-size:13px}
+nav .brand{color:var(--g);font-weight:700}
+nav .brand span{color:var(--ink-3)}
+nav .links{display:flex;gap:22px;color:var(--ink-2);margin-left:auto}
+nav .links a:hover{color:var(--g)}
+.k{border:1px solid var(--line-2);border-radius:6px;padding:4px 10px;color:var(--ink-2)}
+/* hero */
+.hero{padding:88px 0 64px;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 20% 20%,rgba(61,220,151,.12),transparent 70%),radial-gradient(700px 400px at 90% 40%,rgba(56,189,248,.10),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center}
+.prompt{font-family:var(--mono);font-size:13px;color:var(--g)}
+.prompt:before{content:"$ ";color:var(--ink-3)}
+h1{font-size:50px;line-height:1.12;letter-spacing:-.03em;margin:16px 0 18px;font-weight:800}
+h1 .hl{color:var(--g)}
+.lead{color:var(--ink-2);font-size:17px;max-width:500px}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:14px;padding:11px 18px;border-radius:8px;border:1px solid var(--line-2);display:inline-flex;gap:8px;align-items:center;transition:.15s}
+.btn:hover{border-color:var(--g);color:var(--g)}
+.btn.go{background:var(--g);color:#04130c;border-color:var(--g);font-weight:700}
+.btn.go:hover{background:#5bf0ad;color:#04130c}
+.meta{display:flex;gap:18px;margin-top:26px;font-family:var(--mono);font-size:12px;color:var(--ink-3);flex-wrap:wrap}
+.meta b{color:var(--g);font-weight:400}
+/* terminal */
+.term{background:var(--panel);border:1px solid var(--line-2);border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(61,220,151,.05),0 40px 80px -30px rgba(0,0,0,.8)}
+.term-top{display:flex;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.term-top i{width:11px;height:11px;border-radius:50%;background:#2b3646}
+.term-top i:nth-child(1){background:#ff5f57}.term-top i:nth-child(2){background:#febc2e}.term-top i:nth-child(3){background:#28c840}
+.term-top span{margin-left:10px}
+.term-body{padding:18px 20px;font-size:14px}
+.line{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-bottom:4px}
+.line .ok{color:var(--g)} .line .c{color:var(--c)} .line .v{color:var(--v)}
+.ans{margin-top:14px;border-left:2px solid var(--g);padding-left:14px}
+.ans p{color:#cdd6df}
+.ans sup{font-family:var(--mono);font-size:10.5px;color:var(--c);border:1px solid rgba(56,189,248,.4);border-radius:4px;padding:0 4px;margin-left:2px}
+.cursor{display:inline-block;width:8px;height:16px;background:var(--g);vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.refs{margin-top:14px;display:grid;gap:6px}
+.ref{display:flex;gap:10px;font-family:var(--mono);font-size:12px;background:var(--bg-2);border:1px solid var(--line);border-radius:7px;padding:7px 10px;color:var(--ink-2)}
+.ref b{color:var(--c);font-weight:400}
+.ref em{margin-left:auto;color:var(--ink-3);font-style:normal}
+/* ticker */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(13,17,23,.85)}
+.ticker .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.tk{padding:24px 10px;border-right:1px solid var(--line)}
+.tk:last-child{border-right:0}
+.tk b{display:block;font-family:var(--mono);font-size:30px;color:var(--ink);font-weight:600;letter-spacing:-.02em}
+.tk span{font-size:12.5px;color:var(--ink-3)}
+.tk b small{font-size:14px;color:var(--g)}
+section{padding:96px 0}
+.sh{margin-bottom:42px}
+.sh .idx{font-family:var(--mono);font-size:12.5px;color:var(--g)}
+.sh h2{font-size:34px;letter-spacing:-.02em;line-height:1.25;margin-top:8px}
+.sh p{color:var(--ink-2);max-width:640px;margin-top:10px}
+/* case study */
+.case{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.case div{background:var(--bg-2);padding:28px}
+.case h3{font-family:var(--mono);font-size:13px;color:var(--ink-3);font-weight:400;margin-bottom:12px}
+.case h4{font-size:19px;margin-bottom:10px}
+.case p{color:var(--ink-2);font-size:14.5px}
+/* pipeline */
+.pipe{border:1px solid var(--line-2);border-radius:16px;background:var(--panel);padding:30px}
+.pipe svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* domain matrix */
+.matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+.cell{font-family:var(--mono);font-size:13px;text-align:center;padding:12px 4px;border-radius:7px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--ink-2);transition:.15s;position:relative}
+.cell:hover{color:#04130c;background:var(--g);border-color:var(--g)}
+.cell[data-k="Findings"]{border-color:rgba(56,189,248,.35)}
+.cell[data-k="Events"]{border-color:rgba(251,191,36,.4)}
+.cell[data-k="Interventions"]{border-color:rgba(167,139,250,.45)}
+.cell[data-k="Trial Design"]{border-color:rgba(61,220,151,.4)}
+/* eval */
+.ev{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.ev>*,.hero .wrap>*{min-width:0}
+.ref{overflow-wrap:anywhere}
+.pnl{background:var(--panel);border:1px solid var(--line-2);border-radius:14px;padding:26px}
+.huge{font-family:var(--mono);font-size:64px;line-height:1;color:var(--g);letter-spacing:-.04em}
+.rows{margin-top:18px;font-family:var(--mono);font-size:13px}
+.rows div{display:grid;grid-template-columns:110px 1fr 60px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.rows .t{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.rows .t i{display:block;height:100%;background:var(--g)}
+.cmd{margin-top:16px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:10px;overflow-x:auto;white-space:nowrap}
+.cmd:before{content:"$ ";color:var(--g)}
+/* author */
+.who{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;border-top:1px solid var(--line);padding-top:40px}
+.who h2{font-size:30px}
+.who p{color:var(--ink-2);margin-top:8px;max-width:560px}
+.stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.stack span{font-family:var(--mono);font-size:12px;border:1px solid var(--line-2);border-radius:999px;padding:3px 10px;color:var(--ink-2)}
+footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:920px){
+  .hero .wrap,.ev,.who{grid-template-columns:1fr}
+  h1{font-size:36px}
+  .ticker .wrap{grid-template-columns:repeat(2,1fr)}
+  .tk{border-bottom:1px solid var(--line)}
+  .case{grid-template-columns:1fr}
+  nav .links{display:none}
+  section{padding:60px 0}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .hero{padding:44px 0}
+  .huge{font-size:48px}
+  .tk b{font-size:24px}
+  .term-body{padding:14px}
+  .rows div{grid-template-columns:80px 1fr 52px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <span class="brand">sdtm<span>/</span>pedia</span>
+  <div class="links"><a href="#case">case study</a><a href="#pipe">architecture</a><a href="#kb">knowledge base</a><a href="#eval">eval</a><a href="#who">about</a></div>
+  <span class="k">中 / EN / 日</span>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="prompt">open-source · clinical data standards · RAG</div>
+    <h1>535 页 CDISC 标准,<br>压成一个<span class="hl">答得出处</span>的知识引擎</h1>
+    <p class="lead">SDTM Pedia 是我从 PDF / xlsx 逐条整理、逐字核验的 SDTM 知识库; sdtm-rag 是建在它上面的混合检索问答服务, 每个回答都附可追溯的来源。</p>
+    <div class="cta"><a class="btn go" href="https://sdtm.bojiang.org">▶ 在线提问</a><a class="btn" href="https://github.com/hakupao/sdtm-rag">github/sdtm-rag</a><a class="btn" href="https://github.com/hakupao/sdtm-pedia">github/sdtm-pedia</a></div>
+    <div class="meta"><span><b>●</b> live</span><span>kb-2026.11.28</span><span>4,333 chunks</span><span>8 LLM providers</span></div>
+  </div>
+  <div class="term">
+    <div class="term-top"><i></i><i></i><i></i><span>sdtm.bojiang.org — ask</span></div>
+    <div class="term-body">
+      <div class="line">&gt; AE 域中 AESER 与 AESEV 的区别是什么?</div>
+      <div class="line"><span class="ok">✓</span> hybrid retrieval <span class="c">dense+bm25</span> → 15 chunks</div>
+      <div class="line"><span class="ok">✓</span> structured lookup <span class="v">AESEV→C66769 · AESER→C66742</span></div>
+      <div class="line"><span class="ok">✓</span> answer · claude-haiku-5.5 · counting gate passed</div>
+      <div class="ans">
+        <p><b>AESEV</b> 问「多严重」(MILD / MODERATE / SEVERE)<sup>1</sup>; <b>AESER</b> 问「是不是法规意义上的严重不良事件」(Y / N)<sup>2</sup>。两者不能互推: SEVERE 的头痛可以 AESER = N<sup>3</sup>。<span class="cursor"></span></p>
+      </div>
+      <div class="refs">
+        <div class="ref"><b>[1]</b> domains/AE/spec.md#AESEV <em>spec</em></div>
+        <div class="ref"><b>[2]</b> terminology/core/general_part4.md#C66742 <em>CT</em></div>
+        <div class="ref"><b>[3]</b> domains/AE/examples.md#example-1 <em>example</em></div>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<div class="ticker"><div class="wrap">
+  <div class="tk"><b>63</b><span>SDTM domains</span></div>
+  <div class="tk"><b>37,939</b><span>controlled terms · 1,005 codelists</span></div>
+  <div class="tk"><b>12,487</b><span>PDF atoms verified literally</span></div>
+  <div class="tk"><b>99.02<small>%</small></b><span>atom coverage · 0 hallucinated</span></div>
+  <div class="tk"><b>99.2<small>%</small></b><span>source recall · 140 gold q</span></div>
+</div></div>
+
+<section id="case"><div class="wrap">
+  <div class="sh"><div class="idx">01 / case study</div><h2>问题 → 做法 → 结果</h2></div>
+  <div class="case">
+    <div><h3>// problem</h3><h4>标准锁在 PDF 里</h4><p>SDTMIG 461 页、Model 74 页、术语表近 4 万行。通用大模型答 SDTM 问题时常编造变量和码表, 也给不出处。</p></div>
+    <div><h3>// approach</h3><h4>先建可核对的知识库, 再做检索</h4><p>程序转换规格表 + 分批抽取 PDF; 原子级逐字对账; 向量 + BM25 + 确定性查表三路检索; 回答强制带出处, 计数与图谱矛盾时自动更正。</p></div>
+    <div><h3>// result</h3><h4>答得出处, 可复跑</h4><p>140 题金标题集检索来源召回 99.2%; 公开演示站自 2026-11-30 对所有人开放; 所有成绩附复跑命令, 两处不合格项公开记录。</p></div>
+  </div>
+</div></section>
+
+<section id="pipe" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div class="idx">02 / architecture</div><h2>一次请求的路径</h2></div>
+  <div class="pipe">
+    <svg viewBox="0 0 1000 230" font-family="JetBrains Mono,Menlo,monospace" font-size="13">
+      <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#3ddc97"/></marker></defs>
+      <g stroke-width="1.3">
+        <rect x="10" y="85" width="120" height="56" rx="9" fill="#0d1117" stroke="#2b3646"/>
+        <rect x="185" y="25" width="190" height="56" rx="9" fill="#0d1117" stroke="#38bdf8"/>
+        <rect x="185" y="145" width="190" height="56" rx="9" fill="#0d1117" stroke="#a78bfa"/>
+        <rect x="430" y="85" width="160" height="56" rx="9" fill="#0d1117" stroke="#2b3646"/>
+        <rect x="645" y="85" width="150" height="56" rx="9" fill="#0d1117" stroke="#fbbf24"/>
+        <rect x="850" y="85" width="140" height="56" rx="9" fill="#0b2a1e" stroke="#3ddc97"/>
+      </g>
+      <g fill="#e6edf3" text-anchor="middle">
+        <text x="70" y="118">webchat</text><text x="280" y="50">hybrid retrieval</text><text x="280" y="170">structured lookup</text>
+        <text x="510" y="110">context</text><text x="720" y="110">LiteLLM router</text><text x="920" y="110">answer+refs</text>
+      </g>
+      <g fill="#5d6b7a" text-anchor="middle" font-size="11">
+        <text x="70" y="132">SSE stream</text><text x="280" y="66">chroma · bm25 · RRF</text><text x="280" y="186">meta.yaml graph</text>
+        <text x="510" y="128">4,333 chunks</text><text x="720" y="128">fallback · BYOK</text><text x="920" y="128">gates · flags</text>
+      </g>
+      <g stroke="#3ddc97" stroke-width="1.3" fill="none" marker-end="url(#m)" stroke-dasharray="4 4">
+        <path d="M130 113 C160 113 160 53 183 53"/><path d="M130 113 C160 113 160 173 183 173"/>
+        <path d="M375 53 C405 53 405 113 428 113"/><path d="M375 173 C405 173 405 113 428 113"/>
+        <path d="M590 113 H643"/><path d="M795 113 H848"/>
+      </g>
+    </svg>
+    <div class="legend"><span><i style="background:#38bdf8"></i>语义检索</span><span><i style="background:#a78bfa"></i>确定性查表</span><span><i style="background:#fbbf24"></i>模型路由 / 降级</span><span><i style="background:#3ddc97"></i>出处与校验</span></div>
+  </div>
+</div></section>
+
+<section id="kb" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div class="idx">03 / knowledge base</div><h2>63 个域, 一格一个</h2><p>边框颜色 = 观察类 (Findings / Events / Interventions / Trial Design …)。正式版点格子进入该域的规格、假设和示例页。</p></div>
+  <div class="matrix" id="mx"></div>
+</div></section>
+
+<section id="eval" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div class="idx">04 / evaluation</div><h2>数字都能复跑</h2></div>
+  <div class="ev">
+    <div class="pnl">
+      <div class="huge">99.2%</div>
+      <p style="color:var(--ink-2);margin-top:8px">CDISC 140 题金标题集 · 检索来源召回 (只测检索, 不含答题)</p>
+      <div class="rows">
+        <div><span>single</span><span class="t"><i style="width:100%"></i></span><span>100%</span></div>
+        <div><span>mixed</span><span class="t"><i style="width:100%"></i></span><span>100%</span></div>
+        <div><span>cross</span><span class="t"><i style="width:99%"></i></span><span>99.0%</span></div>
+        <div><span>concept</span><span class="t"><i style="width:97.3%"></i></span><span>97.3%</span></div>
+      </div>
+      <div class="cmd">python -m eval.run_eval eval/test_set_v3.yml --retrieval-only --hybrid --structured-lookup</div>
+    </div>
+    <div class="pnl">
+      <div class="huge" style="color:var(--c)">0</div>
+      <p style="color:var(--ink-2);margin-top:8px">原子级核验中判定为凭空生成的条数</p>
+      <div class="rows">
+        <div><span>PDF atoms</span><span></span><span>12,487</span></div>
+        <div><span>KB atoms</span><span></span><span>10,435</span></div>
+        <div><span>coverage</span><span class="t"><i style="width:99%;background:var(--c)"></i></span><span>99.02%</span></div>
+        <div><span>spot error</span><span></span><span>3.3%</span></div>
+      </div>
+      <div class="cmd">see METHODOLOGY.md §2 · archive/deep_verification/RETROSPECTIVE.md</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="who" style="padding-top:0"><div class="wrap">
+  <div class="who">
+    <div><div class="sh" style="margin:0"><div class="idx">05 / about</div></div><h2>[作者名]</h2><p>[一句话介绍: 背景、做这个项目的原因、在找什么样的合作]</p>
+      <div class="stack"><span>Python</span><span>FastAPI</span><span>Chroma</span><span>BM25</span><span>LiteLLM</span><span>Astro</span><span>Docker</span><span>Cloudflare</span><span>CDISC SDTM</span></div></div>
+    <div class="cta" style="margin:0"><a class="btn go" href="#">联系我</a><a class="btn" href="https://github.com/hakupao">github</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>not affiliated with CDISC · answers are model-generated, check the standard</span><span>CC BY 4.0 (KB) · MIT (code)</span></div></footer>
+<script>
+const D=[["AE","Events"],["AG","Interventions"],["BE","Events"],["BS","Findings"],["CE","Events"],["CM","Interventions"],["CO","Special-Purpose"],["CP","Findings"],["CV","Findings"],["DA","Findings"],["DD","Findings"],["DM","Special-Purpose"],["DS","Events"],["DV","Events"],["EC","Interventions"],["EG","Findings"],["EX","Interventions"],["FA","Findings About"],["FT","Findings"],["GF","Findings"],["HO","Events"],["IE","Findings"],["IS","Findings"],["LB","Findings"],["MB","Findings"],["MH","Events"],["MI","Findings"],["MK","Findings"],["ML","Interventions"],["MS","Findings"],["NV","Findings"],["OE","Findings"],["OI","Study Reference"],["PC","Findings"],["PE","Findings"],["PP","Findings"],["PR","Interventions"],["QS","Findings"],["RE","Findings"],["RELREC","Relationship"],["RELSPEC","Relationship"],["RELSUB","Relationship"],["RP","Findings"],["RS","Findings"],["SC","Findings"],["SE","Special-Purpose"],["SM","Special-Purpose"],["SR","Findings About"],["SS","Findings"],["SU","Interventions"],["SUPPQUAL","Relationship"],["SV","Special-Purpose"],["TA","Trial Design"],["TD","Trial Design"],["TE","Trial Design"],["TI","Trial Design"],["TM","Trial Design"],["TR","Findings"],["TS","Trial Design"],["TU","Findings"],["TV","Trial Design"],["UR","Findings"],["VS","Findings"]];
+document.getElementById('mx').innerHTML=D.map(d=>`<a class="cell" href="#" data-k="${d[1]}" title="${d[1]}">${d[0]}</a>`).join('');
+</script>
+</body>
+</html>
