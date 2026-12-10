@@ -10,7 +10,7 @@
 
 ## 概述
 
-CDISC SDTM 标准文档篇幅浩繁，且仅有英文版本。[SDTM Pedia](https://github.com/hakupao/sdtm-pedia) 将其整理为结构化知识库；sdtm-rag（本仓库）支持以任意语言提问，并以同一语言作答，每条回答均列出所检索的知识库来源，可回溯至原文。
+CDISC SDTM 标准文档篇幅浩繁，且仅有英文版本。[SDTM Pedia](https://github.com/hakupao/sdtm-pedia) 将其整理为结构化知识库；sdtm-rag（本仓库）支持以任意语言提问，并以同一语言作答，每条回答均列出所检索的知识库来源，并可打开对应的知识库文件。
 
 | 组成 | 定位 | 访问 |
 |---|---|---|

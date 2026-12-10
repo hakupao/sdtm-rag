@@ -10,7 +10,7 @@
 
 ## Overview
 
-The CDISC SDTM documentation is extensive and published in English only. [SDTM Pedia](https://github.com/hakupao/sdtm-pedia) structures it into a navigable knowledge base; sdtm-rag (this repository) answers questions in the user's language, and every answer lists the knowledge-base sources it retrieved, linked to the original text.
+The CDISC SDTM documentation is extensive and published in English only. [SDTM Pedia](https://github.com/hakupao/sdtm-pedia) structures it into a navigable knowledge base; sdtm-rag (this repository) answers questions in the user's language, and every answer lists the knowledge-base sources it retrieved, linked to the corresponding knowledge-base files.
 
 | Component | Role | Access |
 |---|---|---|

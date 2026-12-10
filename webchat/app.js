@@ -59,7 +59,7 @@ function setSending(on) {
   b.disabled = false; // stay clickable while streaming so it can Stop
   $("show-citations").disabled = on; // 生成中切换会触发整体重渲染, 抹掉在途气泡 (spec §5)
   $("lang-btn").disabled = on;       // 同上: 换语言也要整体重画
-  if (on && typeof langMenu !== "undefined") langMenu.close();   // 菜单开着时开始生成 (键盘回车发送): 收起, 免得留下一排点不动的选项
+  if (on) langMenu.close();   // 菜单开着时开始生成 (键盘回车发送): 收起, 免得留下一排点不动的选项
 }
 function stop() { if (currentAbort) currentAbort.abort(); }
 
