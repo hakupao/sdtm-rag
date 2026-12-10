@@ -118,3 +118,108 @@ test("三条连排出处收成一处, cites 全数保留", () => {
   assert.equal(md, "依据；下一句");
   assert.deepEqual(cites.map((c) => c.ref), ["a", "b", "c"]);
 });
+
+// ---- 2026-12-10 公开站回归 (.work/12_content_polish): 样本取自线上 Claude Haiku 5.5 的真实答案形态 ----
+
+// 问题 1: 英文答案在表格下写一行 `Sources:`, 出处放在后面几行; 出处剥空后标签孤零零留着。
+test("只剩标签的行: 下面紧跟的出处行被剥空时, 标签一并去掉", () => {
+  const a = splitCitations("| a |\n\nSources:\n**[Source: domains/AE/spec.md]**\n**[Source: VARIABLE_INDEX.md]**\n\nKey differences");
+  assert.equal(a.md, "| a |\n\n\n\n\n\nKey differences");
+  assert.deepEqual(a.cites.map((c) => c.ref), ["domains/AE/spec.md", "VARIABLE_INDEX.md"]);
+  // 加粗标签 + 空行 + 列表形态: 列表项剥空后也不能留下 `-` (会把上一段变成 setext 标题)。
+  assert.equal(splitCitations("p\n\n**Sources:**\n\n- [Source: a.md]\n- [Source: b.md]\n\nNext").md, "p\n\n\n\n\nNext");
+  // 同一行: 标签 + 出处 → 整行去掉。
+  assert.equal(splitCitations("Sources: **[Source: a.md]**, **[Source: b.md]**").md, "");
+});
+
+test("标签后面跟的不是出处 → 标签原样保留", () => {
+  for (const src of ["Sources:\nnot a cite", "Sources:\n\nThe IG says", "References: define.xml"]) {
+    assert.equal(splitCitations(src).md, src);
+  }
+});
+
+test("流中标签是最后一行时先藏起来, 接上正文后回来", () => {
+  assert.equal(splitCitations("Table\n\nSources:\n**[Sour", { streaming: true }).md, "Table\n\n\n");
+  assert.equal(splitCitations("Table\n\nSources:", { streaming: true }).md, "Table\n\n");
+  assert.equal(splitCitations("Sources:\nmore", { streaming: true }).md, "Sources:\nmore");
+});
+
+// 线上英文答案的另一种写法: 中点分隔的一排出处, 老版本剥成一行 `· ·`。
+test("中点 / 全角分号分隔的连排出处收干净", () => {
+  const src = "**[Source: domains/AE/spec.md — AESEV]** · **[Source: VARIABLE_INDEX.md — AE table]** · **[Source: terminology/core/ae.md — C66769]**";
+  const { md, cites } = splitCitations(src);
+  assert.equal(md, "");
+  assert.equal(cites.length, 3);
+  assert.equal(splitCitations("见 [Source: a]；[Source: b]。").md, "见。");
+});
+
+// 表格单元格边界 `|` 不是出处分隔符: 两个只放出处的单元格不能被并成一个。
+test("表格里只放出处的单元格不被合并", () => {
+  assert.equal(splitCitations("| x | [Source: a.md] | [Source: b.md] |").md, "| x | | |");
+});
+
+// 问题 2: 中文答案把出处「翻译」成 `（来源：[path, 段]；[path, 段]）`, 没有 `Source:` 前缀。
+test("本地化出处 （来源：[x.md, …]；…） 整段剥除并进 cites", () => {
+  const src = "（来源：[VARIABLE_INDEX.md, AE 段]；[domains/AE/spec.md, AESEV 与 Controlled Terminology 段]；[terminology/core/ae.md, C66769]）";
+  const { md, cites } = splitCitations(src);
+  assert.equal(md, "");
+  assert.deepEqual(cites.map((c) => c.ref),
+    ["VARIABLE_INDEX.md, AE 段", "domains/AE/spec.md, AESEV 与 Controlled Terminology 段", "terminology/core/ae.md, C66769"]);
+  assert.equal(splitCitations("- 等分类变量说明（同样使用 C66742）。（来源：[VARIABLE_INDEX.md, AE 段]）").md,
+    "- 等分类变量说明（同样使用 C66742）。");
+  assert.equal(splitCitations("对应 C41338。（来源：**[Source: a.md]**）下一句").md, "对应 C41338。下一句");
+  assert.equal(splitCitations("结论。**来源：[a.md]** 后文").md, "结论。 后文"); // 后面的空格是原文的, 局部整理不碰
+  assert.equal(splitCitations("見る（出典：[domains/AE/spec.md]）。").md, "見る。");
+  assert.equal(splitCitations("Term (Source: [domains/AE/spec.md]).").md, "Term.");
+});
+
+test("没有标签的 [x.md] / 不含 .md 的方括号 / 链接 / 围栏内 一律不动", () => {
+  for (const src of ["see [spec.md] file", "（来源：[define.xml]）", "来源：[spec.md](http://x/y)",
+                     "```\n（来源：[a.md]）\n```"]) {
+    assert.equal(splitCitations(src).md, src);
+  }
+});
+
+test("显示出处 (调试) 模式不剥本地化出处", () => {
+  const src = "（来源：[a.md, AE 段]）";
+  assert.equal(splitCitations(src, { show: true }).md, src);
+});
+
+// ---- Rule D 审阅 (2026-12-10) 指出的问题, 逐条钉住 ----
+
+test("相邻两段加粗之间的出处剥掉后, 两段加粗不粘连", () => {
+  assert.equal(splitCitations("**Severity** [Source: a.md] **Grade** text").md, "**Severity** **Grade** text");
+  assert.equal(splitCitations("**AESEV** **[Source: a.md]** **AETOXGR**").md, "**AESEV** **AETOXGR**");
+  assert.equal(splitCitations("**严重度** [Source: a.md] **分级**").md, "**严重度** **分级**");
+});
+
+test("标签只在行首 / 左括号后 / 句读后才算: 词中间、句子中间、普通词一律不动", () => {
+  for (const src of ["Resources: [guide.md] for more", "Datasources: [x.md]", "数据来源：[x.md]",
+                     "Open the source: [README.md] then run", "詳細は参照：[domains/AE/spec.md]を見る。",
+                     "Source: [spec.md][1] says", "正文 **来源：[a.md]** 后文"]) {
+    assert.equal(splitCitations(src).md, src);
+  }
+  assert.equal(splitCitations("Text. Sources: [a.md]").md, "Text.");
+  assert.equal(splitCitations("- 来源：[a.md]").md, "");
+});
+
+test("列表项 / 引用行剥空后整行删除, 不把列表或引用块断成两段", () => {
+  assert.equal(splitCitations("> quote\n> [Source: a.md]\n> more").md, "> quote\n> more");
+  assert.equal(splitCitations("- a\n- [Source: x.md]\n- b").md, "- a\n- b");
+  assert.equal(splitCitations("1. a\n2. [Source: x.md]\n3. b").md, "1. a\n3. b");
+  // 没有记号的纯出处行仍然剥成空行, 段落分隔不变。
+  assert.equal(splitCitations("para\n**[Source: a.md]**\nnext").md, "para\n\nnext");
+});
+
+test("标题形态 / 不带冒号的标签行, 下面紧跟被剥空的出处时一并清掉", () => {
+  assert.equal(splitCitations("## Sources\n\n**[Source: a.md]**").md, "\n\n");
+  assert.equal(splitCitations("**Sources**\n**[Source: a.md]**").md, "\n");
+  assert.equal(splitCitations("## Sources\n\nThe IG lists").md, "## Sources\n\nThe IG lists");
+});
+
+test("流中尾部半截的本地化出处先藏起来", () => {
+  for (const src of ["结论（来源：[VARIABLE_IND", "结论（来源：[a.md]；", "结论（来源："]) {
+    assert.equal(splitCitations(src, { streaming: true }).md, "结论");
+  }
+  assert.equal(splitCitations("结论（来源：[VARIABLE_IND").md, "结论（来源：[VARIABLE_IND");
+});

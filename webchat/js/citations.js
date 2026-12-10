@@ -20,10 +20,44 @@ const RE_TAIL = /\*{0,2}\[(?:S|So|Sou|Sour|Sourc|Source|W|We|Web)?(?::[^\]]*)?$/
 // 用私用区 (PUA) 码位而不是 NUL: NUL 在正文里虽然罕见但是合法字符, 拿它当哨兵会把作者原有的
 // NUL 连同左边的空格一起吃掉; PUA 码位不会出现在真实 markdown 里。
 const SENT = "\uE000";
-const RE_EMPTY_PARENS = /\(\s*\uE000(?:\s*\uE000)*\s*\)/g; // `(␀)`: 括号本身也是残渣
+const RE_EMPTY_PARENS = /[(（]\s*\uE000(?:\s*\uE000)*\s*[)）]/g; // `(␀)` / `（␀）`: 括号本身也是残渣
+// `**␀**`: 整段加粗的出处删完剩空加粗。`**` 与 ␀ 之间不许有空白 —— 否则 `**A** ␀ **B**` 里
+// 前一段的收尾和后一段的开头会被当成一对, 两个加粗词粘成 `**AB**` (Rule D 审阅 HIGH)。
+const RE_EMPTY_BOLD = /\*\*\uE000(?:[ \t]*\uE000)*\*\*/g;
+
+// 本地化出处 (2026-12-10 公开站): prompt 要求 `[Source: path]` 原样保留, 但模型偶尔把它
+// 「翻译」成 `（来源：[VARIABLE_INDEX.md, AE 段]；[domains/AE/spec.md, …]）`, 方括号里没有
+// `Source:` 前缀, RE_FULL 认不出来, 正文里就留下一串与来源卡片重复的出处。
+// 只认「标签 + 冒号 + 一串出处」整体: 方括号必须含 `.md` (知识库文件), 或是已被 RE_FULL 换成的 ␀;
+// 不带标签的 `[x.md]` 不动 (可能是正文在讲文件名)。整串 (连同标签) 收成一个 ␀, 括号交给 RE_EMPTY_PARENS。
+// 标签只在「行首 (可带列表 / 引用记号) / 左括号后 / 句读后」才算 (LABEL_PRE): 词中间的 `Resources:`、
+// `数据来源：`, 句子中间的 `Open the source: [x.md]` 都不是出处标签。`参照 / 参考 / 引用元` 这类同时是
+// 普通词的不列入, 免得剥掉日文正文 `詳細は参照：[x.md]を見る`。
+const LABEL = "(?:sources?|references?|citations?|来源|來源|出处|出處|资料来源|参考资料|参考来源|出典|情報源)";
+// 前面可以再隔一个 `**` (整段加粗的出处 `。**来源：[a.md]**`)。
+const LABEL_PRE = "(?<=(?:^[ \\t]*(?:(?:[-*+]|\\d+[.)]|>)[ \\t]+)?|[(（][ \\t]*|[.!?。！？;；][ \\t]*)(?:\\*\\*)?)";
+const LABEL_HEAD = `${LABEL_PRE}(?:\\*\\*${LABEL}\\s*[:：]\\s*\\*\\*|\\*\\*${LABEL}\\*\\*\\s*[:：]|${LABEL}\\s*[:：])`;
+// 末尾 `(?![(\[])` 放过行内链接 `[x.md](url)` 和引用式链接 `[x.md][1]`。
+const BARE_REF = "\\[([^\\]\\n]*?\\.md\\b[^\\]\\n]*)\\](?![(\\[])";
+const ITEM = `(?:\\*\\*${BARE_REF}\\*\\*|${BARE_REF}|\\uE000)`;
+const RE_LABELED = new RegExp(`${LABEL_HEAD}[ \\t]*${ITEM}(?:[ \\t]*[、,，;；·・]?[ \\t]*${ITEM})*`, "gi");
+const RE_BARE_REF = new RegExp(BARE_REF, "g");
+// 只剩标签的行 (`Sources:` / `**来源：**` / `- References:` / `## Sources` / `**Sources**`), 出处在下面几行。
+// 冒号可有可无: 只有下面紧跟被剥空的出处行时才清掉它, 误伤面可控。
+const RE_LABEL_LINE = new RegExp(
+  `^[ \\t]*(?:#{1,6}[ \\t]+|[-*+][ \\t]+|>[ \\t]*)?(?:\\*\\*)?${LABEL}(?:\\*\\*)?[ \\t]*[:：]?[ \\t]*(?:\\*\\*)?[ \\t]*$`, "i");
+// 流中尾部半截的本地化出处 (`（来源：[VARIABLE_IND`, `（来源：[a.md]；`) 先藏起来, 闭合后整段走 RE_LABELED。
+const RE_TAIL_LABELED = new RegExp(
+  `(?:[(（][ \\t]*)?${LABEL_HEAD}[ \\t]*(?:(?:\\*\\*)?\\[[^\\]\\n]*\\](?:\\*\\*)?[ \\t]*[、,，;；·・]?[ \\t]*)*(?:\\*\\*)?(?:\\[[^\\]\\n]*)?$`, "i");
+// 出处删完只剩列表 / 引用记号的行 (`- ␀` 剥成 `-`): 整行删掉, 不留空行 —— 留 `-` 会把上一段变成
+// setext 标题, 留空行会把列表 / 引用块断成两段。没有记号的纯出处行仍然剥成空行 (保留原来的段落分隔)。
+const RE_MARKER_ONLY = /^[ \t]*(?:[-*+]|\d+[.)]|>)[ \t]*$/;
+const DROP = "\uE001"; // 整行删除的标记, 只在 splitCitations 内部存活
 // 连排出处之间的分隔符也是残渣: `见 ␀、␀。` 里的 `、` 是用来连接两条出处的, 两条都删了以后
 // 它就成了孤儿顿号。收成一个哨兵 (吃掉前一个 + 分隔符, 留后一个), 三条以上靠 /g 逐对收干净。
-const RE_JOIN_SEP = /\uE000[ \t]*[、,][ \t]*(?=\uE000)/g;
+// 2026-12-10 起分隔符也收 `；;，·・`: 模型会写 `**[Source: a]** · **[Source: b]**`, 只收 `、,` 时剥完剩一行 `· ·`。
+// 不收 `|` (表格单元格边界) 和 `/` (路径)。
+const RE_JOIN_SEP = /\uE000[ \t]*[、,，;；·・][ \t]*(?=\uE000)/g;
 // `Text ␀.` → `Text.`; 中文正文里句读是全角的, 只列 ASCII 那半边等于对中文答案不设防
 // (`见 ␀。` 会留下 `见 。`)。收尾类的右半闭合符 (`）」』`) 同理。
 const RE_GLUE_PUNCT = /[ \t]*\uE000[ \t]*(?=[.,;:!?。，、；：！？）」』])/g;
@@ -41,6 +75,7 @@ function escapeHtml(s) {
 function tidyLocal(line) {
   return line
     .replace(RE_JOIN_SEP, "")
+    .replace(RE_EMPTY_BOLD, SENT)
     .replace(RE_EMPTY_PARENS, SENT)
     .replace(RE_GLUE_PUNCT, "")
     .replace(RE_EOL, "")
@@ -50,7 +85,7 @@ function tidyLocal(line) {
 
 // 半截标记连同它前面的空格一起藏起来 —— 那段空白属于被删内容, 下一帧会随标记一起回来。
 function stripTail(line) {
-  const m = line.match(RE_TAIL);
+  const m = line.match(RE_TAIL) || line.match(RE_TAIL_LABELED);
   if (!m) return line;
   return line.slice(0, m.index).replace(/[ \t]+$/, "");
 }
@@ -66,12 +101,22 @@ function replaceCites(line, cites, show) {
     stripped = true;
     return SENT;
   });
-  return stripped ? tidyLocal(text) : text; // 没删东西 ⇒ 原样, 一个字节都不动
+  if (show) return { text, stripped: false };
+  const text2 = text.replace(RE_LABELED, (raw) => {
+    for (const m of raw.matchAll(RE_BARE_REF)) cites.push({ kind: "source", ref: m[1].trim(), raw: m[0] });
+    stripped = true;
+    return SENT;
+  });
+  if (!stripped) return { text: line, stripped }; // 没删东西 ⇒ 原样, 一个字节都不动
+  const tidy = tidyLocal(text2);
+  return { text: RE_MARKER_ONLY.test(tidy) ? DROP : tidy, stripped };
 }
 
 export function splitCitations(md, { show = false, streaming = false } = {}) {
   const cites = [];
   const lines = (md || "").split("\n");
+  const emptied = new Set(); // 被剥空的行号
+  const labels = [];         // 只剩出处标签的行号
   let fence = null; // 开启中的围栏 {char, len}; null = 不在围栏里
   const out = lines.map((line, i) => {
     const f = line.match(RE_FENCE_LINE);
@@ -86,7 +131,18 @@ export function splitCitations(md, { show = false, streaming = false } = {}) {
     }
     if (fence !== null) return line;
     const text = streaming && i === lines.length - 1 ? stripTail(line) : line;
-    return replaceCites(text, cites, show);
+    const r = replaceCites(text, cites, show);
+    if (r.stripped && (r.text === "" || r.text === DROP)) emptied.add(i);
+    else if (!show && RE_LABEL_LINE.test(r.text)) labels.push(i);
+    return r.text;
   });
-  return { md: out.join("\n"), cites };
+  // 只剩标签的行: 下面 (隔着空行) 紧跟的是被剥空的出处行 → 标签也是残渣 (英文答案里那行空的 `Sources:`)。
+  // 流中标签是最后一个非空行时先藏起来 —— 出处还没到; 下一帧若接的是正文, 它会回来。
+  // 这是「没剥东西的行原样返回」的唯一例外, 只针对整行就是一个出处标签的行。
+  for (const i of labels) {
+    let j = i + 1;
+    while (j < out.length && out[j].trim() === "" && !emptied.has(j)) j++;
+    if (emptied.has(j) || (streaming && j >= out.length)) out[i] = "";
+  }
+  return { md: out.filter((l) => l !== DROP).join("\n"), cites };
 }
