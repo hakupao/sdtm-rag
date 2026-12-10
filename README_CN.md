@@ -1,64 +1,83 @@
-# sdtm-rag
+<a id="top"></a>
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-%E2%89%A53.11-blue.svg)](pyproject.toml)
-[![Knowledge base](https://img.shields.io/badge/knowledge%20base-sdtm--pedia-green.svg)](https://github.com/hakupao/sdtm-pedia)
+<div align="center">
 
-**面向 CDISC SDTM 标准的多语言知识库与可溯源问答。**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/banner-zh-dark.svg">
+  <img src="docs/assets/brand/banner-zh-light.svg" width="100%" alt="sdtm-rag：面向 CDISC SDTM 标准的多语言知识库与可溯源问答">
+</picture>
 
-[English](README.md)
+<br>
+
+[![Q&A site](https://img.shields.io/badge/Q%26A_site-sdtm.bojiang.org-4f46e5?style=flat-square)](https://sdtm.bojiang.org)
+[![Knowledge base site](https://img.shields.io/badge/Knowledge_base-sdtm.bojiangz.com-0891b2?style=flat-square)](https://sdtm.bojiangz.com)
+[![KB release](https://img.shields.io/badge/KB-kb--2026.11.28-0891b2?style=flat-square)](https://github.com/hakupao/sdtm-pedia/tree/kb-2026.11.28)
+[![Python](https://img.shields.io/badge/Python-%E2%89%A53.11-0f172a?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Chroma_%2B_BM25-0f172a?style=flat-square&logo=fastapi&logoColor=white)](docs/architecture.md)
+[![UI](https://img.shields.io/badge/UI-%E4%B8%AD%E6%96%87_%7C_English_%7C_%E6%97%A5%E6%9C%AC%E8%AA%9E-0f172a?style=flat-square)](https://sdtm.bojiang.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](LICENSE)
+
+**[在线问答](https://sdtm.bojiang.org)** · **[浏览知识库](https://sdtm.bojiangz.com)** · [架构说明](docs/architecture.md) · [English](README.md)
+
+</div>
+
+---
 
 ## 概述
 
-CDISC SDTM 标准文档篇幅浩繁，且仅有英文版本。[SDTM Pedia](https://github.com/hakupao/sdtm-pedia) 将其整理为结构化知识库；sdtm-rag（本仓库）支持以任意语言提问，并以同一语言作答，每条回答均列出所检索的知识库来源，并可打开对应的知识库文件。
+**sdtm-rag** 是面向 CDISC SDTM（Study Data Tabulation Model，研究数据制表模型）的检索增强问答（RAG）服务。提问语言不限，回答使用与提问相同的语言；每条回答均列出所检索的知识库来源，并可打开对应的知识库文件。
 
-| 组成 | 定位 | 访问 |
+语料为 [SDTM Pedia](https://github.com/hakupao/sdtm-pedia)：依据 SDTM v2.0、SDTMIG v3.4 与 CDISC 受控术语整理的结构化 Markdown 知识库。本仓库以 git submodule `vendor/sdtm-pedia` 固定引用该知识库的发布 tag（当前为 `kb-2026.11.28`），每次部署均对应一个明确的知识库版本。
+
+## 解决的问题
+
+CDISC SDTM 标准文档篇幅浩繁，且仅有英文版本。确认某个变量属于哪个 domain、适用哪个码表、不完整日期如何填写，通常需要在多份 PDF 与规格表之间反复对照；对母语不是英语的读者而言，成本更高。通用聊天机器人可以流畅作答，却无法说明答案的出处。
+
+sdtm-rag 依据标准原文作答并列出来源，每一处陈述都可以回到对应的知识库文件核对。
+
+## 亮点
+
+| | 数据 | 说明 |
 |---|---|---|
-| **SDTM Pedia** | 结构化 SDTM 知识库（推荐入口） | 知识库站：[sdtm.bojiangz.com](https://sdtm.bojiangz.com) · 仓库：[hakupao/sdtm-pedia](https://github.com/hakupao/sdtm-pedia) |
-| **sdtm-rag** | 基于该知识库的问答服务 | 公开演示站：[sdtm.bojiang.org](https://sdtm.bojiang.org) |
+| **覆盖范围** | **63** 个 domain · **1,917** 个变量 · **1,005** 个码表 · **37,939** 个术语 | 涵盖 SDTMIG v3.4 全部 domain 与 CDISC 受控术语，切分为 **4,333** 个检索片段 |
+| **检索质量** | 140 题标准题集的来源召回率 **99.2%**（138 题全部召回） | 仅评检索：衡量正确的出处是否被检索到，不评价模型回答的文字 |
+| **混合检索** | 向量检索（Chroma）+ BM25，经 RRF 融合 | 对向量检索容易遗漏的 CT 编码、码表、变量与 domain 关系等问题，另由知识图谱确定性查找补充 |
+| **可溯源回答** | 每条回答下列出编号来源，可打开对应的知识库文件 | 回答生成后再做校验：数量与知识图谱计数不符时，在回答后追加更正 |
+| **多语言** | 界面提供中文、日文、英文；提问语言不限 | 界面语言跟随浏览器，深浅色跟随系统 |
+| **公开演示** | 每天 10 题免费提问，或使用自己的 key 调用 8 家模型服务商 | key 保存在浏览器中，服务器仅在内存中使用 |
+| **工程质量** | 后端收集到 3,783 个测试 · 前端 144 个测试全部通过 | 容器化部署，带健康检查与自动回滚 |
 
-范围与依据：语料覆盖 SDTM v2.0 与 SDTMIG v3.4 的 63 个 domain、受控术语、模型概念和实施指南各章，固定在知识库发布版本 `kb-2026.11.28`。在 140 题 CDISC 标准题集上，仅检索模式的来源召回率为 0.9917（复现命令见「评测」一节）。问答界面提供中文、日文、英文三种语言，默认跟随浏览器语言与系统深浅色设置。本项目为个人开源项目，与 CDISC 无隶属或背书关系。
+以上数据于 2026-12-10 核对，命令与证据见 [docs/project_details_CN.md](docs/project_details_CN.md#评测)。
 
-作者：**Bojiang Zhang**，Clinical Data Engineer, Oncology · [bojiang.org](https://bojiang.org) · [GitHub](https://github.com/hakupao)
+## 在线体验
 
-## 这是什么
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/qa-zh-dark.png">
+  <img src="docs/assets/screenshots/qa-zh-light.png" width="100%" alt="问答站回答 AE 域中 AESER 与 AESEV 的区别，回答下方列出编号来源并链接到知识库">
+</picture>
 
-sdtm-rag 是一个面向 CDISC SDTM（Study Data Tabulation Model，研究数据制表模型）的检索增强问答（RAG）服务。语料是 [hakupao/sdtm-pedia](https://github.com/hakupao/sdtm-pedia) 仓库里的 Markdown 知识库，覆盖 63 个 domain、受控术语、模型概念和实施指南各章。本仓把这个知识库作为 git submodule 固定在 `vendor/sdtm-pedia`，且只钉到知识库的发布 tag `kb-YYYY.MM.DD`（当前 `kb-2026.11.28`），每次部署都对应一个有名字的 KB 版本。
+- **问答站：[sdtm.bojiang.org](https://sdtm.bojiang.org)**，对所有人开放。免费提问由 Claude Haiku 5.5 作答；填入自己的 API key 后，可选用 Anthropic、OpenAI、Google Gemini、DeepSeek、通义千问、Kimi、智谱 GLM 或硅基流动的模型。
+- **知识库站：[sdtm.bojiangz.com](https://sdtm.bojiangz.com)**，即每条回答所引用的结构化知识库。
 
-在普通 RAG 的基础上，本服务还做了三件事：用同一份知识库构建结构化知识图谱（`data/meta/meta.yaml`）；对向量检索容易漏掉的几类问题，用确定性规则直接查找；回答生成后再做一轮确定性校验。服务还可以在 CDISC 语料之外，再挂一套私有的研究语料（EDC 表单和研究文档）。这部分数据从不进 git。
-
-## 功能
-
-下面每项功能都对应一个模块，模块名写在该项后面。
-
-- **混合检索**：Chroma 向量检索（OpenAI `text-embedding-3-small`）和 BM25（`bm25s`）检索同一批 chunk，结果用 RRF 融合（`server/rag.py`）。
-- **结构化直查**：遇到 CT 编码、码表、变量与 domain 关系这几类问题时，直接从 `meta.yaml` 查出结果（`server/structured_lookup.py`）。
-- **联邦路由**：由 LLM 判断该查哪个语料（CDISC、研究语料或两者都查），再用确定性信号纠正；判断出错时按“两者都查”处理（`server/federation.py`）。
-- **答案护栏**：
-  - 计数闸：回答里的数字与图谱计数矛盾时，在回答后追加更正（`server/grounding.py`）；
-  - 研读包答案闸：核对回答里的 OID 和覆盖情况，不通过就重新回答一次（`server/dossier_gate.py`）；
-  - 离线 CT 编码溯源检查（`eval/prod_wirein/check_code_grounding.py`）。
-- **多模型切换，回退如实显示**：用户在界面上选模型；如果实际由备用模型回答，界面会明确标出（`server/llm_config.py`，模型清单见 `server/config.py` 的 `selectable_models`）。
-- **自动续写**：回答达到输出 token 上限时，服务端自动续写；仍被截断的，界面上会标出来（`server/router.py`）。
-- **联网参考**：可选，让模型调用 Tavily 搜索，轮数有上限；搜索失败时界面会显示状态（`server/web_search.py`）。
-- **知识图谱工具**：
-  - 上传研究数据集后做跨 domain 校验，结果只作提示（`server/graph_validator.py`，`POST /api/validate-study`）；
-  - 离线单文件 KG 查看器（源码在 `viewer/`，生成到 `viewer/dist/kg_viewer.html`）。
-- **评测工具**：用标准题集评测，可以只评检索（不调用 LLM 回答），也可以用 LLM 当裁判评回答（`eval/run_eval.py`）。
-- **公开档**：实例开关，公开档不带研究数据和内部接口（`server/instance.py`）；按访客和按 IP 计的免费额度，以及服务端 key 每日花费上限（`server/quota.py`）；多家回答模型服务商的自带 key（`server/providers.py`、`server/provider_registry.yaml`）。
-- **共享部署加固**：可选的共享口令登录和限流（默认关闭），以及 CSP 等安全响应头（默认开启）（`server/auth.py`）。
+演示站只包含依据 CDISC 公开发布的标准整理的语料。回答由模型生成，可能有误，请以 CDISC 发布的原文为准。额度与 key 的处理方式见 [docs/project_details_CN.md](docs/project_details_CN.md#现状与计划)。
 
 ## 架构
 
-```
-webchat/ ──SSE──▶ FastAPI (server/router.py)
-                    ├─ 联邦路由: 查 CDISC / 研究语料 / 两者
-                    ├─ 混合检索 (Chroma + BM25) + 结构化直查
-                    ├─ LiteLLM Router (可选模型、回退、可选联网工具)
-                    └─ 答后校验 ──▶ 流式返回答案 + 出处
+```mermaid
+flowchart TB
+    U["聊天界面<br/>(中 / 英 / 日)"] -->|SSE| API["FastAPI<br/>server/router.py"]
+    API --> RET["混合检索<br/>Chroma + BM25, RRF"]
+    API --> KG["结构化直查<br/>知识图谱 (meta.yaml)"]
+    KB[("SDTM Pedia<br/>kb-2026.11.28")] -.->|ingest| RET
+    KB -.->|build_meta| KG
+    RET --> CTX["组装上下文"]
+    KG --> CTX
+    CTX --> LLM["LiteLLM Router<br/>可选模型与回退"]
+    LLM --> GATE["答后校验"]
+    GATE -->|"回答 + 编号来源"| U
 ```
 
-完整的请求流程和 Mermaid 图见 [docs/architecture.md](docs/architecture.md)（英文）。
+完整的请求流程（含语料路由、自动续写和知识图谱校验器）见 [docs/architecture.md](docs/architecture.md)（英文）。
 
 ## 快速开始
 
@@ -86,50 +105,28 @@ SDTM_RAG_FEDERATION_ENABLED=false SDTM_RAG_DOSSIER_ENABLED=false \
 node --test webchat/tests/*.test.mjs
 ```
 
-## 评测
+## 相关项目
 
-下表的数字都出自本仓的证据文件，每项都附了复现命令。
-
-| 指标 | 结果 | 复现命令 |
+| 仓库 | 定位 | 站点 |
 |---|---|---|
-| CDISC 题集 140 题，只评检索，出处召回率（source recall） | **0.9917**（未达 1.0 的是 q126、q38） | `.venv/bin/python -m eval.run_eval eval/test_set_v3.yml --retrieval-only --hybrid --structured-lookup --output <out.json>` |
-| 私有研究题集 48 题，只评检索，出处召回率 | **0.875**（需要本机的研究数据，不在 git 里） | `.venv/bin/python -m eval.run_eval data/study/st01/eval/test_set_study_v2.yml --retrieval-only --hybrid --study-lookup --collection study_st01 --kb-root data/study/st01/cards --output <out.json>` |
-| 单元测试（`-m "not slow"`） | 本机有 `data/`：2610 通过，2 跳过（都需要 playwright）。全新 clone / CI（无 `data/`）：2551 通过，61 跳过（`local_data` 测试跳过）。实测于提交 `dcdee7f`（2026-11-25）；之后测试已增加，这不是当前数量 | `.venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs` |
+| **[hakupao/sdtm-pedia](https://github.com/hakupao/sdtm-pedia)** | 知识库：将 SDTM 与 SDTMIG 转换为结构化 Markdown，并与原始文档核对 | [sdtm.bojiangz.com](https://sdtm.bojiangz.com) |
+| **hakupao/sdtm-rag**（本仓库） | 基于该知识库的问答服务 | [sdtm.bojiang.org](https://sdtm.bojiang.org) |
 
-证据：[p0_baseline.md](.work/10_split_and_public/evidence/checkpoints/p0_baseline.md) 是 2026-11-25 冻结的基线；[r1_reorg.md](.work/10_split_and_public/evidence/checkpoints/r1_reorg.md) 记录了目录重组后的复跑结果：逐题召回率与基线一致，测试数即上表数字。只评检索时不调用 LLM 回答，只需要向量模型的 key。q126 是已记录的永久局限（[s4_full_eval_closure.md](docs/evidence/checkpoints/s4_full_eval_closure.md)）。
+检索、排序或回答生成方面的问题请提交到 [sdtm-rag issues](https://github.com/hakupao/sdtm-rag/issues)；知识库内容方面的问题请提交到 [sdtm-pedia issues](https://github.com/hakupao/sdtm-pedia/issues)。
 
-设计文档、计划、复盘和全部证据都在 [docs/](docs/) 下。
+## 文档
 
-## 部署
+- [项目详情](docs/project_details_CN.md)：按模块列出的功能、附复现命令的评测、部署、演示站规则、目录结构
+- [架构说明](docs/architecture.md)（英文）：请求流程、知识图谱与校验器
+- [部署手册](deploy/README.md)：容器、CI、知识库更新与回滚
+- [docs/](docs/)：设计文档、计划、复盘与证据
 
-生产环境以容器方式运行（`deploy/container/`）。推送到 `main` 且改动涉及运行时路径时，CI 会依次测试、构建、部署和健康检查；健康检查不通过时自动回滚。公开部署开关开着时，同一次运行接着还会部署公开演示站。具体步骤和回滚方法见 [deploy/README.md](deploy/README.md)。
+## 作者与许可证
 
-## 现状与计划
+作者：**Bojiang Zhang**，Clinical Data Engineer, Oncology · [bojiang.org](https://bojiang.org) · [GitHub @hakupao](https://github.com/hakupao)
 
-- **公开演示站**：[https://sdtm.bojiang.org](https://sdtm.bojiang.org)，2026-11-30 起对所有人开放。它用与私有站相同的镜像，以公开档运行，经 Cloudflare 隧道对外。
-  - 免费提问：每位访客（每个浏览器）每天 10 题，每个 IP 每天合计 50 题，UTC 0 点重置；本站自己的 API 花费每天上限 5 美元。免费提问由 Claude Haiku 5.5 作答，不联网检索。
-  - 自带 key（BYOK）：在设置里填自己的 API key，可选 Anthropic、OpenAI、Google Gemini、DeepSeek、通义千问（阿里云百炼）、Kimi（月之暗面）、智谱 GLM、硅基流动。这样提问不占免费额度，费用记在你的服务商账户上。key 以未加密形式保存在浏览器的 localStorage 中；服务器仅在内存中使用，不写入磁盘或日志。
-  - 内容：只有根据 CDISC 公开发布的标准（SDTM v2.0、SDTMIG v3.4、受控术语）整理的知识库，不含私有的研究资料。
-  - 界面：提供中文、日文、英文三种语言。默认跟随浏览器语言，无匹配时使用英文；手动选择后保留该设置。深浅色默认跟随系统设置，可在设置中手动切换。提问语言不限。
-  - 不是官方产品：本站与 CDISC 没有隶属、赞助或背书关系。回答由模型生成，可能有错，正式依据请查 CDISC 发布的原文。
-- **私有站**：带研究资料的局域网内部服务照常运行。
-- 本仓于 2026-11 从 sdtm-pedia 单体仓拆出，当前进度见 `docs/PROGRESS.md`。
+代码以 [MIT 许可证](LICENSE) 发布 © 2026 hakupao。知识库内容另有仓库和使用条款：[hakupao/sdtm-pedia](https://github.com/hakupao/sdtm-pedia)。
 
-## 目录结构
+本项目为个人开源项目，与 CDISC 无隶属、赞助或背书关系。
 
-| 路径 | 内容 |
-|---|---|
-| `server/` | FastAPI 应用：路由、检索、LLM 配置、校验闸、数据集校验 |
-| `webchat/` | 聊天界面（静态文件，由 API 直接提供） |
-| `ui/` | Streamlit 调试界面 |
-| `scripts/` | 建索引、构建 KG、研究数据流水线、红线扫描 |
-| `eval/` | 题集和评测工具 |
-| `tests/` | pytest 测试 |
-| `viewer/` | KG 查看器源码和生成的 `dist/kg_viewer.html` |
-| `deploy/` | 容器、compose、部署手册 |
-| `docs/` | 架构、设计、计划、复盘、证据、历史资料 |
-| `vendor/sdtm-pedia` | 知识库（git submodule） |
-
-## 许可证
-
-[MIT](LICENSE) © 2026 hakupao。知识库内容另有仓库和使用条款：[hakupao/sdtm-pedia](https://github.com/hakupao/sdtm-pedia)。
+<div align="right"><a href="#top">返回顶部 ↑</a></div>
