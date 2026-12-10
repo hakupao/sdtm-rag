@@ -13,7 +13,7 @@
 [![Knowledge base site](https://img.shields.io/badge/Knowledge_base-sdtm.bojiangz.com-0891b2?style=flat-square)](https://sdtm.bojiangz.com)
 [![KB release](https://img.shields.io/badge/KB-kb--2026.11.28-0891b2?style=flat-square)](https://github.com/hakupao/sdtm-pedia/tree/kb-2026.11.28)
 [![Python](https://img.shields.io/badge/Python-%E2%89%A53.11-0f172a?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Chroma_%2B_BM25-0f172a?style=flat-square&logo=fastapi&logoColor=white)](docs/architecture.md)
+[![Stack](https://img.shields.io/badge/Stack-FastAPI_%C2%B7_Chroma_%C2%B7_BM25-0f172a?style=flat-square&logo=fastapi&logoColor=white)](docs/architecture.md)
 [![UI](https://img.shields.io/badge/UI-%E4%B8%AD%E6%96%87_%7C_English_%7C_%E6%97%A5%E6%9C%AC%E8%AA%9E-0f172a?style=flat-square)](https://sdtm.bojiang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](LICENSE)
 
@@ -31,7 +31,7 @@
 
 ## 解决的问题
 
-CDISC SDTM 标准文档篇幅浩繁，且仅有英文版本。确认某个变量属于哪个 domain、适用哪个码表、不完整日期如何填写，通常需要在多份 PDF 与规格表之间反复对照；对母语不是英语的读者而言，成本更高。通用聊天机器人可以流畅作答，却无法说明答案的出处。
+CDISC SDTM 标准文档篇幅浩繁，且权威版本仅以英文发布。确认某个变量属于哪个 domain、适用哪个码表、不完整日期如何填写，通常需要在多份 PDF 与规格表之间反复对照；对母语不是英语的读者而言，成本更高。通用聊天机器人可以流畅作答，却无法说明答案的出处。
 
 sdtm-rag 依据标准原文作答并列出来源，每一处陈述都可以回到对应的知识库文件核对。
 
@@ -39,13 +39,13 @@ sdtm-rag 依据标准原文作答并列出来源，每一处陈述都可以回�
 
 | | 数据 | 说明 |
 |---|---|---|
-| **覆盖范围** | **63** 个 domain · **1,917** 个变量 · **1,005** 个码表 · **37,939** 个术语 | 涵盖 SDTMIG v3.4 全部 domain 与 CDISC 受控术语，切分为 **4,333** 个检索片段 |
+| **覆盖范围** | **63** 个 domain · **1,917** 个变量定义（按 domain 计） · **1,005** 个码表 · **37,939** 个术语 | 涵盖 SDTMIG v3.4 全部 domain 与 CDISC 受控术语，切分为 **4,333** 个检索片段 |
 | **检索质量** | 140 题标准题集的来源召回率 **99.2%**（138 题全部召回） | 仅评检索：衡量正确的出处是否被检索到，不评价模型回答的文字 |
 | **混合检索** | 向量检索（Chroma）+ BM25，经 RRF 融合 | 对向量检索容易遗漏的 CT 编码、码表、变量与 domain 关系等问题，另由知识图谱确定性查找补充 |
 | **可溯源回答** | 每条回答下列出编号来源，可打开对应的知识库文件 | 回答生成后再做校验：数量与知识图谱计数不符时，在回答后追加更正 |
 | **多语言** | 界面提供中文、日文、英文；提问语言不限 | 界面语言跟随浏览器，深浅色跟随系统 |
-| **公开演示** | 每天 10 题免费提问，或使用自己的 key 调用 8 家模型服务商 | key 保存在浏览器中，服务器仅在内存中使用 |
-| **工程质量** | 后端收集到 3,783 个测试 · 前端 144 个测试全部通过 | 容器化部署，带健康检查与自动回滚 |
+| **公开演示** | 每天 10 题免费提问，或使用自己的 key 调用 8 家模型服务商 | key 保存在浏览器中、随每次提问发送；服务器仅在内存中使用，不写入磁盘或日志 |
+| **工程质量** | 后端 3,723 个测试通过（无本地数据时跳过 63 个）· 前端 144 个测试全部通过 | 容器化部署，带健康检查与自动回滚 |
 
 以上数据于 2026-12-10 核对，命令与证据见 [docs/project_details_CN.md](docs/project_details_CN.md#评测)。
 
@@ -53,10 +53,10 @@ sdtm-rag 依据标准原文作答并列出来源，每一处陈述都可以回�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/qa-zh-dark.png">
-  <img src="docs/assets/screenshots/qa-zh-light.png" width="100%" alt="问答站回答 AE 域中 AESER 与 AESEV 的区别，回答下方列出编号来源并链接到知识库">
+  <img src="docs/assets/screenshots/qa-zh-light.png" width="100%" alt="问答站回答 AE 域中 AESER 与 AESEV 的区别，正文逐段注明知识库出处">
 </picture>
 
-- **问答站：[sdtm.bojiang.org](https://sdtm.bojiang.org)**，对所有人开放。免费提问由 Claude Haiku 5.5 作答；填入自己的 API key 后，可选用 Anthropic、OpenAI、Google Gemini、DeepSeek、通义千问、Kimi、智谱 GLM 或硅基流动的模型。
+- **问答站：[sdtm.bojiang.org](https://sdtm.bojiang.org)**，对所有人开放。免费提问由 Claude Haiku 5.5 作答（出错时可能改由备用模型作答，回答中会注明）；填入自己的 API key 后，可选用 Anthropic、OpenAI、Google Gemini、DeepSeek、通义千问、Kimi、智谱 GLM 或硅基流动的模型。
 - **知识库站：[sdtm.bojiangz.com](https://sdtm.bojiangz.com)**，即每条回答所引用的结构化知识库。
 
 演示站只包含依据 CDISC 公开发布的标准整理的语料。回答由模型生成，可能有误，请以 CDISC 发布的原文为准。额度与 key 的处理方式见 [docs/project_details_CN.md](docs/project_details_CN.md#现状与计划)。
@@ -98,7 +98,7 @@ SDTM_RAG_FEDERATION_ENABLED=false SDTM_RAG_DOSSIER_ENABLED=false \
 # 浏览器打开 http://127.0.0.1:8000
 ```
 
-测试（与 CI 相同的命令）：
+测试（CI 运行其中的 pytest 命令，前端测试在本地运行）：
 
 ```bash
 .venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs

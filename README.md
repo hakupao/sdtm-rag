@@ -13,7 +13,7 @@
 [![Knowledge base site](https://img.shields.io/badge/Knowledge_base-sdtm.bojiangz.com-0891b2?style=flat-square)](https://sdtm.bojiangz.com)
 [![KB release](https://img.shields.io/badge/KB-kb--2026.11.28-0891b2?style=flat-square)](https://github.com/hakupao/sdtm-pedia/tree/kb-2026.11.28)
 [![Python](https://img.shields.io/badge/Python-%E2%89%A53.11-0f172a?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Chroma_%2B_BM25-0f172a?style=flat-square&logo=fastapi&logoColor=white)](docs/architecture.md)
+[![Stack](https://img.shields.io/badge/Stack-FastAPI_%C2%B7_Chroma_%C2%B7_BM25-0f172a?style=flat-square&logo=fastapi&logoColor=white)](docs/architecture.md)
 [![UI](https://img.shields.io/badge/UI-%E4%B8%AD%E6%96%87_%7C_English_%7C_%E6%97%A5%E6%9C%AC%E8%AA%9E-0f172a?style=flat-square)](https://sdtm.bojiang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](LICENSE)
 
@@ -31,7 +31,7 @@ Its corpus is [SDTM Pedia](https://github.com/hakupao/sdtm-pedia), a structured 
 
 ## The problem
 
-The CDISC SDTM documentation is extensive and published in English only. Confirming which domain a variable belongs to, which codelist applies, or how a partial date is written usually means cross-referencing several PDFs and specification workbooks — a higher cost still for readers whose first language is not English. General-purpose chatbots answer such questions fluently but cannot show where an answer comes from.
+The CDISC SDTM documentation is extensive, and its authoritative versions are published in English only. Confirming which domain a variable belongs to, which codelist applies, or how a partial date is written usually means cross-referencing several PDFs and specification workbooks — a higher cost still for readers whose first language is not English. General-purpose chatbots answer such questions fluently but cannot show where an answer comes from.
 
 sdtm-rag answers from the standard itself and shows its sources, so every statement can be checked against the knowledge-base file it came from.
 
@@ -39,13 +39,13 @@ sdtm-rag answers from the standard itself and shows its sources, so every statem
 
 | | Figure | What it means |
 |---|---|---|
-| **Coverage** | **63** domains · **1,917** variables · **1,005** codelists · **37,939** terms | The full SDTMIG v3.4 domain set and CDISC Controlled Terminology, indexed as **4,333** retrieval chunks |
+| **Coverage** | **63** domains · **1,917** variable definitions · **1,005** codelists · **37,939** terms | The full SDTMIG v3.4 domain set and CDISC Controlled Terminology, indexed as **4,333** retrieval chunks |
 | **Retrieval quality** | **99.2%** source recall on a 140-question gold set (138 of 140 fully recalled) | Retrieval-only measure: whether the correct sources are retrieved; it does not score the model's answer text |
 | **Hybrid retrieval** | Dense (Chroma) + BM25, fused with RRF | Plus deterministic lookups from a knowledge graph for CT codes, codelists and variable-to-domain questions that embeddings miss |
 | **Source-grounded answers** | Numbered sources under every answer, linked to the knowledge-base file | Post-answer checks append a correction when an answer contradicts the knowledge-graph counts |
 | **Multilingual** | Interface in Chinese, Japanese and English; questions in any language | Language follows the browser; light and dark themes follow the system |
-| **Open demo** | 10 free questions per day, or your own key for 8 model providers | Keys stay in the browser; the server uses them in memory only |
-| **Engineering** | 3,783 backend tests collected · 144 frontend tests passing | Container deployment with health check and automatic rollback |
+| **Open demo** | 10 free questions per day, or your own key for 8 model providers | Keys are stored in your browser and sent with each request; the server uses them in memory only and never writes them to disk or logs |
+| **Engineering** | 3,723 backend tests passing (63 skipped without local data) · 144 frontend tests passing | Container deployment with health check and automatic rollback |
 
 Figures were checked on 2026-12-10; commands and evidence are in [docs/project_details.md](docs/project_details.md#evaluation).
 
@@ -53,10 +53,10 @@ Figures were checked on 2026-12-10; commands and evidence are in [docs/project_d
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/qa-en-dark.png">
-  <img src="docs/assets/screenshots/qa-en-light.png" width="100%" alt="The Q&amp;A site answering a question about partial ISO 8601 dates, with numbered sources linked to the knowledge base">
+  <img src="docs/assets/screenshots/qa-en-light.png" width="100%" alt="The Q&amp;A site explaining the difference between AESER and AESEV, with numbered sources linked to the knowledge base">
 </picture>
 
-- **Q&A site: [sdtm.bojiang.org](https://sdtm.bojiang.org)** — open to everyone. Free questions are answered by Claude Haiku 5.5; with your own API key you can choose models from Anthropic, OpenAI, Google Gemini, DeepSeek, Qwen, Kimi, Zhipu GLM or SiliconFlow.
+- **Q&A site: [sdtm.bojiang.org](https://sdtm.bojiang.org)** — open to everyone. Free questions are answered by Claude Haiku 5.5 (a fallback model may answer if it fails, and the answer then says so); with your own API key you can choose models from Anthropic, OpenAI, Google Gemini, DeepSeek, Qwen, Kimi, Zhipu GLM or SiliconFlow.
 - **Knowledge base site: [sdtm.bojiangz.com](https://sdtm.bojiangz.com)** — the structured knowledge base that every answer cites.
 
 The demo covers only the CDISC corpus built from the publicly released standards. Answers are generated by a model and can be wrong; the documents CDISC publishes are the authority. Usage limits and key handling: [docs/project_details.md](docs/project_details.md#status-and-roadmap).
@@ -98,7 +98,7 @@ SDTM_RAG_FEDERATION_ENABLED=false SDTM_RAG_DOSSIER_ENABLED=false \
 # open http://127.0.0.1:8000
 ```
 
-Tests (the same commands CI runs):
+Tests (CI runs the pytest command; the frontend tests run locally):
 
 ```bash
 .venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs
