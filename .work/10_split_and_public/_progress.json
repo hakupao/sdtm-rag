@@ -650,6 +650,21 @@
       ],
       "gates": "README / README_CN 现状段、deploy/README 状态说明、PROGRESS、CLAUDE.md 改成已对所有人开放; 推送前检查见提交汇报",
       "note": "只改文档, 本地提交带 [skip ci], 没有 push / 部署"
+    },
+    {
+      "date": "2026-12-10",
+      "step": "P3.5-rule-a-haiku-5q-reaudit",
+      "status": "DONE_NOT_MET_HAIKU_STAYS_UNVERIFIED",
+      "evidence": [
+        "checkpoints/p3_5_haiku_reaudit_20261210.md",
+        "checkpoints/p3_5_haiku_reaudit_20261210_verifier_report.md",
+        "reaudit_haiku_20261210/",
+        "subagent_prompts/step_3.5_haiku_reaudit_20261210.md",
+        "probes/p3_5_reaudit_context.py",
+        "failures/p3_5_haiku_reaudit_attempt_1.md"
+      ],
+      "gates": "预登记先于提问; 同 5 题线上各问一次 (bec18c1, kb-2026.11.28); 本机复原上下文 chunk_id 5/5 与线上一致; 119 条全量双人判 (核对者 + verifier opus)",
+      "note": "主人 2026-12-10 决定补跑 (经协调方派单)。Q2-S02 (YYYY-MM 用连字符表示缺日, 与 ch04:762 右截断相反) 与 Q3-S16 (否认 AESMIE 这类变量存在) 两条 (判分者判事实错, 核对者判存疑; 存疑从严) → Q3 不通过, Q2 不通过 (Q2-S02 有 11-29 F-8 相反先例, 沿用则上限 4/5), 最多 3/5, 不达标; Q1-S20/S30、Q4-S36、Q2-S05 待协调方裁定, 不影响结论; Haiku 5.5 维持「未验证」, 没有改标记 / 代码 / 配置; 检索缺口 F-1、F-2 仍在, Q2-S02 看来由 F-1 引起 (判断, 未做实验)"
     }
   ],
   "decisions_1_9_drill": "2026-11-26 用户: 正例不造演练改动, 用 pedia 下次真实发版 (A 本地 main 领先 67 提交/110 KB 文件, 未推)",
@@ -817,6 +832,7 @@
       "Q4-S11": "不算事实错 (key 一词的用法); 保留在发现 F-9",
       "convention_partial_elsewhere": "「所标来源支持主干、修饰或例子的依据在同题另一个已检索到的块里」不使该题不通过, 逐条保留记录 (F-3, 8 条); 以后的抽检沿用, 已写进 audit_matrix.md 的判定规则",
       "structured_facts_source": "Q5 所标的 structured facts 不在返回的 15 个来源里、用本机复算核对: 接受这次的做法; 改进见 todo_later (采集线上实际上下文)"
-    }
+    },
+    "reaudit_2026_12_10": "NOT_MET —— 同 5 题重跑, Q2-S02 / Q3-S16 判分者判事实错、核对者判存疑 (存疑从严), Q2-S02 有相反先例, Q5 通过, Q1/Q4 待裁; 维持「未验证」。下一次建议先修检索 F-1/F-2 再抽 (见 failures/p3_5_haiku_reaudit_attempt_1.md)"
   }
 }
