@@ -45,7 +45,7 @@ sdtm-rag answers from the standard itself and shows its sources, so every statem
 | **Source-grounded answers** | Numbered sources under every answer, linked to the knowledge-base file | Post-answer checks append a correction when an answer contradicts the knowledge-graph counts |
 | **Multilingual** | Interface in Chinese, Japanese and English; questions in any language | Language follows the browser; light and dark themes follow the system |
 | **Open demo** | 10 free questions per day, or your own key for 8 model providers | Keys are stored in your browser and sent with each request; the server uses them in memory only and never writes them to disk or logs |
-| **Engineering** | 3,723 backend tests passing (63 skipped without local data) · 144 frontend tests passing | Container deployment with health check and automatic rollback |
+| **Engineering** | 3,723 backend tests passing (63 skipped when local data or KB tags are absent) · 144 frontend tests passing | Container deployment with health check and automatic rollback |
 
 Figures were checked on 2026-12-10; commands and evidence are in [docs/project_details.md](docs/project_details.md#evaluation).
 

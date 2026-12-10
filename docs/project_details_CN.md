@@ -39,7 +39,7 @@ sdtm-rag 是一个面向 CDISC SDTM（Study Data Tabulation Model，研究数据
 |---|---|---|
 | CDISC 题集 140 题，只评检索，出处召回率（source recall） | **0.9917**（未达 1.0 的是 q126、q38）；2026-12-10 复跑结果相同 | `.venv/bin/python -m eval.run_eval eval/test_set_v3.yml --retrieval-only --hybrid --structured-lookup --output <out.json>` |
 | 私有研究题集 48 题，只评检索，出处召回率 | **0.875**（需要本机的研究数据，不在 git 里） | `.venv/bin/python -m eval.run_eval data/study/st01/eval/test_set_study_v2.yml --retrieval-only --hybrid --study-lookup --collection study_st01 --kb-root data/study/st01/cards --output <out.json>` |
-| 测试 | 后端：3,723 通过，63 跳过，3 未选（`-m "not slow"`；本机没有 `data/study`，`local_data` 测试跳过，`-rs` 会列出）。前端：144 个全部通过。2026-12-10 在提交 `ceb3ebb` 上实测 | `.venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs`；`node --test webchat/tests/*.test.mjs` |
+| 测试 | 后端：3,723 通过，63 跳过，3 未选（`-m "not slow"`；本机没有 `data/study` 且 submodule 为浅克隆，`local_data` 与 KB tag 相关测试跳过，`-rs` 会列出原因）。前端：144 个全部通过。2026-12-10 在提交 `ceb3ebb` 上实测 | `.venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs`；`node --test webchat/tests/*.test.mjs` |
 
 证据：[p0_baseline.md](../.work/10_split_and_public/evidence/checkpoints/p0_baseline.md) 是 2026-11-25 冻结的基线；[r1_reorg.md](../.work/10_split_and_public/evidence/checkpoints/r1_reorg.md) 记录了目录重组后的复跑结果：逐题召回率与基线一致（其中的测试数早于上表）。只评检索时不调用 LLM 回答，只需要向量模型的 key。q126 是已记录的永久局限（[s4_full_eval_closure.md](evidence/checkpoints/s4_full_eval_closure.md)）。
 
