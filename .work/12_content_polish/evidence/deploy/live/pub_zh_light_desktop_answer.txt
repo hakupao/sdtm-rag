@@ -1,0 +1,36 @@
+AESER 与 AESEV 的区别
+
+两者都是 AE 域的 Record Qualifier，但分别回答不同的问题：AESEV 描述事件的严重程度（强度），AESER 判定事件是否属于法规意义上的严重不良事件（SAE）。一个事件可以是重度但不严重，也可以是轻度但严重。
+
+属性	AESER	AESEV
+Label	Serious Event	Severity/Intensity
+Type	Char	Char
+Role	Record Qualifier	Record Qualifier
+Core	Exp	Perm
+Controlled Terms	C66742 (No Yes Response)	C66769 (Severity/Intensity Scale for Adverse Events)
+取值	Y / N	MILD、MODERATE、SEVERE
+
+1. 含义不同
+
+AESEV 表示事件的严重程度或强度，示例值为 "MILD"、"MODERATE"、"SEVERE"。
+AESER 是"是否严重"的 Y/N 判定，对应的是 ICH 意义上的严重事件，而不是强度分级。
+
+2. 受控术语不同
+
+AESEV 使用 C66769，其值为 MILD（C41338）、MODERATE（C41339）、SEVERE（C41340）。该 codelist 为非可扩展（Extensible: No）。
+AESER 使用 C66742（No Yes Response）。
+
+3. 两者相互独立
+
+Example 1 中，第 1 行 AESEV 为 SEVERE 而 AESER 为 N；第 3 行 AESER 为 Y，AESEV 为 MODERATE。这说明重度事件不一定是严重事件，严重事件也不一定是重度事件。
+
+4. 与严重性分类变量的关系
+
+AESER 是总体判定，其下还有 AESCAN、AESCONG、AESDISAB、AESDTH、AESHOSP、AESLIFE、AESOD、AESMIE 等具体严重性类别变量。若采用"先问是否严重、再勾选类别"的 CRF 结构，只有在 AESER 为 "Y" 时才需要至少一个类别变量为 "Y"。
+AESCAN 和 AESOD 不属于 ICH 严重事件定义，仅用于遵循旧指南的研究。
+
+5. 与分级变量的关系
+
+若研究使用 CTCAE 等标准毒性分级，应使用 AETOXGR 替代 AESEV。通常 AESEV 与 AETOXGR 只填其一，但也可能需要两者都填，此时需通过 Define-XML 的 external codelist 元素说明所用词典及版本。
+
+注意：检索到的上下文中没有 AESER 的 CDISC Notes 原文，因此上述关于 AESER 的判定规则主要依据 assumptions 和 examples 的描述。

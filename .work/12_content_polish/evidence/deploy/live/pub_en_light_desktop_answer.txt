@@ -1,0 +1,24 @@
+AESER is the regulatory serious event flag, a Yes/No answer to whether the event meets a seriousness criterion. AESEV is the intensity grade of the event (MILD, MODERATE, SEVERE). The two are independent: severity does not determine seriousness.
+
+AESER (Serious Event)
+
+Label: Serious Event. Type: Char. Role: Record Qualifier. Core: Exp. Controlled Terms: C66742 (No Yes Response).
+C66742 is also the codelist for the seriousness-criteria variables (AESDTH, AESHOSP, AESLIFE, etc.).
+The seriousness category variables are the reasons an event is considered serious. If the CRF asks "Serious?" first, the category variables may be null when the answer is "No".
+
+AESEV (Severity/Intensity)
+
+Label: Severity/Intensity. Type: Char. Role: Record Qualifier. Core: Perm. Controlled Terms: C66769 (Severity/Intensity Scale for Adverse Events). CDISC Notes: "The severity or intensity of the event. Examples: 'MILD', 'MODERATE', 'SEVERE'."
+The C66769 codelist is non-extensible. Its values are MILD (C41338), MODERATE (C41339), and SEVERE (C41340).
+
+Key differences
+
+	AESER	AESEV
+Question answered	Does the event meet a seriousness criterion?	How intense is the event?
+Values	Y/N (C66742)	MILD/MODERATE/SEVERE (C66769)
+Core	Exp	Perm
+Related variables	AESDTH, AESHOSP, AESLIFE, AESDISAB, AESCONG, AESMIE, etc.	AETOXGR (alternative grading)
+
+Because the two are independent, a SEVERE event can be non-serious, and a MILD event can be serious. Example 1 shows this: row 1 has AESEV = SEVERE with AESER = N, and row 3 has AESER = Y with AESHOSP and AESLIFE = Y.
+
+If the study uses a toxicity scale such as CTCAE, AETOXGR should be used instead of AESEV. In most cases only one of AESEV or AETOXGR is populated.
