@@ -244,7 +244,9 @@ def test_english_ui_has_no_chinese_left_in_any_public_state(live, browser):
     try:
         P.stub(page, P.PUBLIC_INFO)
         P.ready(page, live.url)
+        page.click(".notes-fold > summary")                 # 2026-12: 四段说明折叠了, 点开再扫
         seen["empty"] = P.dump(page)
+        assert any("free questions a day" in x for x in seen["empty"]["lines"])
         page.click("#settings-btn")
         page.wait_for_selector("#settings-panel:not([hidden])")
         page.select_option("#byok-provider", "anthropic")
@@ -259,6 +261,7 @@ def test_english_ui_has_no_chinese_left_in_any_public_state(live, browser):
         page.keyboard.press("Escape")
         P.ask(page, "What is AETERM?")
         page.wait_for_selector(".turn-tools .flag-btn")
+        page.click(".src-snippet > summary")                # 来源卡片的折叠片段也点开扫
         page.hover(".turn.assistant")
         page.click(".turn-tools .flag-btn")
         page.wait_for_selector(".flag-box textarea")
@@ -613,5 +616,63 @@ def test_untouched_rename_of_an_untitled_chat_does_not_freeze_its_title(live, br
         page.keyboard.press("Enter")
         page.click("#lang-btn")
         assert page.inner_text("#conv-list .title") == "AE notes"
+    finally:
+        ctx.close()
+
+
+# ── 来源卡片 (2026-12 换皮) ───────────────────────────────────────────────
+
+_MANY = [{"chunk_id": f"c{i}", "source": src, "domain": "AE", "file_type": "spec", "section": sec,
+          "similarity": 0.5, "text_preview": f"preview {i}", "corpus": corpus}
+         for i, (src, sec, corpus) in enumerate([
+             ("domains/AE/spec.md", "AESEV", "cdisc"), ("st01__VS.md", "VSTEST", "study"),
+             ("terminology/core/ae.md", None, None), ("domains/AE/examples.md", "Example 1", None),
+             ("domains/AE/spec.md", "AESER", "study")])]
+
+
+def _frames(sources):
+    return [("sources", {"sources": sources, "routed_corpus": None}), *P.ANSWER_FRAMES[1:]]
+
+
+@pytest.mark.parametrize("tier", ["public", "private"])
+def test_source_cards(live, browser, tier):
+    """公开档默认展开、前 3 条直接可见、其余收进「其余 n 条」; 私有档整块默认折叠。
+    「原文」只链 KB 公开文件 (研究资料 corpus=study 一律没有链接, 不管路径长什么样); 不显示 sim。"""
+    ctx, page = _page(browser, "zh-CN")
+    try:
+        P.stub(page, P.PUBLIC_INFO if tier == "public" else P.PRIVATE_INFO, ask=_frames(_MANY))
+        P.ready(page, live.url)
+        P.ask(page, "q")
+        page.wait_for_selector(".turn-tools .flag-btn")
+        assert page.eval_on_selector(".sources", "d => d.open") is (tier == "public")
+        assert page.inner_text(".sources > summary") == "来源 (5)"
+        page.eval_on_selector(".sources", "d => { d.open = true; }")
+        assert page.locator(".sources > .src-list > .src").count() == 3
+        assert page.inner_text(".src-more > summary") == "其余 2 条"
+        cards = page.eval_on_selector_all(".src", """els => els.map(e => ({
+            title: e.querySelector('.src-title').textContent, href: e.querySelector('a.src-go')?.href || null }))""")
+        assert [c["title"] for c in cards] == ["AESEV", "VSTEST", "ae.md", "Example 1", "AESER"]
+        hrefs = [c["href"] for c in cards]
+        assert hrefs[1] is None and hrefs[4] is None, "研究资料不出链接"
+        assert hrefs[0].startswith("https://github.com/hakupao/sdtm-pedia/blob/kb-") and hrefs[0].endswith(
+            "/knowledge_base/domains/AE/spec.md")
+        assert hrefs[2] and hrefs[3]
+        assert "sim" not in page.inner_text(".sources")
+        assert not page.locator(".src-preview").first.is_visible(), "片段默认折叠"
+    finally:
+        ctx.close()
+
+
+def test_public_history_sources_open_after_reload(live, browser):
+    """公开档刷新后, 历史回答的来源也是展开的 (首帧先于 /api/info 画, 档位到手后要重画)。"""
+    ctx, page = _page(browser, "zh-CN")
+    try:
+        P.stub(page, P.PUBLIC_INFO, ask=_frames(_MANY))
+        P.ready(page, live.url)
+        P.ask(page, "q")
+        page.wait_for_selector(".turn-tools .flag-btn")
+        page.reload()
+        page.wait_for_selector(".sources")
+        _wait_eval(page, "document.querySelector('.sources').open", lambda v: v is True)
     finally:
         ctx.close()

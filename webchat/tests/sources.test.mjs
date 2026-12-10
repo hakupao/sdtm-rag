@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { kbPath, sourceUrl, sourceKind, sourceDomain, sourceTitle, SOURCES_PREVIEW } from "../js/sources.js";
-import { KB_REF, KB_BLOB } from "../js/site.js";
+import { KB_REF, KB_BLOB, HOME_URL, AUTHOR } from "../js/site.js";
 
 const BASE = `${KB_BLOB}/${KB_REF}/knowledge_base/`;
 
@@ -43,4 +43,20 @@ test("种类 / 域 / 标题", () => {
   assert.equal(sourceTitle({ source: "domains/AE/spec.md", section: null }), "spec.md");
   assert.equal(sourceTitle({}), "");
   assert.equal(SOURCES_PREVIEW, 3);
+});
+
+test("site.js 的外链: 全是 https, 且只指向预期的几个站", () => {
+  const urls = [HOME_URL, AUTHOR.homepage, AUTHOR.github, KB_BLOB];
+  assert.deepEqual(urls, ["https://sdtm.bojiangz.com", "https://bojiang.org", "https://github.com/hakupao",
+    "https://github.com/hakupao/sdtm-pedia/blob"]);
+  for (const lang of ["zh", "en"]) {
+    assert.ok(AUTHOR.name[lang] && !/TODO/.test(AUTHOR.name[lang]), lang);
+    assert.ok(!/[\u3040-\u30ff\u4e00-\u9fff]/.test(AUTHOR.name.en + AUTHOR.role.en), "英文界面里不能有中日文");
+  }
+});
+
+test("全是点的路径段不出链接", () => {
+  for (const bad of ["domains/.../spec.md", "domains/AE/....md".replace("....md", "..."), "..."]) {
+    assert.equal(kbPath(bad), null, bad);
+  }
 });

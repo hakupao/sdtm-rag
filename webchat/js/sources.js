@@ -10,7 +10,7 @@ const SEG = /^[A-Za-z0-9._-]+$/;
 export function kbPath(source) {
   if (typeof source !== "string" || !source || source.length > 200) return null;
   const parts = source.split("/");
-  if (!parts.every((p) => p && p !== "." && p !== ".." && SEG.test(p))) return null;
+  if (!parts.every((p) => p && !/^\.+$/.test(p) && SEG.test(p))) return null;
   if (!source.endsWith(".md")) return null;
   if (parts.length === 1) return ROOT_FILES.has(parts[0]) ? source : null;
   return TOP.has(parts[0]) ? source : null;

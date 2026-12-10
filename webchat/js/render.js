@@ -410,7 +410,8 @@ const KIND_TEXT = {
   domain: () => t("src.kind.domain"), ct: () => t("src.kind.ct"), chapter: () => t("src.kind.chapter"),
   model: () => t("src.kind.model"), varIndex: () => t("src.kind.varIndex"), index: () => t("src.kind.index"),
 };
-export function setSourcesOpenByDefault(v) { sourcesOpenByDefault = !!v; }
+// 返回值有没有变 (变了调用方要重画已有的回答)。
+export function setSourcesOpenByDefault(v) { const before = sourcesOpenByDefault; sourcesOpenByDefault = !!v; return before !== sourcesOpenByDefault; }
 
 function sourceCard(src, i) {
   const card = document.createElement("div");
@@ -443,6 +444,9 @@ function sourceCard(src, i) {
     const a = document.createElement("a");
     a.className = "src-go"; a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
     a.textContent = t("src.open");
+    // 读屏区分多个「原文」: 用视觉隐藏的文字而不是 aria-label (属性会进私有档基线的抓取范围)。
+    const sr = document.createElement("span"); sr.className = "sr-only"; sr.textContent = ` ${src.source}`;
+    a.appendChild(sr);
     card.appendChild(a);
   }
   return card;

@@ -58,7 +58,7 @@ const M = {
   "input.placeholder": ["问点关于 SDTM 的……", "Ask something about SDTM…"],
   "model.select": ["答题模型", "Answering model"],
   "model.unverifiedOption": ["{label} ⚠未验证", "{label} ⚠ unverified"],
-  // 「未验证」提示。显示条件在 app.js (syncWarning / refreshTierUI), 3.4c 没有动: 所选本站模型的 verified 不为 true, 或在用自己的 key。
+  // 「未验证」提示。显示条件在 app.js (syncWarning / refreshTierUI); 2026-12 换皮起公开档的本站模型不在输入框下常驻 (由下拉选项文字和回答徽标标出), 其余同 3.4c: 所选本站模型的 verified 不为 true, 或在用自己的 key。
   // 措辞 2026-11-29 改过 (原句「该模型的反捏造边界未在其上验证」是内部用语, 访客读不懂); 两档用同一句。
   // 只说核实得了的事: verified ⟺ 该模型跑过本站的抽检并通过 (server/config.py SelectableModel); 不为 true = 没抽检过, 或抽检了没达标
   // (公开站的免费模型: 3.5 抽检 5 题过 4 题, 判据是 5 题全过)。⛔ 不写「可能编造」之类的定性, 不夸大。
