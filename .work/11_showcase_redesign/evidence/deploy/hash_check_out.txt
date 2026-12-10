@@ -1,2 +1,2 @@
-https://sdtm.bojiang.org: 文件 27, 相同 27, 不同 0, itms.work 出现 0 次; 首页 HTTP 200
-<私有站>: 文件 27, 相同 27, 不同 0, itms.work 出现 0 次; 首页 HTTP 200
+https://sdtm.bojiang.org: 文件 27, 相同 27, 不同 0, 旧地址出现 0 次; 首页 HTTP 200
+<私有站>: 文件 27, 相同 27, 不同 0, 旧地址出现 0 次; 首页 HTTP 200

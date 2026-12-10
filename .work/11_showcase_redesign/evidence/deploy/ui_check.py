@@ -1,8 +1,9 @@
 """问答站换皮上线 (11): 浏览器检查。用法: python ui_check.py <输出目录> <名字=URL>... [--ask 名字]
 每个实例 × 语言 (zh-CN / en-US / ja-JP) × 系统配色 (light / dark): 打开首页, 记 <html lang>、背景色、首屏标题、控制台错误 / 页面异常 / 失败请求,
 打开「关于」记外链; 桌面 1440×900 截图, 另有手机 390×844 (zh / light)。--ask 的实例上用中文真问一题, 等来源卡片出来, 记卡片数与「对应的知识库文件」链接。
-同时取首页与页面实际加载的 /static/* 文本, 计 itms.work 出现次数。系统 Chrome (本机 playwright 自带的 headless shell 不出帧, 见 10 的记录)。"""
-import json, pathlib, sys
+同时取首页与页面实际加载的 /static/* 文本, 计旧地址 (环境变量 OLD_HOST, 不写进仓库) 出现次数。系统 Chrome (本机 playwright 自带的 headless shell 不出帧, 见 10 的记录)。"""
+import json, os, pathlib, sys
+OLD = os.environ["OLD_HOST"]
 from playwright.sync_api import sync_playwright
 out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 args = sys.argv[2:]; ask = None
@@ -63,7 +64,7 @@ with sync_playwright() as p:
                         texts = {"/": pg.evaluate("fetch('/').then(r => r.text())")}
                         for f in r["static_loaded"]:
                             texts[f] = pg.evaluate(f"fetch('/static/{f}').then(r => r.text())")
-                        r["itms_hits"] = {k: v.count("itms.work") for k, v in texts.items() if "itms.work" in v}
+                        r["old_host_hits"] = {k: v.count(OLD) for k, v in texts.items() if OLD in v}
                         r["files_scanned"] = len(texts)
                     report[key] = r
                     ctx.close()
@@ -71,6 +72,6 @@ with sync_playwright() as p:
 json.dump(report, open(out / "ui_check.json", "w"), ensure_ascii=False, indent=1)
 for k, r in report.items():
     print(k, "| lang", r["lang"], "| theme", r["theme"], "| bg", r["bg"], "| h", r["h"][:40].replace("\n", " "), "| errors", len(r["errors"]), r["errors"][:2], "| bad", r["bad_status"][:2],
-          "| itms", r.get("itms_hits", "-"), r.get("files_scanned", ""))
+          "| old_host", r.get("old_host_hits", "-"), r.get("files_scanned", ""))
     if "about_links" in r and k.endswith("zh_light_desktop"): print("   about_links", r["about_links"]); print("   page_links", r["page_links"])
     if "ask" in r: print("   ASK", r["ask"])
