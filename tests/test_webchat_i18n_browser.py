@@ -842,6 +842,25 @@ def test_private_tier_japanese_browser_gets_the_japanese_ui(live, browser):
         assert page.locator(".note").count() == 0 and not page.locator("#side-foot").is_visible()
     finally:
         ctx.close()
+    # 其余四个状态 (设置、答完一题、标记框、报错) 和开了自带 key 的设置面板也扫一遍 (同基线的五 + 一个状态)
+    ctx, page = _page(browser, "ja-JP")
+    try:
+        states = P.private_states(page, live.url)
+    finally:
+        ctx.close()
+    ctx, page = _page(browser, "ja-JP")
+    try:
+        states["settings_own_key"] = P.private_byok_state(page, live.url)
+    finally:
+        ctx.close()
+    assert sorted(states) == ["answered", "empty", "error", "flag_open", "settings", "settings_own_key"]
+    for name, d in states.items():
+        assert d["lang"] == "ja", name
+        assert len(d["lines"]) >= 15, f"{name}: 只抓到 {len(d['lines'])} 行"
+        assert _foreign_cells(table, d) == [], f"{name}: 私有档日文界面里还有中文 / 英文原句"
+    own = "\n".join(states["settings_own_key"]["lines"])
+    assert table["byok.hintPrivate"][2] in own and "Cloudflare" not in own
+    assert "⚠ このモデルは本サイトの抜き取り検査にまだ合格していません" in "\n".join(states["answered"]["lines"])
 
 
 _BG = "getComputedStyle(document.body).backgroundColor"

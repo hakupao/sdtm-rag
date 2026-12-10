@@ -127,7 +127,6 @@ test("index.html: 带 data-i18n 的元素里写的默认文字 = 表里的中文
   const pairs = [...html.matchAll(/data-i18n="([^"]+)"[^>]*>([^<]*)</g)].map((m) => [m[1], m[2].trim()]);
   assert.ok(pairs.length >= 15, `只抽到 ${pairs.length} 对`);
   for (const [k, text] of pairs) {
-    if (k === "lang.other") { assert.equal(text, "EN"); continue; }
     assert.equal(text, entry(k)[0], `index.html 里 ${k} 的默认文字与表里的中文不一致`);
   }
 });
@@ -198,7 +197,7 @@ test("承诺类文案 (日文格): 该有的话在、不该有的话不在", () 
   assert.ok(ja("about.quota.reset").includes("UTC 0 時"));
   assert.ok(ja("about.quota.3").includes("代替モデル"));
   assert.ok(ja("about.quota.count").includes("回答の開始前に拒否されたものは数えません"));
-  assert.ok(ja("notes.scope.p").includes("臨床試験のデータは含みません") && ja("about.source.public").includes("臨床試験のデータは含みません"));
+  assert.ok(ja("notes.scope.p").includes("臨床研究のデータは含みません") && ja("about.source.public").includes("臨床研究のデータは含みません"));
   for (const s of [ja("model.warning"), ja("model.warningOwnKey")]) assert.ok(s.includes("出典") && !/捏造|幻覚|信頼でき/.test(s), s);
   assert.ok(!ja("model.warningOwnKey").includes("このモデル"), "自带 key 那句不能说成「这个模型没通过」");
   // 日文的绝对化用语 / 核实不了的承诺
@@ -210,7 +209,7 @@ test("承诺类文案 (日文格): 该有的话在、不该有的话不在", () 
 });
 
 // 日文承诺句的指纹 (与中英的分开: 中英那份 2026-11-29 核实过、一个字没动; 日文是 2026-12-10 新加的)。
-const PROMISE_SHA_JA = "ad33b190156281866bb59007eea4b839de6703d9af87b0cfddf3e8ea3f732317";
+const PROMISE_SHA_JA = "3dad7129a8b13ecd4e8a5fed7d6fa4d68dc3e9eb7506da85bf565e6c1dd50f2b";
 test("承诺类文案的指纹 (日文格): 任何一个字变了都要先重新核实", () => {
   const h = createHash("sha256");
   for (const k of PROMISE_KEYS) h.update(k + "\u0000" + entry(k)[2] + "\u0001");

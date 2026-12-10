@@ -172,3 +172,35 @@ test("额度徽标 (自带 key): 中英都说了「不占免费额度」", () =>
   assert.equal(quotaText(q, true, "zh"), "使用自己的 API key · 不占免费额度");
   assert.equal(quotaText(q, true, "en"), "Using your own API key · free quota not used");
 });
+
+// ── 2026-12 第二轮: 日文表 ──
+// 三张按 code 取的表各有中英日三份; 日文少一个 code 就会静默退回服务端的 message (通常是中文)。
+import { REFUSAL, CAPABILITY, REASON } from "../js/notices.js";
+test("notices 的三张表: 日文与中文 / 英文的 code 完全一致; 日文格里有假名, 没有绝对化用语", () => {
+  const KANA_RE = /[぀-ヿ]/;
+  const sample = { reset: "09:00", retry: "30", retryAt: "09:00", provider: "Anthropic", upstream: "500",
+                   allowed: "a, b", feature: "x", limit: "100" };
+  let n = 0;
+  for (const [name, table] of [["REFUSAL", REFUSAL], ["CAPABILITY", CAPABILITY], ["REASON", REASON]]) {
+    assert.deepEqual(Object.keys(table).sort(), ["en", "ja", "zh"], name);
+    const zh = Object.keys(table.zh).sort();
+    assert.ok(zh.length >= 3, `${name} 只有 ${zh.length} 个 code`);
+    assert.deepEqual(Object.keys(table.ja).sort(), zh, `${name}: 日文的 code 与中文不一致`);
+    assert.deepEqual(Object.keys(table.en).sort(), zh, `${name}: 英文的 code 与中文不一致`);
+    for (const code of zh) {
+      const v = table.ja[code];
+      for (const s of typeof v === "function" ? [v(sample), v({})] : [v]) {
+        n++;
+        assert.ok(KANA_RE.test(s), `${name}.${code}: 日文里没有假名 —— 没译? ${s}`);
+        assert.ok(!/絶対|決して|必ず|保証|一切|完全/.test(s), `${name}.${code}: ${s}`);
+        // 日文词后面直接跟助词, 不留空格 (拉丁字母的专名后面留一个空格是全表的写法, 不算)
+        assert.ok(!/[぀-ヿ一-鿿] (が|を|に|は)/.test(s), `${name}.${code}: 助词前多了空格: ${s}`);
+      }
+    }
+  }
+  assert.ok(n >= 35, `只查了 ${n} 条`);   // 16 条拒绝 × 2 种参数 + 3 + 4 = 39
+  assert.equal(refusalText({ code: "byok_provider_error" }, "ja"), "プロバイダがエラーを返しました。しばらくしてからもう一度お試しください。");
+  assert.ok(quotaText({ free_remaining: 2, free_per_day: 10, reset_at: null }, false, "ja").startsWith("本日の無料 2/10 問"));
+  assert.equal(downgradeLines([{ capability: "web_tools", reason: "free_tier_no_web" }], "ja")[0],
+    "⚠ 今回は Web 検索なし: 無料の質問では Web を検索しません。自分の API キーを入力すると使えます");
+});

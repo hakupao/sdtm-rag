@@ -90,7 +90,13 @@ export function initSettings(btn, panel) {
   btn.addEventListener("click", (e) => { e.stopPropagation(); panel.hidden ? open() : close(); });
   panel.addEventListener("click", (e) => e.stopPropagation());
   document.addEventListener("click", () => { if (!panel.hidden) close(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) close(); });
+  // Esc: 焦点在弹层里时还给打开它的按钮 (否则落到 <body>)。
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || panel.hidden) return;
+    const inside = typeof panel.contains === "function" && panel.contains(document.activeElement);
+    close();
+    if (inside && typeof btn.focus === "function") btn.focus();
+  });
   return { close };
 }
 

@@ -59,6 +59,7 @@ function setSending(on) {
   b.disabled = false; // stay clickable while streaming so it can Stop
   $("show-citations").disabled = on; // 生成中切换会触发整体重渲染, 抹掉在途气泡 (spec §5)
   $("lang-btn").disabled = on;       // 同上: 换语言也要整体重画
+  if (on && typeof langMenu !== "undefined") langMenu.close();   // 菜单开着时开始生成 (键盘回车发送): 收起, 免得留下一排点不动的选项
 }
 function stop() { if (currentAbort) currentAbort.abort(); }
 
@@ -330,7 +331,7 @@ function modelOptionText(o) {
 // 换语言 = 静态文字重填 + 所有由 JS 生成的文字重画。生成中不许换 (语言按钮此时是 disabled): 重画会抹掉在途气泡。
 // 语言钮显示当前语言的名字 (用那种语言自己的文字写, 并标上 lang, 读屏按对的发音读); 菜单里打勾的是用户的选择 (没选过 = 跟随系统)。
 const LANG_OPTS = [["lang-opt-auto", "auto"], ["lang-opt-zh", "zh"], ["lang-opt-en", "en"], ["lang-opt-ja", "ja"]];
-const LANG_SHORT = { zh: "中", en: "EN", ja: "日" };
+const LANG_SHORT = { zh: "ZH", en: "EN", ja: "JA" };   // 窄屏只显示代码 (与菜单里的代码一致)
 function syncLangBtn() {
   const l = getLang(), btn = $("lang-btn");
   $("lang-name").textContent = LANG_NAMES[l];

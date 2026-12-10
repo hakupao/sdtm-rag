@@ -15,7 +15,7 @@ export const fmtTime = (iso) => {
 };
 const str = (v) => (v === undefined || v === null ? "" : String(v));
 
-const REFUSAL = {
+export const REFUSAL = {
   zh: {
     free_quota_exhausted: (d) => `今日免费额度已用完${d.reset ? ` (${d.reset} 重置)` : ""}。可在设置里填入自己的 API key 继续提问。`,
     site_cap_reached: (d) => `本站今日免费总额度已用完, 免费提问暂停${d.reset ? ` (${d.reset} 恢复)` : ""}; 填入自己的 API key 仍可使用。`,
@@ -64,7 +64,7 @@ const REFUSAL = {
     rate_limited: (d) => `リクエストが多すぎます。${d.retry ? `${d.retry} 秒後に` : "しばらくしてから"}もう一度お試しください。`,
     daily_limit: (d) => `本日の上限に達しました。${d.retryAt} 以降にもう一度お試しください。`,
     byok_key_invalid: (d) => `API キーが無効か、権限がありません${d.provider ? ` (${d.provider})` : ""}。設定でキーを確認または削除してください。`,
-    byok_provider_error: (d) => `${d.provider || "プロバイダ"} がエラーを返しました${d.upstream ? ` (HTTP ${d.upstream})` : ""}。しばらくしてからもう一度お試しください。`,
+    byok_provider_error: (d) => `${d.provider ? `${d.provider} ` : "プロバイダ"}がエラーを返しました${d.upstream ? ` (HTTP ${d.upstream})` : ""}。しばらくしてからもう一度お試しください。`,
     model_not_allowed: (d) => `選んだモデルは使えません${d.allowed ? `。選べるモデル: ${d.allowed}` : ""}`,
     custom_base_not_allowed: () => "本サイトでは独自の API アドレスは使えません。",
     not_on_this_tier: (d) => `本サイトではこの機能を提供していません${d.feature ? ` (${d.feature})` : ""}。`,
@@ -130,12 +130,12 @@ export function httpErrorView(status, body, retryAfter = null, lang = uiLang(), 
   return { text: t("err.server", { status }), detail: null };
 }
 
-const CAPABILITY = {
+export const CAPABILITY = {
   zh: { web_tools: "本次未联网", vision: "未附 PDF 画面", dossier_auto: "未自动挂载研读包" },
   en: { web_tools: "Web search off", vision: "PDF page images not attached", dossier_auto: "Study dossier not auto-attached" },
   ja: { web_tools: "今回は Web 検索なし", vision: "PDF の画面は添付なし", dossier_auto: "スタディ資料パックの自動添付なし" },
 };
-const REASON = {
+export const REASON = {
   zh: { no_tool_calling: "所选模型不支持工具调用", no_vision: "所选模型不支持看图",
         context_too_small: "所选模型上下文太短", free_tier_no_web: "免费额度不联网, 填入自己的 API key 后可用" },
   en: { no_tool_calling: "the model has no tool calling", no_vision: "the model has no vision",

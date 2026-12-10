@@ -4,20 +4,20 @@
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.11-blue.svg)](pyproject.toml)
 [![Knowledge base](https://img.shields.io/badge/knowledge%20base-sdtm--pedia-green.svg)](https://github.com/hakupao/sdtm-pedia)
 
-**用任何语言提问 CDISC SDTM，用同一种语言得到带出处的回答。**
+**面向 CDISC SDTM 标准的多语言知识库与可溯源问答。**
 
 [English](README.md)
 
-## 为什么做这个
+## 概述
 
-CDISC SDTM 的标准文档是英文的，篇幅长、不好读。sdtm-rag 可以用任何语言（中文、日文、英文或其他语言）提问，回答用提问的语言写，并附上依据的知识库出处，方便快速了解、上手 SDTM。
+CDISC SDTM 标准文档篇幅浩繁，且仅有英文版本。[SDTM Pedia](https://github.com/hakupao/sdtm-pedia) 将其整理为结构化知识库；sdtm-rag（本仓库）支持以任意语言提问，并以同一语言作答，每条回答均列出所检索的知识库来源，可回溯至原文。
 
-| | 是什么 | 在哪里 |
+| 组成 | 定位 | 访问 |
 |---|---|---|
-| **sdtm-pedia** | 整理好的 SDTM 知识库（推荐从这里开始） | 知识库站：[sdtm.bojiangz.com](https://sdtm.bojiangz.com) · 仓库：[hakupao/sdtm-pedia](https://github.com/hakupao/sdtm-pedia) |
-| **sdtm-rag**（本仓） | 基于这个知识库的问答 | 问答站：[sdtm.itms.work](https://sdtm.itms.work) |
+| **SDTM Pedia** | 结构化 SDTM 知识库（推荐入口） | 知识库站：[sdtm.bojiangz.com](https://sdtm.bojiangz.com) · 仓库：[hakupao/sdtm-pedia](https://github.com/hakupao/sdtm-pedia) |
+| **sdtm-rag** | 基于该知识库的问答服务 | 公开演示站：[sdtm.itms.work](https://sdtm.itms.work) |
 
-问答站界面有中文、日文、英文三种，默认跟随浏览器语言，深浅色默认跟随系统。这是个人开源项目，不是 CDISC 的官方产品。
+范围与依据：语料覆盖 SDTM v2.0 与 SDTMIG v3.4 的 63 个 domain、受控术语、模型概念和实施指南各章，固定在知识库发布版本 `kb-2026.11.28`。在 140 题 CDISC 标准题集上，仅检索模式的来源召回率为 0.9917（复现命令见「评测」一节）。问答界面提供中文、日文、英文三种语言，默认跟随浏览器语言与系统深浅色设置。本项目为个人开源项目，与 CDISC 无隶属或背书关系。
 
 作者：**Bojiang Zhang**，Clinical Data Engineer, Oncology · [bojiang.org](https://bojiang.org) · [GitHub](https://github.com/hakupao)
 
@@ -108,9 +108,9 @@ node --test webchat/tests/*.test.mjs
 
 - **公开演示站**：[https://sdtm.itms.work](https://sdtm.itms.work)，2026-11-30 起对所有人开放。它用与私有站相同的镜像，以公开档运行，经 Cloudflare 隧道对外。
   - 免费提问：每位访客（每个浏览器）每天 10 题，每个 IP 每天合计 50 题，UTC 0 点重置；本站自己的 API 花费每天上限 5 美元。免费提问由 Claude Haiku 5.5 作答，不联网检索。
-  - 自带 key（BYOK）：在设置里填自己的 API key，可选 Anthropic、OpenAI、Google Gemini、DeepSeek、通义千问（阿里云百炼）、Kimi（月之暗面）、智谱 GLM、硅基流动。这样提问不占免费额度，费用记在你的服务商账户上。key 保存在你浏览器的 localStorage 里；服务器只在那次提问的内存中使用它，不写入磁盘和日志。
+  - 自带 key（BYOK）：在设置里填自己的 API key，可选 Anthropic、OpenAI、Google Gemini、DeepSeek、通义千问（阿里云百炼）、Kimi（月之暗面）、智谱 GLM、硅基流动。这样提问不占免费额度，费用记在你的服务商账户上。key 以未加密形式保存在浏览器的 localStorage 中；服务器仅在内存中使用，不写入磁盘或日志。
   - 内容：只有根据 CDISC 公开发布的标准（SDTM v2.0、SDTMIG v3.4、受控术语）整理的知识库，不含私有的研究资料。
-  - 界面：中文、日文、英文三种（默认跟随浏览器语言，匹配不到时用英文；手动选过的会记住）；深浅色默认跟随系统，也可以在设置里手动切换。提问可以用任何语言。
+  - 界面：提供中文、日文、英文三种语言。默认跟随浏览器语言，无匹配时使用英文；手动选择后保留该设置。深浅色默认跟随系统设置，可在设置中手动切换。提问语言不限。
   - 不是官方产品：本站与 CDISC 没有隶属、赞助或背书关系。回答由模型生成，可能有错，正式依据请查 CDISC 发布的原文。
 - **私有站**：带研究资料的局域网内部服务照常运行。
 - 本仓于 2026-11 从 sdtm-pedia 单体仓拆出，当前进度见 `docs/PROGRESS.md`。
