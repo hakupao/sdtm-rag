@@ -11,7 +11,7 @@ OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 CAP = json.loads((Path(__file__).parent / "live_answers_readme.json").read_text(encoding="utf-8"))
 Q = {"zh": "AE 域中 AESER 与 AESEV 的区别是什么？", "en": "What is the difference between AESER and AESEV in the AE domain?"}
 LOC = {"zh": "zh-CN", "en": "en-US"}
-H = {"zh": 1100, "en": 1480}
+H = {"zh": 1480, "en": 1480}  # 两张都露出来源卡片 (复核指出 zh 原高度只到正文中段)
 INFO = {**P.PUBLIC_INFO, "quota": {**P.PUBLIC_INFO["quota"], "free_remaining": 9, "reset_at": "2026-12-11T00:00:00Z"}}
 
 
@@ -34,6 +34,12 @@ with P.Live() as srv, sync_playwright() as pw:
             P.stub(pg, INFO, ask=frames(CAP[lang])); P.ready(pg, srv.url)
             P.ask(pg, Q[lang]); pg.wait_for_selector(".turn-tools .flag-btn"); pg.wait_for_timeout(300)
             pg.evaluate("(() => { const m = document.getElementById('messages'); m.scrollTop = 0; })()"); pg.wait_for_timeout(300)
+            # 画面高度按来源区定: 露出「来源 (15)」与前三张卡片, 再留出输入框与页脚
+            top = pg.evaluate("document.querySelector('.turn.assistant .sources').getBoundingClientRect().top")
+            pg.set_viewport_size({"width": 1280, "height": int(top) + 300 + 150}); pg.wait_for_timeout(300)
+            pg.evaluate("(() => { const m = document.getElementById('messages'); m.scrollTop = 0; })()"); pg.wait_for_timeout(200)
+            # 「回到底部」是滚动时才出现的临时按钮, 会压住正文; 截图时藏起来 (不改页面代码)
+            pg.evaluate("document.getElementById('to-bottom').hidden = true"); pg.wait_for_timeout(100)
             name = f"qa-{lang}-{scheme}.png"
             pg.screenshot(path=OUT / name)
             residue[name] = pg.evaluate("""() => [...document.querySelectorAll('.turn.assistant .bubble p, .turn.assistant .bubble li')]

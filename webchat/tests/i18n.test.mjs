@@ -141,7 +141,7 @@ const PROMISE_KEYS = ["byok.hintPublic", "byok.hintPrivate", "about.byok.2pub", 
   "about.records.6", "about.records.7", "about.source.public", "notes.scope.p",
   "about.quota.1", "about.quota.reset", "about.quota.2", "about.quota.count", "about.quota.3", "about.quota.4",
   "notes.quota.p", "notes.byok.p", "about.what.p", "about.source.p", "model.warning", "model.warningOwnKey"];
-const PROMISE_SHA = "d9723a6f3a6ab81f8140b7375092d591b97e89377096d193390d992869bf1a36"; // 2026-12-10 notes.quota.p 中文格改书面语, 语义未变 (见 p3_4c_productize.md 末节)
+const PROMISE_SHA = "a969ad19834c8c78a9be327e0503c3d8a7d44a5a559eff28a90a5a21e63d62ef"; // 2026-12-10 notes.quota.p、about.quota.1 中文格改书面语, 语义未变 (见 p3_4c_productize.md 末节)
 
 test("承诺类文案: 该有的话在、不该有的话不在 (中英都查)", () => {
   // 2026-11-29 裁定: 写「只在内存中使用, 不写入磁盘、不写入日志」; 不写「只在本次请求里使用」, 不写多久之后清除。

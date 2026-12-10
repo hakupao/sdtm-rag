@@ -447,7 +447,7 @@ test("关于: 公开档七节 (含额度 / 自己的 key / 本站记录什么), 
     assert.ok(hrefs(pub).includes("https://github.com/hakupao/sdtm-pedia"), hrefs(pub).join(" "));
     assert.ok(hrefs(pub).includes("https://github.com/hakupao/sdtm-rag/issues"));
     const body = pub.$("about-body").children;
-    assert.ok(body[3].textContent.includes("免费问 7 题"), body[3].textContent);
+    assert.ok(body[3].textContent.includes("免费提问 7 次"), body[3].textContent);
     assert.ok(body[3].textContent.includes("DeepSeek v4 Pro (free)"), "免费题用的模型名取自 selectable_models");
     assert.ok(body[4].textContent.includes("DeepSeek、Anthropic"), "可选服务商取自 providers");
     assert.ok(body[5].textContent.includes("计数保留约 14 天"), body[5].textContent);

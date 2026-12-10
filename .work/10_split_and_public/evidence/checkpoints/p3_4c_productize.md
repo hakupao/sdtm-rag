@@ -488,4 +488,5 @@ SDTM_RAG_CHROMA_DIR_OVERRIDE=<主仓 data/chroma 的副本> .venv/bin/python -m 
 ## 补记 (2026-12-10): 承诺类文案 `notes.quota.p` 中文格改书面语
 
 对外内容审查 R-6 (`sdtm-pedia/.work/12_content_polish/AUDIT.md`) 把首句「每个浏览器每天可以免费问 {n} 题」改为「每个浏览器每日可免费提问 {n} 次」, 并把句内半角标点换成全角; 英文、日文格不变。
-对着代码重核: 按访客 (浏览器 cookie) 每日计数 `quota_free_per_day`、同一 IP 合计上限 `quota_free_per_ip_day`、全站每日花费上限, 任一用完即拒 (`server/quota.py` 第 50-60 行默认值与 `_keys`)。说的事没有变, 只是措辞; 指纹已更新 (`webchat/tests/i18n.test.mjs` `PROMISE_SHA`)。
+对着代码重核: 按访客 (浏览器 cookie) 每日计数 `quota_free_per_day`、同一 IP 合计上限 `quota_free_per_ip_day`、全站每日花费上限, 任一用完即拒 (`server/quota.py` 第 50-60 行默认值与 `_keys`)。同一轮把「关于」页的 `about.quota.1` 改成同样的「每日可免费提问 {n} 次」、`about.quota.reset` 换全角标点 (独立复核指出两处口径不一)。
+说的事没有变, 只是措辞; 指纹已更新 (`webchat/tests/i18n.test.mjs` `PROMISE_SHA`)。
