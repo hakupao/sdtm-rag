@@ -35,24 +35,30 @@ const RE_EMPTY_BOLD = /\*\*\uE000(?:[ \t]*\uE000)*\*\*/g;
 // 普通词的不列入, 免得剥掉日文正文 `詳細は参照：[x.md]を見る`。
 const LABEL = "(?:sources?|references?|citations?|来源|來源|出处|出處|资料来源|参考资料|参考来源|出典|情報源)";
 // 前面可以再隔一个 `**` (整段加粗的出处 `。**来源：[a.md]**`)。
-const LABEL_PRE = "(?<=(?:^[ \\t]*(?:(?:[-*+]|\\d+[.)]|>)[ \\t]+)?|[(（][ \\t]*|[.!?。！？;；][ \\t]*)(?:\\*\\*)?)";
+// 后行断言里的空白设上限: 不设的话超长空白行是平方级耗时 (Rule D 复审)。
+const LABEL_PRE = "(?<=(?:^[ \\t]{0,8}(?:(?:[-*+]|\\d+[.)]|>)[ \\t]{1,4})?|[(（][ \\t]{0,3}|[.!?。！？;；][ \\t]{0,3})(?:\\*\\*)?)";
 const LABEL_HEAD = `${LABEL_PRE}(?:\\*\\*${LABEL}\\s*[:：]\\s*\\*\\*|\\*\\*${LABEL}\\*\\*\\s*[:：]|${LABEL}\\s*[:：])`;
 // 末尾 `(?![(\[])` 放过行内链接 `[x.md](url)` 和引用式链接 `[x.md][1]`。
 const BARE_REF = "\\[([^\\]\\n]*?\\.md\\b[^\\]\\n]*)\\](?![(\\[])";
 const ITEM = `(?:\\*\\*${BARE_REF}\\*\\*|${BARE_REF}|\\uE000)`;
-const RE_LABELED = new RegExp(`${LABEL_HEAD}[ \\t]*${ITEM}(?:[ \\t]*[、,，;；·・]?[ \\t]*${ITEM})*`, "gi");
+const RE_LABELED = new RegExp(`${LABEL_HEAD}[ \\t]*${ITEM}(?:[ \\t]*(?:[、,，;；·・][ \\t]*)?${ITEM})*`, "gi");
 const RE_BARE_REF = new RegExp(BARE_REF, "g");
 // 只剩标签的行 (`Sources:` / `**来源：**` / `- References:` / `## Sources` / `**Sources**`), 出处在下面几行。
 // 冒号可有可无: 只有下面紧跟被剥空的出处行时才清掉它, 误伤面可控。
 const RE_LABEL_LINE = new RegExp(
-  `^[ \\t]*(?:#{1,6}[ \\t]+|[-*+][ \\t]+|>[ \\t]*)?(?:\\*\\*)?${LABEL}(?:\\*\\*)?[ \\t]*[:：]?[ \\t]*(?:\\*\\*)?[ \\t]*$`, "i");
+  `^[ \\t]*(?:#{1,6}[ \\t]+|[-*+][ \\t]+|>[ \\t]*)?(?:\\*\\*)?${LABEL}(?:\\*\\*)?[ \\t]*(?:[:：][ \\t]*)?(?:\\*\\*[ \\t]*)?$`, "i");
 // 流中尾部半截的本地化出处 (`（来源：[VARIABLE_IND`, `（来源：[a.md]；`) 先藏起来, 闭合后整段走 RE_LABELED。
 const RE_TAIL_LABELED = new RegExp(
-  `(?:[(（][ \\t]*)?${LABEL_HEAD}[ \\t]*(?:(?:\\*\\*)?\\[[^\\]\\n]*\\](?:\\*\\*)?[ \\t]*[、,，;；·・]?[ \\t]*)*(?:\\*\\*)?(?:\\[[^\\]\\n]*)?$`, "i");
+  `(?:[(（][ \\t]*)?${LABEL_HEAD}[ \\t]*(?:(?:\\*\\*)?\\[[^\\]\\n]*\\](?:\\*\\*)?[ \\t]*(?:[、,，;；·・][ \\t]*)?)*(?:\\*\\*)?(?:\\[[^\\]\\n]*)?$`, "i");
 // 出处删完只剩列表 / 引用记号的行 (`- ␀` 剥成 `-`): 整行删掉, 不留空行 —— 留 `-` 会把上一段变成
 // setext 标题, 留空行会把列表 / 引用块断成两段。没有记号的纯出处行仍然剥成空行 (保留原来的段落分隔)。
 const RE_MARKER_ONLY = /^[ \t]*(?:[-*+]|\d+[.)]|>)[ \t]*$/;
+// 只在列表 / 引用块内部 (上一行也是列表项或引用行) 才整行删; 第一项 (上一行是段落或空行) 仍剥成空行 ——
+// 删掉它会让 `Intro\n1. ␀\n2. x` 的 `2.` 并进段落 (非 1 开头的序号不能打断段落)。
+// 下一行若能当 setext 下划线 (`---` / `===`), 也剥成空行, 免得上一段被贴成标题 (Rule D 复审)。
 const DROP = "\uE001"; // 整行删除的标记, 只在 splitCitations 内部存活
+const RE_ITEM_LINE = /^[ \t]*(?:[-*+]|\d+[.)]|>)(?:[ \t]|$)/;
+const RE_SETEXT = /^ {0,3}(?:-+|=+)[ \t]*$/;
 // 连排出处之间的分隔符也是残渣: `见 ␀、␀。` 里的 `、` 是用来连接两条出处的, 两条都删了以后
 // 它就成了孤儿顿号。收成一个哨兵 (吃掉前一个 + 分隔符, 留后一个), 三条以上靠 /g 逐对收干净。
 // 2026-12-10 起分隔符也收 `；;，·・`: 模型会写 `**[Source: a]** · **[Source: b]**`, 只收 `、,` 时剥完剩一行 `· ·`。
@@ -130,8 +136,14 @@ export function splitCitations(md, { show = false, streaming = false } = {}) {
       return line;
     }
     if (fence !== null) return line;
-    const text = streaming && i === lines.length - 1 ? stripTail(line) : line;
+    const tail = streaming && i === lines.length - 1;
+    const text = tail ? stripTail(line) : line;
+    // 流中尾部半截剥完只剩列表记号 (`- [Sour` → `-`): 先藏起来, 否则这一帧上一段会闪成 setext 标题。
+    if (tail && text !== line && RE_MARKER_ONLY.test(text)) return "";
     const r = replaceCites(text, cites, show);
+    if (r.text === DROP && !(i > 0 && RE_ITEM_LINE.test(lines[i - 1]) && !RE_SETEXT.test(lines[i + 1] || ""))) {
+      r.text = "";
+    }
     if (r.stripped && (r.text === "" || r.text === DROP)) emptied.add(i);
     else if (!show && RE_LABEL_LINE.test(r.text)) labels.push(i);
     return r.text;

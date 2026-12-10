@@ -127,7 +127,7 @@ test("只剩标签的行: 下面紧跟的出处行被剥空时, 标签一并去�
   assert.equal(a.md, "| a |\n\n\n\n\n\nKey differences");
   assert.deepEqual(a.cites.map((c) => c.ref), ["domains/AE/spec.md", "VARIABLE_INDEX.md"]);
   // 加粗标签 + 空行 + 列表形态: 列表项剥空后也不能留下 `-` (会把上一段变成 setext 标题)。
-  assert.equal(splitCitations("p\n\n**Sources:**\n\n- [Source: a.md]\n- [Source: b.md]\n\nNext").md, "p\n\n\n\n\nNext");
+  assert.equal(splitCitations("p\n\n**Sources:**\n\n- [Source: a.md]\n- [Source: b.md]\n\nNext").md, "p\n\n\n\n\n\nNext"); // 第一项剥成空行, 第二项在列表内整行删
   // 同一行: 标签 + 出处 → 整行去掉。
   assert.equal(splitCitations("Sources: **[Source: a.md]**, **[Source: b.md]**").md, "");
 });
@@ -222,4 +222,27 @@ test("流中尾部半截的本地化出处先藏起来", () => {
     assert.equal(splitCitations(src, { streaming: true }).md, "结论");
   }
   assert.equal(splitCitations("结论（来源：[VARIABLE_IND").md, "结论（来源：[VARIABLE_IND");
+});
+
+// ---- Rule D 复审 (2026-12-10) ----
+
+test("流式尾部: 空格分隔的一长串方括号项不触发指数回溯", () => {
+  const items = Array.from({ length: 30 }, (_, i) => `[domains/AE/spec${i}.md, AE 段]`).join(" ");
+  for (const src of [`Sources: ${items} and more text`, "（来源：" + "[a] ".repeat(2000) + "x",
+                     "Sources:" + " ".repeat(100000) + "x"]) {
+    const t0 = Date.now();
+    splitCitations(src, { streaming: true });
+    assert.ok(Date.now() - t0 < 200, `took ${Date.now() - t0} ms`);
+  }
+});
+
+test("剥空的列表项: 列表 / 引用块内部整行删, 第一项和 setext 下划线前剥成空行", () => {
+  assert.equal(splitCitations("Para\n- [Source: a.md]\n---\nNext").md, "Para\n\n---\nNext");
+  assert.equal(splitCitations("Para\n> [Source: a.md]\n---").md, "Para\n\n---");
+  assert.equal(splitCitations("Intro\n1. [Source: a.md]\n2. x\n3. y").md, "Intro\n\n2. x\n3. y");
+  assert.equal(splitCitations("- a\n- [Source: x.md]\n- b").md, "- a\n- b");
+});
+
+test("流中尾部半截剥完只剩列表记号时整行藏起来", () => {
+  assert.equal(splitCitations("Para\n- [Sour", { streaming: true }).md, "Para\n");
 });
