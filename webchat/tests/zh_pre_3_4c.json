@@ -1,5 +1,4 @@
 {
- "app.title": "SDTM 知识库助手",
  "side.collapse": "收起侧栏",
  "side.expand": "展开侧栏",
  "side.new": "＋ 新对话",
@@ -24,7 +23,6 @@
  "byok.badKey": "key 含空格或非 ASCII 字符, 未保存",
  "byok.cleared": "已清除 key",
  "byok.openSettings": "在设置里填自己的 API key",
- "input.placeholder": "问点关于 SDTM 的……",
  "model.select": "答题模型",
  "model.unverifiedOption": "{label} ⚠未验证",
  "web.label": "联网参考",
@@ -35,7 +33,6 @@
  "send.stopTitle": "停止生成",
  "send.stopAria": "停止",
  "footnote": "Enter 发送 · Shift+Enter 换行 · 回答由模型生成, 请以 CDISC 标准原文为准。",
- "empty.lead": "基于 CDISC SDTM IG / Model / 术语表的检索增强问答。回答附来源, 请以标准原文为准。",
  "ex.1": "AE 域中 AESER 与 AESEV 的区别是什么?",
  "ex.2": "SUPPQUAL 什么情况下使用? 举一个 AE 的例子",
  "ex.3": "--DTC 变量的 ISO 8601 部分日期 (只知道年月) 怎么写?",
@@ -74,7 +71,6 @@
  "web.s.other": "⚠ 本次未联网 ({status})",
  "flag.btn": "⚑ 标记",
  "flag.done": "✓ 已记录",
- "flag.placeholder": "哪里答错/答弱? 期望是什么? (可留空)",
  "flag.send": "记录",
  "flag.cancel": "取消",
  "flag.failed": " 记录失败"

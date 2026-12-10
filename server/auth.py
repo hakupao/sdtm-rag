@@ -555,7 +555,7 @@ class LoginThrottle:
 
 _LOGIN_PAGE = """<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SDTM 知识库助手 · 登录</title>
+<title>SDTM Pedia 问答 · 登录</title>
 <style>
   body {{ font-family: -apple-system, "PingFang SC", sans-serif; background: #f7f7f8;
          display: flex; min-height: 100vh; margin: 0; align-items: center; justify-content: center; }}
@@ -568,7 +568,7 @@ _LOGIN_PAGE = """<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
   .err {{ color: #c00; font-size: 13px; margin: 0; }}
 </style></head><body>
 <form method="post" action="/login?next={next_attr}">
-  <h1>SDTM 知识库助手</h1>
+  <h1>SDTM Pedia 问答</h1>
   {error_block}
   <input type="password" name="password" placeholder="访问口令" autofocus required>
   <button type="submit">登录</button>

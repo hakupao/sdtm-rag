@@ -38,8 +38,27 @@ _NEW_WARNING = "⚠ 这个模型还没有通过本站的抽检, 请对照回答�
 _STATES_WITH_WARNING = {"answered", "flag_open", "error"}
 
 
+# 第三个有意例外 (2026-12-10 对外内容审查 R-3 / R-6, 主人裁定): 站名统一为「SDTM Pedia 问答」, 几句口语改书面语。
+# 两档共用一份文案表, 私有档中文界面跟着变; 比对时把基线里的旧句按此表换成新句 (基线文件本身不动)。
+_REWORDED_2026_12_10 = {
+    "SDTM 知识库助手": "SDTM Pedia 问答",
+    "问点关于 SDTM 的……": "请输入与 SDTM 相关的问题……",
+    "基于 CDISC SDTM IG / Model / 术语表的检索增强问答。回答附来源, 请以标准原文为准。":
+        "基于 CDISC SDTMIG、SDTM 模型与受控术语的检索增强问答。回答附来源，请以标准原文为准。",
+    "哪里答错/答弱? 期望是什么? (可留空)": "请说明回答中的错误或不足，以及期望的内容（可留空）",
+}
+
+
+def _reword(x: str) -> str:
+    """整行等于旧句 ⇒ 换新句; 属性行 (`placeholder@input=旧句`) 的取值等于旧句 ⇒ 换取值。"""
+    if x in _REWORDED_2026_12_10:
+        return _REWORDED_2026_12_10[x]
+    head, sep, val = x.partition("=")
+    return head + sep + _REWORDED_2026_12_10[val] if sep and val in _REWORDED_2026_12_10 else x
+
+
 def _with_new_warning(lines: list[str]) -> list[str]:
-    return [_NEW_WARNING if x == _OLD_WARNING else x for x in lines]
+    return [_reword(_NEW_WARNING if x == _OLD_WARNING else x) for x in lines]
 
 
 # 3.4c 以来在私有档界面上多出来的东西, 一共就这些 (多一个少一个都红)。
@@ -67,7 +86,7 @@ _EX_JA = "SUPPQUAL はどんなときに使いますか? AE の例を挙げて�
 # 英文界面里允许出现的中日文: 公开档的中文 / 日文示例题和它们的语言标签、语言名 (各用自己的文字写),
 # 以及服务端给的服务商名字 (/api/info 的 label, 不归界面管)。
 _EN_ALLOWED = (_EX_ZH, _EX_JA, "通义千问 (阿里云百炼)", "日本語", "中文")      # 长的在前: 逐个抹掉再查剩下的
-_TITLES = {"zh": "SDTM 知识库助手", "en": "SDTM Knowledge Assistant", "ja": "SDTM ナレッジアシスタント"}
+_TITLES = {"zh": "SDTM Pedia 问答", "en": "SDTM Pedia Q&A", "ja": "SDTM Pedia Q&A"}
 
 _EXHAUSTED = (429, {"detail": {"code": "free_quota_exhausted", "message": "今日免费提问次数已用完",
                                "remaining": 0, "reset_at": "2026-11-30T00:00:00Z"}})
@@ -144,13 +163,13 @@ def test_private_tier_chinese_ui_is_the_baseline_plus_two_entry_points(live, bro
         want = base[name]
         assert len(want["lines"]) >= 20, f"{name}: 基线只有 {len(want['lines'])} 行 —— 基线文件坏了?"
         assert got["lang"] == want["lang"] == "zh", name
-        assert got["title"] == want["title"], name
+        assert got["title"] == _reword(want["title"]), name
         # 前提自查: 基线里旧句恰好出现在预期的那三个状态里, 各一次 —— 否则下面的替换是在比一个不存在的东西
         assert want["lines"].count(_OLD_WARNING) == (1 if name in _STATES_WITH_WARNING else 0), name
         assert _OLD_WARNING not in got["lines"], f"{name}: 旧的内部用语还在"
         add_lines, add_attrs = _added(name)
         assert _minus(got["lines"], add_lines) == _with_new_warning(want["lines"]), f"{name}: 可见文字变了"
-        assert _minus(got["attrs"], add_attrs) == want["attrs"], f"{name}: title / placeholder / aria-label 变了"
+        assert _minus(got["attrs"], add_attrs) == [_reword(x) for x in want["attrs"]], f"{name}: title / placeholder / aria-label 变了"
         assert got["options"] == want["options"], f"{name}: 下拉选项变了"
 
 
@@ -173,11 +192,11 @@ def test_private_tier_with_own_key_enabled_changes_only_the_key_note(live, brows
     assert want["lines"].count(_OLD_KEY_HINT) == 1, "基线里没有旧的 key 说明 —— 基线文件坏了?"
     expected = []
     for line in want["lines"]:
-        expected += [_NEW_PRIVATE_KEY_HINT, "key 的保存和使用 · 详细说明"] if line == _OLD_KEY_HINT else [line]
+        expected += [_NEW_PRIVATE_KEY_HINT, "key 的保存和使用 · 详细说明"] if line == _OLD_KEY_HINT else [_reword(line)]
     add_lines, add_attrs = _added("settings_own_key")
     assert _minus(got["lines"], add_lines) == expected
     assert "Cloudflare" not in "\n".join(got["lines"])             # 私有站不经 Cloudflare, 说明里不能出现
-    assert _minus(got["attrs"], add_attrs) == want["attrs"]
+    assert _minus(got["attrs"], add_attrs) == [_reword(x) for x in want["attrs"]]
     assert got["options"] == want["options"]
     assert got["lang"] == "zh"
 
@@ -241,20 +260,20 @@ def test_language_choice_is_remembered_across_reloads(live, browser):
         assert not page.locator("#lang-menu").is_visible()
         _pick_lang(page, "en")
         assert page.evaluate("document.documentElement.lang") == "en"
-        assert page.inner_text(".empty h1") == "SDTM Knowledge Assistant"
+        assert page.inner_text(".empty h1") == "SDTM Pedia Q&A"
         assert page.inner_text("#lang-btn") == "English"
-        assert page.get_attribute("#input", "placeholder") == "Ask something about SDTM…"
+        assert page.get_attribute("#input", "placeholder") == "Ask a question about SDTM…"
         assert page.evaluate("localStorage.getItem('sdtm_ui_lang')") == "en"
         P.ready(page, live.url)                                   # 重新打开: 浏览器是中文, 但选过英文
         assert page.evaluate("document.documentElement.lang") == "en"
-        assert page.inner_text(".empty h1") == "SDTM Knowledge Assistant"
+        assert page.inner_text(".empty h1") == "SDTM Pedia Q&A"
         _pick_lang(page, "ja")
-        assert page.inner_text(".empty h1") == "SDTM ナレッジアシスタント"
-        assert page.get_attribute("#input", "placeholder") == "SDTM について質問…"
+        assert page.inner_text(".empty h1") == "SDTM Pedia Q&A"
+        assert page.get_attribute("#input", "placeholder") == "SDTM に関する質問を入力…"
         assert page.evaluate("localStorage.getItem('sdtm_ui_lang')") == "ja"
         assert page.get_attribute("#lang-opt-ja", "aria-pressed") == "true"
         _pick_lang(page, "auto")                                  # 跟随系统: 忘掉选择, 回到浏览器语言
-        assert page.inner_text(".empty h1") == "SDTM 知识库助手"
+        assert page.inner_text(".empty h1") == "SDTM Pedia 问答"
         assert page.evaluate("localStorage.getItem('sdtm_ui_lang')") is None
         P.ready(page, live.url)
         assert page.evaluate("document.documentElement.lang") == "zh"
@@ -366,7 +385,7 @@ def test_public_empty_state_explains_scope_quota_and_own_key(live, browser):
         notes = page.eval_on_selector_all(".note", "els => els.map(e => [e.dataset.note, e.innerText])")
         assert [n[0] for n in notes] == ["ask", "scope", "quota", "byok"]
         assert "不含任何真实临床研究的数据" in notes[1][1]
-        assert "免费问 7 题" in notes[2][1] and "10 题" not in notes[2][1]     # 数字取自 /api/info
+        assert "免费提问 7 次" in notes[2][1] and "10 次" not in notes[2][1]     # 数字取自 /api/info
         assert page.locator(".examples .example").count() == 3
         page.click(".notes-more")
         page.wait_for_selector("#about:not([hidden])")
@@ -834,8 +853,8 @@ def test_private_tier_japanese_browser_gets_the_japanese_ui(live, browser):
         P.stub(page, P.PRIVATE_INFO)
         P.ready(page, live.url)
         d = P.dump(page)
-        assert d["lang"] == "ja" and d["title"] == "SDTM ナレッジアシスタント"
-        assert page.inner_text(".empty h1") == "SDTM ナレッジアシスタント"
+        assert d["lang"] == "ja" and d["title"] == "SDTM Pedia Q&A"
+        assert page.inner_text(".empty h1") == "SDTM Pedia Q&A"
         assert page.locator(".examples .example").count() == 4
         assert page.inner_text(".examples .example >> nth=0") == table["ex.1"][2]
         assert _foreign_cells(table, d) == []

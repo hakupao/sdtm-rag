@@ -3,7 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SDTM 知识库助手</title>
+  <title>SDTM Pedia 问答</title>
+  <!-- 分享链接的摘要 (两档共用一份静态 HTML, 用英文; 文字取 i18n 的 site.tagline + site.lead 英文格)。 -->
+  <meta name="description" content="Multilingual, source-grounded Q&amp;A for CDISC SDTM. Built on the SDTM Pedia knowledge base, it answers questions in the language in which they are asked; every answer lists the knowledge-base sources it retrieved, linked to the corresponding knowledge-base files." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SDTM Pedia Q&amp;A" />
+  <meta property="og:description" content="Multilingual, source-grounded Q&amp;A for CDISC SDTM. Built on the SDTM Pedia knowledge base, it answers questions in the language in which they are asked; every answer lists the knowledge-base sources it retrieved, linked to the corresponding knowledge-base files." />
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
   <!-- 手动选过浅色 / 深色时首帧就用它 (没选 = 跟随系统, 纯 CSS); 同步加载, 必须在样式表之前。 -->
   <script src="/static/js/theme-boot.js"></script>
@@ -32,7 +37,7 @@
         <button id="expand-side" class="icon-btn" type="button" title="展开侧栏" aria-label="展开侧栏" data-i18n-title="side.expand" data-i18n-aria-label="side.expand" hidden>
           <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
         </button>
-        <span id="topbar-title" data-i18n="app.title">SDTM 知识库助手</span>
+        <span id="topbar-title" data-i18n="app.title">SDTM Pedia 问答</span>
         <!-- 模型名 + 额度: 窄屏时整组换到顶栏第二行 (style.css), 不再挤标题。额度徽标点了打开「关于」的额度一节。 -->
         <div class="topbar-badges">
           <span id="topbar-model" class="topbar-model"></span>
@@ -102,7 +107,7 @@
 
       <form id="composer">
         <div class="composer-box">
-          <textarea id="input" rows="1" placeholder="问点关于 SDTM 的……" data-i18n-placeholder="input.placeholder"></textarea>
+          <textarea id="input" rows="1" placeholder="请输入与 SDTM 相关的问题……" data-i18n-placeholder="input.placeholder"></textarea>
           <div class="composer-tools">
             <div class="composer-opts">
               <select id="model-select" title="答题模型" data-i18n-title="model.select"></select>

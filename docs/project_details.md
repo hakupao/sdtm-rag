@@ -39,7 +39,7 @@ Every number below comes from an evidence file in this repo and has a command to
 |---|---|---|
 | CDISC gold set, 140 questions, retrieval-only source recall | **0.9917** (below 1.0: q126, q38); re-run on 2026-12-10 with the same result | `.venv/bin/python -m eval.run_eval eval/test_set_v3.yml --retrieval-only --hybrid --structured-lookup --output <out.json>` |
 | Private study gold set, 48 questions, retrieval-only source recall | **0.875** (needs the gitignored study data) | `.venv/bin/python -m eval.run_eval data/study/st01/eval/test_set_study_v2.yml --retrieval-only --hybrid --study-lookup --collection study_st01 --kb-root data/study/st01/cards --output <out.json>` |
-| Tests | Backend: 3,723 passed, 63 skipped, 3 deselected (`-m "not slow"`, run without local `data/study` and with a shallow submodule, so the `local_data` and KB-tag tests skip; `-rs` lists the reasons). Frontend: 144 passed. Measured on 2026-12-10 at commit `ceb3ebb` | `.venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs`; `node --test webchat/tests/*.test.mjs` |
+| Tests | Backend: 3,723 passed, 63 skipped, 3 deselected (`-m "not slow"`, run without local `data/study` and with a shallow submodule, so the `local_data` and KB-tag tests skip; `-rs` lists the reasons). Measured on 2026-12-10 at commit `ceb3ebb`. Frontend: 161 passed (2026-12-10, after the citation-stripping and interface-wording changes) | `.venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs`; `node --test webchat/tests/*.test.mjs` |
 
 Evidence: [p0_baseline.md](../.work/10_split_and_public/evidence/checkpoints/p0_baseline.md) is the frozen baseline from 2026-11-25. [r1_reorg.md](../.work/10_split_and_public/evidence/checkpoints/r1_reorg.md) records the re-run after the repo reorganization: identical per-question recall (its test count is older than the one above). Retrieval-only mode makes no LLM answer calls; it only needs the embedding key. q126 is a documented permanent limit ([s4_full_eval_closure.md](evidence/checkpoints/s4_full_eval_closure.md)).
 
@@ -47,7 +47,7 @@ Design notes, plans, retrospectives and the full evidence trail are under [docs/
 
 ## Deployment
 
-Production runs as a container (`deploy/container/`). On pushes to `main` that touch runtime paths, CI tests, builds, deploys and health-checks the service, and rolls it back automatically if the check fails. While the public deployment switch is on, the same run then deploys the public demo instance as well. Procedure and rollback: [deploy/README.md](../deploy/README.md).
+Production runs as a container (`deploy/container/`). On pushes to `main` that touch runtime paths, CI tests, builds, deploys and health-checks the service, and rolls it back automatically if the check fails. While the public deployment switch is on, the same run then deploys the public demo instance as well; once the live public container has been touched, a failure there stops the instance for manual handling instead of rolling back to the old image. Procedure and rollback: [deploy/README.md](../deploy/README.md).
 
 ## Status and roadmap
 

@@ -299,8 +299,8 @@ test("空状态: 公开档多四段说明 (额度数字取自 /api/info, 不是�
     const notes = pub.root.querySelectorAll(".note");
     assert.deepEqual(notes.map((n) => n.dataset.note), ["ask", "scope", "quota", "byok"]);
     const quota = notes[2].textContent;
-    assert.ok(quota.includes("免费问 7 题"), quota);
-    assert.ok(!quota.includes("10 题"), quota);
+    assert.ok(quota.includes("免费提问 7 次"), quota);
+    assert.ok(!quota.includes("10 次"), quota);
     assert.ok(/每天 \d\d:\d\d 重置/.test(quota), quota);
     assert.ok(notes[1].textContent.includes("不含任何真实临床研究的数据"), notes[1].textContent);
     assert.equal(pub.root.querySelectorAll(".notes-more").length, 1);
@@ -370,7 +370,7 @@ test("语言菜单: 选英文 / 日文并记住, 选「跟随系统」忘掉; �
     const { $, root, mem } = app;
     const h1 = () => root.querySelectorAll(".empty")[0].children.find((c) => c.tagName === "h1").textContent;
     assert.equal(mem.has(LANG_LS), false, "没点过切换 ⇒ 不写选择");
-    assert.equal(h1(), "SDTM 知识库助手");
+    assert.equal(h1(), "SDTM Pedia 问答");
     assert.equal($("lang-opt-auto").getAttribute("aria-pressed"), "true");
     assert.equal($("lang-name").textContent, "中文");
     $("lang-opt-en").fire("click");
@@ -379,7 +379,7 @@ test("语言菜单: 选英文 / 日文并记住, 选「跟随系统」忘掉; �
     assert.equal($("lang-opt-auto").getAttribute("aria-pressed"), "false");
     assert.equal($("lang-name").textContent, "English");
     assert.equal($("lang-btn").getAttribute("aria-label"), "Language: English");
-    assert.equal(root.querySelectorAll(".empty")[0].children.find((c) => c.tagName === "h1").textContent, "SDTM Knowledge Assistant");
+    assert.equal(root.querySelectorAll(".empty")[0].children.find((c) => c.tagName === "h1").textContent, "SDTM Pedia Q&A");
     assert.ok($("quota-badge").textContent.startsWith("Free today: 3/10"), $("quota-badge").textContent);
     assert.equal($("send").title, "Send (Enter)");
     assert.equal($("model-select").options[0].textContent, "DeepSeek v4 Pro (free) ⚠ unverified");
@@ -388,7 +388,7 @@ test("语言菜单: 选英文 / 日文并记住, 选「跟随系统」忘掉; �
     assert.ok($("byok-hint").textContent.startsWith("The key is stored in this device's browser"), $("byok-hint").textContent);
     $("lang-opt-ja").fire("click");
     assert.equal(mem.get(LANG_LS), "ja");
-    assert.equal(h1(), "SDTM ナレッジアシスタント");
+    assert.equal(h1(), "SDTM Pedia Q&A");
     assert.ok($("quota-badge").textContent.startsWith("本日の無料 3/10 問"), $("quota-badge").textContent);
     assert.equal($("send").title, "送信 (Enter)");
     assert.ok(/1 日 10 問まで無料/.test(texts(root, ".note")[2]), texts(root, ".note")[2]);
@@ -403,7 +403,7 @@ test("语言菜单: 选英文 / 日文并记住, 选「跟随系统」忘掉; �
   } finally { app.cleanup(); }
   const saved = await boot({ info: PUBLIC_INFO, stored: { [LANG_LS]: "en" }, askResp: () => new Promise(() => {}) });
   try {
-    assert.equal(saved.root.querySelectorAll(".empty")[0].children.find((c) => c.tagName === "h1").textContent, "SDTM Knowledge Assistant");
+    assert.equal(saved.root.querySelectorAll(".empty")[0].children.find((c) => c.tagName === "h1").textContent, "SDTM Pedia Q&A");
     await saved.send("q");                       // 流永远不回来 ⇒ 一直在生成中
     assert.equal(saved.$("lang-btn").disabled, true);
     saved.$("lang-opt-zh").fire("click");

@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/banner-en-dark.svg">
-  <img src="docs/assets/brand/banner-en-light.svg" width="100%" alt="sdtm-rag: a multilingual knowledge base and source-grounded Q&amp;A for CDISC SDTM">
+  <img src="docs/assets/brand/banner-en-light.svg" width="100%" alt="sdtm-rag: the multilingual, source-grounded Q&amp;A service of SDTM Pedia">
 </picture>
 
 <br>
@@ -31,21 +31,21 @@ Its corpus is [SDTM Pedia](https://github.com/hakupao/sdtm-pedia), a structured 
 
 ## The problem
 
-The CDISC SDTM documentation is extensive, and its authoritative versions are published in English only. Confirming which domain a variable belongs to, which codelist applies, or how a partial date is written usually means cross-referencing several PDFs and specification workbooks — a higher cost still for readers whose first language is not English. General-purpose chatbots answer such questions fluently but cannot show where an answer comes from.
+The CDISC SDTM documentation is extensive, and its authoritative versions are published in English only. Confirming which domain a variable belongs to, which codelist applies, or how a partial date is written usually means cross-referencing several PDFs and specification workbooks — a higher cost still for readers whose first language is not English. General-purpose chatbots answer such questions fluently, but rarely point to the passage of the standard on which an answer rests.
 
-sdtm-rag answers from the standard itself and shows its sources, so every statement can be checked against the knowledge-base file it came from.
+sdtm-rag answers from a knowledge base built from the standard and shows its sources, so every statement can be checked against the knowledge-base file it came from.
 
 ## Highlights
 
 | | Figure | What it means |
 |---|---|---|
-| **Coverage** | **63** domains · **1,917** variable definitions · **1,005** codelists · **37,939** terms | The full SDTMIG v3.4 domain set and CDISC Controlled Terminology, indexed as **4,333** retrieval chunks |
+| **Coverage** | **63** domains · **1,917** variable definitions across domains (1,523 unique names) · **1,005** codelists · **37,939** terms | The full SDTMIG v3.4 domain set and CDISC Controlled Terminology, indexed as **4,333** retrieval chunks |
 | **Retrieval quality** | **99.2%** source recall on a 140-question gold set (138 of 140 fully recalled) | Retrieval-only measure: whether the correct sources are retrieved; it does not score the model's answer text |
 | **Hybrid retrieval** | Dense (Chroma) + BM25, fused with RRF | Plus deterministic lookups from a knowledge graph for CT codes, codelists and variable-to-domain questions that embeddings miss |
 | **Source-grounded answers** | Numbered sources under every answer, linked to the knowledge-base file | Post-answer checks append a correction when an answer contradicts the knowledge-graph counts |
 | **Multilingual** | Interface in Chinese, Japanese and English; questions in any language | Language follows the browser; light and dark themes follow the system |
 | **Open demo** | 10 free questions per day, or your own key for 8 model providers | Keys are stored in your browser and sent with each request; the server uses them in memory only and never writes them to disk or logs |
-| **Engineering** | 3,723 backend tests passing (63 skipped when local data or KB tags are absent) · 144 frontend tests passing | Container deployment with health check and automatic rollback |
+| **Engineering** | 3,723 backend tests passing (63 skipped when local data or KB tags are absent) · 161 frontend tests passing | Container deployment with health checks; automatic rollback on the private instance, fail-stop on the public one |
 
 Figures were checked on 2026-12-10; commands and evidence are in [docs/project_details.md](docs/project_details.md#evaluation).
 

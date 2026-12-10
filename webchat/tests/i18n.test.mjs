@@ -21,7 +21,8 @@ const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort(
 const CJK = /[぀-ヿ一-鿿]/;
 
 // 日文格与中文格 / 英文格一字不差也说得通的 (专名、同形的汉字词); 其余逐条都要真的译过 (防止把中文原样抄进日文格)。
-const JA_SAME_OK = ["list.sep", "send.stopAria", "src.open", "site.github", "site.by", "about.author.h", "about.author.github"];
+// app.title: 站名 (2026-12-10 统一为 SDTM Pedia Q&A, 英日同名)。
+const JA_SAME_OK = ["app.title", "list.sep", "send.stopAria", "src.open", "site.github", "site.by", "about.author.h", "about.author.github"];
 const KANA = /[぀-ヿ]/;
 test("每条文案: 中文、英文、日文三格都有字; 占位符三格一致; 英文格没有中日文字符; 日文格真的译过", () => {
   const all = keys();
@@ -140,7 +141,7 @@ const PROMISE_KEYS = ["byok.hintPublic", "byok.hintPrivate", "about.byok.2pub", 
   "about.records.6", "about.records.7", "about.source.public", "notes.scope.p",
   "about.quota.1", "about.quota.reset", "about.quota.2", "about.quota.count", "about.quota.3", "about.quota.4",
   "notes.quota.p", "notes.byok.p", "about.what.p", "about.source.p", "model.warning", "model.warningOwnKey"];
-const PROMISE_SHA = "7e7da940d1158b34637c4af389c3f276f545ef492516da8eeba27d680de89382";
+const PROMISE_SHA = "d9723a6f3a6ab81f8140b7375092d591b97e89377096d193390d992869bf1a36"; // 2026-12-10 notes.quota.p 中文格改书面语, 语义未变 (见 p3_4c_productize.md 末节)
 
 test("承诺类文案: 该有的话在、不该有的话不在 (中英都查)", () => {
   // 2026-11-29 裁定: 写「只在内存中使用, 不写入磁盘、不写入日志」; 不写「只在本次请求里使用」, 不写多久之后清除。
@@ -249,12 +250,15 @@ test("notices 的文案跟界面当前语言: 额度徽标 / 拒绝 / 服务错�
 // 浏览器基线只走了五个界面状态; 联网提示、续写提示、回退徽标、各种报错这些文案不在那五个状态里。
 // zh_pre_3_4c.json = 这些 key 在 3.4c 之前的中文原文 (生成办法: 表里每条中文按占位符切开, 各段都能在提交 4fe4694 的
 // webchat 源码里找到原文的才收)。私有档的中文界面要逐字不变, 所以这里是字面比较; 有意改某一句时连这个文件一起改。
+const REWORDED_2026_12_10 = ["app.title", "input.placeholder", "empty.lead", "flag.placeholder"];
 test("3.4c 之前就有的中文文案一个字都没变", () => {
   const pinned = JSON.parse(readFileSync(join(WEBCHAT, "tests", "zh_pre_3_4c.json"), "utf8"));
   const pinnedKeys = Object.keys(pinned);
   assert.ok(pinnedKeys.length >= 75, `只钉了 ${pinnedKeys.length} 条`);
   // model.warning 原本在这份快照里; 2026-11-29 按协调方的裁定有意改写 (下面单独有一条测试钉新句), 所以拿了出来。
   assert.ok(!("model.warning" in pinned));
+  // 2026-12-10 对外内容审查 (R-3 站名、R-6 书面化) 有意改写的四条, 同样拿了出来, 由下面「2026-12-10 改写」那条测试钉新句。
+  for (const k of REWORDED_2026_12_10) assert.ok(!(k in pinned), k);
   for (const k of pinnedKeys) {
     assert.ok(entry(k), `原有的文案 key 不见了: ${k}`);
     assert.equal(entry(k)[0], pinned[k], `${k} 的中文变了`);
@@ -263,7 +267,7 @@ test("3.4c 之前就有的中文文案一个字都没变", () => {
   // 2026-12 换皮新增: src.* (来源卡片) / site.* (公开档首屏、侧栏作者区)。
   // 2026-12 第二轮新增: theme.* (主题切换)。
   const NEW = ["about.", "notes.", "lang.", "quota.rules", "byok.hint", "byok.more", "list.sep", "model.warning", "src.", "site.", "theme."];
-  const unaccounted = keys().filter((k) => !(k in pinned) && !NEW.some((p) => k.startsWith(p)));
+  const unaccounted = keys().filter((k) => !(k in pinned) && !REWORDED_2026_12_10.includes(k) && !NEW.some((p) => k.startsWith(p)));
   assert.deepEqual(unaccounted, []);
 });
 
@@ -287,4 +291,20 @@ test("「未验证」提示: 只说核实得了的事 (还没有通过本站的�
   }
   // index.html 里的默认文字 (脚本没跑起来时看到的) 也是新句
   assert.ok(stripHtml(src("index.html")).includes(`data-i18n="model.warning" hidden>${zh}</div>`));
+});
+
+// ── 2026-12-10 对外内容审查有意改写的中文 (站名统一为「SDTM Pedia 问答」、口语改书面语) ──
+// 私有档中文界面也跟着变; 浏览器基线 (tests/test_webchat_i18n_browser.py) 用同一张新旧对照表换句比对。
+test("2026-12-10 改写: 站名与书面化的几句", () => {
+  assert.deepEqual(entry("app.title"), ["SDTM Pedia 问答", "SDTM Pedia Q&A", "SDTM Pedia Q&A"]);
+  assert.equal(entry("input.placeholder")[0], "请输入与 SDTM 相关的问题……");
+  assert.equal(entry("empty.lead")[0], "基于 CDISC SDTMIG、SDTM 模型与受控术语的检索增强问答。回答附来源，请以标准原文为准。");
+  assert.equal(entry("flag.placeholder")[0], "请说明回答中的错误或不足，以及期望的内容（可留空）");
+  assert.deepEqual(entry("src.open"), ["知识库文件 ↗", "KB file ↗", "KB ファイル ↗"]);
+  // 「SDTM IG」统一写成「SDTMIG」
+  for (const k of keys()) for (const s of entry(k)) assert.ok(!s.includes("SDTM IG"), `${k}: ${s}`);
+  // index.html 里的默认文字 (脚本没跑起来时看到的) 与表一致
+  const html = src("index.html");
+  assert.ok(html.includes("<title>SDTM Pedia 问答</title>"));
+  assert.ok(html.includes('placeholder="请输入与 SDTM 相关的问题……"'));
 });

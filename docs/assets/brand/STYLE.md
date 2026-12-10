@@ -9,6 +9,7 @@
 - 右栏 x=828, 宽 400 (左栏文字须在 x≈800 前结束, 给 Windows 字体留余量): 与本仓相关的示意卡片 (本仓为带出处的问答卡; pedia 可换成目录树或域卡片), 同样的圆角、描边和阴影。
 - 亮/暗两版 + 中/英两版, README 用 `<picture>` + `prefers-color-scheme` 切换。
 - 字体只用系统无衬线栈 (`-apple-system, Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans SC …`), 不嵌外部字体、不用外部图床。
+- 社交预览与右栏卡片的内部尺寸以 `build_assets.py` 为准；改脚本数值时同步本节。
 
 ## 色板 (与 `webchat/style.css` 方案 A 一致)
 

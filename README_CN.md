@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/banner-zh-dark.svg">
-  <img src="docs/assets/brand/banner-zh-light.svg" width="100%" alt="sdtm-rag：面向 CDISC SDTM 标准的多语言知识库与可溯源问答">
+  <img src="docs/assets/brand/banner-zh-light.svg" width="100%" alt="sdtm-rag：SDTM Pedia 的多语言可溯源问答服务">
 </picture>
 
 <br>
@@ -31,21 +31,21 @@
 
 ## 解决的问题
 
-CDISC SDTM 标准文档篇幅浩繁，且权威版本仅以英文发布。确认某个变量属于哪个 domain、适用哪个码表、不完整日期如何填写，通常需要在多份 PDF 与规格表之间反复对照；对母语不是英语的读者而言，成本更高。通用聊天机器人可以流畅作答，却无法说明答案的出处。
+CDISC SDTM 标准文档篇幅浩繁，且权威版本仅以英文发布。确认某个变量属于哪个域、适用哪个码表、不完整日期如何填写，通常需要在多份 PDF 与规格表之间反复对照；对母语不是英语的读者而言，成本更高。通用聊天机器人可以流畅作答，但通常无法指出答案依据的是标准中的哪一处。
 
-sdtm-rag 依据标准原文作答并列出来源，每一处陈述都可以回到对应的知识库文件核对。
+sdtm-rag 依据由标准整理而成的知识库作答并列出来源，每一处陈述都可以回到对应的知识库文件核对。
 
 ## 亮点
 
 | | 数据 | 说明 |
 |---|---|---|
-| **覆盖范围** | **63** 个 domain · **1,917** 个变量定义（按 domain 计） · **1,005** 个码表 · **37,939** 个术语 | 涵盖 SDTMIG v3.4 全部 domain 与 CDISC 受控术语，切分为 **4,333** 个检索片段 |
+| **覆盖范围** | **63** 个域（domain）· **1,917** 条变量定义（按域计；去重后 1,523 个）· **1,005** 个码表（codelist） · **37,939** 个术语 | 涵盖 SDTMIG v3.4 全部域与 CDISC 受控术语，切分为 **4,333** 个检索片段 |
 | **检索质量** | 140 题标准题集的来源召回率 **99.2%**（138 题全部召回） | 仅评检索：衡量正确的出处是否被检索到，不评价模型回答的文字 |
-| **混合检索** | 向量检索（Chroma）+ BM25，经 RRF 融合 | 对向量检索容易遗漏的 CT 编码、码表、变量与 domain 关系等问题，另由知识图谱确定性查找补充 |
+| **混合检索** | 向量检索（Chroma）+ BM25，经 RRF 融合 | 对向量检索容易遗漏的 CT 编码、码表、变量与域的对应关系等问题，另由知识图谱确定性查找补充 |
 | **可溯源回答** | 每条回答下列出编号来源，可打开对应的知识库文件 | 回答生成后再做校验：数量与知识图谱计数不符时，在回答后追加更正 |
 | **多语言** | 界面提供中文、日文、英文；提问语言不限 | 界面语言跟随浏览器，深浅色跟随系统 |
 | **公开演示** | 每天 10 题免费提问，或使用自己的 key 调用 8 家模型服务商 | key 保存在浏览器中、随每次提问发送；服务器仅在内存中使用，不写入磁盘或日志 |
-| **工程质量** | 后端 3,723 个测试通过（缺本地数据或 KB tag 时跳过 63 个）· 前端 144 个测试全部通过 | 容器化部署，带健康检查与自动回滚 |
+| **工程质量** | 后端 3,723 个测试通过（缺本地数据或 KB tag 时跳过 63 个）· 前端 161 个测试全部通过 | 容器化部署，带健康检查；私有实例失败自动回滚，公开实例失败即停机待人工处理 |
 
 以上数据于 2026-12-10 核对，命令与证据见 [docs/project_details_CN.md](docs/project_details_CN.md#评测)。
 
@@ -53,7 +53,7 @@ sdtm-rag 依据标准原文作答并列出来源，每一处陈述都可以回�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/qa-zh-dark.png">
-  <img src="docs/assets/screenshots/qa-zh-light.png" width="100%" alt="问答站回答 AE 域中 AESER 与 AESEV 的区别，正文逐段注明知识库出处">
+  <img src="docs/assets/screenshots/qa-zh-light.png" width="100%" alt="问答站回答 AE 域中 AESER 与 AESEV 的区别，回答下方列出编号来源，可打开对应的知识库文件">
 </picture>
 
 - **问答站：[sdtm.bojiang.org](https://sdtm.bojiang.org)**，对所有人开放。免费提问由 Claude Haiku 5.5 作答（出错时可能改由备用模型作答，回答中会注明）；填入自己的 API key 后，可选用 Anthropic、OpenAI、Google Gemini、DeepSeek、通义千问、Kimi、智谱 GLM 或硅基流动的模型。

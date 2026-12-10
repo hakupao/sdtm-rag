@@ -1,4 +1,4 @@
-// 来源卡片的纯逻辑 (不碰 DOM): 一条 SSE sources 项 → 卡片上显示什么、「原文」链到哪。
+// 来源卡片的纯逻辑 (不碰 DOM): 一条 SSE sources 项 → 卡片上显示什么、「知识库文件 ↗」链到哪。
 import { KB_REF, KB_BLOB } from "./site.js";
 
 // knowledge_base/ 下的顶层目录 / 文件 (vendor/sdtm-pedia/knowledge_base 实际结构)。不在表里的一律不出链接。
@@ -16,7 +16,7 @@ export function kbPath(source) {
   return TOP.has(parts[0]) ? source : null;
 }
 
-// 「原文 ↗」地址; 研究资料 (corpus=study) 与不认识的路径 ⇒ null (不出链接)。
+// 「知识库文件 ↗」地址; 研究资料 (corpus=study) 与不认识的路径 ⇒ null (不出链接)。
 export function sourceUrl(src) {
   if (!src || src.corpus === "study") return null;
   const p = kbPath(src.source);
