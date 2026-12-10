@@ -15,7 +15,7 @@ CDISC SDTM 标准文档篇幅浩繁，且仅有英文版本。[SDTM Pedia](https
 | 组成 | 定位 | 访问 |
 |---|---|---|
 | **SDTM Pedia** | 结构化 SDTM 知识库（推荐入口） | 知识库站：[sdtm.bojiangz.com](https://sdtm.bojiangz.com) · 仓库：[hakupao/sdtm-pedia](https://github.com/hakupao/sdtm-pedia) |
-| **sdtm-rag** | 基于该知识库的问答服务 | 公开演示站：[sdtm.itms.work](https://sdtm.itms.work) |
+| **sdtm-rag** | 基于该知识库的问答服务 | 公开演示站：[sdtm.bojiang.org](https://sdtm.bojiang.org) |
 
 范围与依据：语料覆盖 SDTM v2.0 与 SDTMIG v3.4 的 63 个 domain、受控术语、模型概念和实施指南各章，固定在知识库发布版本 `kb-2026.11.28`。在 140 题 CDISC 标准题集上，仅检索模式的来源召回率为 0.9917（复现命令见「评测」一节）。问答界面提供中文、日文、英文三种语言，默认跟随浏览器语言与系统深浅色设置。本项目为个人开源项目，与 CDISC 无隶属或背书关系。
 
@@ -106,7 +106,7 @@ node --test webchat/tests/*.test.mjs
 
 ## 现状与计划
 
-- **公开演示站**：[https://sdtm.itms.work](https://sdtm.itms.work)，2026-11-30 起对所有人开放。它用与私有站相同的镜像，以公开档运行，经 Cloudflare 隧道对外。
+- **公开演示站**：[https://sdtm.bojiang.org](https://sdtm.bojiang.org)，2026-11-30 起对所有人开放。它用与私有站相同的镜像，以公开档运行，经 Cloudflare 隧道对外。
   - 免费提问：每位访客（每个浏览器）每天 10 题，每个 IP 每天合计 50 题，UTC 0 点重置；本站自己的 API 花费每天上限 5 美元。免费提问由 Claude Haiku 5.5 作答，不联网检索。
   - 自带 key（BYOK）：在设置里填自己的 API key，可选 Anthropic、OpenAI、Google Gemini、DeepSeek、通义千问（阿里云百炼）、Kimi（月之暗面）、智谱 GLM、硅基流动。这样提问不占免费额度，费用记在你的服务商账户上。key 以未加密形式保存在浏览器的 localStorage 中；服务器仅在内存中使用，不写入磁盘或日志。
   - 内容：只有根据 CDISC 公开发布的标准（SDTM v2.0、SDTMIG v3.4、受控术语）整理的知识库，不含私有的研究资料。

@@ -7,7 +7,7 @@ export const AUTHOR = {
   github: "https://github.com/hakupao",
 };
 
-// 知识库站 (sdtm-pedia, 主推入口)。问答站 = https://sdtm.itms.work (本站)。
+// 知识库站 (sdtm-pedia, 主推入口)。问答站 = https://sdtm.bojiang.org (本站)。
 export const HOME_URL = "https://sdtm.bojiangz.com";
 
 // 来源卡片「原文 ↗」链到 GitHub 上这个 tag 的 knowledge_base/ 文件。

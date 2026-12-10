@@ -15,7 +15,7 @@ The CDISC SDTM documentation is extensive and published in English only. [SDTM P
 | Component | Role | Access |
 |---|---|---|
 | **SDTM Pedia** | Structured SDTM knowledge base (recommended starting point) | Site: [sdtm.bojiangz.com](https://sdtm.bojiangz.com) · Repository: [hakupao/sdtm-pedia](https://github.com/hakupao/sdtm-pedia) |
-| **sdtm-rag** | Q&A service built on that knowledge base | Public demo: [sdtm.itms.work](https://sdtm.itms.work) |
+| **sdtm-rag** | Q&A service built on that knowledge base | Public demo: [sdtm.bojiang.org](https://sdtm.bojiang.org) |
 
 Scope and evidence: the corpus covers 63 SDTM domains, controlled terminology, model concepts and implementation-guide chapters from SDTM v2.0 and SDTMIG v3.4, pinned to knowledge-base release `kb-2026.11.28`. On the 140-question CDISC gold set, retrieval-only source recall is 0.9917 (see [Evaluation](#evaluation) for the command). The chat interface is available in Chinese, Japanese and English and follows the browser language and the system colour scheme. This is a personal open-source project; it is not affiliated with or endorsed by CDISC.
 
@@ -106,7 +106,7 @@ Production runs as a container (`deploy/container/`). On pushes to `main` that t
 
 ## Status and roadmap
 
-- **Public demo**: [https://sdtm.itms.work](https://sdtm.itms.work), open to everyone since 2026-11-30. It runs the same image as the private instance in its public tier, behind a Cloudflare Tunnel.
+- **Public demo**: [https://sdtm.bojiang.org](https://sdtm.bojiang.org), open to everyone since 2026-11-30. It runs the same image as the private instance in its public tier, behind a Cloudflare Tunnel.
   - Free questions: 10 per visitor (browser) per day and 50 per IP address per day, reset at 00:00 UTC, and the site's own API spending is capped at 5 USD per day. Free questions are answered by Claude Haiku 5.5 and do not search the web.
   - Bring your own key (BYOK): enter an API key in Settings to ask with Anthropic, OpenAI, Google Gemini, DeepSeek, Qwen (Alibaba Cloud Model Studio), Kimi (Moonshot AI), Zhipu GLM or SiliconFlow. Those questions do not use the free quota and are billed to your provider account. The key is stored, unencrypted, in your browser's localStorage; the server uses it in memory only and does not write it to disk or to logs.
   - Content: only the CDISC corpus built from the publicly released standards (SDTM v2.0, SDTMIG v3.4, controlled terminology). The private study corpus is not on the demo.
