@@ -1,6 +1,6 @@
-// 拒绝 (§2.3) / 降级 (§2.4) / 剩余额度 (§2.5) 的文案 (zh + en) + 降级提示的一行渲染。
+// 拒绝 (§2.3) / 降级 (§2.4) / 剩余额度 (§2.5) 的文案 (zh + en + ja) + 降级提示的一行渲染。
 // 语言: 跟界面当前语言走 (js/i18n.js, 3.4c 起可切换; 默认 zh)。
-// ⚠ 界面文案有两处: 这里的三张表 (REFUSAL / CAPABILITY / REASON, 按服务端的 code 查, 中英各一份) 和 js/i18n.js 的文案表
+// ⚠ 界面文案有两处: 这里的三张表 (REFUSAL / CAPABILITY / REASON, 按服务端的 code 查, 中英日各一份) 和 js/i18n.js 的文案表
 // (其余全部)。这里的没有搬过去, 是因为它们按 code 取、带各自的拼接逻辑; 两处都跟同一个当前语言。
 // ⚠ 形状校验全在这里: 字段经 SSE / localStorage 往返到达, 一抛异常死的是整段历史渲染。
 import { getLang, t } from "./i18n.js";
@@ -56,6 +56,24 @@ const REFUSAL = {
     site_busy: (d) => `The site is busy right now — please retry${d.retry ? ` in ${d.retry}s` : " shortly"}.`,
     storage_full: () => "The feedback log is full; flags cannot be saved right now.",
   },
+  ja: {
+    free_quota_exhausted: (d) => `本日の無料枠を使い切りました${d.reset ? ` (${d.reset} にリセット)` : ""}。設定で自分の API キーを入力すると質問を続けられます。`,
+    site_cap_reached: (d) => `本サイトの本日の無料予算を使い切ったため、無料の質問を停止しています${d.reset ? ` (${d.reset} に再開)` : ""}。自分の API キーなら引き続き使えます。`,
+    site_cap_reached_byok: (d) => `自分のキーでの質問を支える補助的な呼び出し (検索など) の本日の予算を使い切りました${d.reset ? `。${d.reset} に再開します` : ""}。`,
+    free_tier_disabled: () => "無料の質問は一時的に停止しています。自分の API キーなら使えます。",
+    rate_limited: (d) => `リクエストが多すぎます。${d.retry ? `${d.retry} 秒後に` : "しばらくしてから"}もう一度お試しください。`,
+    daily_limit: (d) => `本日の上限に達しました。${d.retryAt} 以降にもう一度お試しください。`,
+    byok_key_invalid: (d) => `API キーが無効か、権限がありません${d.provider ? ` (${d.provider})` : ""}。設定でキーを確認または削除してください。`,
+    byok_provider_error: (d) => `${d.provider || "プロバイダ"} がエラーを返しました${d.upstream ? ` (HTTP ${d.upstream})` : ""}。しばらくしてからもう一度お試しください。`,
+    model_not_allowed: (d) => `選んだモデルは使えません${d.allowed ? `。選べるモデル: ${d.allowed}` : ""}`,
+    custom_base_not_allowed: () => "本サイトでは独自の API アドレスは使えません。",
+    not_on_this_tier: (d) => `本サイトではこの機能を提供していません${d.feature ? ` (${d.feature})` : ""}。`,
+    request_too_large: (d) => `リクエストが大きすぎます${d.limit ? ` (上限 ${d.limit} バイト)` : ""}。質問を短くするか、新しいチャットを始めてください。`,
+    provider_required: () => "設定で、この API キーのプロバイダを選んでください。",
+    byok_key_missing: (d) => `プロバイダ${d.provider ? ` ${d.provider}` : ""}を選びましたが、API キーが入力されていません。`,
+    site_busy: (d) => `ただいま混み合っています。${d.retry ? `${d.retry} 秒後に` : "しばらくしてから"}もう一度お試しください。`,
+    storage_full: () => "報告の記録がいっぱいのため、今は送信できません。",
+  },
 };
 
 // 额度类拒绝: "重试"没用 (再发一次还是拒), 该做的是去设置里填自己的 key。
@@ -84,7 +102,7 @@ export function refusalText(detail, lang = uiLang(), retryAfter = null, ctx = nu
   const retry = str(d.retry_after_s ?? retryAfter);
   const code = variant(raw, d, c, retry);
   const fn = (REFUSAL[lang] || REFUSAL.zh)[code];
-  if (!fn) return str(d.message) || raw || (lang === "en" ? "Request refused" : "请求被拒绝");
+  if (!fn) return str(d.message) || raw || ({ en: "Request refused", ja: "リクエストが拒否されました" }[lang] || "请求被拒绝");
   return fn({
     reset: fmtTime(d.reset_at),
     retry,
@@ -115,12 +133,15 @@ export function httpErrorView(status, body, retryAfter = null, lang = uiLang(), 
 const CAPABILITY = {
   zh: { web_tools: "本次未联网", vision: "未附 PDF 画面", dossier_auto: "未自动挂载研读包" },
   en: { web_tools: "Web search off", vision: "PDF page images not attached", dossier_auto: "Study dossier not auto-attached" },
+  ja: { web_tools: "今回は Web 検索なし", vision: "PDF の画面は添付なし", dossier_auto: "スタディ資料パックの自動添付なし" },
 };
 const REASON = {
   zh: { no_tool_calling: "所选模型不支持工具调用", no_vision: "所选模型不支持看图",
         context_too_small: "所选模型上下文太短", free_tier_no_web: "免费额度不联网, 填入自己的 API key 后可用" },
   en: { no_tool_calling: "the model has no tool calling", no_vision: "the model has no vision",
         context_too_small: "the model's context window is too small", free_tier_no_web: "free questions do not search the web; add your own API key" },
+  ja: { no_tool_calling: "選んだモデルはツール呼び出しに対応していません", no_vision: "選んだモデルは画像を扱えません",
+        context_too_small: "選んだモデルのコンテキストが短すぎます", free_tier_no_web: "無料の質問では Web を検索しません。自分の API キーを入力すると使えます" },
 };
 
 // 未知 capability / reason ⇒ 原值照显 (契约: 未知 reason 显示原值)。
@@ -152,8 +173,12 @@ export function renderDowngrades(turn, list) {
 // §2.5 剩余额度。缺失 / 形状坏 ⇒ null (= 不显示; 私有档无限额)。
 export function quotaText(q, byokActive = false, lang = uiLang()) {
   if (!q || typeof q !== "object" || !Number.isFinite(q.free_remaining) || !Number.isFinite(q.free_per_day)) return null;
-  if (byokActive || q.byok === true) return lang === "en" ? "Using your own API key · free quota not used" : "使用自己的 API key · 不占免费额度";
+  if (byokActive || q.byok === true) {
+    return { en: "Using your own API key · free quota not used", ja: "自分の API キーを使用中 · 無料枠は使いません" }[lang]
+      || "使用自己的 API key · 不占免费额度";
+  }
   const reset = fmtTime(q.reset_at);
   if (lang === "en") return `Free today: ${q.free_remaining}/${q.free_per_day}${reset ? ` · resets ${reset}` : ""}`;
+  if (lang === "ja") return `本日の無料 ${q.free_remaining}/${q.free_per_day} 問${reset ? ` · ${reset} にリセット` : ""}`;
   return `今日免费 ${q.free_remaining}/${q.free_per_day} 题${reset ? ` · ${reset} 重置` : ""}`;
 }

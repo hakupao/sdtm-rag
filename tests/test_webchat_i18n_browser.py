@@ -42,14 +42,32 @@ def _with_new_warning(lines: list[str]) -> list[str]:
     return [_NEW_WARNING if x == _OLD_WARNING else x for x in lines]
 
 
-# 3.4c 在私有档界面上多出来的东西, 一共就这些 (多一个少一个都红)。
-_ADDED_LINES = ["EN"]
-_ADDED_ATTRS = ["title@lang-btn=Switch to English", "aria-label@lang-btn=Switch to English",
+# 3.4c 以来在私有档界面上多出来的东西, 一共就这些 (多一个少一个都红)。
+# 2026-12 第二轮: 语言入口从「EN」切换钮改成语言菜单 (钮上写当前语言「中文」, 菜单收着时不可见);
+# 设置面板最上面多了「主题」一节 (三个图标钮, 只有 title / aria-label)。
+_ADDED_LINES = ["中文"]
+_ADDED_ATTRS = ["title@lang-btn=语言", "aria-label@lang-btn=语言: 中文",
                 "title@about-btn=关于", "aria-label@about-btn=关于"]
+_ADDED_SETTINGS_LINES = ["主题"]
+_ADDED_SETTINGS_ATTRS = ["aria-label@seg=主题", "title@theme-system=跟随系统", "aria-label@theme-system=跟随系统",
+                         "title@theme-light=浅色", "aria-label@theme-light=浅色",
+                         "title@theme-dark=深色", "aria-label@theme-dark=深色"]
+_SETTINGS_STATES = {"settings", "settings_own_key"}
+
+
+def _added(name: str) -> tuple[list[str], list[str]]:
+    if name in _SETTINGS_STATES:
+        return _ADDED_LINES + _ADDED_SETTINGS_LINES, _ADDED_ATTRS + _ADDED_SETTINGS_ATTRS
+    return _ADDED_LINES, _ADDED_ATTRS
 
 _CJK = re.compile(r"[぀-ヿ一-鿿]")
-# 英文界面里允许出现的中文: 语言切换入口本身 (给看不懂英文的人), 以及服务端给的服务商名字 (/api/info 的 label, 不归界面管)。
-_EN_ALLOWED = ("切换到中文", "中文", "通义千问 (阿里云百炼)")      # 长的在前: 逐个抹掉再查剩下的
+# 公开档首屏的多语言示例题 (2026-12 第二轮): 固定用中文 / 日文写, 在任何界面语言里都一样 (webchat/js/render.js MULTI_EXAMPLES)。
+_EX_ZH = "AE 域中 AESER 与 AESEV 的区别是什么?"
+_EX_JA = "SUPPQUAL はどんなときに使いますか? AE の例を挙げてください"
+# 英文界面里允许出现的中日文: 公开档的中文 / 日文示例题和它们的语言标签、语言名 (各用自己的文字写),
+# 以及服务端给的服务商名字 (/api/info 的 label, 不归界面管)。
+_EN_ALLOWED = (_EX_ZH, _EX_JA, "通义千问 (阿里云百炼)", "日本語", "中文")      # 长的在前: 逐个抹掉再查剩下的
+_TITLES = {"zh": "SDTM 知识库助手", "en": "SDTM Knowledge Assistant", "ja": "SDTM ナレッジアシスタント"}
 
 _EXHAUSTED = (429, {"detail": {"code": "free_quota_exhausted", "message": "今日免费提问次数已用完",
                                "remaining": 0, "reset_at": "2026-11-30T00:00:00Z"}})
@@ -104,10 +122,11 @@ def _minus(items: list[str], added: list[str]) -> list[str]:
 
 # ── 私有档: 中文界面逐字不变 ──────────────────────────────────────────────
 
-@pytest.mark.parametrize("locale", ["zh-CN", "ja-JP"])
+@pytest.mark.parametrize("locale", ["zh-CN"])
 def test_private_tier_chinese_ui_is_the_baseline_plus_two_entry_points(live, browser, locale):
-    """私有档 + 中文 / 日文浏览器 (没选过语言): 五个状态的可见文字与属性 = 3.4c 之前的基线 + 语言切换、关于两个入口。
-    日文浏览器在私有档维持中文 (2026-11-29 裁定), 所以 ja-JP 与 zh-CN 用同一份口径。"""
+    """私有档 + 中文浏览器 (没选过语言): 五个状态的可见文字与属性 = 3.4c 之前的基线 + 语言、关于两个入口 (+ 设置里的主题)。
+    基线文件里的 ja-JP 那份不再比对: 2026-12-10 起日文浏览器默认是日文界面 (主人定的语言规则), 见
+    test_private_tier_japanese_browser_gets_the_japanese_ui。基线文件本身没有重录。"""
     ctx, page = _page(browser, locale)
     try:
         states = P.private_states(page, live.url)
@@ -129,8 +148,9 @@ def test_private_tier_chinese_ui_is_the_baseline_plus_two_entry_points(live, bro
         # 前提自查: 基线里旧句恰好出现在预期的那三个状态里, 各一次 —— 否则下面的替换是在比一个不存在的东西
         assert want["lines"].count(_OLD_WARNING) == (1 if name in _STATES_WITH_WARNING else 0), name
         assert _OLD_WARNING not in got["lines"], f"{name}: 旧的内部用语还在"
-        assert _minus(got["lines"], _ADDED_LINES) == _with_new_warning(want["lines"]), f"{name}: 可见文字变了"
-        assert _minus(got["attrs"], _ADDED_ATTRS) == want["attrs"], f"{name}: title / placeholder / aria-label 变了"
+        add_lines, add_attrs = _added(name)
+        assert _minus(got["lines"], add_lines) == _with_new_warning(want["lines"]), f"{name}: 可见文字变了"
+        assert _minus(got["attrs"], add_attrs) == want["attrs"], f"{name}: title / placeholder / aria-label 变了"
         assert got["options"] == want["options"], f"{name}: 下拉选项变了"
 
 
@@ -140,7 +160,7 @@ _NEW_PRIVATE_KEY_HINT = ("key 保存在你这台设备的浏览器里 (未加密
                          "服务器只在内存中使用, 用来调用你所选的服务商, 不写入磁盘、不写入日志。模型调用的费用记在你的服务商账户上。")
 
 
-@pytest.mark.parametrize("locale", ["zh-CN", "ja-JP"])
+@pytest.mark.parametrize("locale", ["zh-CN"])
 def test_private_tier_with_own_key_enabled_changes_only_the_key_note(live, browser, locale):
     """「私有档中文界面逐字不变」的一个**有意的例外** (独立审查 M2): 实例开了自带 key 的私有档, 设置面板里那句 key 说明
     换成了核实过的版本, 下面多一个通到「关于」的链接。除此之外 (和两个新入口) 这个状态也逐字不变。"""
@@ -154,9 +174,10 @@ def test_private_tier_with_own_key_enabled_changes_only_the_key_note(live, brows
     expected = []
     for line in want["lines"]:
         expected += [_NEW_PRIVATE_KEY_HINT, "key 的保存和使用 · 详细说明"] if line == _OLD_KEY_HINT else [line]
-    assert _minus(got["lines"], _ADDED_LINES) == expected
+    add_lines, add_attrs = _added("settings_own_key")
+    assert _minus(got["lines"], add_lines) == expected
     assert "Cloudflare" not in "\n".join(got["lines"])             # 私有站不经 Cloudflare, 说明里不能出现
-    assert _minus(got["attrs"], _ADDED_ATTRS) == want["attrs"]
+    assert _minus(got["attrs"], add_attrs) == want["attrs"]
     assert got["options"] == want["options"]
     assert got["lang"] == "zh"
 
@@ -185,21 +206,30 @@ def test_private_tier_has_no_public_only_elements(live, browser):
 # ── 语言默认值与切换 ──────────────────────────────────────────────────────
 
 @pytest.mark.parametrize(("info_name", "locale", "want"), [
-    ("public", "zh-CN", "zh"), ("public", "en-US", "en"), ("public", "ja-JP", "en"), ("public", "de-DE", "en"),
-    ("private", "zh-CN", "zh"), ("private", "en-US", "en"), ("private", "ja-JP", "zh"), ("private", "de-DE", "zh"),
+    ("public", "zh-CN", "zh"), ("public", "en-US", "en"), ("public", "ja-JP", "ja"), ("public", "de-DE", "en"),
+    ("private", "zh-CN", "zh"), ("private", "en-US", "en"), ("private", "ja-JP", "ja"), ("private", "de-DE", "en"),
 ])
 def test_default_language_follows_the_browser_and_the_tier(live, browser, info_name, locale, want):
-    """没选过语言: 浏览器中文 ⇒ 中文, 英文 ⇒ 英文; 其它语言 公开档 ⇒ 英文, 私有档 ⇒ 中文。两档各钉绝对值。"""
+    """没选过语言 (2026-12-10 主人定, 两档相同): 浏览器中文 ⇒ 中文, 日文 ⇒ 日文, 英文 ⇒ 英文, 其它语言 ⇒ 英文。
+    (2026-11-29 的旧规则在私有档把日文 / 其它语言浏览器显示成中文; 这条测试的私有档那两格因此改了期望值。)"""
     ctx, page = _page(browser, locale)
     try:
         P.stub(page, P.PUBLIC_INFO if info_name == "public" else P.PRIVATE_INFO)
         P.ready(page, live.url)
         assert page.evaluate("document.documentElement.lang") == want
-        assert page.inner_text(".empty h1") == {"zh": "SDTM 知识库助手", "en": "SDTM Knowledge Assistant"}[want]
-        assert page.title() == {"zh": "SDTM 知识库助手", "en": "SDTM Knowledge Assistant"}[want]
+        assert page.inner_text(".empty h1") == _TITLES[want]
+        assert page.title() == _TITLES[want]
         assert page.evaluate("localStorage.getItem('sdtm_ui_lang')") is None, "没点过切换就不该写选择"
+        assert page.get_attribute("#lang-opt-auto", "aria-pressed") == "true"
     finally:
         ctx.close()
+
+
+def _pick_lang(page, choice: str):
+    page.click("#lang-btn")
+    page.wait_for_selector("#lang-menu:not([hidden])")
+    page.click(f"#lang-opt-{choice}")
+    assert not page.locator("#lang-menu").is_visible(), "选完菜单要收起"
 
 
 def test_language_choice_is_remembered_across_reloads(live, browser):
@@ -207,19 +237,35 @@ def test_language_choice_is_remembered_across_reloads(live, browser):
     try:
         P.stub(page, P.PUBLIC_INFO)
         P.ready(page, live.url)
-        assert page.inner_text("#lang-btn") == "EN"
-        page.click("#lang-btn")
+        assert page.inner_text("#lang-btn") == "中文"
+        assert not page.locator("#lang-menu").is_visible()
+        _pick_lang(page, "en")
         assert page.evaluate("document.documentElement.lang") == "en"
         assert page.inner_text(".empty h1") == "SDTM Knowledge Assistant"
-        assert page.inner_text("#lang-btn") == "中文"
+        assert page.inner_text("#lang-btn") == "English"
         assert page.get_attribute("#input", "placeholder") == "Ask something about SDTM…"
         assert page.evaluate("localStorage.getItem('sdtm_ui_lang')") == "en"
         P.ready(page, live.url)                                   # 重新打开: 浏览器是中文, 但选过英文
         assert page.evaluate("document.documentElement.lang") == "en"
         assert page.inner_text(".empty h1") == "SDTM Knowledge Assistant"
-        page.click("#lang-btn")
+        _pick_lang(page, "ja")
+        assert page.inner_text(".empty h1") == "SDTM ナレッジアシスタント"
+        assert page.get_attribute("#input", "placeholder") == "SDTM について質問…"
+        assert page.evaluate("localStorage.getItem('sdtm_ui_lang')") == "ja"
+        assert page.get_attribute("#lang-opt-ja", "aria-pressed") == "true"
+        _pick_lang(page, "auto")                                  # 跟随系统: 忘掉选择, 回到浏览器语言
         assert page.inner_text(".empty h1") == "SDTM 知识库助手"
-        assert page.evaluate("localStorage.getItem('sdtm_ui_lang')") == "zh"
+        assert page.evaluate("localStorage.getItem('sdtm_ui_lang')") is None
+        P.ready(page, live.url)
+        assert page.evaluate("document.documentElement.lang") == "zh"
+        # Esc / 点外面也能收起菜单
+        page.click("#lang-btn")
+        page.wait_for_selector("#lang-menu:not([hidden])")
+        page.keyboard.press("Escape")
+        assert not page.locator("#lang-menu").is_visible()
+        page.click("#lang-btn")
+        page.click(".empty h1")
+        assert not page.locator("#lang-menu").is_visible()
     finally:
         ctx.close()
 
@@ -346,7 +392,7 @@ def _overflow(page) -> tuple[int, int]:
     return tuple(page.evaluate("[document.documentElement.scrollWidth, window.innerWidth]"))
 
 
-@pytest.mark.parametrize("locale", ["zh-CN", "en-US"])
+@pytest.mark.parametrize("locale", ["zh-CN", "en-US", "ja-JP"])
 def test_narrow_screen_layout(live, browser, locale):
     """390px 宽 (3.4c 之前: scrollWidth 532, 标题只剩 46px, 侧栏占着 260px 不收)。"""
     ctx, page = _page(browser, locale, (390, 844))
@@ -454,6 +500,7 @@ _OWN_KEY = ("localStorage.setItem('sdtm_byok_key_v1', JSON.stringify({provider: 
 @pytest.mark.parametrize("width", [641, 700, 768, 800, 900, 901, 1024, 1100, 1159, 1161, 1200, 1280])
 @pytest.mark.parametrize(("info_name", "locale", "own_key"), [
     ("public", "zh-CN", False), ("public", "en-US", False), ("public", "en-US", True), ("private", "zh-CN", False),
+    ("public", "ja-JP", False), ("public", "ja-JP", True),
 ])
 def test_topbar_keeps_everything_inside_at_medium_widths(live, browser, width, info_name, locale, own_key):
     """侧栏展开 (宽屏默认) 时, 顶栏里的每样东西都在顶栏里、标题和徽标上的字都不被截断、页面不横向溢出。
@@ -586,14 +633,19 @@ def test_about_dialog_traps_focus_and_returns_it(live, browser):
         ctx.close()
 
 
-def test_language_button_is_tagged_with_the_language_it_names(live, browser):
+def test_language_names_are_tagged_with_their_own_language(live, browser):
+    """语言名各用自己的文字写, 并标上那种语言 (读屏按对的发音读): 钮上的当前语言、菜单里的三项。"""
     ctx, page = _page(browser, "en-US")
     try:
         P.stub(page, P.PUBLIC_INFO)
         P.ready(page, live.url)
-        assert (page.inner_text("#lang-btn"), page.get_attribute("#lang-btn", "lang")) == ("中文", "zh")
-        page.click("#lang-btn")
-        assert (page.inner_text("#lang-btn"), page.get_attribute("#lang-btn", "lang")) == ("EN", "en")
+        assert (page.inner_text("#lang-name"), page.get_attribute("#lang-name", "lang")) == ("English", "en")
+        assert page.get_attribute("#lang-btn", "aria-label") == "Language: English"
+        _pick_lang(page, "zh")
+        assert (page.inner_text("#lang-name"), page.get_attribute("#lang-name", "lang")) == ("中文", "zh")
+        assert page.get_attribute("#lang-btn", "aria-label") == "语言: 中文"
+        for code in ("zh", "en", "ja"):
+            assert page.get_attribute(f"#lang-opt-{code}", "lang") == code
     finally:
         ctx.close()
 
@@ -608,13 +660,13 @@ def test_untouched_rename_of_an_untitled_chat_does_not_freeze_its_title(live, br
         page.dblclick("#conv-list .title")
         page.wait_for_selector("#conv-list .rename-input")
         page.click("#input")                                      # 失焦 = 提交
-        page.click("#lang-btn")
+        _pick_lang(page, "zh")
         assert page.inner_text("#conv-list .title") == "新对话"
         # 真的改了名的照常保存
         page.dblclick("#conv-list .title")
         page.fill("#conv-list .rename-input", "AE notes")
         page.keyboard.press("Enter")
-        page.click("#lang-btn")
+        _pick_lang(page, "en")
         assert page.inner_text("#conv-list .title") == "AE notes"
     finally:
         ctx.close()
@@ -674,5 +726,199 @@ def test_public_history_sources_open_after_reload(live, browser):
         page.reload()
         page.wait_for_selector(".sources")
         _wait_eval(page, "document.querySelector('.sources').open", lambda v: v is True)
+    finally:
+        ctx.close()
+
+
+# ── 2026-12 第二轮: 日文界面 / 主题 / 宣传口径 ─────────────────────────────────
+
+def _table() -> dict[str, list[str]]:
+    """webchat/js/i18n.js 的整张文案表 {key: [zh, en, ja]} (用 node 读, 与页面用的是同一份)。"""
+    import subprocess
+    out = subprocess.run(["node", "--input-type=module", "-e",
+                          "import('./webchat/js/i18n.js').then(m => console.log(JSON.stringify("
+                          "Object.fromEntries(m.keys().map(k => [k, m.entry(k)])))))"],
+                         cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+
+def _foreign_cells(table: dict, d: dict) -> list[str]:
+    """日文界面里出现的中文格 / 英文格原句 (说明那一处没走 ja)。只比够长、且和日文格不同的句子, 免得撞上专名。"""
+    zh = {e[0] for e in table.values() if len(e[0]) >= 4 and e[0] != e[2]}
+    en = {e[1] for e in table.values() if len(e[1]) >= 8 and e[1] != e[2]}
+    texts = [d["title"], *d["lines"], *d["attrs"], *d["options"]]
+    allowed = (_EX_ZH, "How is a partial ISO 8601 date (only year and month known) written in a --DTC variable?")
+    hits = []
+    for s in texts:
+        if s in allowed or any(a in s for a in allowed):
+            continue
+        hits += [f"{s!r} ⊃ {c!r}" for c in (zh | en) if c in s and "{" not in c]
+    return hits
+
+
+def test_japanese_ui_has_no_chinese_or_english_ui_text_left(live, browser):
+    """公开档 + 日文浏览器: 空状态、设置、关于、答完一题 + 标记框、额度用完、服务错误 —— 没有一处显示的是中文格或英文格的原句。"""
+    table = _table()
+    assert len(table) >= 160
+    ctx, page = _page(browser, "ja-JP")
+    seen = {}
+    try:
+        P.stub(page, P.PUBLIC_INFO)
+        P.ready(page, live.url)
+        page.click(".notes-fold > summary")
+        seen["empty"] = P.dump(page)
+        assert any("1 日 10 問まで無料" in x for x in seen["empty"]["lines"])
+        page.click("#settings-btn")
+        page.wait_for_selector("#settings-panel:not([hidden])")
+        page.select_option("#byok-provider", "anthropic")
+        seen["settings"] = P.dump(page)
+        page.click("#byok-more")
+        page.wait_for_selector("#about:not([hidden])")
+        seen["about"] = P.dump(page)
+        page.keyboard.press("Escape")
+        page.click("#settings-btn")
+        page.select_option("#byok-provider", "")
+        page.keyboard.press("Escape")
+        page.click("#lang-btn")
+        seen["lang_menu"] = P.dump(page)
+        page.keyboard.press("Escape")
+        P.ask(page, "AETERM とは?")
+        page.wait_for_selector(".turn-tools .flag-btn")
+        page.click(".src-snippet > summary")
+        page.hover(".turn.assistant")
+        page.click(".turn-tools .flag-btn")
+        page.wait_for_selector(".flag-box textarea")
+        seen["answered_flag_open"] = P.dump(page)
+        page.click(".flag-cancel")
+        page.unroute("**/api/ask_stream")
+        page.route("**/api/ask_stream", lambda r: r.fulfill(
+            status=_EXHAUSTED[0], content_type="application/json", body=json.dumps(_EXHAUSTED[1])))
+        P.ask(page, "もう一問")
+        page.wait_for_selector(".open-settings")
+        seen["exhausted"] = P.dump(page)
+        page.unroute("**/api/ask_stream")
+        page.route("**/api/ask_stream", lambda r: r.fulfill(status=500, content_type="text/plain", body="boom"))
+        P.ask(page, "さらに")
+        page.wait_for_selector(".retry")
+        seen["error"] = P.dump(page)
+    finally:
+        ctx.close()
+    for name, d in seen.items():
+        assert d["lang"] == "ja", name
+        assert len(d["lines"]) >= 15, f"{name}: 只抓到 {len(d['lines'])} 行"
+        assert _foreign_cells(table, d) == [], f"{name}: 日文界面里还有中文 / 英文原句"
+    ex = "\n".join(seen["exhausted"]["lines"])
+    assert "本日の無料 0/10 問" in ex and ex.count("本日の無料枠を使い切りました") == 2
+    assert "サーバーエラー 500" in "\n".join(seen["error"]["lines"])
+    assert "自分の API キーを使う" in "\n".join(seen["about"]["lines"])
+
+
+def test_japanese_scan_actually_catches_chinese(live, browser):
+    """上一条闸的自证: 同样的判定放到中文界面上必须报出一大堆。"""
+    table = _table()
+    ctx, page = _page(browser, "zh-CN")
+    try:
+        P.stub(page, P.PUBLIC_INFO)
+        P.ready(page, live.url)
+        assert len(_foreign_cells(table, P.dump(page))) >= 10
+    finally:
+        ctx.close()
+
+
+def test_private_tier_japanese_browser_gets_the_japanese_ui(live, browser):
+    """私有档 + 日文浏览器 (没选过语言): 2026-12-10 起是日文界面 (原来是中文, 基线里 ja-JP 那份因此不再比对)。
+    没翻译的只有私有档专用的那组控件 (检索范围 / 研读模式, 2026-11-29 裁定不译), 其余界面文字都是日文。"""
+    table = _table()
+    ctx, page = _page(browser, "ja-JP")
+    try:
+        P.stub(page, P.PRIVATE_INFO)
+        P.ready(page, live.url)
+        d = P.dump(page)
+        assert d["lang"] == "ja" and d["title"] == "SDTM ナレッジアシスタント"
+        assert page.inner_text(".empty h1") == "SDTM ナレッジアシスタント"
+        assert page.locator(".examples .example").count() == 4
+        assert page.inner_text(".examples .example >> nth=0") == table["ex.1"][2]
+        assert _foreign_cells(table, d) == []
+        assert page.locator(".note").count() == 0 and not page.locator("#side-foot").is_visible()
+    finally:
+        ctx.close()
+
+
+_BG = "getComputedStyle(document.body).backgroundColor"
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_theme_follows_the_system_by_default(live, browser, scheme):
+    ctx = browser.new_context(locale="zh-CN", color_scheme=scheme, viewport={"width": 1280, "height": 800})
+    page = ctx.new_page()
+    try:
+        P.stub(page, P.PUBLIC_INFO)
+        P.ready(page, live.url)
+        assert page.evaluate(_BG) == {"light": "rgb(255, 255, 255)", "dark": "rgb(11, 17, 32)"}[scheme]
+        assert page.evaluate("getComputedStyle(document.documentElement).colorScheme") == scheme
+        assert page.get_attribute("html", "data-theme") is None
+        assert page.evaluate("localStorage.getItem('sdtm_ui_theme')") is None
+        assert page.get_attribute("#theme-system", "aria-pressed") == "true"
+    finally:
+        ctx.close()
+
+
+def test_manual_theme_overrides_the_system_and_survives_reload(live, browser):
+    ctx = browser.new_context(locale="zh-CN", color_scheme="dark", viewport={"width": 1280, "height": 800})
+    page = ctx.new_page()
+    try:
+        P.stub(page, P.PUBLIC_INFO)
+        P.ready(page, live.url)
+        page.click("#settings-btn")
+        page.click("#theme-light")
+        assert page.evaluate(_BG) == "rgb(255, 255, 255)", "系统是暗色, 手动选浅色要压过它"
+        assert page.get_attribute("html", "data-theme") == "light"
+        P.ready(page, live.url)                                   # 刷新: 首帧脚本按记住的选择定主题
+        assert page.evaluate(_BG) == "rgb(255, 255, 255)"
+        assert page.get_attribute("#theme-light", "aria-pressed") == "true"
+        page.emulate_media(color_scheme="light")
+        page.click("#settings-btn")
+        page.click("#theme-dark")
+        assert page.evaluate(_BG) == "rgb(11, 17, 32)", "系统是亮色, 手动选深色要压过它"
+        page.click("#theme-system")
+        assert page.evaluate(_BG) == "rgb(255, 255, 255)"
+        assert page.evaluate("localStorage.getItem('sdtm_ui_theme')") is None
+    finally:
+        ctx.close()
+
+
+@pytest.mark.parametrize("locale", ["zh-CN", "en-US", "ja-JP"])
+def test_public_first_screen_pitch_and_multilingual_examples(live, browser, locale):
+    """公开档首屏 (宣传口径): 卖点一句 + 痛点一段 + 中 / 日 / 英各一道示例题 (标出语言, 当前界面语言排第一);
+    点日文那道题, 发出去的就是那句日文。关于页有痛点、卖点、两个项目的分工和知识库站链接。"""
+    table = _table()
+    col = {"zh-CN": 0, "en-US": 1, "ja-JP": 2}[locale]
+    lang = {"zh-CN": "zh", "en-US": "en", "ja-JP": "ja"}[locale]
+    ctx, page = _page(browser, locale)
+    sent = []
+    try:
+        P.stub(page, P.PUBLIC_INFO)
+        page.route("**/api/ask_stream", lambda r: (sent.append(json.loads(r.request.post_data)["question"]), r.fulfill(
+            status=200, content_type="text/event-stream",
+            body="".join(f"event: {e}\ndata: {json.dumps(d)}\n\n" for e, d in P.ANSWER_FRAMES).encode()))[1])
+        P.ready(page, live.url)
+        assert page.inner_text(".tagline") == table["site.tagline"][col]
+        assert page.inner_text(".empty p.lead") == table["site.lead"][col]
+        cards = page.eval_on_selector_all(".examples.multi .example", "els => els.map(e => [e.lang, e.querySelector('.ex-q').textContent])")
+        assert sorted(c[0] for c in cards) == ["en", "ja", "zh"] and cards[0][0] == lang
+        want = {"zh": table["ex.1"][0], "ja": table["ex.2"][2], "en": table["ex.3"][1]}
+        assert dict(cards) == want
+        page.click('.examples.multi .example[lang="ja"]')
+        page.wait_for_selector(".turn-tools .flag-btn")
+        assert sent == [want["ja"]]
+        page.click("#about-btn")
+        page.wait_for_selector("#about:not([hidden])")
+        what = page.inner_text('#about-body [data-sec="what"]')
+        for k in ("about.pitch.pain", "about.pitch.value", "about.pitch.split"):
+            assert table[k][col] in what, k
+        hrefs = page.eval_on_selector_all('#about-body [data-sec="what"] a', "els => els.map(a => a.href)")
+        assert "https://sdtm.bojiangz.com/" in hrefs
+        for bad in ("官方认证", "官方授权", "certified", "official partner", "公式認定"):
+            assert bad not in what
     finally:
         ctx.close()

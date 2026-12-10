@@ -353,23 +353,32 @@ test("「未验证」提示的显示条件没有变: 所选模型 verified 不�
     live.$("byok-provider").value = "deepseek"; live.$("byok-provider").fire("change");
     live.$("byok-key").value = FAKE_KEY; live.$("byok-key").fire("input");
     assert.ok(warn.textContent.startsWith("⚠ 用自己的 key 时可选的模型"), warn.textContent);
-    live.$("lang-btn").fire("click");                       // 换语言: 仍是自带 key 那一句的英文, 不被静态文案盖回去
+    live.$("lang-opt-en").fire("click");                    // 换语言: 仍是自带 key 那一句的英文, 不被静态文案盖回去
     assert.ok(warn.textContent.startsWith("⚠ The models available with your own key"), warn.textContent);
-    live.$("lang-btn").fire("click");
+    live.$("lang-opt-ja").fire("click");
+    assert.ok(warn.textContent.startsWith("⚠ 自分のキーで選べるモデル"), warn.textContent);
+    live.$("lang-opt-zh").fire("click");
     assert.equal(warn.hidden, false, "用自己的 key: 显示");
     live.$("byok-clear").fire("click");
     assert.equal(warn.hidden, true, "清掉 key 回到本站模型: 收起");
   } finally { live.cleanup(); }
 });
 
-test("语言切换: 点一下换成英文并记住, 再点换回; 存过的选择从第一帧起生效; 生成中不许换", async () => {
+test("语言菜单: 选英文 / 日文并记住, 选「跟随系统」忘掉; 存过的选择从第一帧起生效; 生成中不许换", async () => {
   const app = await boot({ info: PUBLIC_INFO, askResp: () => fakeStream([DONE_OK]) });
   try {
     const { $, root, mem } = app;
+    const h1 = () => root.querySelectorAll(".empty")[0].children.find((c) => c.tagName === "h1").textContent;
     assert.equal(mem.has(LANG_LS), false, "没点过切换 ⇒ 不写选择");
-    assert.equal(root.querySelectorAll(".empty")[0].children.find((c) => c.tagName === "h1").textContent, "SDTM 知识库助手");
-    $("lang-btn").fire("click");
+    assert.equal(h1(), "SDTM 知识库助手");
+    assert.equal($("lang-opt-auto").getAttribute("aria-pressed"), "true");
+    assert.equal($("lang-name").textContent, "中文");
+    $("lang-opt-en").fire("click");
     assert.equal(mem.get(LANG_LS), "en");
+    assert.equal($("lang-opt-en").getAttribute("aria-pressed"), "true");
+    assert.equal($("lang-opt-auto").getAttribute("aria-pressed"), "false");
+    assert.equal($("lang-name").textContent, "English");
+    assert.equal($("lang-btn").getAttribute("aria-label"), "Language: English");
     assert.equal(root.querySelectorAll(".empty")[0].children.find((c) => c.tagName === "h1").textContent, "SDTM Knowledge Assistant");
     assert.ok($("quota-badge").textContent.startsWith("Free today: 3/10"), $("quota-badge").textContent);
     assert.equal($("send").title, "Send (Enter)");
@@ -377,17 +386,27 @@ test("语言切换: 点一下换成英文并记住, 再点换回; 存过的选�
     // 说明里写的是每天的总数 (10), 不是剩余数 (3)。不查「不含 3」: 重置时刻按本机时区显示, 里面可以有任何数字。
     assert.ok(/ask 10 free questions per day/.test(texts(root, ".note")[2]) && !/ask 3 free/.test(texts(root, ".note")[2]), texts(root, ".note")[2]);
     assert.ok($("byok-hint").textContent.startsWith("The key is stored in this device's browser"), $("byok-hint").textContent);
-    $("lang-btn").fire("click");
+    $("lang-opt-ja").fire("click");
+    assert.equal(mem.get(LANG_LS), "ja");
+    assert.equal(h1(), "SDTM ナレッジアシスタント");
+    assert.ok($("quota-badge").textContent.startsWith("本日の無料 3/10 問"), $("quota-badge").textContent);
+    assert.equal($("send").title, "送信 (Enter)");
+    assert.ok(/1 日 10 問まで無料/.test(texts(root, ".note")[2]), texts(root, ".note")[2]);
+    assert.ok($("byok-hint").textContent.startsWith("キーはこの端末のブラウザに保存されます"), $("byok-hint").textContent);
+    $("lang-opt-zh").fire("click");
     assert.equal(mem.get(LANG_LS), "zh");
     assert.ok($("quota-badge").textContent.startsWith("今日免费 3/10 题"));
     assert.equal($("send").title, "发送 (Enter)");
+    $("lang-opt-auto").fire("click");                       // 跟随系统: 删掉记录 (node 里拿不到浏览器语言 ⇒ 中文)
+    assert.equal(mem.has(LANG_LS), false);
+    assert.equal($("lang-opt-auto").getAttribute("aria-pressed"), "true");
   } finally { app.cleanup(); }
   const saved = await boot({ info: PUBLIC_INFO, stored: { [LANG_LS]: "en" }, askResp: () => new Promise(() => {}) });
   try {
     assert.equal(saved.root.querySelectorAll(".empty")[0].children.find((c) => c.tagName === "h1").textContent, "SDTM Knowledge Assistant");
     await saved.send("q");                       // 流永远不回来 ⇒ 一直在生成中
     assert.equal(saved.$("lang-btn").disabled, true);
-    saved.$("lang-btn").fire("click");
+    saved.$("lang-opt-zh").fire("click");
     assert.equal(saved.mem.get(LANG_LS), "en", "生成中点切换: 不换");
     assert.equal(saved.$("send").title, "Stop generating");
   } finally { saved.cleanup(); }
@@ -534,4 +553,24 @@ test("流内 error 事件的拒绝: 同样按「这次请求是否用了自己�
     await d.send("q");
     assert.ok(d.$("messages").querySelector(".err").textContent.startsWith("⚠ 深度求索 DS 返回错误"), d.$("messages").querySelector(".err").textContent);
   } finally { d.cleanup(); }
+});
+
+test("主题: 默认跟随系统 (不写存储); 选浅色 / 深色记住并标在按钮上; 再选跟随系统删掉记录", async () => {
+  const app = await boot({ info: PUBLIC_INFO, askResp: () => fakeStream([DONE_OK]) });
+  try {
+    const { $, mem } = app;
+    assert.equal(mem.has("sdtm_ui_theme"), false);
+    assert.equal($("theme-system").getAttribute("aria-pressed"), "true");
+    $("theme-dark").fire("click");
+    assert.equal(mem.get("sdtm_ui_theme"), "dark");
+    assert.deepEqual(["system", "light", "dark"].map((v) => $(`theme-${v}`).getAttribute("aria-pressed")), ["false", "false", "true"]);
+    $("theme-light").fire("click");
+    assert.equal(mem.get("sdtm_ui_theme"), "light");
+    $("theme-system").fire("click");
+    assert.equal(mem.has("sdtm_ui_theme"), false);
+    assert.equal($("theme-system").getAttribute("aria-pressed"), "true");
+  } finally { app.cleanup(); }
+  const saved = await boot({ info: PUBLIC_INFO, stored: { sdtm_ui_theme: "dark" }, askResp: () => fakeStream([DONE_OK]) });
+  try { assert.equal(saved.$("theme-dark").getAttribute("aria-pressed"), "true", "存过的选择从启动起标出"); }
+  finally { saved.cleanup(); }
 });

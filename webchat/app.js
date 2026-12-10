@@ -14,12 +14,14 @@ import { $, initScrollFollow, initSettings, initSidebar, selectedCorpus, webEnab
 import { normalizeInfo, validQuota, byokRequest, webState, loadKey, saveKey, clearKey,
          loadSelection, saveSelection, requestModel } from "./js/byok.js";
 import { quotaText, renderDowngrades, isQuotaRefusal, refusalText } from "./js/notices.js";
-import { t, initLang, noteTier, chooseLang, getLang, applyStatic } from "./js/i18n.js";
+import { t, initLang, chooseLang, getLang, langChoice, applyStatic, LANG_NAMES } from "./js/i18n.js";
+import { savedTheme, chooseTheme, applyTheme, THEMES } from "./js/theme.js";
 import { aboutSections, initAbout } from "./js/about.js";
 
-// 界面语言先定下来再画第一帧 (此时还不知道档位; /api/info 回来后 applyTierInfo 里再按档位校一次)。
+// 界面语言先定下来再画第一帧 (规则只看用户的选择和浏览器语言, 与档位无关; 见 js/i18n.js pickLang)。
 initLang();
 applyStatic();
+applyTheme(savedTheme());   // 首帧已由 js/theme-boot.js 定好; 这里再对一次 (同一个键)
 
 // ── 渲染回调 (侧栏/消息需要的动作) ──
 const sidebarHandlers = {
@@ -324,10 +326,23 @@ function modelOptionText(o) {
   return o.dataset.verified === "true" ? label : t("model.unverifiedOption", { label });
 }
 
-// ── 3.4c: 界面语言 / 关于 ──
+// ── 3.4c: 界面语言 / 关于 (2026-12 第二轮: 中 / 英 / 日 + 跟随系统) ──
 // 换语言 = 静态文字重填 + 所有由 JS 生成的文字重画。生成中不许换 (语言按钮此时是 disabled): 重画会抹掉在途气泡。
-// 语言钮上写的是「另一种语言」的名字: 给它标上那种语言, 读屏才会用对的发音去读 (英文界面里的「中文」两个字)。
-function syncLangBtn() { $("lang-btn").setAttribute("lang", getLang() === "en" ? "zh" : "en"); }
+// 语言钮显示当前语言的名字 (用那种语言自己的文字写, 并标上 lang, 读屏按对的发音读); 菜单里打勾的是用户的选择 (没选过 = 跟随系统)。
+const LANG_OPTS = [["lang-opt-auto", "auto"], ["lang-opt-zh", "zh"], ["lang-opt-en", "en"], ["lang-opt-ja", "ja"]];
+const LANG_SHORT = { zh: "中", en: "EN", ja: "日" };
+function syncLangBtn() {
+  const l = getLang(), btn = $("lang-btn");
+  $("lang-name").textContent = LANG_NAMES[l];
+  $("lang-name").setAttribute("lang", l);
+  $("lang-short").textContent = LANG_SHORT[l];
+  btn.setAttribute("aria-label", `${t("lang.label")}: ${LANG_NAMES[l]}`);
+  const choice = langChoice();
+  for (const [id, v] of LANG_OPTS) $(id).setAttribute("aria-pressed", String(v === choice));
+}
+function syncThemeBtns(choice) {
+  for (const v of THEMES) $(`theme-${v}`).setAttribute("aria-pressed", String(v === choice));
+}
 function applyLang() {
   applyStatic();
   syncLangBtn();
@@ -450,21 +465,24 @@ function applyTierInfo(info) {
     });
   }
   refreshTierUI();
-  // 档位到手: 「其它语言」的浏览器在公开档改用英文 (js/i18n.js pickLang); 语言没变也要把公开档的空状态补画出来
-  // (loadModelName 那次重画发生在 tierView 还是默认值的时候)。
-  if (noteTier(tierView.tier)) applyLang();
-  else {
-    const c = store.conversations.find((x) => x.id === store.currentId);
-    if (!busy && c && ((tierView.tier === "public" && !c.messages.length) || (sourcesChanged && c.messages.length))) renderMessages(messageHandlers);
-  }
+  // 档位到手: 公开档的空状态要补画出来 (loadModelName 那次重画发生在 tierView 还是默认值的时候)。
+  // 语言与档位无关 (2026-12 第二轮起), 这里不再重算语言。
+  const c = store.conversations.find((x) => x.id === store.currentId);
+  if (!busy && c && ((tierView.tier === "public" && !c.messages.length) || (sourcesChanged && c.messages.length))) renderMessages(messageHandlers);
 }
 
 // ── 事件绑定 ──
-$("lang-btn").addEventListener("click", () => {
-  if (busy) return;
-  chooseLang(getLang() === "en" ? "zh" : "en");
-  applyLang();
-});
+// 语言菜单: 开合同设置面板 (initSettings); 打开一个就收起另一个。
+for (const [id, v] of LANG_OPTS) {
+  $(id).addEventListener("click", () => {
+    if (busy) return;
+    langMenu.close();
+    if (typeof $("lang-btn").focus === "function") $("lang-btn").focus();
+    chooseLang(v);
+    applyLang();
+  });
+}
+for (const v of THEMES) $(`theme-${v}`).addEventListener("click", () => syncThemeBtns(chooseTheme(v)));
 $("about-btn").addEventListener("click", () => about.open());
 // 额度徽标: 点开「关于」里对应的一节 (在用自己的 key ⇒ key 那一节, 否则额度那一节)。
 $("quota-badge").addEventListener("click", () => about.open(currentByok() ? "byok" : "quota"));
@@ -491,7 +509,11 @@ $("input").addEventListener("keydown", (e) => {
 });
 $("input").addEventListener("input", (e) => autoGrow(e.target));
 
-initSettings($("settings-btn"), $("settings-panel"));
+const settingsMenu = initSettings($("settings-btn"), $("settings-panel"));
+const langMenu = initSettings($("lang-btn"), $("lang-menu"));
+$("lang-btn").addEventListener("click", () => settingsMenu.close());
+$("settings-btn").addEventListener("click", () => langMenu.close());
+syncThemeBtns(savedTheme());
 const sidebarUI = initSidebar({ sidebar: $("sidebar"), collapseBtn: $("collapse-side"), expandBtn: $("expand-side"),
                                 backdrop: $("side-backdrop"), main: $("main"), prefs, savePrefs });
 $("show-citations").checked = prefs.showCitations;

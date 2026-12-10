@@ -8,7 +8,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join } from "node:path";
 
-import { keys, entry, t, setLang, getLang, pickLang, LANGS, LINKS, RETENTION_DAYS } from "../js/i18n.js";
+import { keys, entry, t, setLang, getLang, pickLang, chooseLang, langChoice, LANGS, LANG_NAMES, LINKS, RETENTION_DAYS } from "../js/i18n.js";
 import { quotaText, refusalText, httpErrorView } from "../js/notices.js";
 
 const WEBCHAT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -20,17 +20,27 @@ const stripHtml = (s) => s.replace(/<!--[\s\S]*?-->/g, "");
 const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
 const CJK = /[぀-ヿ一-鿿]/;
 
-test("每条文案: 中文、英文两格都有字; 占位符两边一致; 英文那格没有中日文字符", () => {
+// 日文格与中文格 / 英文格一字不差也说得通的 (专名、同形的汉字词); 其余逐条都要真的译过 (防止把中文原样抄进日文格)。
+const JA_SAME_OK = ["list.sep", "send.stopAria", "src.open", "site.github", "site.by", "about.author.h", "about.author.github"];
+const KANA = /[぀-ヿ]/;
+test("每条文案: 中文、英文、日文三格都有字; 占位符三格一致; 英文格没有中日文字符; 日文格真的译过", () => {
   const all = keys();
-  assert.ok(all.length >= 130, `文案表只有 ${all.length} 条 —— 表被抽空了?`);
+  assert.ok(all.length >= 160, `文案表只有 ${all.length} 条 —— 表被抽空了?`);
+  let withKana = 0;
   for (const k of all) {
     const e = entry(k);
-    assert.ok(Array.isArray(e) && e.length === 2, `${k}: 不是 [中文, English] 两格`);
+    assert.ok(Array.isArray(e) && e.length === 3, `${k}: 不是 [中文, English, 日本語] 三格`);
     for (const [i, s] of e.entries()) assert.ok(typeof s === "string" && s.trim(), `${k}: 第 ${i + 1} 格是空的`);
-    assert.equal(placeholders(e[0]), placeholders(e[1]), `${k}: 两种语言的占位符不一致`);
-    // 「切换到中文」「中文」是给看不懂英文的人留的入口, 本来就该是中文; list.sep 的中文格是顿号。
-    if (!["lang.other", "lang.switch"].includes(k)) assert.ok(!CJK.test(e[1]), `${k}: 英文格里有中日文字符: ${e[1]}`);
+    assert.equal(placeholders(e[0]), placeholders(e[1]), `${k}: 中英的占位符不一致`);
+    assert.equal(placeholders(e[0]), placeholders(e[2]), `${k}: 中日的占位符不一致`);
+    assert.ok(!CJK.test(e[1]), `${k}: 英文格里有中日文字符: ${e[1]}`);
+    if (!JA_SAME_OK.includes(k)) assert.ok(e[2] !== e[0] && e[2] !== e[1], `${k}: 日文格与中文 / 英文格相同, 没译? ${e[2]}`);
+    if (KANA.test(e[2])) withKana++;
   }
+  // 大部分日文句子里总有假名; 只有少数纯汉字词 (例 / 前提 / 削除 …)。比例掉下来 = 日文格被填成了中文。
+  assert.ok(withKana >= all.length * 0.75, `只有 ${withKana}/${all.length} 条日文格里有假名`);
+  // 语言名不进文案表: 各用自己的文字写
+  assert.deepEqual(LANG_NAMES, { zh: "中文", en: "English", ja: "日本語" });
 });
 
 test("t(): 按当前语言取; 占位符给了就换、没给保持原样; 不认识的 key 原样返回", () => {
@@ -42,25 +52,42 @@ test("t(): 按当前语言取; 占位符给了就换、没给保持原样; 不�
     assert.equal(setLang("en"), "en");
     assert.equal(getLang(), "en");
     assert.equal(t("sources", { n: 3 }), "Sources (3)");
+    assert.equal(setLang("ja"), "ja");
+    assert.equal(t("sources", { n: 3 }), "出典 (3)");
     assert.equal(setLang("fr"), "zh", "不认识的语言 ⇒ zh");
   } finally { setLang("zh"); }
 });
 
-test("语言规则: 选过的优先; 浏览器首选语言 中文⇒zh 英文⇒en; 其它语言 公开档⇒en 私有档⇒zh", () => {
-  assert.deepEqual(LANGS, ["zh", "en"]);
+test("语言规则 (2026-12-10, 两档相同): 选过的优先; 浏览器首选语言 中文⇒zh 日文⇒ja 英文⇒en; 其它语言⇒en", () => {
+  assert.deepEqual(LANGS, ["zh", "en", "ja"]);
   const cases = [
-    // [saved, browser, tier, 期望]
-    ["en", "zh-CN", "private", "en"], ["zh", "en-US", "public", "zh"],      // 选过的压过一切
-    [null, "zh-CN", "public", "zh"], [null, "zh-TW", "private", "zh"], [null, "ZH", "public", "zh"],
-    [null, "en-US", "private", "en"], [null, "en", "public", "en"], [null, "en-GB", "private", "en"],
-    [null, "ja-JP", "public", "en"], [null, "ja-JP", "private", "zh"],      // 两档在这里分岔: 每边各钉绝对值 (规则 6-B2)
-    [null, "de", "public", "en"], [null, "de", "private", "zh"], [null, "ja", undefined, "zh"],
-    [null, "", "public", "zh"], [null, undefined, "public", "zh"],          // 拿不到浏览器语言 ⇒ 不猜
-    ["fr", "ja", "public", "en"],                                            // 存了个不认识的值 ⇒ 当没存
+    // [saved, browser, 期望]
+    ["en", "zh-CN", "en"], ["zh", "en-US", "zh"], ["ja", "de-DE", "ja"], ["zh", "ja-JP", "zh"],   // 选过的压过一切
+    [null, "zh-CN", "zh"], [null, "zh-TW", "zh"], [null, "ZH", "zh"],
+    [null, "ja-JP", "ja"], [null, "ja", "ja"], [null, "JA-jp", "ja"],
+    [null, "en-US", "en"], [null, "en", "en"], [null, "en-GB", "en"],
+    [null, "de", "en"], [null, "fr-FR", "en"], [null, "ko-KR", "en"],      // 匹配不到 ⇒ 英文
+    [null, "", "zh"], [null, undefined, "zh"],                              // 拿不到浏览器语言 (只在 node 里) ⇒ 不猜
+    ["fr", "ja", "ja"], ["fr", "de", "en"],                                 // 存了个不认识的值 ⇒ 当没存
   ];
-  for (const [saved, browser, tier, want] of cases) {
-    assert.equal(pickLang({ saved, browser, tier }), want, JSON.stringify({ saved, browser, tier }));
+  for (const [saved, browser, want] of cases) {
+    assert.equal(pickLang({ saved, browser }), want, JSON.stringify({ saved, browser }));
   }
+  // 与档位无关: 旧规则的 tier 参数不再起作用
+  assert.equal(pickLang({ browser: "de", tier: "private" }), "en");
+  assert.equal(pickLang({ browser: "ja-JP", tier: "private" }), "ja");
+});
+
+test("语言菜单: 选某种语言 ⇒ 记住; 选「跟随系统」⇒ 删掉记录 (没选过 = 不写)", () => {
+  const mem = new Map();
+  const old = globalThis.localStorage;
+  globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  try {
+    assert.equal(langChoice(), "auto");
+    assert.equal(chooseLang("ja"), "ja"); assert.equal(mem.get("sdtm_ui_lang"), "ja"); assert.equal(langChoice(), "ja");
+    assert.equal(chooseLang("auto"), "zh", "node 里拿不到浏览器语言 ⇒ zh"); assert.equal(mem.has("sdtm_ui_lang"), false);
+    assert.equal(langChoice(), "auto");
+  } finally { globalThis.localStorage = old; setLang("zh"); }
 });
 
 test("代码和 index.html 里用到的每个文案 key 都在表里; 表里的每个 key 都有人用", () => {
@@ -154,6 +181,42 @@ test("全表: 没有绝对化的词, 没有核实不了的承诺", () => {
   assert.ok(checked >= 260, `只查了 ${checked} 格`);
 });
 
+// 日文格 (2026-12 第二轮补): 同一组承诺, 逐句按中英原句的意思译 —— 该有的话在、不该有的话不在。
+test("承诺类文案 (日文格): 该有的话在、不该有的话不在", () => {
+  const ja = (k) => entry(k)[2];
+  for (const k of ["byok.hintPublic", "byok.hintPrivate", "about.byok.k3"]) {
+    for (const must of ["メモリ上でのみ", "ディスク", "ログ", "書き込みません"]) assert.ok(ja(k).includes(must), `${k} 日文缺「${must}」: ${ja(k)}`);
+  }
+  for (const k of ["byok.hintPublic", "about.byok.k2pub", "about.records.6"]) assert.ok(ja(k).includes("Cloudflare"), `${k} 缺 Cloudflare`);
+  for (const k of ["byok.hintPrivate", "about.byok.k2priv"]) assert.ok(!ja(k).includes("Cloudflare"), `${k} 不该提 Cloudflare`);
+  assert.ok(ja("about.byok.k1").includes("暗号化なし") && ja("byok.hintPublic").includes("暗号化なし"));
+  assert.ok(ja("about.records.1").includes("最大 100 文字"));
+  assert.ok(ja("about.records.2").includes("{days}") && /IP/.test(ja("about.records.2")) && /cookie/.test(ja("about.records.2")));
+  assert.ok(ja("about.byok.k4pub").includes("変更できません") && !ja("about.byok.k4priv").includes("変更できません"));
+  assert.ok(ja("about.records.6").includes("見える"));
+  assert.ok(ja("about.records.4").includes("OpenAI") && ja("about.records.5").includes("Tavily"));
+  assert.ok(ja("about.quota.reset").includes("UTC 0 時"));
+  assert.ok(ja("about.quota.3").includes("代替モデル"));
+  assert.ok(ja("about.quota.count").includes("回答の開始前に拒否されたものは数えません"));
+  assert.ok(ja("notes.scope.p").includes("臨床試験のデータは含みません") && ja("about.source.public").includes("臨床試験のデータは含みません"));
+  for (const s of [ja("model.warning"), ja("model.warningOwnKey")]) assert.ok(s.includes("出典") && !/捏造|幻覚|信頼でき/.test(s), s);
+  assert.ok(!ja("model.warningOwnKey").includes("このモデル"), "自带 key 那句不能说成「这个模型没通过」");
+  // 日文的绝对化用语 / 核实不了的承诺
+  const banned = [/絶対/, /決して/, /必ず/, /保証/, /一切/, /永久/, /完全/, /直ちに/, /すぐに削除/,
+    /保存しません(?!でした)/, /記録しません/, /収集しません/, /このリクエストでのみ/];
+  let checked = 0;
+  for (const k of keys()) { checked++; for (const re of banned) assert.ok(!re.test(ja(k)), `${k}: 日文格出现了不该有的措辞 ${re}: ${ja(k)}`); }
+  assert.ok(checked >= 160);
+});
+
+// 日文承诺句的指纹 (与中英的分开: 中英那份 2026-11-29 核实过、一个字没动; 日文是 2026-12-10 新加的)。
+const PROMISE_SHA_JA = "ad33b190156281866bb59007eea4b839de6703d9af87b0cfddf3e8ea3f732317";
+test("承诺类文案的指纹 (日文格): 任何一个字变了都要先重新核实", () => {
+  const h = createHash("sha256");
+  for (const k of PROMISE_KEYS) h.update(k + "\u0000" + entry(k)[2] + "\u0001");
+  assert.equal(h.digest("hex"), PROMISE_SHA_JA, "日文承诺句变了: 先对照中英原句与 checkpoint 重新核实, 再更新指纹。");
+});
+
 test("承诺类文案的指纹: 任何一个字变了都要先重新核实", () => {
   const h = createHash("sha256");
   for (const k of PROMISE_KEYS) { const e = entry(k); assert.ok(e, `承诺类 key 不见了: ${k}`); h.update(k + "\u0000" + e[0] + "\u0000" + e[1] + "\u0001"); }
@@ -199,7 +262,8 @@ test("3.4c 之前就有的中文文案一个字都没变", () => {
   }
   // 表里的每条要么在快照里, 要么属于 3.4c 新增的那几组 —— 防止把一条原有文案从快照里悄悄拿掉。
   // 2026-12 换皮新增: src.* (来源卡片) / site.* (公开档首屏、侧栏作者区)。
-  const NEW = ["about.", "notes.", "lang.", "quota.rules", "byok.hint", "byok.more", "list.sep", "model.warning", "src.", "site."];
+  // 2026-12 第二轮新增: theme.* (主题切换)。
+  const NEW = ["about.", "notes.", "lang.", "quota.rules", "byok.hint", "byok.more", "list.sep", "model.warning", "src.", "site.", "theme."];
   const unaccounted = keys().filter((k) => !(k in pinned) && !NEW.some((p) => k.startsWith(p)));
   assert.deepEqual(unaccounted, []);
 });

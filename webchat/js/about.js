@@ -75,10 +75,12 @@ export function publicNotes({ quota, onAbout }) {
 export function aboutSections({ view, quota, federation, modelLabels }) {
   const pub = view.tier === "public";
   const out = [];
-  out.push(section("what", t("about.what.h"), [
-    el("p", "", t("about.what.p")), pub ? el("p", "", t("about.what.public")) : null,
-    links(pub ? [[t("about.what.home"), HOME_URL], [t("about.what.code"), LINKS.rag]] : [[t("about.what.code"), LINKS.rag]]),
-  ]));
+  // 公开档 (2026-12 第二轮, 宣传口径): 痛点 → 卖点 → 怎么做的 → 两个项目的分工 → 这是个人开源项目的演示站。私有档同 3.4c。
+  out.push(section("what", t("about.what.h"), pub ? [
+    el("p", "", t("about.pitch.pain")), el("p", "", t("about.pitch.value")), el("p", "", t("about.what.p")),
+    el("p", "", t("about.pitch.split")), el("p", "", t("about.what.public")),
+    links([[t("about.what.home"), HOME_URL], [t("about.what.code"), LINKS.rag]]),
+  ] : [el("p", "", t("about.what.p")), links([[t("about.what.code"), LINKS.rag]])]));
   out.push(section("source", t("about.source.h"), [
     el("p", "", t("about.source.p")),
     pub ? el("p", "", t("about.source.public")) : null,

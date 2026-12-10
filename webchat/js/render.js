@@ -7,7 +7,7 @@ import { pdfAttachView } from "./pdfpages.js";
 import { renderDossierBadge } from "./dossier.js";
 import { renderGroundingBadge, regenerateDividerLabel } from "./grounding.js";
 import { renderDowngrades } from "./notices.js";
-import { t, getLang, LINKS } from "./i18n.js";
+import { t, getLang, entry, LINKS, LANG_NAMES } from "./i18n.js";
 import { AUTHOR, HOME_URL } from "./site.js";
 import { publicNotes } from "./about.js";
 import { sourceUrl, sourceKind, sourceDomain, sourceTitle, SOURCES_PREVIEW } from "./sources.js";
@@ -22,6 +22,15 @@ const EXAMPLES = [
   { key: "ex.3", study: false },
   { key: "ex.4", study: true },
 ];
+
+// 公开档首屏的示例题: 固定用各自的语言写 (不随界面翻译), 体现「用任何语言都可以问」。
+// 文字取自文案表里同一道题的那一格 (ex.N 的 zh / en / ja), 不另写一份; 当前界面语言的那一道排第一。
+const MULTI_EXAMPLES = [{ ex: "ex.1", lang: "zh" }, { ex: "ex.2", lang: "ja" }, { ex: "ex.3", lang: "en" }];
+const LANG_COL = { zh: 0, en: 1, ja: 2 };
+export function multiExamples(uiLang) {
+  const list = MULTI_EXAMPLES.map((x) => ({ lang: x.lang, name: LANG_NAMES[x.lang], q: entry(x.ex)[LANG_COL[x.lang]] }));
+  return [...list.filter((x) => x.lang === uiLang), ...list.filter((x) => x.lang !== uiLang)];
+}
 
 // 会话标题: 没起过名的会话存的是字面量「新对话」(store.js newConversation), 显示时换成当前语言。
 const UNTITLED = "新对话";
@@ -90,13 +99,26 @@ function emptyState(onPick, publicView) {
     card.onclick = () => onPick(q);
     grid.appendChild(card);
   }
-  // 公开档: 顶上一行「公开演示」+ 一句话价值; 示例题下面是收起的额度 / key 说明, 再下面是项目主页 / GitHub / 作者。
+  // 公开档 (2026-12 第二轮, 宣传口径): 「公开演示」+ 标题 + 卖点一句 + 痛点与做法一段 + 三种语言的示例题;
+  // 示例题下面是收起的额度 / key 说明, 再下面是知识库站 / GitHub / 作者。
   // 私有档只有 标题 + 一句说明 + 示例题 (DOM 与 3.4c 之前相同)。
   if (!publicView) { wrap.append(h, p, grid); return wrap; }
   wrap.classList.add("has-notes");
   const eb = document.createElement("span"); eb.className = "eyebrow"; eb.textContent = t("site.eyebrow");
   const tag = document.createElement("p"); tag.className = "tagline"; tag.textContent = t("site.tagline");
-  wrap.append(eb, h, tag, p, grid, publicNotes(publicView), siteLinks());
+  p.textContent = t("site.lead");
+  const label = document.createElement("p"); label.className = "ex-label"; label.textContent = t("site.examples");
+  const multi = document.createElement("div"); multi.className = "examples multi";
+  for (const ex of multiExamples(getLang())) {
+    const card = document.createElement("button");
+    card.type = "button"; card.className = "example"; card.setAttribute("lang", ex.lang);
+    const lg = document.createElement("span"); lg.className = "ex-lang"; lg.textContent = ex.name;
+    const q = document.createElement("span"); q.className = "ex-q"; q.textContent = ex.q;
+    card.append(lg, q);
+    card.onclick = () => onPick(ex.q);
+    multi.appendChild(card);
+  }
+  wrap.append(eb, h, tag, p, label, multi, publicNotes(publicView), siteLinks());
   return wrap;
 }
 

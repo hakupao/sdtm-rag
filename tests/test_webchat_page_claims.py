@@ -22,11 +22,12 @@ WEBCHAT = ROOT / "webchat"
 I18N = (WEBCHAT / "js" / "i18n.js").read_text(encoding="utf-8")
 
 
-def _entry(key: str) -> tuple[str, str]:
-    """i18n.js 里一条文案的 (中文, English)。只认 `"key": ["…", "…"]` 这个形状 (可跨行)。"""
-    m = re.search(r'^\s*"' + re.escape(key) + r'":\s*\[\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"\s*\]', I18N, re.M)
+def _entry(key: str) -> tuple[str, str, str]:
+    """i18n.js 里一条文案的 (中文, English, 日本語)。只认 `"key": ["…", "…", "…"]` 这个形状 (可跨行)。"""
+    m = re.search(r'^\s*"' + re.escape(key) + r'":\s*\[\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"\s*\]',
+                  I18N, re.M)
     assert m, f"i18n.js 里找不到 {key} (或形状变了)"
-    return m.group(1), m.group(2)
+    return m.group(1), m.group(2), m.group(3)
 
 
 def _strip_js(src: str) -> str:
@@ -43,8 +44,8 @@ def test_question_prefix_length_in_the_log_matches_the_page():
     assert set(cuts) == {"100"}, cuts
     # 记问题的日志行只有这一种写法: 没有哪一行把整个问题写进日志
     assert not re.findall(r"log\.\w+\([^)]*question=body\.question\s*[,)]", router)
-    zh, en = _entry("about.records.1")
-    assert "最多 100 个字符" in zh and "up to 100 characters" in en
+    zh, en, ja = _entry("about.records.1")
+    assert "最多 100 个字符" in zh and "up to 100 characters" in en and "最大 100 文字" in ja
 
 
 def test_counter_retention_days_match_the_page():
@@ -55,17 +56,18 @@ def test_counter_retention_days_match_the_page():
     assert m, "i18n.js 里找不到 RETENTION_DAYS"
     assert int(m.group(1)) == quota._DEFAULTS["quota_retention_days"] == 14
     assert quota._DEFAULTS["visitor_cookie_max_age_s"] == 365 * 24 * 3600
-    zh, en = _entry("about.records.2")
+    zh, en, ja = _entry("about.records.2")
     assert "保留约 {days} 天" in zh and "有效期一年" in zh
     assert "about {days} days" in en and "valid for one year" in en
+    assert "約 {days} 日間" in ja and "有効期間 1 年" in ja
 
 
 def test_reset_is_utc_midnight_as_the_page_says():
     """关于页: 重置时刻「即 UTC 0 点」(时刻本身取自接口; 这半句是写死的, 钉到服务端)。"""
     reset_at, secs = quota._reset_at()
     assert reset_at.endswith("T00:00:00Z") and 0 < secs <= 86400
-    zh, en = _entry("about.quota.reset")
-    assert "UTC 0 点" in zh and "00:00 UTC" in en
+    zh, en, ja = _entry("about.quota.reset")
+    assert "UTC 0 点" in zh and "00:00 UTC" in en and "UTC 0 時" in ja
 
 
 def test_a_question_counts_once_processing_starts_and_is_refunded_only_on_cap_refusal():
@@ -77,7 +79,8 @@ def test_a_question_counts_once_processing_starts_and_is_refunded_only_on_cap_re
     assert "refund = None if st.answered else st.taken" in src
     admit = src.split("def admit(ctx, body) -> None:", 1)[1].split("\ndef ", 1)[0]
     assert "store.take(limits, st.day, n)" in admit and "untake" not in admit
-    zh, en = _entry("about.quota.count")
+    zh, en, ja = _entry("about.quota.count")
+    assert "回答の開始前に拒否されたものは数えません" in ja
     # 「被拒绝的不算」只对开始作答之前的拒绝成立: 作答开始之后 (续写 / 重答那一轮) 撞上全站预算的不退 (st.answered)。
     assert "在开始作答之前就被拒绝的不算" in zh and "refused before answering starts" in en
 
@@ -91,9 +94,9 @@ def test_free_questions_can_fall_back():
     s = Settings(selectable_models=[SelectableModel(id="m1", label="M1", model="anthropic/claude-haiku-5-5",
                                                     verified=False, max_output_tokens=16000)])
     assert {"m1": ["default-fallback"]} in _fallback_map(s)
-    zh, en = _entry("about.quota.3")
-    assert "备用模型" in zh and "fallback model" in en
-    assert "标明" not in zh and "shown" not in en and "says so" not in en
+    zh, en, ja = _entry("about.quota.3")
+    assert "备用模型" in zh and "fallback model" in en and "代替モデル" in ja
+    assert "标明" not in zh and "shown" not in en and "says so" not in en and "明示" not in ja
 
 
 def test_counters_are_keyed_by_ip_and_visitor_cookie_and_hold_no_question_text():
@@ -124,7 +127,8 @@ def test_flag_stores_question_answer_note_model_and_time(tmp_path):
     for needle in ("QQQ-what", "AAA-because", "NNN-wrong", "MMM-model"):
         assert needle in text, needle
     assert re.search(r"^## \d{4}-\d{2}-\d{2} \d{2}:\d{2} · MMM-model$", text, re.M), "条目标题 = 时间 + 模型名"
-    zh, en = _entry("about.records.3")
+    zh, en, ja = _entry("about.records.3")
+    assert all(w in ja for w in ("質問", "回答", "メモ", "モデル名", "時刻", "自動削除は設定していません", "サーバーのログ"))
     assert all(w in zh for w in ("问题", "回答", "备注", "模型名", "时间", "没有设自动删除", "服务器日志"))
     assert all(w in en for w in ("question", "answer", "note", "model name", "time", "no automatic deletion", "server log"))
     # 日志行: 问题前 100 个字符 + 备注前 120 个字符
@@ -219,8 +223,9 @@ def test_unverified_note_says_what_the_verified_flag_means():
     ⟺ 该模型跑过抽检并通过。所以「还没有通过」对「没抽检过」和「抽检了没达标」两种情形都成立。"""
     config = (ROOT / "server" / "config.py").read_text(encoding="utf-8")
     assert re.search(r"verified: bool\s+# ⟺ 该模型跑过反捏造抽检 .*并通过", config), "verified 的含义变了: 这行提示要跟着核对"
-    zh, en = _entry("model.warning")
+    zh, en, ja = _entry("model.warning")
     assert "还没有通过本站的抽检" in zh and "has not yet passed this site's spot check" in en
+    assert "抜き取り検査にまだ合格していません" in ja
     # 前端判的是「verified 不为 true」(两处, 同一个判据), 不是「verified 为 false」
     app = _strip_js((WEBCHAT / "app.js").read_text(encoding="utf-8"))
     assert app.count('o.dataset.verified === "true"') == 2

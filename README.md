@@ -4,9 +4,22 @@
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.11-blue.svg)](pyproject.toml)
 [![Knowledge base](https://img.shields.io/badge/knowledge%20base-sdtm--pedia-green.svg)](https://github.com/hakupao/sdtm-pedia)
 
-**Grounded Q&A over the CDISC SDTM standard: hybrid retrieval, a structured knowledge graph, and deterministic answer gates.**
+**Ask about CDISC SDTM in any language and get an answer in that language, with the sources it is based on.**
 
 [中文版](README_CN.md)
+
+## Why
+
+The CDISC SDTM documents are in English, long and hard to read. sdtm-rag lets you ask in any language (Chinese, Japanese, English or another) and answers in the language of the question, citing the knowledge-base passages it used, so you can get to know SDTM and start working with it quickly.
+
+| | What it is | Where |
+|---|---|---|
+| **sdtm-pedia** | The organised SDTM knowledge base (start here) | Site: [sdtm.bojiangz.com](https://sdtm.bojiangz.com) · Repo: [hakupao/sdtm-pedia](https://github.com/hakupao/sdtm-pedia) |
+| **sdtm-rag** (this repo) | Q&A built on that knowledge base | Demo: [sdtm.itms.work](https://sdtm.itms.work) |
+
+The chat UI itself is available in Chinese, Japanese and English and follows your browser's language and light/dark setting. This is a personal open-source project, not an official CDISC product.
+
+Author: **Bojiang Zhang**, Clinical Data Engineer, Oncology · [bojiang.org](https://bojiang.org) · [GitHub](https://github.com/hakupao)
 
 ## What it is
 
@@ -97,6 +110,7 @@ Production runs as a container (`deploy/container/`). On pushes to `main` that t
   - Free questions: 10 per visitor (browser) per day and 50 per IP address per day, reset at 00:00 UTC, and the site's own API spending is capped at 5 USD per day. Free questions are answered by Claude Haiku 5.5 and do not search the web.
   - Bring your own key (BYOK): enter an API key in Settings to ask with Anthropic, OpenAI, Google Gemini, DeepSeek, Qwen (Alibaba Cloud Model Studio), Kimi (Moonshot AI), Zhipu GLM or SiliconFlow. Those questions do not use the free quota and are billed to your provider account. The key stays in your browser's localStorage; the server uses it in memory for that request only and does not write it to disk or logs.
   - Content: only the CDISC corpus built from the publicly released standards (SDTM v2.0, SDTMIG v3.4, controlled terminology). The private study corpus is not on the demo.
+  - Interface: Chinese, Japanese or English (follows the browser language, falls back to English; the choice is remembered), light/dark theme follows the system with a manual switch in Settings. Questions can be asked in any language.
   - Not an official product: the demo is not affiliated with, sponsored by or endorsed by CDISC. Answers are model-generated and can be wrong; check the documents CDISC publishes.
 - **Private instance**: the LAN-internal service with the study corpus keeps running next to the demo.
 - The repo was split out of the sdtm-pedia monorepo in 2026-11; current status is in `docs/PROGRESS.md`.

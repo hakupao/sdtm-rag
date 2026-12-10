@@ -83,7 +83,7 @@ export function initScrollFollow(box, toBottomBtn) {
   };
 }
 
-// ── 设置弹层: 点齿轮开关, 点面板外关闭, Esc 关闭 ──
+// ── 弹层 (设置面板 / 语言菜单): 点按钮开关, 点面板外关闭, Esc 关闭。返回 { close } 供另一个弹层打开时收起它。
 export function initSettings(btn, panel) {
   const close = () => { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); };
   const open = () => { panel.hidden = false; btn.setAttribute("aria-expanded", "true"); };
@@ -91,6 +91,7 @@ export function initSettings(btn, panel) {
   panel.addEventListener("click", (e) => e.stopPropagation());
   document.addEventListener("click", () => { if (!panel.hidden) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) close(); });
+  return { close };
 }
 
 // ── 侧栏折叠 ──
