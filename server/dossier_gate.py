@@ -135,11 +135,15 @@ class GateResult:
     lang_expected: str
     lang_observed: str | None   # None = 正文太短, 不判
     reasons: tuple[str, ...]
+    # 与 reasons 一一对应的机读形态 ({"code": ..., 参数}): 前端按 code 出三语文案 (js/grounding.js)。
+    # reasons (中文句) 保留给日志与老前端; 界面只认 reason_codes。
+    reason_codes: tuple[dict, ...] = ()
 
     def to_dict(self) -> dict:
         return {"ok": self.ok, "unknown_oids": list(self.unknown_oids),
                 "lang_expected": self.lang_expected, "lang_observed": self.lang_observed,
-                "reasons": list(self.reasons)}
+                "reasons": list(self.reasons),
+                "reason_codes": [dict(c) for c in self.reason_codes]}
 
 
 # ── G-OID ──────────────────────────────────────────────────────────
@@ -301,15 +305,18 @@ def check_answer(answer: str, question: str, index: OidIndex) -> GateResult:
     unknown = _unknown_oids(answer or "", index)
     expected = answer_language(question)
     observed = observed_language(answer or "")
-    reasons = []
+    reasons, codes = [], []
     if not (answer or "").strip():
         reasons.append("答案为空")
+        codes.append({"code": "empty_answer"})
     if unknown:
         reasons.append(f"一览中不存在的 OID {len(unknown)} 个: {', '.join(unknown)}")
+        codes.append({"code": "unknown_oids", "count": len(unknown), "oids": list(unknown)})
     if observed is not None and observed != expected:
         reasons.append(f"答题语言 {observed} ≠ 问句语言 {expected}")
+        codes.append({"code": "lang_mismatch", "observed": observed, "expected": expected})
     return GateResult(ok=not reasons, unknown_oids=unknown, lang_expected=expected,
-                      lang_observed=observed, reasons=tuple(reasons))
+                      lang_observed=observed, reasons=tuple(reasons), reason_codes=tuple(codes))
 
 
 # ── 编排 (两端点共用; 端点只做 I/O) ──────────────────────────────────

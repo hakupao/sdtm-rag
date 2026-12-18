@@ -207,13 +207,16 @@ def private_byok_state(page, url) -> dict:
 
 # ── 私有档才有的徽标 / 标签 (2026-12-18 文案长尾: 私有档英文 / 日文界面查漏翻) ──
 # 联邦判定 chip、每条来源的库徽章、研读包徽章 (挂上 / 手动关 / 未自动挂载)、确定性核验徽章 (过 / 未过 / 未运行)、
-# 折叠的首次答案与分隔线、画面页一行 (有页 / 无页)。服务端下发的原因字符串这里用 ASCII (那是服务端的字, 不归界面管)。
+# 折叠的首次答案与分隔线、画面页一行 (有页 / 无页)。核验原因与服务端同形: reasons 是服务端的中文句 (界面不该显示),
+# reason_codes 是界面按 code 出三语的依据 (2026-12-18 第二轮); 第 3 题带一个前端不认识的 code, 看兜底句。
 def _src(i, corpus, source="domains/AE.md"):
     return {"chunk_id": f"c{i}", "source": source, "domain": "AE", "file_type": "spec", "section": f"§{i}",
             "similarity": 0.9, "text_preview": "AETERM", "corpus": corpus}
 
 
-_DOSSIER_ON = {"attached": True, "sections": ["s1", "s2"], "chars": 12345, "reason": "auto:mapping", "sha": "abc123"}
+_DOSSIER_ON = {"attached": True, "sections": ["s1", "s2"], "chars": 12345, "reason": "auto:domain+scope", "sha": "abc123"}
+_FIRST_BAD = {"ok": False, "lang_observed": "en", "reasons": ["一览中不存在的 OID 1 个: X1"],
+              "reason_codes": [{"code": "unknown_oids", "count": 1, "oids": ["X1"]}]}
 _DONE = {"model_id": "opus-5", "verified": True, "web_status": "off", "web_searches_ok": 0,
          "models_used": ["opus-5"], "fell_back": False, "continue_rounds": 0, "truncated": False}
 
@@ -222,12 +225,12 @@ PRIVATE_RICH_ASKS = [
     [("sources", {"sources": [_src(1, "cdisc"), _src(2, "study", "study/st01/cards/VS.md")],
                   "routed_corpus": "both", "dossier": _DOSSIER_ON}),
      ("token", {"text": "First draft."}),
-     ("grounding", {"ok": False, "reasons": ["unknown OID X1"]}),
-     ("regenerate", {"reasons": ["unknown OID X1"]}),
+     ("grounding", _FIRST_BAD),
+     ("regenerate", {"reasons": _FIRST_BAD["reasons"], "grounding": _FIRST_BAD}),
      ("token", {"text": "Final answer."}),
      ("done", {**_DONE, "dossier": _DOSSIER_ON, "pdf_pages": [{"pdf": "annotated", "page": 3}], "pdf_trigger": "R1",
                "grounding": {"final": {"ok": True, "lang_observed": None},
-                             "first": {"ok": False, "reasons": ["unknown OID X1"]}, "regenerated": True}})],
+                             "first": _FIRST_BAD, "regenerated": True}})],
     # 2) 只查本研究 + 研读包手动关 + 画面页规则命中但没有页 (R2)
     [("sources", {"sources": [_src(1, "study", "study/st01/cards/VS.md")], "routed_corpus": "study",
                   "dossier": {"attached": False, "reason": "forced_off"}}),
@@ -237,12 +240,14 @@ PRIVATE_RICH_ASKS = [
     [("sources", {"sources": [_src(1, "cdisc")], "routed_corpus": "cdisc",
                   "dossier": {"attached": False, "reason": "auto:paused"}}),
      ("token", {"text": "Answer three."}),
-     ("done", {**_DONE, "grounding": {"final": {"ok": False, "reasons": ["lang mismatch"]}, "first": None,
+     ("done", {**_DONE, "grounding": {"final": {"ok": False, "reasons": ["答题语言 ja ≠ 问句语言 en", "新检查"],
+                                                "reason_codes": [{"code": "lang_mismatch", "observed": "ja", "expected": "en"},
+                                                                 {"code": "future_check"}]}, "first": None,
                                       "regenerated": False, "regenerate_error": "budget"}})],
-    # 4) 研读包挂上但核验没跑 (中性徽章)
-    [("sources", {"sources": [_src(1, "cdisc")], "routed_corpus": "cdisc", "dossier": _DOSSIER_ON}),
+    # 4) 研读包手动开 (挂上) 但核验没跑 (中性徽章)
+    [("sources", {"sources": [_src(1, "cdisc")], "routed_corpus": "cdisc", "dossier": {**_DOSSIER_ON, "reason": "forced_on"}}),
      ("token", {"text": "Answer four."}),
-     ("done", {**_DONE, "dossier": _DOSSIER_ON})],
+     ("done", {**_DONE, "dossier": {**_DOSSIER_ON, "reason": "forced_on"}})],
 ]
 
 

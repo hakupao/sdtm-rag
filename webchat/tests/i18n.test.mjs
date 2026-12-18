@@ -141,8 +141,8 @@ const PROMISE_KEYS = ["byok.hintPublic", "byok.hintPrivate", "about.byok.2pub", 
   "about.records.6", "about.records.7", "about.source.public", "notes.scope.p",
   "about.quota.1", "about.quota.reset", "about.quota.2", "about.quota.count", "about.quota.3", "about.quota.4",
   "notes.quota.p", "notes.byok.p", "about.what.p", "about.source.p", "model.warning", "model.warningOwnKey",
-  "quota.rules"];
-const PROMISE_SHA = "0e6074b5b522b2395dab9269f367179002d73a67bbbdeeda75ca4e696a9d6c72"; // 2026-12-18 中文格全角标点 + 书面化, 语义未变 (见 p3_4c_productize.md 末节「补记 (2026-12-18)」)
+  "quota.rules", "quota.rulesByok"];
+const PROMISE_SHA = "f0d7215fd4a7dea913f06619a334aceb247d6bd51483810b6c59f400aaef262d"; // 2026-12-18 中文格全角标点 + 书面化, 语义未变 (见 p3_4c_productize.md 末节「补记 (2026-12-18)」)
 
 test("承诺类文案: 该有的话在、不该有的话不在 (中英都查)", () => {
   // 2026-11-29 裁定: 写「只在内存中使用, 不写入磁盘、不写入日志」; 不写「只在本次请求里使用」, 不写多久之后清除。
@@ -211,7 +211,7 @@ test("承诺类文案 (日文格): 该有的话在、不该有的话不在", () 
 });
 
 // 日文承诺句的指纹 (与中英的分开: 中英那份 2026-11-29 核实过、一个字没动; 日文是 2026-12-10 新加的)。
-const PROMISE_SHA_JA = "c998eda61f4b23b66a8aaf48f1945a47ca2834e2456372c1190d351849a85186"; // 2026-12-18 日文格括号 / 冒号改全角 (p3_4c_productize.md 末节)
+const PROMISE_SHA_JA = "3597e35df3463351e04645c82c80a59851bd82722ea749479d10baa13285c380"; // 2026-12-18 日文格括号 / 冒号改全角 (p3_4c_productize.md 末节)
 test("承诺类文案的指纹 (日文格): 任何一个字变了都要先重新核实", () => {
   const h = createHash("sha256");
   for (const k of PROMISE_KEYS) h.update(k + "\u0000" + entry(k)[2] + "\u0001");

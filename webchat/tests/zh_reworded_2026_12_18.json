@@ -189,7 +189,7 @@
  },
  "about.source.p": {
   "old": "知识库来自 sdtm-pedia: 把 CDISC 公开发布的 SDTM v2.0、SDTMIG v3.4 和受控术语整理成的 Markdown 文档。",
-  "new": "知识库来自 sdtm-pedia：由 CDISC 公开发布的 SDTM v2.0、SDTMIG v3.4 与受控术语整理而成的 Markdown 文档。"
+  "new": "知识库来自 sdtm-pedia：该项目以 CDISC 公开发布的 SDTM v2.0、SDTMIG v3.4 与受控术语为依据，整理成 Markdown 文档。"
  },
  "about.source.public": {
   "old": "本站只收录这些公开标准的内容, 不含任何真实临床研究的数据。",

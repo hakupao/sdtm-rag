@@ -56,6 +56,7 @@ def test_ask_stream_event_sequence():
 def test_ask_stream_empty_question_422():
     r = _client().post("/api/ask_stream", json={"question": "   ", "history": []})
     assert r.status_code == 422
+    assert r.json()["detail"]["code"] == "question_empty"   # 2026-12-18: 带 code, 前端按 code 出三语
 
 
 class _NoStreamOptsRouter:

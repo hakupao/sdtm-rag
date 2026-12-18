@@ -213,7 +213,7 @@ async function runGeneration(c) {
       // 研读包答案闸: 每轮一个结论。记下最后一份 (重答中断时以它合成「重答中断」判定); 徽章等 done 汇总再画。
       onGrounding: (d) => { lastVerdict = d; console.debug("dossier grounding", d); },
       // 首轮已流完且没过核验: 挪进折叠区 + 分隔线, 气泡从空开始接第二轮。
-      onRegenerate: (d) => { firstAnswer = acc; regenReasons = (d || {}).reasons ?? null; acc = "";
+      onRegenerate: (d) => { firstAnswer = acc; regenReasons = (d || {}).grounding ?? ((d || {}).reasons ? { reasons: d.reasons } : null); acc = "";
                              renderFirstAnswer(turn, firstAnswer, regenReasons);
                              dirty = true; if (!rafId) rafId = requestAnimationFrame(paint); },
       onDone: (data) => {
@@ -386,6 +386,10 @@ function setQuota(q) {
   const byok = !!currentByok();
   const el = $("quota-badge"), text = quotaText(quotaState, byok);
   el.hidden = !text; el.textContent = text || "";
+  // 用自己的 key 时徽标不显示重置时刻 ⇒ title 也不提「徽标显示的时刻」(quota.rulesByok)。
+  const ownKey = byok || (quotaState && quotaState.byok === true);
+  el.setAttribute("data-i18n-title", ownKey ? "quota.rulesByok" : "quota.rules");
+  el.title = ownKey ? t("quota.rulesByok") : t("quota.rules");
   // 今日免费题已用完、又没在用自己的 key: 输入框下常驻一行 (不必等发一题被拒才知道)。文案与拒绝时的那句同一条。
   const out = !!quotaState && tierView.tier === "public" && !byok && quotaState.free_remaining <= 0;
   const note = $("quota-note");

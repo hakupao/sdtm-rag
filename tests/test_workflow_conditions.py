@@ -518,7 +518,17 @@ def test_private_deploy_job_changed_only_where_intended():
     new = {s.get("name", "checkout"): s for s in _job("sdtm-rag", "deploy")["steps"]}
     assert list(old) == list(new)  # 步骤与顺序不变
     changed = sorted(n for n in old if old[n] != new[n])
-    assert changed == sorted(["登录镜像仓库", "确定要部署的标签", "构建并推送", "部署"])
+    assert changed == sorted(["登录镜像仓库", "确定要部署的标签", "构建并推送", "部署", "测试"])
+    # 「测试」(2026-12-18): 只在原脚本里加装 playwright + headless chromium, 并在有浏览器闸被跳过时判失败;
+    # 条件 (if) 不变, 原来的每一行都还在, pytest 命令本身逐字未变 (只多接了 tee)。
+    o, nw = old["测试"], new["测试"]
+    assert {k: v for k, v in o.items() if k != "run"} == {k: v for k, v in nw.items() if k != "run"}
+    for line in o["run"].strip().splitlines():
+        assert line in nw["run"], line
+    assert '"playwright==1.66.0"' in nw["run"] and "playwright install --with-deps --only-shell chromium" in nw["run"]
+    assert "set -o pipefail" in nw["run"] and "exit 1" in nw["run"]
+    assert '.venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs | tee /tmp/pytest_ci.txt' in nw["run"]
+    assert "if grep -E '^SKIPPED .*(playwright|chromium/chrome)' /tmp/pytest_ci.txt; then" in nw["run"]
     for n in ("构建并推送", "部署"):
         o, nw = old[n], new[n]
         assert o.get("if") == nw.get("if") and o.get("id") == nw.get("id")

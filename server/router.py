@@ -529,7 +529,7 @@ def ask(body: AskRequest, request: Request):
     t0 = time.perf_counter()
 
     if not body.question.strip():
-        raise HTTPException(status_code=422, detail="question must not be empty")
+        raise ServiceRefusal(422, "question_empty", "question must not be empty")
 
     # 与 /api/ask_stream 共用 known_model_groups —— 曾经这里是一份写死的
     # {"default","hard","light"}, 于是 /api/info 广播出去的 id 打到本端点就 422,
@@ -821,7 +821,7 @@ async def ask_stream(body: AskStreamRequest, request: Request):
     s = request.app.state.settings
 
     if not body.question.strip():
-        raise HTTPException(status_code=422, detail="question must not be empty")
+        raise ServiceRefusal(422, "question_empty", "question must not be empty")
 
     # 模型白名单 (⛔ 不静默退回 default) 在 providers.check_model, 与 /api/ask 同一份。
     ctx = current_ctx()
@@ -1388,7 +1388,7 @@ async def ask_compare(body: AskCompareRequest, request: Request):
     t0 = time.perf_counter()
 
     if not body.question.strip():
-        raise HTTPException(status_code=422, detail="question must not be empty")
+        raise ServiceRefusal(422, "question_empty", "question must not be empty")
     ctx = current_ctx()
     instance.check_request(ctx, body)
     quota.admit(ctx, body)

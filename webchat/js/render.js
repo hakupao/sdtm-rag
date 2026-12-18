@@ -164,7 +164,7 @@ export function messageEl(m) {
   else b.textContent = m.content;
   turn.appendChild(b);
   // DM2 答案闸重答过: 没过核验的首轮折叠在最终答案上方, 中间一条分隔线 (content 只是最终轮)。
-  if (m.role === "assistant") renderFirstAnswer(turn, m.firstAnswer, m.grounding && m.grounding.first && m.grounding.first.reasons);
+  if (m.role === "assistant") renderFirstAnswer(turn, m.firstAnswer, m.grounding && m.grounding.first);
   if (m.role === "assistant") {
     const meta = document.createElement("div"); meta.className = "turn-meta";
     const slot = document.createElement("div"); slot.className = "sources-slot";
@@ -195,7 +195,8 @@ export function messageEl(m) {
 // DM2 答案闸: 没过核验的首轮 (折叠) + 分隔线, 插在最终答案气泡之前。firstAnswer 不是非空串时
 // 两者都不画 (没重答 / 老存档) —— DOM 与本功能上线前相同。实时流 (onRegenerate / onDone) 与历史
 // 重绘都调它, 先清掉旧的。
-export function renderFirstAnswer(turn, firstAnswer, reasons) {
+// firstVerdict = 首轮判定 ({reasons, reason_codes}); 数组 (老形态的 reasons) 也收。
+export function renderFirstAnswer(turn, firstAnswer, firstVerdict) {
   turn.querySelectorAll(":scope > .first-answer, :scope > .regen-divider").forEach((e) => e.remove());
   if (typeof firstAnswer !== "string" || !firstAnswer) return;
   const det = document.createElement("details");
@@ -208,7 +209,7 @@ export function renderFirstAnswer(turn, firstAnswer, reasons) {
   det.append(sum, body);
   const hr = document.createElement("div");
   hr.className = "regen-divider";
-  hr.textContent = regenerateDividerLabel(reasons);
+  hr.textContent = regenerateDividerLabel(firstVerdict);
   const bubble = turn.querySelector(":scope > .bubble");
   turn.insertBefore(det, bubble);
   turn.insertBefore(hr, bubble);
@@ -382,7 +383,8 @@ export function renderPdfPages(turn, pdfPages, pdfTrigger) {
   if (turn.querySelector(":scope > .pdf-attach")) return; // 历史重绘 + onDone 各调一次
   const row = document.createElement("div");
   // class 只从白名单取, 不拼服务端字符串 (同 corpusBadge)
-  row.className = view.mode === "none" ? "pdf-attach empty" : "pdf-attach";
+  // ⚠ 不用 "empty": 那是空状态页的类名 (style.css `.empty { margin: 12vh auto 0 }`), 撞上会在这一行上方空出一大块 (2026-12-18 修)。
+  row.className = view.mode === "none" ? "pdf-attach no-pages" : "pdf-attach";
   const lead = document.createElement("span");
   lead.className = "pdf-lead";
   lead.textContent = view.lead;

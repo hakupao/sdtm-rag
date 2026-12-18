@@ -247,7 +247,7 @@ test("federation=true 但 web_search=false ⇒ 联网勾选框隐藏 (新规则:
   try { assert.equal(app.$("web-opt").hidden, true); } finally { app.cleanup(); }
 });
 
-test("XSS: 降级 reason 与未知拒绝 message 里的 HTML 按字面显示, 不生成子元素", async () => {
+test("XSS: 降级 reason 与未知拒绝 code 里的 HTML 按字面显示, 不生成子元素", async () => {
   const XSS = "<img src=x onerror=alert(1)>";
   const a = await boot({ info: PUBLIC_INFO, askResp: () => fakeStream([
     `event: sources\ndata: ${JSON.stringify({ sources: [], downgrades: [{ capability: "web_tools", reason: XSS }] })}\n\n`,
@@ -260,7 +260,7 @@ test("XSS: 降级 reason 与未知拒绝 message 里的 HTML 按字面显示, �
     assert.equal(note.innerHTML, "");
   } finally { a.cleanup(); }
   const b = await boot({ info: PUBLIC_INFO, askResp: () => ({ ok: false, status: 403, headers: { get: () => null },
-    json: async () => ({ detail: { code: "brand_new_refusal", message: XSS } }) }) });
+    json: async () => ({ detail: { code: XSS, message: XSS } }) }) });   // 未知 code 会原样带进兜底句
   try {
     await b.send("q");
     const err = b.$("messages").querySelector(".err");

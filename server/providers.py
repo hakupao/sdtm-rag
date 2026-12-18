@@ -22,7 +22,6 @@ import time
 import weakref
 
 import structlog
-from fastapi import HTTPException
 
 from server.request_context import Credentials, ServiceRefusal, current
 
@@ -197,8 +196,8 @@ def _check_server_model(ctx, s) -> None:
     known = known_model_groups(s)
     if ctx.model not in known:
         # ⛔ 不静默退回 default: 静默退回会让"选了模型 X 却拿到 Y 的答案"完全不可见。
-        raise HTTPException(status_code=422,
-                            detail=f"unknown model {ctx.model!r}; known: {sorted(known)}")
+        # 带 code 的拒绝 (2026-12-18): 前端按 code 出三语文案, allowed 列出可选模型。
+        _refuse_model(sorted(known), f"unknown model {ctx.model!r}")
 
 
 def resolve(ctx, purpose: str, kind: str, llm_router, kw: dict):

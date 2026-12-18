@@ -175,3 +175,30 @@ test("前端合成的「首轮判定未收到」存语言无关的码, 按界面
     }
   } finally { setLang("zh"); }
 });
+
+test("核验原因按 reason_codes 出三语; 不认识的 code 用兜底句; 没有 reason_codes 的老存档退回 reasons 原句", async () => {
+  const { setLang } = await import("../js/i18n.js");
+  const coded = { ok: false, lang_observed: "ja", reasons: ["(服务端中文句, 界面不用)"],
+    reason_codes: [{ code: "empty_answer" }, { code: "unknown_oids", count: 2, oids: ["ITEM_Z9", "ITEM_Z8"] },
+                   { code: "lang_mismatch", observed: "ja", expected: "zh" }, { code: "brand_new_check" }] };
+  const want = {
+    zh: "答案为空；一览中不存在的 OID 2 个：ITEM_Z9, ITEM_Z8；答题语言 ja ≠ 问句语言 zh；未识别的原因（brand_new_check）",
+    en: "the answer is empty; 2 OID(s) not found in the item list: ITEM_Z9, ITEM_Z8; answer language ja ≠ question language zh; unrecognized reason (brand_new_check)",
+    ja: "回答が空；一覧にない OID 2 件：ITEM_Z9, ITEM_Z8；回答の言語 ja ≠ 質問の言語 zh；不明な理由（brand_new_check）",
+  };
+  try {
+    for (const [l, w] of Object.entries(want)) {
+      setLang(l);
+      assert.ok(groundingBadgeView({ final: coded, first: null, regenerated: false }).text.endsWith(w), l);
+      assert.ok(regenerateDividerLabel(coded).includes(w), l);
+    }
+    setLang("en");
+    // 老存档: 没有 reason_codes ⇒ reasons 原句照旧显示
+    assert.ok(regenerateDividerLabel(BAD).includes("一览中不存在的 OID 1 个: ITEM_Z9"));
+    assert.ok(regenerateDividerLabel(BAD.reasons).includes("ITEM_Z9"));
+    // 原型链上的键不当成已知 code
+    const { reasonCodeText } = await import("../js/grounding.js");
+    assert.equal(reasonCodeText({ code: "toString" }), "unrecognized reason (toString)");
+    assert.equal(reasonCodeText(null), "unrecognized reason (?)");
+  } finally { setLang("zh"); }
+});

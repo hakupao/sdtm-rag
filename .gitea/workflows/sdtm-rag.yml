@@ -65,13 +65,24 @@ jobs:
       # 回滚 (手动填 tag) 时跳过测试: 回滚的是旧镜像, 不该被当前 HEAD 的测试拦住。
       # 不依赖 runner 预装 uv: 装与 Dockerfile 同版本。data/study、chroma、.env 均不在 checkout 里,
       # 依赖它们的测试带 local_data 标记, 由 tests/conftest.py 自动 skip (见 CLAUDE.md「测试」)。
+      # Playwright (2026-12-18): 让真浏览器闸 (私有档英文界面无中日文 / 日文界面无中文、两档三语文案、顶栏几何等) 在 CI 里也跑。
+      # 不进 pyproject / uv.lock (镜像不需要): 只在这一步按固定版本加装, 只下 headless shell。
+      # 浏览器闸缺 playwright / chromium 时测试会 skip 而不是失败 —— 所以跑完再查一遍跳过原因, 有这类跳过就判失败。
       - name: 测试
         if: inputs.tag == ''
         run: |
+          set -o pipefail
           curl -LsSf https://astral.sh/uv/0.11.17/install.sh | sh
           export PATH="$HOME/.local/bin:$PATH"
           uv sync --frozen --extra dev
-          .venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs
+          uv pip install --python .venv/bin/python "playwright==1.66.0"
+          start=$(date +%s)
+          .venv/bin/python -m playwright install --with-deps --only-shell chromium
+          echo "playwright 浏览器安装耗时: $(( $(date +%s) - start )) 秒"
+          .venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs | tee /tmp/pytest_ci.txt
+          if grep -E '^SKIPPED .*(playwright|chromium/chrome)' /tmp/pytest_ci.txt; then
+            echo "浏览器闸被跳过 (playwright / chromium 不可用), 判失败"; exit 1
+          fi
 
       - name: 登录镜像仓库
         env:

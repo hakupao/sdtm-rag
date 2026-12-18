@@ -312,9 +312,12 @@ def test_custom_base_header_rejected_on_public(tmp_path, past_check_request, pat
 
 
 @pytest.mark.parametrize("path", ENDPOINTS)
-def test_private_unknown_model_keeps_old_string_detail(tmp_path, path):
+def test_private_unknown_model_is_a_typed_refusal(tmp_path, path):
+    """2026-12-18: 私有档未知模型从字符串 detail 改为带 code 的拒绝 (前端按 code 出三语, 不再显示服务端原句)。"""
     r = _client(_priv(tmp_path)).post(path, json={"question": "q", "model": "nope"})
-    assert r.status_code == 422 and isinstance(_detail(r), str) and "unknown model" in _detail(r)
+    d = _detail(r)
+    assert r.status_code == 422 and d["code"] == "model_not_allowed" and "unknown model" in d["message"]
+    assert "opus-5" in d["allowed"] and "nope" not in d["allowed"]
 
 
 # ── check_request unit (defence in depth + pass-through) ─────────────────

@@ -107,7 +107,8 @@ def test_byok_off_private_default_is_pre_p2():
     _check(req, model="opus-5")
     with pytest.raises(Exception) as e:
         _check(req, model="nope")
-    assert e.value.status_code == 422 and isinstance(e.value.detail, str)   # old string shape
+    # 2026-12-18: 从字符串 detail 改为带 code 的拒绝 (前端按 code 出三语); 仍是 422, 仍不静默退回 default
+    assert _code(e) == (422, "model_not_allowed") and "opus-5" in e.value.detail["allowed"]
 
 
 def test_byok_off_refuses_any_byok_attempt_instead_of_using_server_key():

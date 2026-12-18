@@ -546,6 +546,26 @@ _OWN_KEY = ("localStorage.setItem('sdtm_byok_key_v1', JSON.stringify({provider: 
             "localStorage.setItem('sdtm_byok_sel_v1', JSON.stringify({provider: 'anthropic', model: 'claude-haiku-5-5'}));")
 
 
+@pytest.mark.parametrize(("locale", "col"), [("zh-CN", 0), ("en-US", 1), ("ja-JP", 2)])
+def test_quota_badge_title_does_not_mention_a_time_the_badge_does_not_show(live, browser, locale, col):
+    """2026-12-18 第二轮: 用自己的 key 时徽标不显示重置时刻 ⇒ title 换成 quota.rulesByok, 不再说「徽标显示的时刻」。"""
+    table = _table()
+    for own_key, key in ((False, "quota.rules"), (True, "quota.rulesByok")):
+        ctx, page = _page(browser, locale)
+        try:
+            P.stub(page, P.PUBLIC_INFO)
+            if own_key:
+                page.add_init_script(_OWN_KEY)
+            P.ready(page, live.url)
+            title = page.get_attribute("#quota-badge", "title")
+            assert title == table[key][col], (own_key, title)
+            badge = page.inner_text("#quota-badge")
+            assert (":" in badge) == (not own_key), badge     # 时刻 (HH:MM) 只在不用自己的 key 时出现
+        finally:
+            ctx.close()
+    assert "徽标显示" not in table["quota.rulesByok"][0] and "badge shows" not in table["quota.rulesByok"][1]
+
+
 @pytest.mark.parametrize("width", [641, 700, 768, 800, 900, 901, 1024, 1100, 1159, 1161, 1200, 1280])
 @pytest.mark.parametrize(("info_name", "locale", "own_key"), [
     ("public", "zh-CN", False), ("public", "en-US", False), ("public", "en-US", True), ("private", "zh-CN", False),
@@ -995,7 +1015,7 @@ def test_public_first_screen_pitch_and_multilingual_examples(live, browser, loca
 # ── 私有档才有的标签 (2026-12-18 文案长尾): 英文界面没有中日文、日文界面没有中文 ──
 # 私有档的检索范围控件、库判定 chip、来源库徽章、研读包 / 确定性核验 / 画面页徽标, 2026-11-29 裁定「这次不译」;
 # 2026-12-18 补齐三语。抓取覆盖 webchat_ui_probe.PRIVATE_RICH_ASKS 的四题 (各徽标的各种状态都出现一次)。
-# 服务端下发的字符串 (确定性核验的原因、422 的 detail) 不归界面管, 桩里用 ASCII。
+# 服务端下发的原因 (2026-12-18 第二轮起): 界面按 code 出三语; 桩里 reasons 是服务端的中文原句, 英日界面不得出现。
 _ZH_ONLY = re.compile(r"[这们说该还请没对时应过从实让为与给发个间问题读录将项选择]")   # 只在中文里出现、日文不用的常见字
 
 
@@ -1013,8 +1033,26 @@ def test_private_tier_english_ui_has_no_chinese_or_japanese_left(live, browser):
     text = "\n".join(d["lines"])
     for must in ("Final answer.", "Answer four.", "annotated p.3"):      # 四题都答完、各徽标都画出来了
         assert must in text, must
+    for must in ("1 OID(s) not found in the item list: X1", "answer language ja ≠ question language en",
+                 "unrecognized reason (future_check)", "auto (mapping question)", "turned on manually"):
+        assert must in text, must                                         # 原因按 code 出英文, 不认识的 code 走兜底句
     assert len(d["lines"]) >= 40, f"只抓到 {len(d['lines'])} 行 —— 抓取失效?"
     assert _cjk_leftovers(d) == [], "私有档英文界面里还有中日文"
+
+
+def test_pdf_row_without_pages_has_no_blank_gap_above_it(live, browser):
+    """私有档第 2 题: 「画面页：未附图」一行曾带类名 empty, 撞上空状态页的 `.empty { margin: 12vh auto 0 }`,
+    上方空出 12vh (f75a7c4 起; 2026-12-18 修)。与上一行的间距应只有 .pdf-attach 自己的 margin-top (8px)。"""
+    ctx, page = _page(browser, "zh-CN")
+    try:
+        P.private_rich_state(page, live.url)
+        g = page.evaluate("""() => [...document.querySelectorAll('.turn.assistant > .pdf-attach')].map(row => ({
+            cls: row.className, mt: getComputedStyle(row).marginTop,
+            gap: Math.round(row.getBoundingClientRect().top - row.previousElementSibling.getBoundingClientRect().bottom) }))""")
+        assert len(g) == 2 and {x["cls"] for x in g} == {"pdf-attach", "pdf-attach no-pages"}, g
+        assert all(x["mt"] == "8px" and x["gap"] <= 12 for x in g), g
+    finally:
+        ctx.close()
 
 
 def test_private_tier_japanese_ui_has_no_chinese_left(live, browser):

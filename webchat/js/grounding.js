@@ -11,11 +11,30 @@
 
 import { t } from "./i18n.js";
 
-// 前端中断时自己合成的原因: 存语言无关的码, 显示时按界面语言译出。旧存档里的中文原句一并映射。
+// 原因按服务端的 reason_codes ({code, 参数}) 出三语文案; 不认识的 code 用兜底句 (带上 code 便于排查)。
+// 没有 reason_codes 的老存档 / 老后端: 退回 reasons 原句 (服务端当时给的中文)。
+// 前端中断时自己合成的原因同样存码; 老存档里的中文原句「首轮判定未收到」一并译出。
 export const FIRST_VERDICT_MISSING = "first_verdict_missing";
 const LEGACY_FIRST_MISSING = "首轮判定未收到";
+const str = (v) => (v == null ? "" : String(v));
+const REASON_TEXT = {
+  empty_answer: () => t("grounding.reason.empty_answer"),
+  unknown_oids: (c) => t("grounding.reason.unknown_oids", {
+    count: str(c.count ?? (Array.isArray(c.oids) ? c.oids.length : "?")),
+    oids: Array.isArray(c.oids) ? c.oids.map(str).join(", ") : "" }),
+  lang_mismatch: (c) => t("grounding.reason.lang_mismatch", { observed: str(c.observed) || "?", expected: str(c.expected) || "?" }),
+  [FIRST_VERDICT_MISSING]: () => t("grounding.reasonFirstMissing"),
+};
+
+export function reasonCodeText(c) {
+  const code = c && typeof c === "object" && typeof c.code === "string" ? c.code : "";
+  const fn = Object.prototype.hasOwnProperty.call(REASON_TEXT, code) ? REASON_TEXT[code] : null;
+  return fn ? fn(c) : t("grounding.reason.other", { code: code || "?" });
+}
 
 function reasonsText(result) {
+  const codes = result && Array.isArray(result.reason_codes) ? result.reason_codes : [];
+  if (codes.length) return codes.map(reasonCodeText).join(t("grounding.reasonSep"));
   const rs = result && Array.isArray(result.reasons)
     ? result.reasons.filter((r) => typeof r === "string" && r)
       .map((r) => (r === FIRST_VERDICT_MISSING || r === LEGACY_FIRST_MISSING ? t("grounding.reasonFirstMissing") : r))
@@ -58,13 +77,15 @@ export const GROUNDING_KEYS = ["final", "first", "regenerated", "regenerate_erro
 // 重答失败同形状的 payload —— 存档与徽章都得说「未过 + 重答中断」, 不能退成「核验未运行」。
 export function interruptedGrounding(lastVerdict) {
   const final = lastVerdict && typeof lastVerdict === "object" && !Array.isArray(lastVerdict)
-    ? lastVerdict : { ok: false, reasons: [FIRST_VERDICT_MISSING] };
+    ? lastVerdict : { ok: false, reasons: [FIRST_VERDICT_MISSING], reason_codes: [{ code: FIRST_VERDICT_MISSING }] };
   return { final, first: null, regenerated: false, regenerate_error: "interrupted" };
 }
 
 // 首轮与最终轮之间那条可见分隔线的文字。首轮折叠在线上方 (render.js renderFirstAnswer)。
-export function regenerateDividerLabel(reasons) {
-  return t("grounding.divider", { reasons: reasonsText({ reasons }) });
+// result = 首轮判定 ({reasons, reason_codes}); 老调用方给的是 reasons 数组, 照收。
+export function regenerateDividerLabel(result) {
+  const r = Array.isArray(result) ? { reasons: result } : result;
+  return t("grounding.divider", { reasons: reasonsText(r) });
 }
 
 // 流结束时, 哪一篇算「这条消息的答案」(content, 也是下一问 history 唯一会带上的东西):
@@ -97,7 +118,7 @@ export function historyFromMessages(messages, lastUserIdx, maxTurns) {
     .map((m) => ({ role: m.role, content: m.content }));
 }
 
-// ⚑ note 行。只留 ok / regenerated / reasons —— note 有 2000 上限, 额度优先留给用户原话。
+// ⚑ note 行。只留 ok / regenerated / reasons (服务端原句, 给维护者看) —— note 有 2000 上限, 额度优先留给用户原话。
 export function groundingFlagLine(g) {
   if (!g || typeof g !== "object" || Array.isArray(g)) return "";
   const f = g.final;

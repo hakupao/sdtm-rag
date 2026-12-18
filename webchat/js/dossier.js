@@ -17,13 +17,24 @@
 // 对话历史渲染不出来 (同 pdfpages.js / modelBadgeText 的理由)。
 import { t } from "./i18n.js";
 
+// 挂上的原因: 服务端给的是内部码 (server/dossier_trigger.py decide_dossier), 按码出三语; 不认识的码用兜底句。
+const REASON_TEXT = {
+  forced_on: () => t("dossier.reason.forced_on"),
+  "auto:domain+scope": () => t("dossier.reason.auto"),
+};
+export function dossierReasonText(code) {
+  const c = typeof code === "string" ? code : "";
+  if (!c) return "?";   // 缺原因 (老存档): 与其他缺字段一样写「?」
+  return Object.prototype.hasOwnProperty.call(REASON_TEXT, c) ? REASON_TEXT[c]() : t("dossier.reason.other", { code: c });
+}
+
 export function dossierBadgeText(info) {
   if (!info || typeof info !== "object" || Array.isArray(info)) return null;
   // 全等 true: 值经 JSON 往返 (localStorage / SSE) 到达, 老存档里的 "true" 不是挂上了。
   if (info.attached === true) {
     const n = Array.isArray(info.sections) ? info.sections.length : 0;
     const chars = Number.isFinite(info.chars) ? info.chars.toLocaleString("en-US") : "?";
-    return t("dossier.attached", { n, chars, reason: info.reason || "?", sha: info.sha || "?" });
+    return t("dossier.attached", { n, chars, reason: dossierReasonText(info.reason), sha: info.sha || "?" });
   }
   if (info.reason === "forced_off") return t("dossier.forcedOff");
   // 本题命中, 但当前答题模型不在 auto 名单 (config.dossier_auto_attach_models; 今天只有 Opus):

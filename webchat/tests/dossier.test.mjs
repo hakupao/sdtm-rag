@@ -12,7 +12,7 @@ test("null = 通道没跑 ⇒ 不画徽章", () => {
 test("挂上了: 章数 + 字数 + 触发理由 + sha", () => {
   assert.equal(dossierBadgeText({ attached: true, reason: "auto:domain+scope", sha: "abc",
                                   sections: ["4.1", "4.2"], chars: 123456 }),
-               "📖 研读包 · 2 章 · 123,456 字 · auto:domain+scope · abc");
+               "📖 研读包 · 2 章 · 123,456 字 · 自动载入（映射类问题） · abc");
 });
 
 test("跑了但没挂 ⇒ 安静, 不是徽章", () => {
@@ -39,7 +39,7 @@ test("attached 必须是真 true: 老存档的字符串 \"true\" 不算挂上了
 test("attached 但 sections/chars 形状坏了 ⇒ 降级报数, 仍不抛", () => {
   assert.equal(dossierBadgeText({ attached: true, reason: "forced_on", sha: "abc",
                                   sections: "4.1", chars: "many" }),
-               "📖 研读包 · 0 章 · ? 字 · forced_on · abc");
+               "📖 研读包 · 0 章 · ? 字 · 手动开启 · abc");
   assert.equal(dossierBadgeText({ attached: true }), "📖 研读包 · 0 章 · ? 字 · ? · ?");
 });
 
@@ -94,4 +94,22 @@ test("index.html 研读控件的 title 反映「只对 Opus 自动载入」的�
   const label = html.split('id="scope-dossier"')[1].split(">")[0]; // <select> 自身的 title
   assert.ok(label.includes("使用 Claude Opus 5 时，映射类问题自动载入"), label);
   assert.ok(!label.includes("当前暂停"), label);
+});
+
+test("挂上原因: 服务端内部码按界面语言出文案; 不认识的码用兜底句 (带码)", async () => {
+  const { setLang } = await import("../js/i18n.js");
+  const { dossierReasonText } = await import("../js/dossier.js");
+  try {
+    const want = {
+      zh: ["自动载入（映射类问题）", "手动开启", "其他（auto:new_rule）", "?"],
+      en: ["auto (mapping question)", "turned on manually", "other (auto:new_rule)", "?"],
+      ja: ["自動（マッピング系の質問）", "手動で有効", "その他（auto:new_rule）", "?"],
+    };
+    for (const [l, w] of Object.entries(want)) {
+      setLang(l);
+      assert.deepEqual(["auto:domain+scope", "forced_on", "auto:new_rule", null].map(dossierReasonText), w, l);
+      // 原型链上的键不当成已知码
+      assert.ok(dossierReasonText("toString").includes("toString"), l);
+    }
+  } finally { setLang("zh"); }
 });

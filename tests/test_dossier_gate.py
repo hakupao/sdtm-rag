@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from server.dossier_gate import (
     JA_SIGNAL_RATIO,
@@ -216,9 +217,25 @@ def test_empty_answer_never_passes():
 
 def test_to_dict_is_json_shape_of_spec():
     d = check_answer("[a FORM_Q] x (ITEM_Y1)", Q_EN, IDX).to_dict()
-    assert set(d) == {"ok", "unknown_oids", "lang_expected", "lang_observed", "reasons"}
+    assert set(d) == {"ok", "unknown_oids", "lang_expected", "lang_observed", "reasons", "reason_codes"}
     assert d["unknown_oids"] == ["FORM_Q"] and d["ok"] is False
     json.dumps(d)
+
+
+def test_reason_codes_pair_one_to_one_with_reasons():
+    """前端只认 reason_codes (按 code 出三语); reasons 中文句留给日志 —— 两者必须一一对应、同序。"""
+    empty = check_answer("", Q_EN, IDX)
+    assert empty.reason_codes[0] == {"code": "empty_answer"}
+    r = check_answer("[a FORM_Q] x (ITEM_Z9) " + "これは日本語です。" * 30, Q_EN, IDX)
+    assert [c["code"] for c in r.reason_codes] == ["unknown_oids", "lang_mismatch"]
+    assert len(r.reason_codes) == len(r.reasons)
+    assert r.reason_codes[0] == {"code": "unknown_oids", "count": 2, "oids": list(r.unknown_oids)}
+    assert r.reason_codes[1] == {"code": "lang_mismatch", "observed": "ja", "expected": "en"}
+    assert check_answer("fine", Q_EN, IDX).reason_codes == ()
+    # 前端 REASON_TEXT 认得的 code 必须覆盖服务端会发的每一个
+    js = (Path(__file__).resolve().parents[1] / "webchat" / "js" / "grounding.js").read_text(encoding="utf-8")
+    for code in ("empty_answer", "unknown_oids", "lang_mismatch"):
+        assert f"  {code}: " in js, code
 
 
 def test_feedback_is_runtime_data():

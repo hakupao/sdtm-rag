@@ -32,6 +32,7 @@ export const REFUSAL = {
     model_not_allowed: (d) => `所选模型不可用${d.allowed ? `。可选：${d.allowed}` : ""}。`,
     custom_base_not_allowed: () => "本站不支持自定义 API 地址。",
     not_on_this_tier: (d) => `本站不提供该功能${d.feature ? `（${d.feature}）` : ""}。`,
+    question_empty: () => "问题不能为空。",
     request_too_large: (d) => `请求过大${d.limit ? `（上限 ${d.limit} 字节）` : ""}，请缩短问题或新建对话。`,
     provider_required: () => "请在设置中选择该 API key 对应的服务商。",
     byok_key_missing: (d) => `已选择服务商${d.provider ? ` ${d.provider}` : ""}，但未填写 API key。`,
@@ -50,6 +51,7 @@ export const REFUSAL = {
     model_not_allowed: (d) => `The selected model is not available${d.allowed ? `. Available models: ${d.allowed}` : ""}.`,
     custom_base_not_allowed: () => "Custom API base URLs are not supported on this site.",
     not_on_this_tier: (d) => `This feature is not available on this site${d.feature ? ` (${d.feature})` : ""}.`,
+    question_empty: () => "The question must not be empty.",
     request_too_large: (d) => `The request is too large${d.limit ? ` (limit: ${d.limit} bytes)` : ""}. Shorten the question or start a new chat.`,
     provider_required: () => "In Settings, select the provider that this API key belongs to.",
     byok_key_missing: (d) => `A provider${d.provider ? ` (${d.provider})` : ""} is selected, but no API key has been entered.`,
@@ -68,6 +70,7 @@ export const REFUSAL = {
     model_not_allowed: (d) => `選んだモデルは使えません${d.allowed ? `。選べるモデル：${d.allowed}` : ""}。`,
     custom_base_not_allowed: () => "本サイトでは独自の API アドレスは使えません。",
     not_on_this_tier: (d) => `本サイトではこの機能を提供していません${d.feature ? `（${d.feature}）` : ""}。`,
+    question_empty: () => "質問を入力してください。",
     request_too_large: (d) => `リクエストが大きすぎます${d.limit ? `（上限 ${d.limit} バイト）` : ""}。質問を短くするか、新しいチャットを始めてください。`,
     provider_required: () => "設定で、この API キーのプロバイダを選んでください。",
     byok_key_missing: (d) => `プロバイダ${d.provider ? `（${d.provider}）` : ""}を選びましたが、API キーが入力されていません。`,
@@ -93,7 +96,14 @@ function variant(code, d, ctx, retry) {
   return code;
 }
 
-// detail = §2.3 的 {code, message, ...}。未知 code ⇒ 服务端 message (再不行 code 原值)。
+// 不认识的 code: 不显示服务端的 message (它是给维护者的中文 / 英文原句, 不跟界面语言), 用兜底句带上 code 便于排查。
+const REFUSAL_FALLBACK = {
+  zh: (c) => (c ? `请求被拒绝（${c}）。` : "请求被拒绝。"),
+  en: (c) => (c ? `The request was refused (${c}).` : "The request was refused."),
+  ja: (c) => (c ? `リクエストが拒否されました（${c}）。` : "リクエストが拒否されました。"),
+};
+
+// detail = §2.3 的 {code, message, ...}。未知 code ⇒ 兜底句 (按语言, 带 code)。
 // ctx (可选) = { byok: 这次请求是否用了访客自己的 key, providerLabel: 所选服务商的显示名 }: 由发请求的一方给 (js/stream.js)。
 export function refusalText(detail, lang = uiLang(), retryAfter = null, ctx = null) {
   const d = detail && typeof detail === "object" ? detail : {};
@@ -101,8 +111,9 @@ export function refusalText(detail, lang = uiLang(), retryAfter = null, ctx = nu
   const raw = typeof d.code === "string" ? d.code : "";
   const retry = str(d.retry_after_s ?? retryAfter);
   const code = variant(raw, d, c, retry);
-  const fn = (REFUSAL[lang] || REFUSAL.zh)[code];
-  if (!fn) return str(d.message) || raw || ({ en: "Request refused", ja: "リクエストが拒否されました" }[lang] || "请求被拒绝");
+  const table = REFUSAL[lang] || REFUSAL.zh;
+  const fn = Object.prototype.hasOwnProperty.call(table, code) ? table[code] : null;
+  if (!fn) return (REFUSAL_FALLBACK[lang] || REFUSAL_FALLBACK.zh)(raw);
   return fn({
     reset: fmtTime(d.reset_at),
     retry,

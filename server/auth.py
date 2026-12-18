@@ -553,11 +553,11 @@ class LoginThrottle:
 
 # ── Login routes ────────────────────────────────────────────────────────────
 
-_LOGIN_PAGE = """<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+_LOGIN_PAGE = """<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SDTM Pedia 问答 · 登录</title>
+<title>{title}</title>
 <style>
-  body {{ font-family: -apple-system, "PingFang SC", sans-serif; background: #f7f7f8;
+  body {{ font-family: -apple-system, "PingFang SC", "Hiragino Sans", sans-serif; background: #f7f7f8;
          display: flex; min-height: 100vh; margin: 0; align-items: center; justify-content: center; }}
   form {{ background: #fff; padding: 32px; border-radius: 12px; border: 1px solid #e5e5e5;
           width: 320px; display: flex; flex-direction: column; gap: 14px; }}
@@ -568,19 +568,59 @@ _LOGIN_PAGE = """<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
   .err {{ color: #c00; font-size: 13px; margin: 0; }}
 </style></head><body>
 <form method="post" action="/login?next={next_attr}">
-  <h1>SDTM Pedia 问答</h1>
+  <h1>{heading}</h1>
   {error_block}
-  <input type="password" name="password" placeholder="访问口令" autofocus required>
-  <button type="submit">登录</button>
+  <input type="password" name="password" placeholder="{placeholder}" autofocus required>
+  <button type="submit">{submit}</button>
 </form></body></html>"""
 
+# 登录页三语 (2026-12-18)。站名与 webchat/js/i18n.js 的 app.title 相同 (tests/test_login_i18n.py 对钉)。
+_LOGIN_TEXT = {
+    "zh": {"title": "SDTM Pedia 问答 · 登录", "heading": "SDTM Pedia 问答", "placeholder": "访问口令",
+           "submit": "登录", "error": "口令错误，请重试。", "throttled": "失败次数过多，请稍后再试。"},
+    "en": {"title": "SDTM Pedia Q&A · Sign in", "heading": "SDTM Pedia Q&A", "placeholder": "Access password",
+           "submit": "Sign in", "error": "Incorrect password. Please try again.",
+           "throttled": "Too many failed attempts. Please try again later."},
+    "ja": {"title": "SDTM Pedia Q&A · ログイン", "heading": "SDTM Pedia Q&A", "placeholder": "アクセス用パスワード",
+           "submit": "ログイン", "error": "パスワードが正しくありません。もう一度入力してください。",
+           "throttled": "失敗回数が多すぎます。しばらくしてから再度お試しください。"},
+}
 
-def _render_login(next_raw: str | None, error: bool = False) -> HTMLResponse:
+
+def login_lang(accept_language: str | None) -> str:
+    """与主界面 (webchat/js/i18n.js pickLang) 同一规则: 跟随系统 (浏览器首选语言), zh* → 中文, ja* → 日文,
+    其余 → 英文; 没有这个头 (非浏览器客户端) → 中文 (同 pickLang 的空值)。
+    主界面里手动选过的语言存在 localStorage, 服务端读不到, 登录页只跟随系统。"""
+    tags = []
+    for i, part in enumerate((accept_language or "").split(",")):
+        tag, _, params = part.strip().partition(";")
+        if not tag or tag == "*":
+            continue
+        q = 1.0
+        for p in params.split(";"):
+            k, _, v = p.strip().partition("=")
+            if k.lower() == "q":
+                try:
+                    q = float(v)
+                except ValueError:
+                    q = 0.0
+        if q > 0:
+            tags.append((-q, i, tag.lower()))
+    if not tags:
+        return "zh"
+    first = min(tags)[2]
+    return "zh" if first.startswith("zh") else "ja" if first.startswith("ja") else "en"
+
+
+def _render_login(next_raw: str | None, error: bool = False, lang: str = "zh") -> HTMLResponse:
+    tx = _LOGIN_TEXT.get(lang, _LOGIN_TEXT["zh"])   # lang 只来自 login_lang; 兜底同默认值
     next_attr = html.escape(_safe_next(next_raw), quote=True)
-    error_block = '<p class="err">口令错误，请重试。</p>' if error else ""
-    page = _LOGIN_PAGE.format(next_attr=next_attr, error_block=error_block)
+    error_block = f'<p class="err">{html.escape(tx["error"])}</p>' if error else ""
+    page = _LOGIN_PAGE.format(next_attr=next_attr, error_block=error_block, lang=lang,
+                              **{k: html.escape(tx[k], quote=True) for k in ("title", "heading", "placeholder", "submit")})
     status = 401 if error else 200
-    return HTMLResponse(page, status_code=status)
+    # 同一 URL 按 Accept-Language 出不同语言: 告诉缓存 (浏览器 / 代理) 别串语言。
+    return HTMLResponse(page, status_code=status, headers={"Vary": "Accept-Language"})
 
 
 def build_auth_router(settings) -> APIRouter:
@@ -591,7 +631,8 @@ def build_auth_router(settings) -> APIRouter:
     def login_form(request: Request):
         if request.session.get("auth") is True:
             return RedirectResponse(_safe_next(request.query_params.get("next")), status_code=302)
-        return _render_login(request.query_params.get("next"))
+        return _render_login(request.query_params.get("next"),
+                             lang=login_lang(request.headers.get("accept-language")))
 
     @router.post("/login")
     def login_submit(request: Request, password: str = Form(...)):
@@ -600,8 +641,8 @@ def build_auth_router(settings) -> APIRouter:
         if not ok:  # locked out after repeated failures (brute-force guard)
             log.warning("login_throttled", ip=ip, retry_s=round(retry))
             return PlainTextResponse(
-                "Too many failed attempts. Try again later.", status_code=429,
-                headers={"Retry-After": str(int(math.ceil(retry)))},
+                _LOGIN_TEXT[login_lang(request.headers.get("accept-language"))]["throttled"], status_code=429,
+                headers={"Retry-After": str(int(math.ceil(retry))), "Vary": "Accept-Language"},
             )
         if verify_password(password, settings.shared_password_hash):
             throttle.record_success(ip)
@@ -610,7 +651,8 @@ def build_auth_router(settings) -> APIRouter:
             return RedirectResponse(_safe_next(request.query_params.get("next")), status_code=303)
         throttle.record_failure(ip)
         log.warning("login_failed", ip=ip)
-        return _render_login(request.query_params.get("next"), error=True)
+        return _render_login(request.query_params.get("next"), error=True,
+                             lang=login_lang(request.headers.get("accept-language")))
 
     @router.post("/logout")
     def logout(request: Request):
