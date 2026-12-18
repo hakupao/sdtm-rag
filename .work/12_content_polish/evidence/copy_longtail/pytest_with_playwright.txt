@@ -149,5 +149,5 @@ SKIPPED [1] tests/test_u3_gold_redline.py:278: local_data: 本机研究数据不
 SKIPPED [1] tests/test_u3_gold_redline.py:294: local_data: 本机研究数据不存在 (<repo>/data/study/st01)
 SKIPPED [1] tests/test_validate_study_endpoint.py:66: local_data: 本机研究数据不存在 (<repo>/data/study/st01)
 SKIPPED [1] tests/test_webchat_site_config.py:41: submodule 里没有 kb-* tag (浅克隆不带 tag; 「KB 更新」流程会 fetch tag)
-3839 passed, 60 skipped, 3 deselected, 11 warnings in 193.82s (0:03:13)
+3839 passed, 60 skipped, 3 deselected, 11 warnings in 193.08s (0:03:13)
 exit=0

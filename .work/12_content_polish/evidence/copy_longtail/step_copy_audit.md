@@ -217,7 +217,7 @@ grep -n 'question\[:100\]' server/router.py; grep -n '_reset_at\|st.byok or not 
 
 | 编号 | 处理 |
 |---|---|
-| 中 1 | 已修。`grounding.js` 合成原因改存语言无关的码 `first_verdict_missing` (`FIRST_VERDICT_MISSING`), `reasonsText` 显示时译成 `grounding.reasonFirstMissing` (三语); 旧存档里的「首轮判定未收到」同样映射。新增 node 测试「前端合成的「未收到首轮判定」…」逐语言断言 (含旧存档)。中断路径未加进 `PRIVATE_RICH_ASKS` (浏览器层), 由 node 测试覆盖。 |
+| 中 1 | 已修。中文格沿用原句「首轮判定未收到」(私有档中文零变化); `grounding.js` 合成原因改存语言无关的码 `first_verdict_missing` (`FIRST_VERDICT_MISSING`), `reasonsText` 显示时译成 `grounding.reasonFirstMissing` (三语); 旧存档里的「首轮判定未收到」同样映射。新增 node 测试「前端合成的「首轮判定未收到」…」逐语言断言 (含旧存档)。中断路径未加进 `PRIVATE_RICH_ASKS` (浏览器层), 由 node 测试覆盖。 |
 | 中 2 | 已修。`notes.quota.reset`、`about.quota.reset` 日文格改全角括号、去前导空格; 日文括号正则改为「括号内含 CJK」; `finalize.py` 重算 `PROMISE_SHA_JA` 并在 p3_4c 末节补登。 |
 | 低 1 | 不改, 有意取舍: 英文格禁 CJK 的测试保留; `pdf.hint` 英文写 “… p.NN”, R2/R3 的触发词是日文词, 英文界面不举例。记入 retro 缺口。 |
 | 低 2 | 已修。`quota.rules` 中文「您所在时区」→「您设备所在时区」, 英文 "your time zone" → "your device's time zone", 与 `about.quota.reset` 口径一致。自带 key 时 title 仍提徽标时刻: 不改 (影响小)。 |
@@ -229,3 +229,79 @@ grep -n 'question\[:100\]' server/router.py; grep -n '_reset_at\|st.byok or not 
 | 低 8 | 不改: 承诺句, 改动需重算指纹且原句非本轮引入; 交主人定。 |
 | 低 9 | 无需处理。 |
 | 待确认 2 | `dossier.attached` 的 `{reason}` (如 `auto:mapping`) 为服务端内部码, 列入「需要主人拍板」。 |
+
+---
+
+## 确认复核 (同一审查方 `oh-my-claudecode:critic`, 2026-12-18; 原文, 仅仓库路径以 `<repo>` 代替)
+
+**VERDICT: PASS**
+
+## 复核结论
+
+两条中级（中 1、中 2）和五条低级（低 2/3、4、5/6/7）都已修好。上次报告里其余结论不变。
+
+复核范围：提交 069a432、7a3ed35，以及工作区里还没提交的 `webchat/js/i18n.js` 和 `webchat/tests/grounding.test.mjs` 各一处改动。
+
+## 逐项结论
+
+| 项 | 判定 | 依据 |
+|---|---|---|
+| 中 1：前端生成的中文原因 | PASS | 见下方第 1 节 |
+| 中 2：日文半角括号 | PASS | 见下方第 2 节 |
+| 低 2/3：`quota.rules` 承诺文本 | PASS | 见下方第 3 节 |
+| 低 4：私有档日文浏览器测试 | PASS | 见下方第 4 节 |
+| 低 5/6/7：留痕与脚本 | PASS | 见下方第 5 节 |
+
+### 1. 中 1：前端生成的中文原因
+
+- **存码，显示时再翻译。** `webchat/js/grounding.js:16-17` 定义了码 `"first_verdict_missing"`；第 61 行 `interruptedGrounding` 存的是这个码；第 19-24 行 `reasonsText` 把这个码和旧存档里的「首轮判定未收到」都换成 `t("grounding.reasonFirstMissing")`。
+- **私有档中文界面不变。** 中文格沿用原句「首轮判定未收到」，界面上没有任何变化。英文是 "first-round verdict not received"，日文是「初回の判定を受信できず」。
+- **测试覆盖到了。** 新测试对新码和旧存档两种形状、中英日三种语言都做了断言。
+- **`test_grounding_payload_keys_match_the_frontend_shape_constant` 不受影响。** 这条测试只比对 `GROUNDING_KEYS` 的键名（`tests/test_router_dossier_gate.py:397-409`），而键名没有动。`server/` 和 `tests/` 里也都没有引用这句中文或这个码。
+- **⚑ 存档行现在记码而不是中文，这可以接受。**
+  - 这一行是给维护者看的内部记录，不显示在界面上。
+  - 码与语言无关、含义明确，比按当前界面语言记录更稳。
+  - 代价是旧记录写中文、新记录写码，两者并存。码的名字一看就懂，不影响排查。
+
+### 2. 中 2：日文半角括号
+
+- 两格都已改成全角括号，前导空格也去掉了：`webchat/js/i18n.js:202`（`notes.quota.reset`）和 `i18n.js:380`（`about.quota.reset`）。
+- 新正则在 `webchat/tests/i18n.test.mjs:335`。我用它自测：旧写法 `" (毎日 {time} にリセット)"` 能被拦下；纯英文的 `"GitHub (hakupao)"` 不会被误拦。
+- `about.quota.reset` 是承诺句，改动后 `PROMISE_SHA_JA` 已同步更新，node 测试通过。
+
+### 3. 低 2/3：`quota.rules` 承诺文本
+
+- **措辞已统一。** 中文是「您设备所在时区」（`i18n.js:212`），英文是 "your device's time zone"，日文是「端末のタイムゾーン」，三语一致。
+- **说法与代码一致。**
+  - UTC 0 点重置：对应 `server/quota.py:308-315`，`_day` 和 `_reset_at` 按 UTC 日计，重置点是下一个 UTC 0 点。
+  - 按设备时区显示：对应 `webchat/js/notices.js:11-15`，`fmtTime` 用浏览器本地的 `getHours`，也就是设备时区。
+- **已纳入承诺保护。** `quota.rules` 已加入 `PROMISE_KEYS`（`i18n.test.mjs:144`），指纹已重算。p3_4c_productize.md 第 544-546 行补登了三语。
+
+### 4. 低 4：私有档日文浏览器测试
+
+- 私有档日文测试现在也用 `_foreign_cells` 逐句比对文案表（`tests/test_webchat_i18n_browser.py:1027`）。
+- 配套的自证测试要求在中文界面上至少报出 20 处（同文件第 1030-1035 行），证明这道检查真能抓到中文残留。
+
+### 5. 低 5/6/7：留痕与脚本
+
+- **测试标题已改准。** 现在写的是「旧句与新句不同」，并注明逐字核对见 step_copy_audit.md（`i18n.test.mjs:321`）。
+- **p3_4c 第 139 行已补注新徽标说法**，并写明语义不变。
+- **脚本已存档。** `.work/12_content_polish/evidence/copy_longtail/scripts/` 下有 `apply.py`、`changes.py`、`changes_md.py`、`dump_red.py`、`finalize.py` 和 `README.md`。
+
+## 跑过的命令
+
+```bash
+cd <repo>
+git diff e62353e -- webchat/js/grounding.js; git diff HEAD -- webchat/js/i18n.js webchat/tests/grounding.test.mjs
+node --test webchat/tests/*.test.mjs        # tests 164, pass 164, fail 0
+.venv/bin/python -m pytest -q -o addopts="" tests/test_webchat_i18n_browser.py -k private_tier tests/test_router_dossier_gate.py   # 7 passed, 126 deselected
+.venv/bin/python -m pytest -q -o addopts="" tests/test_router_dossier_gate.py   # 22 passed
+node -e 'const r=/\([^)]*[\u3040-\u30ff\u4e00-\u9fff][^)]*\)/; console.log(r.test(" (毎日 {time} にリセット)"), r.test("GitHub (hakupao)"))'   # true false
+git grep -n '首轮判定未收到\|first_verdict_missing' -- server tests   # 无命中
+```
+
+**注意：** 协调方给的那条 pytest 命令里，`-k private_tier` 对两个文件都生效，会把 `test_router_dossier_gate.py` 整个跳过。所以我单独又跑了一次，22 条全部通过。
+
+## 提交前的小提醒（不影响结论）
+
+工作区里的两处小改（`webchat/js/i18n.js`、`webchat/tests/grounding.test.mjs`）和 `step_copy_audit.md` 还没提交。`i18n.js` 属于运行时路径，推上 main 就会触发部署，提交前请按惯例确认路径过滤和 Actions 状态。
