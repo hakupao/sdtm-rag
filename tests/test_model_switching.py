@@ -1030,7 +1030,7 @@ def test_badge_says_which_model_actually_answered_when_it_fell_back(flag_probe):
     **别人答的**消息背书就是撒谎。
     """
     badge = flag_probe["fellBack"]["badgeText"]
-    assert badge == "模型: Claude Sonnet 5.5 → 实际 deepseek-v4-pro（已回退）· 验证状态未知", badge
+    assert badge == "模型：Claude Sonnet 5.5 → 实际为 deepseek-v4-pro（已回退）· 验证状态未知", badge
     assert "⚠未验证" not in badge, f"verified 那一支必须被盖掉: {badge}"
 
 
@@ -1052,7 +1052,7 @@ def test_badge_is_byte_identical_when_it_did_not_fall_back(flag_probe):
     ⚠ 这条不是形式主义: 把回退分支写成"只要有 modelsUsed 就显示箭头"的实现会让它红,
     而那种实现会给**每一条**正常回答都挂上"已回退", 三天之内没人再看这个徽章。
     """
-    assert flag_probe["notFellBack"]["badgeText"] == "模型: Claude Sonnet 5.5 ⚠未验证"
+    assert flag_probe["notFellBack"]["badgeText"] == "模型：Claude Sonnet 5.5 ⚠未验证"
 
 
 def test_badge_ignores_records_that_predate_the_field(flag_probe):
@@ -1066,7 +1066,7 @@ def test_badge_ignores_records_that_predate_the_field(flag_probe):
     `withModelId` 场景的历史记录里 `modelsUsed` / `fellBack` **两个键都不存在**
     (探针的 `scenario()` 对显式 undefined 整个键都不设), 正是那个形状。
     """
-    assert flag_probe["withModelId"]["badgeText"] == "模型: Claude Sonnet 5.5 ⚠未验证"
+    assert flag_probe["withModelId"]["badgeText"] == "模型：Claude Sonnet 5.5 ⚠未验证"
 
 
 def test_badge_text_reads_the_fell_back_field():
@@ -1121,7 +1121,7 @@ def test_archive_records_a_clean_run_as_not_fallen_back(flag_probe):
     把 persist 写成"一律存 true/一律不存"都会让这一对里的某条红。"""
     got = flag_probe["streamNoFallback"]
     assert got["stored"]["fellBack"] is False, got["stored"]
-    assert got["badgeAfterReload"] == "模型: Claude Sonnet 5.5 ⚠未验证", got["badgeAfterReload"]
+    assert got["badgeAfterReload"] == "模型：Claude Sonnet 5.5 ⚠未验证", got["badgeAfterReload"]
 
 
 def test_flag_is_attributed_to_the_fallback_model_that_actually_answered(flag_probe):
@@ -1189,7 +1189,7 @@ def test_badge_survives_a_models_used_that_is_not_a_list(flag_probe):
         got = flag_probe[key]
         assert got["renderError"] is None, f"{key}: 渲染抛了 —— {got['renderError']}"
         assert got["renderedCount"] == 2, f"{key}: 历史渲染中止了, 只画出 {got['renderedCount']} 条"
-        assert got["badgeText"] == "模型: sonnet-5-5 ⚠未验证", f"{key}: {got['badgeText']}"
+        assert got["badgeText"] == "模型：sonnet-5-5 ⚠未验证", f"{key}: {got['badgeText']}"
 
 
 def test_flagging_still_records_when_models_used_is_not_a_list(flag_probe):
@@ -1224,11 +1224,11 @@ def test_badge_at_first_paint_is_observed_not_only_after_the_label_table_loads(f
     本身就证明抓的确实是**另一个**时点。
     """
     # B1 形状 (两个键都不存在) ⇒ 与今天逐字相同, 只是 label 还没补上
-    assert flag_probe["withModelId"]["badgeTextInitial"] == "模型: sonnet-5-5 ⚠未验证", \
+    assert flag_probe["withModelId"]["badgeTextInitial"] == "模型：sonnet-5-5 ⚠未验证", \
         flag_probe["withModelId"]["badgeTextInitial"]
     # 回退形状 ⇒ 首屏就该说实话, 不能等 /api/info 回来才说
     assert flag_probe["fellBack"]["badgeTextInitial"] == \
-        "模型: sonnet-5-5 → 实际 deepseek-v4-pro（已回退）· 验证状态未知", \
+        "模型：sonnet-5-5 → 实际为 deepseek-v4-pro（已回退）· 验证状态未知", \
         flag_probe["fellBack"]["badgeTextInitial"]
 
 
@@ -1241,7 +1241,7 @@ def test_refresh_survives_a_corrupt_dataset(flag_probe):
     got = flag_probe["corruptDataset"]
     assert got["refreshError"] is None, f"try/catch 没兜住: {got['refreshError']}"
     # 坏数据 ⇒ 当"没有这个信息", 退回非回退文案 (label 表此时已加载)
-    assert got["badgeText"] == "模型: Claude Sonnet 5.5 ⚠未验证", got["badgeText"]
+    assert got["badgeText"] == "模型：Claude Sonnet 5.5 ⚠未验证", got["badgeText"]
 
 
 def test_archive_says_unknown_not_false_when_the_backend_never_sent_the_field(flag_probe):
@@ -1258,7 +1258,7 @@ def test_archive_says_unknown_not_false_when_the_backend_never_sent_the_field(fl
     got = flag_probe["streamOldBackend"]
     assert got["stored"]["fellBack"] is None, got["stored"]
     assert got["stored"]["modelsUsed"] is None, got["stored"]
-    assert got["badgeAfterReload"] == "模型: Claude Sonnet 5.5 ⚠未验证", got["badgeAfterReload"]
+    assert got["badgeAfterReload"] == "模型：Claude Sonnet 5.5 ⚠未验证", got["badgeAfterReload"]
 
 
 def test_flag_attribution_is_unchanged_when_the_backend_is_old(flag_probe):

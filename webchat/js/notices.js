@@ -17,60 +17,60 @@ const str = (v) => (v === undefined || v === null ? "" : String(v));
 
 export const REFUSAL = {
   zh: {
-    free_quota_exhausted: (d) => `今日免费额度已用完${d.reset ? ` (${d.reset} 重置)` : ""}。可在设置里填入自己的 API key 继续提问。`,
-    site_cap_reached: (d) => `本站今日免费总额度已用完, 免费提问暂停${d.reset ? ` (${d.reset} 恢复)` : ""}; 填入自己的 API key 仍可使用。`,
+    free_quota_exhausted: (d) => `今日免费额度已用完${d.reset ? `（${d.reset} 重置）` : ""}。可在设置中填写自己的 API key 继续提问。`,
+    site_cap_reached: (d) => `本站今日的免费总额度已用完，免费提问暂停${d.reset ? `（${d.reset} 恢复）` : ""}；填写自己的 API key 仍可使用。`,
     // 同一个 code, 但这次请求用的是访客自己的 key: 用完的是「自带 key 提问的辅助调用」那一份预算 (server/quota.py 的 byok 池)。
     // 不能再劝他「填自己的 key」。
-    site_cap_reached_byok: (d) => `本站今日留给自带 key 提问的辅助调用额度 (检索等) 已用完${d.reset ? `, ${d.reset} 恢复` : ""}。`,
-    free_tier_disabled: () => "免费提问暂时关闭; 填入自己的 API key 仍可使用。",
-    rate_limited: (d) => `请求太频繁, 请${d.retry ? ` ${d.retry} 秒后` : "稍后"}再试。`,
+    site_cap_reached_byok: (d) => `本站今日为自带 key 提问预留的辅助调用额度（检索等）已用完${d.reset ? `，${d.reset} 恢复` : ""}。`,
+    free_tier_disabled: () => "免费提问暂时关闭；填写自己的 API key 仍可使用。",
+    rate_limited: (d) => `请求过于频繁，请${d.retry ? ` ${d.retry} 秒后` : "稍后"}再试。`,
     // 服务端把几种「按天」的上限也用 rate_limited 报 (自带 key 的辅助调用份额、错 key 次数), 等待时间是到下次重置的秒数:
     // 那时不说「太频繁」, 说到几点。
-    daily_limit: (d) => `已达今日上限, 请在 ${d.retryAt} 之后再试。`,
-    byok_key_invalid: (d) => `API key 无效或无权限${d.provider ? ` (${d.provider})` : ""}。请在设置里检查或清除 key。`,
-    byok_provider_error: (d) => `${d.provider || "服务商"} 返回错误${d.upstream ? ` (HTTP ${d.upstream})` : ""}, 请稍后再试。`,
-    model_not_allowed: (d) => `所选模型不可用${d.allowed ? `。可选: ${d.allowed}` : ""}`,
+    daily_limit: (d) => `已达今日上限，请在 ${d.retryAt} 之后再试。`,
+    byok_key_invalid: (d) => `API key 无效或无权限${d.provider ? `（${d.provider}）` : ""}。请在设置中检查或清除 key。`,
+    byok_provider_error: (d) => `${d.provider ? `${d.provider} ` : "服务商"}返回错误${d.upstream ? `（HTTP ${d.upstream}）` : ""}，请稍后再试。`,
+    model_not_allowed: (d) => `所选模型不可用${d.allowed ? `。可选：${d.allowed}` : ""}。`,
     custom_base_not_allowed: () => "本站不支持自定义 API 地址。",
-    not_on_this_tier: (d) => `本站不提供该功能${d.feature ? ` (${d.feature})` : ""}。`,
-    request_too_large: (d) => `请求过大${d.limit ? ` (上限 ${d.limit} 字节)` : ""}, 请缩短问题或新开对话。`,
-    provider_required: () => "请在设置里选择这个 API key 对应的服务商。",
-    byok_key_missing: (d) => `已选服务商${d.provider ? ` ${d.provider}` : ""}, 但没有填 API key。`,
-    site_busy: (d) => `当前提问的人较多, 请${d.retry ? ` ${d.retry} 秒后` : "稍后"}再试。`,
-    storage_full: () => "反馈记录已满, 暂时无法提交。",
+    not_on_this_tier: (d) => `本站不提供该功能${d.feature ? `（${d.feature}）` : ""}。`,
+    request_too_large: (d) => `请求过大${d.limit ? `（上限 ${d.limit} 字节）` : ""}，请缩短问题或新建对话。`,
+    provider_required: () => "请在设置中选择该 API key 对应的服务商。",
+    byok_key_missing: (d) => `已选择服务商${d.provider ? ` ${d.provider}` : ""}，但未填写 API key。`,
+    site_busy: (d) => `当前提问人数较多，请${d.retry ? ` ${d.retry} 秒后` : "稍后"}再试。`,
+    storage_full: () => "反馈记录已满，暂时无法提交。",
   },
   en: {
-    free_quota_exhausted: (d) => `Today's free questions are used up${d.reset ? ` (resets at ${d.reset})` : ""}. Add your own API key in Settings to keep going.`,
+    free_quota_exhausted: (d) => `Today's free questions are used up${d.reset ? ` (resets at ${d.reset})` : ""}. Add your own API key in Settings to continue.`,
     site_cap_reached: (d) => `The site's free budget for today is used up, so free questions are paused${d.reset ? ` (back at ${d.reset})` : ""}; your own API key still works.`,
     site_cap_reached_byok: (d) => `Today's budget for the supporting calls (such as retrieval) behind own-key questions is used up${d.reset ? `; back at ${d.reset}` : ""}.`,
     free_tier_disabled: () => "Free questions are temporarily off; your own API key still works.",
-    rate_limited: (d) => `Too many requests — please retry${d.retry ? ` in ${d.retry}s` : " shortly"}.`,
-    daily_limit: (d) => `Today's limit has been reached; please retry after ${d.retryAt}.`,
-    byok_key_invalid: (d) => `API key invalid or not authorized${d.provider ? ` (${d.provider})` : ""}. Check or clear it in Settings.`,
-    byok_provider_error: (d) => `${d.provider || "The provider"} returned an error${d.upstream ? ` (HTTP ${d.upstream})` : ""}; please retry later.`,
-    model_not_allowed: (d) => `That model is not available${d.allowed ? `. Allowed: ${d.allowed}` : ""}`,
+    rate_limited: (d) => `Too many requests. Please try again${d.retry ? ` in ${d.retry} seconds` : " shortly"}.`,
+    daily_limit: (d) => `Today's limit has been reached. Please try again after ${d.retryAt}.`,
+    byok_key_invalid: (d) => `The API key is invalid or not authorized${d.provider ? ` (${d.provider})` : ""}. Check or clear it in Settings.`,
+    byok_provider_error: (d) => `${d.provider || "The provider"} returned an error${d.upstream ? ` (HTTP ${d.upstream})` : ""}. Please try again later.`,
+    model_not_allowed: (d) => `The selected model is not available${d.allowed ? `. Available models: ${d.allowed}` : ""}.`,
     custom_base_not_allowed: () => "Custom API base URLs are not supported on this site.",
     not_on_this_tier: (d) => `This feature is not available on this site${d.feature ? ` (${d.feature})` : ""}.`,
-    request_too_large: (d) => `Request too large${d.limit ? ` (limit ${d.limit} bytes)` : ""}; shorten it or start a new chat.`,
-    provider_required: () => "Pick the provider this API key belongs to in Settings.",
-    byok_key_missing: (d) => `Provider${d.provider ? ` ${d.provider}` : ""} selected but no API key entered.`,
-    site_busy: (d) => `The site is busy right now — please retry${d.retry ? ` in ${d.retry}s` : " shortly"}.`,
-    storage_full: () => "The feedback log is full; flags cannot be saved right now.",
+    request_too_large: (d) => `The request is too large${d.limit ? ` (limit: ${d.limit} bytes)` : ""}. Shorten the question or start a new chat.`,
+    provider_required: () => "In Settings, select the provider that this API key belongs to.",
+    byok_key_missing: (d) => `A provider${d.provider ? ` (${d.provider})` : ""} is selected, but no API key has been entered.`,
+    site_busy: (d) => `The site is busy. Please try again${d.retry ? ` in ${d.retry} seconds` : " shortly"}.`,
+    storage_full: () => "The feedback log is full; flags cannot be saved at the moment.",
   },
   ja: {
-    free_quota_exhausted: (d) => `本日の無料枠を使い切りました${d.reset ? ` (${d.reset} にリセット)` : ""}。設定で自分の API キーを入力すると質問を続けられます。`,
-    site_cap_reached: (d) => `本サイトの本日の無料予算を使い切ったため、無料の質問を停止しています${d.reset ? ` (${d.reset} に再開)` : ""}。自分の API キーなら引き続き使えます。`,
-    site_cap_reached_byok: (d) => `自分のキーでの質問を支える補助的な呼び出し (検索など) の本日の予算を使い切りました${d.reset ? `。${d.reset} に再開します` : ""}。`,
+    free_quota_exhausted: (d) => `本日の無料枠を使い切りました${d.reset ? `（${d.reset} にリセット）` : ""}。設定で自分の API キーを入力すると質問を続けられます。`,
+    site_cap_reached: (d) => `本サイトの本日の無料予算を使い切ったため、無料の質問を停止しています${d.reset ? `（${d.reset} に再開）` : ""}。自分の API キーなら引き続き使えます。`,
+    site_cap_reached_byok: (d) => `自分のキーでの質問を支える補助的な呼び出し（検索など）の本日の予算を使い切りました${d.reset ? `。${d.reset} に再開します` : ""}。`,
     free_tier_disabled: () => "無料の質問は一時的に停止しています。自分の API キーなら使えます。",
     rate_limited: (d) => `リクエストが多すぎます。${d.retry ? `${d.retry} 秒後に` : "しばらくしてから"}もう一度お試しください。`,
     daily_limit: (d) => `本日の上限に達しました。${d.retryAt} 以降にもう一度お試しください。`,
-    byok_key_invalid: (d) => `API キーが無効か、権限がありません${d.provider ? ` (${d.provider})` : ""}。設定でキーを確認または削除してください。`,
-    byok_provider_error: (d) => `${d.provider ? `${d.provider} ` : "プロバイダ"}がエラーを返しました${d.upstream ? ` (HTTP ${d.upstream})` : ""}。しばらくしてからもう一度お試しください。`,
-    model_not_allowed: (d) => `選んだモデルは使えません${d.allowed ? `。選べるモデル: ${d.allowed}` : ""}`,
+    byok_key_invalid: (d) => `API キーが無効か、権限がありません${d.provider ? `（${d.provider}）` : ""}。設定でキーを確認または削除してください。`,
+    byok_provider_error: (d) => `${d.provider ? `${d.provider} ` : "プロバイダ"}がエラーを返しました${d.upstream ? `（HTTP ${d.upstream}）` : ""}。しばらくしてからもう一度お試しください。`,
+    model_not_allowed: (d) => `選んだモデルは使えません${d.allowed ? `。選べるモデル：${d.allowed}` : ""}。`,
     custom_base_not_allowed: () => "本サイトでは独自の API アドレスは使えません。",
-    not_on_this_tier: (d) => `本サイトではこの機能を提供していません${d.feature ? ` (${d.feature})` : ""}。`,
-    request_too_large: (d) => `リクエストが大きすぎます${d.limit ? ` (上限 ${d.limit} バイト)` : ""}。質問を短くするか、新しいチャットを始めてください。`,
+    not_on_this_tier: (d) => `本サイトではこの機能を提供していません${d.feature ? `（${d.feature}）` : ""}。`,
+    request_too_large: (d) => `リクエストが大きすぎます${d.limit ? `（上限 ${d.limit} バイト）` : ""}。質問を短くするか、新しいチャットを始めてください。`,
     provider_required: () => "設定で、この API キーのプロバイダを選んでください。",
-    byok_key_missing: (d) => `プロバイダ${d.provider ? ` ${d.provider}` : ""}を選びましたが、API キーが入力されていません。`,
+    byok_key_missing: (d) => `プロバイダ${d.provider ? `（${d.provider}）` : ""}を選びましたが、API キーが入力されていません。`,
     site_busy: (d) => `ただいま混み合っています。${d.retry ? `${d.retry} 秒後に` : "しばらくしてから"}もう一度お試しください。`,
     storage_full: () => "報告の記録がいっぱいのため、今は送信できません。",
   },
@@ -131,15 +131,15 @@ export function httpErrorView(status, body, retryAfter = null, lang = uiLang(), 
 }
 
 export const CAPABILITY = {
-  zh: { web_tools: "本次未联网", vision: "未附 PDF 画面", dossier_auto: "未自动挂载研读包" },
+  zh: { web_tools: "本次未联网", vision: "未附 PDF 画面", dossier_auto: "未自动载入研读包" },
   en: { web_tools: "Web search off", vision: "PDF page images not attached", dossier_auto: "Study dossier not auto-attached" },
   ja: { web_tools: "今回は Web 検索なし", vision: "PDF の画面は添付なし", dossier_auto: "スタディ資料パックの自動添付なし" },
 };
 export const REASON = {
-  zh: { no_tool_calling: "所选模型不支持工具调用", no_vision: "所选模型不支持看图",
-        context_too_small: "所选模型上下文太短", free_tier_no_web: "免费额度不联网, 填入自己的 API key 后可用" },
-  en: { no_tool_calling: "the model has no tool calling", no_vision: "the model has no vision",
-        context_too_small: "the model's context window is too small", free_tier_no_web: "free questions do not search the web; add your own API key" },
+  zh: { no_tool_calling: "所选模型不支持工具调用", no_vision: "所选模型不支持图像输入",
+        context_too_small: "所选模型的上下文长度不足", free_tier_no_web: "免费提问不联网检索，填写自己的 API key 后可用" },
+  en: { no_tool_calling: "the selected model does not support tool calling", no_vision: "the selected model does not accept images",
+        context_too_small: "the selected model's context window is too small", free_tier_no_web: "free questions do not search the web; add your own API key to enable it" },
   ja: { no_tool_calling: "選んだモデルはツール呼び出しに対応していません", no_vision: "選んだモデルは画像を扱えません",
         context_too_small: "選んだモデルのコンテキストが短すぎます", free_tier_no_web: "無料の質問では Web を検索しません。自分の API キーを入力すると使えます" },
 };
@@ -152,7 +152,7 @@ export function downgradeLines(list, lang = uiLang()) {
     .map((d) => {
       const r = typeof d.reason === "string" ? d.reason : "";
       const why = reasons[r] || r;
-      return `⚠ ${caps[d.capability] || d.capability}${why ? `: ${why}` : ""}`;
+      return `⚠ ${caps[d.capability] || d.capability}${why ? `${lang === "en" ? ": " : "："}${why}` : ""}`;
     });
 }
 
@@ -175,10 +175,12 @@ export function quotaText(q, byokActive = false, lang = uiLang()) {
   if (!q || typeof q !== "object" || !Number.isFinite(q.free_remaining) || !Number.isFinite(q.free_per_day)) return null;
   if (byokActive || q.byok === true) {
     return { en: "Using your own API key · free quota not used", ja: "自分の API キーを使用中 · 無料枠は使いません" }[lang]
-      || "使用自己的 API key · 不占免费额度";
+      || "正在使用自己的 API key · 不占用免费额度";
   }
   const reset = fmtTime(q.reset_at);
-  if (lang === "en") return `Free today: ${q.free_remaining}/${q.free_per_day}${reset ? ` · resets ${reset}` : ""}`;
-  if (lang === "ja") return `本日の無料 ${q.free_remaining}/${q.free_per_day} 問${reset ? ` · ${reset} にリセット` : ""}`;
-  return `今日免费 ${q.free_remaining}/${q.free_per_day} 题${reset ? ` · ${reset} 重置` : ""}`;
+  // 2026-12-18 用词: 写明「剩余 / 每日上限」(剩余数/上限), 单位与说明区一致 (次 / 問 / questions);
+  // 重置时刻按设备时区显示, 「每日 UTC 0 点」写在徽标的 title (quota.rules) 里。
+  if (lang === "en") return `Free questions left today: ${q.free_remaining}/${q.free_per_day}${reset ? ` · resets at ${reset}` : ""}`;
+  if (lang === "ja") return `本日の無料残り ${q.free_remaining}/${q.free_per_day} 問${reset ? ` · ${reset} にリセット` : ""}`;
+  return `今日免费剩余 ${q.free_remaining}/${q.free_per_day} 次${reset ? ` · ${reset} 重置` : ""}`;
 }

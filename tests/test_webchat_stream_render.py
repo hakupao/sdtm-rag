@@ -129,7 +129,7 @@ def test_markdown_renders_before_done_and_citation_hidden(live):
     with pw_api.sync_playwright() as pw:
         browser = _launch(pw)
         try:
-            page = browser.new_page()
+            page = browser.new_page(locale="zh-CN")   # 断言写的是中文界面; 2026-12-10 起非中日文浏览器默认英文
             _stub_routes(page)
             page.goto(live.url)
             page.wait_for_selector(".empty h1")
@@ -148,7 +148,7 @@ def test_markdown_renders_before_done_and_citation_hidden(live):
             assert "[Source" not in html and "Source:" not in html
             assert page.inner_text(".turn.assistant .bubble").strip().endswith("AEDECOD 是编码术语")
             # 来源折叠区仍在, 与正文出处无关
-            assert page.inner_text(".sources summary") == "来源 (1)"
+            assert page.inner_text(".sources summary") == "来源（1）"
 
             # (b) 流中行为: 同一模块, streaming=True
             mid = page.evaluate(r"""async () => {
@@ -175,7 +175,7 @@ def test_old_archive_still_renders(live):
     with pw_api.sync_playwright() as pw:
         browser = _launch(pw)
         try:
-            page = browser.new_page()
+            page = browser.new_page(locale="zh-CN")   # 断言写的是中文界面; 2026-12-10 起非中日文浏览器默认英文
             _stub_routes(page)
             page.goto(live.url)
             page.evaluate("""() => localStorage.setItem('sdtm_chat_v1', JSON.stringify({
@@ -218,7 +218,7 @@ def test_auto_continue_chip_and_truncation_warning(live):
     with pw_api.sync_playwright() as pw:
         browser = _launch(pw)
         try:
-            page = browser.new_page()
+            page = browser.new_page(locale="zh-CN")   # 断言写的是中文界面; 2026-12-10 起非中日文浏览器默认英文
             _stub_routes(page, _continue_frames(truncated=False))
             page.goto(live.url)
             page.wait_for_selector("#model-select option", state="attached")

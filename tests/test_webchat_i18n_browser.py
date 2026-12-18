@@ -49,12 +49,42 @@ _REWORDED_2026_12_10 = {
 }
 
 
+# 第四个有意例外 (2026-12-18 文案长尾): 中文格全角标点 + 书面语, 私有档的检索范围 / 研读包 / 库判定 / 确定性核验 / 画面页标签
+# 由日文 / 口语改为规范中文。逐句「原文 → 新文」= webchat/tests/zh_reworded_2026_12_18.json (与 node 测试共用一份);
+# 带占位符的 (「模型: {label} ⚠未验证」「来源 ({n})」…) 按模板匹配整行。基线文件本身仍不动。
+_REWORDED_2026_12_18 = {v["old"]: v["new"] for v in json.loads(
+    (Path(__file__).parents[1] / "webchat" / "tests" / "zh_reworded_2026_12_18.json").read_text(encoding="utf-8")).values()}
+# 设置面板的小标题有 text-transform: uppercase, innerText 里 key 是大写的
+_REWORDED_2026_12_18["自己的 API KEY (可选)"] = "自己的 API KEY（可选）"
+
+
+def _template_re(old: str) -> re.Pattern:
+    parts = re.split(r"\{(\w+)\}", old)
+    rx = "".join(re.escape(p) if i % 2 == 0 else f"(?P<{p}>.+?)" for i, p in enumerate(parts))
+    return re.compile(rx + r"\Z")
+
+
+_TEMPLATES_2026_12_18 = [(_template_re(o), n) for o, n in _REWORDED_2026_12_18.items() if re.search(r"\{\w+\}", o)]
+
+
+def _reword_one(val: str) -> str:
+    val = _REWORDED_2026_12_10.get(val, val)
+    if val in _REWORDED_2026_12_18:
+        return _REWORDED_2026_12_18[val]
+    for rx, new in _TEMPLATES_2026_12_18:
+        m = rx.match(val)
+        if m:
+            return re.sub(r"\{(\w+)\}", lambda g: m.group(g.group(1)) if g.group(1) in m.groupdict() else g.group(0), new)
+    return val
+
+
 def _reword(x: str) -> str:
-    """整行等于旧句 ⇒ 换新句; 属性行 (`placeholder@input=旧句`) 的取值等于旧句 ⇒ 换取值。"""
-    if x in _REWORDED_2026_12_10:
-        return _REWORDED_2026_12_10[x]
+    """整行等于旧句 ⇒ 换新句; 属性行 / 选项行 (`placeholder@input=旧句`) 的取值等于旧句 ⇒ 换取值。先 2026-12-10, 再 2026-12-18。"""
+    got = _reword_one(x)
+    if got != x:
+        return got
     head, sep, val = x.partition("=")
-    return head + sep + _REWORDED_2026_12_10[val] if sep and val in _REWORDED_2026_12_10 else x
+    return head + sep + _reword_one(val) if sep else x
 
 
 def _with_new_warning(lines: list[str]) -> list[str]:
@@ -81,8 +111,8 @@ def _added(name: str) -> tuple[list[str], list[str]]:
 
 _CJK = re.compile(r"[぀-ヿ一-鿿]")
 # 公开档首屏的多语言示例题 (2026-12 第二轮): 固定用中文 / 日文写, 在任何界面语言里都一样 (webchat/js/render.js MULTI_EXAMPLES)。
-_EX_ZH = "AE 域中 AESER 与 AESEV 的区别是什么?"
-_EX_JA = "SUPPQUAL はどんなときに使いますか? AE の例を挙げてください"
+_EX_ZH = "AE 域中 AESER 与 AESEV 的区别是什么？"
+_EX_JA = "SUPPQUAL はどのような場合に使いますか？AE の例を挙げてください。"
 # 英文界面里允许出现的中日文: 公开档的中文 / 日文示例题和它们的语言标签、语言名 (各用自己的文字写),
 # 以及服务端给的服务商名字 (/api/info 的 label, 不归界面管)。
 _EN_ALLOWED = (_EX_ZH, _EX_JA, "通义千问 (阿里云百炼)", "日本語", "中文")      # 长的在前: 逐个抹掉再查剩下的
@@ -170,7 +200,7 @@ def test_private_tier_chinese_ui_is_the_baseline_plus_two_entry_points(live, bro
         add_lines, add_attrs = _added(name)
         assert _minus(got["lines"], add_lines) == _with_new_warning(want["lines"]), f"{name}: 可见文字变了"
         assert _minus(got["attrs"], add_attrs) == [_reword(x) for x in want["attrs"]], f"{name}: title / placeholder / aria-label 变了"
-        assert got["options"] == want["options"], f"{name}: 下拉选项变了"
+        assert got["options"] == [_reword(x) for x in want["options"]], f"{name}: 下拉选项变了"
 
 
 # 3.4c 之前设置面板里的那句 key 说明 (两档共用)。核实后改写了: 浏览器里是明文存的、服务器内存里会留, 旧句都没说。
@@ -192,12 +222,12 @@ def test_private_tier_with_own_key_enabled_changes_only_the_key_note(live, brows
     assert want["lines"].count(_OLD_KEY_HINT) == 1, "基线里没有旧的 key 说明 —— 基线文件坏了?"
     expected = []
     for line in want["lines"]:
-        expected += [_NEW_PRIVATE_KEY_HINT, "key 的保存和使用 · 详细说明"] if line == _OLD_KEY_HINT else [_reword(line)]
+        expected += [_reword(_NEW_PRIVATE_KEY_HINT), _reword("key 的保存和使用 · 详细说明")] if line == _OLD_KEY_HINT else [_reword(line)]
     add_lines, add_attrs = _added("settings_own_key")
     assert _minus(got["lines"], add_lines) == expected
     assert "Cloudflare" not in "\n".join(got["lines"])             # 私有站不经 Cloudflare, 说明里不能出现
     assert _minus(got["attrs"], add_attrs) == [_reword(x) for x in want["attrs"]]
-    assert got["options"] == want["options"]
+    assert got["options"] == [_reword(x) for x in want["options"]]
     assert got["lang"] == "zh"
 
 
@@ -311,7 +341,7 @@ def test_english_ui_has_no_chinese_left_in_any_public_state(live, browser):
         P.ready(page, live.url)
         page.click(".notes-fold > summary")                 # 2026-12: 四段说明折叠了, 点开再扫
         seen["empty"] = P.dump(page)
-        assert any("free questions a day" in x for x in seen["empty"]["lines"])
+        assert any("free questions per day" in x for x in seen["empty"]["lines"])
         page.click("#settings-btn")
         page.wait_for_selector("#settings-panel:not([hidden])")
         page.select_option("#byok-provider", "anthropic")
@@ -352,7 +382,7 @@ def test_english_ui_has_no_chinese_left_in_any_public_state(live, browser):
         assert _cjk_leftovers(d) == [], f"{name}: 英文界面里还有中文"
     # 额度用完: 徽标归零、输入框下常驻提示、给的是「去填 key」而不是「重试」
     ex = "\n".join(seen["exhausted"]["lines"])
-    assert "Free today: 0/10" in ex
+    assert "Free questions left today: 0/10" in ex
     assert ex.count("Today's free questions are used up") == 2      # 气泡里一次 + 输入框下一次
     assert "Add your own API key in Settings" in ex
     assert "Server error 500" in "\n".join(seen["error"]["lines"])
@@ -377,9 +407,9 @@ def test_public_empty_state_explains_scope_quota_and_own_key(live, browser):
     try:
         P.stub(page, info)
         P.ready(page, live.url)
-        # 2026-12 换皮: 首屏只留一行折叠 (「每天免费 7 题 · …」), 四段说明点开才看得见
+        # 2026-12 换皮: 首屏只留一行折叠 (「每日可免费提问 7 次 · …」, 2026-12-18 改词), 四段说明点开才看得见
         assert page.eval_on_selector(".notes-fold", "d => d.open") is False
-        assert page.inner_text(".notes-fold > summary").startswith("每天免费 7 题")
+        assert page.inner_text(".notes-fold > summary").startswith("每日可免费提问 7 次")
         assert not page.locator(".note").first.is_visible()
         page.click(".notes-fold > summary")
         notes = page.eval_on_selector_all(".note", "els => els.map(e => [e.dataset.note, e.innerText])")
@@ -543,7 +573,7 @@ def test_topbar_keeps_everything_inside_at_medium_widths(live, browser, width, i
         assert outside == [], f"掉出顶栏的: {outside} (顶栏 {g['bar']})"
         title = next(i for i in g["items"] if i["id"] == "topbar-title")
         assert title["clipped"] is False, f"标题被截断: {title}"
-        # 徽标上的字 (模型名、「今日免费 N/10 题 · HH:MM 重置」) 要读得全: 省略号只是最后的兜底, 这些宽度下不该用到。
+        # 徽标上的字 (模型名、「今日免费剩余 N/10 次 · HH:MM 重置」) 要读得全: 省略号只是最后的兜底, 这些宽度下不该用到。
         clipped = [i["id"] for i in g["items"] if i["id"] in ("topbar-model", "quota-badge") and i["clipped"]]
         assert clipped == [], f"徽标被截断: {clipped} @ {width}px {g['items']}"
     finally:
@@ -716,7 +746,7 @@ def test_source_cards(live, browser, tier):
         P.ask(page, "q")
         page.wait_for_selector(".turn-tools .flag-btn")
         assert page.eval_on_selector(".sources", "d => d.open") is (tier == "public")
-        assert page.inner_text(".sources > summary") == "来源 (5)"
+        assert page.inner_text(".sources > summary") == "来源（5）"
         page.eval_on_selector(".sources", "d => { d.open = true; }")
         assert page.locator(".sources > .src-list > .src").count() == 3
         assert page.inner_text(".src-more > summary") == "其余 2 条"
@@ -827,7 +857,7 @@ def test_japanese_ui_has_no_chinese_or_english_ui_text_left(live, browser):
         assert len(d["lines"]) >= 15, f"{name}: 只抓到 {len(d['lines'])} 行"
         assert _foreign_cells(table, d) == [], f"{name}: 日文界面里还有中文 / 英文原句"
     ex = "\n".join(seen["exhausted"]["lines"])
-    assert "本日の無料 0/10 問" in ex and ex.count("本日の無料枠を使い切りました") == 2
+    assert "本日の無料残り 0/10 問" in ex and ex.count("本日の無料枠を使い切りました") == 2
     assert "サーバーエラー 500" in "\n".join(seen["error"]["lines"])
     assert "自分の API キーを使う" in "\n".join(seen["about"]["lines"])
 
@@ -960,3 +990,46 @@ def test_public_first_screen_pitch_and_multilingual_examples(live, browser, loca
             assert bad not in what
     finally:
         ctx.close()
+
+
+# ── 私有档才有的标签 (2026-12-18 文案长尾): 英文界面没有中日文、日文界面没有中文 ──
+# 私有档的检索范围控件、库判定 chip、来源库徽章、研读包 / 确定性核验 / 画面页徽标, 2026-11-29 裁定「这次不译」;
+# 2026-12-18 补齐三语。抓取覆盖 webchat_ui_probe.PRIVATE_RICH_ASKS 的四题 (各徽标的各种状态都出现一次)。
+# 服务端下发的字符串 (确定性核验的原因、422 的 detail) 不归界面管, 桩里用 ASCII。
+_ZH_ONLY = re.compile(r"[这们说该还请没对时应过从实让为与给发个间问题读录将项选择]")   # 只在中文里出现、日文不用的常见字
+
+
+def _private_rich(browser, live, locale):
+    ctx, page = _page(browser, locale)
+    try:
+        return P.private_rich_state(page, live.url)
+    finally:
+        ctx.close()
+
+
+def test_private_tier_english_ui_has_no_chinese_or_japanese_left(live, browser):
+    d = _private_rich(browser, live, "en-US")
+    assert d["lang"] == "en"
+    text = "\n".join(d["lines"])
+    for must in ("Final answer.", "Answer four.", "annotated p.3"):      # 四题都答完、各徽标都画出来了
+        assert must in text, must
+    assert len(d["lines"]) >= 40, f"只抓到 {len(d['lines'])} 行 —— 抓取失效?"
+    assert _cjk_leftovers(d) == [], "私有档英文界面里还有中日文"
+
+
+def test_private_tier_japanese_ui_has_no_chinese_left(live, browser):
+    d = _private_rich(browser, live, "ja-JP")
+    assert d["lang"] == "ja"
+    left = [s for s in [d["title"], *d["lines"], *d["attrs"], *d["options"]]
+            if _ZH_ONLY.search(s.replace(_EX_ZH, "").replace("通义千问 (阿里云百炼)", "").replace("中文", ""))]
+    assert left == [], "私有档日文界面里还有中文"
+    # 逐句比对: 中文格 / 英文格的原句一句都不该出现 (「标准」「两者」这类不含 _ZH_ONLY 字的也拦得住)
+    assert _foreign_cells(_table(), d) == [], "私有档日文界面里还有中文格或英文格的原句"
+
+
+def test_private_tier_leftover_scan_actually_catches_chinese(live, browser):
+    """上两条闸的自证: 同样的抓取放到中文界面上, 英文判定必须报出一大堆, 日文判定也必须报出中文。"""
+    d = _private_rich(browser, live, "zh-CN")
+    assert len(_cjk_leftovers(d)) >= 30
+    assert sum(1 for s in d["lines"] if _ZH_ONLY.search(s)) >= 5
+    assert len(_foreign_cells(_table(), d)) >= 20

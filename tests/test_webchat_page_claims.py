@@ -82,7 +82,7 @@ def test_a_question_counts_once_processing_starts_and_is_refunded_only_on_cap_re
     zh, en, ja = _entry("about.quota.count")
     assert "回答の開始前に拒否されたものは数えません" in ja
     # 「被拒绝的不算」只对开始作答之前的拒绝成立: 作答开始之后 (续写 / 重答那一轮) 撞上全站预算的不退 (st.answered)。
-    assert "在开始作答之前就被拒绝的不算" in zh and "refused before answering starts" in en
+    assert "在开始作答前即被拒绝的不计入" in zh and "refused before answering starts" in en
 
 
 def test_free_questions_can_fall_back():
@@ -129,7 +129,7 @@ def test_flag_stores_question_answer_note_model_and_time(tmp_path):
     assert re.search(r"^## \d{4}-\d{2}-\d{2} \d{2}:\d{2} · MMM-model$", text, re.M), "条目标题 = 时间 + 模型名"
     zh, en, ja = _entry("about.records.3")
     assert all(w in ja for w in ("質問", "回答", "メモ", "モデル名", "時刻", "自動削除は設定していません", "サーバーのログ"))
-    assert all(w in zh for w in ("问题", "回答", "备注", "模型名", "时间", "没有设自动删除", "服务器日志"))
+    assert all(w in zh for w in ("问题", "回答", "备注", "模型名", "时间", "未设置自动删除", "服务器日志"))
     assert all(w in en for w in ("question", "answer", "note", "model name", "time", "no automatic deletion", "server log"))
     # 日志行: 问题前 100 个字符 + 备注前 120 个字符
     router = (ROOT / "server" / "router.py").read_text(encoding="utf-8")
@@ -224,7 +224,7 @@ def test_unverified_note_says_what_the_verified_flag_means():
     config = (ROOT / "server" / "config.py").read_text(encoding="utf-8")
     assert re.search(r"verified: bool\s+# ⟺ 该模型跑过反捏造抽检 .*并通过", config), "verified 的含义变了: 这行提示要跟着核对"
     zh, en, ja = _entry("model.warning")
-    assert "还没有通过本站的抽检" in zh and "has not yet passed this site's spot check" in en
+    assert "尚未通过本站的抽检" in zh and "has not yet passed this site's spot check" in en
     assert "抜き取り検査にまだ合格していません" in ja
     # 前端判的是「verified 不为 true」(两处, 同一个判据), 不是「verified 为 false」
     app = _strip_js((WEBCHAT / "app.js").read_text(encoding="utf-8"))

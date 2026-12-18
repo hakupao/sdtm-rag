@@ -12,8 +12,9 @@ import { AUTHOR, HOME_URL } from "./site.js";
 import { publicNotes } from "./about.js";
 import { sourceUrl, sourceKind, sourceDomain, sourceTitle, SOURCES_PREVIEW } from "./sources.js";
 
-// Plan B 联邦: 库标签 (日文 UI)。map 里没有的值 (null / 未知) 一律不渲染徽章 —— 联邦关时零变化。
-const CORPUS_LABEL = { cdisc: "標準", study: "本研究", both: "両方" };
+// Plan B 联邦: 库标签 (文案 corpus.* 在 i18n.js, 跟界面语言)。map 里没有的值 (null / 未知) 一律不渲染徽章 —— 联邦关时零变化。
+const CORPUS_LABEL = { cdisc: () => t("corpus.cdisc"), study: () => t("corpus.study"), both: () => t("corpus.both") };
+const corpusLabel = (c) => (Object.prototype.hasOwnProperty.call(CORPUS_LABEL, c) ? CORPUS_LABEL[c]() : null);
 
 // 示例题的文案在 i18n.js (ex.1 … ex.4); 点了就按当前界面语言的那一句发出去。
 const EXAMPLES = [
@@ -200,7 +201,7 @@ export function renderFirstAnswer(turn, firstAnswer, reasons) {
   const det = document.createElement("details");
   det.className = "first-answer";
   const sum = document.createElement("summary");
-  sum.textContent = "首次答案 (未过确定性核验, 已折叠; 不进入后续对话上下文)";
+  sum.textContent = t("grounding.firstAnswer");
   const body = document.createElement("div");
   body.className = "first-answer-body md";
   finalizeBubble(body, firstAnswer);
@@ -403,9 +404,9 @@ export function renderPdfPages(turn, pdfPages, pdfTrigger) {
 
 // ── 来源 (SSE sources 事件) + 判定库 chip ──
 export function setSources(turn, sources, routedCorpus) {
-  const label = CORPUS_LABEL[routedCorpus];
+  const label = corpusLabel(routedCorpus);
   const meta = metaBox(turn);   // 同上: 缺 .turn-meta 时只跳过 chip, 来源该怎么处理还怎么处理
-  if (label && meta) meta.appendChild(chip(`判定: ${label}`, "corpus"));
+  if (label && meta) meta.appendChild(chip(t("corpus.chip", { label }), "corpus"));
   if (!sources || !sources.length) return;
   const slot = turn.querySelector(":scope > .sources-slot");
   slot.innerHTML = "";
@@ -414,7 +415,7 @@ export function setSources(turn, sources, routedCorpus) {
 
 // 每条来源前缀的库徽章; src.corpus 为空/未知 (单库路径) 时返 null, 来源行与联邦前一致。
 function corpusBadge(corpus) {
-  const label = CORPUS_LABEL[corpus];
+  const label = corpusLabel(corpus);
   if (!label) return null;
   const b = document.createElement("span");
   // class 只从白名单取, 不拼服务端字符串

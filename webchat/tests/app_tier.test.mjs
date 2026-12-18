@@ -140,7 +140,7 @@ test("公开档: 面板 / 额度 / 联网置灰 → 填 key → 请求带头 + p
     assert.equal($("byok-section").hidden, false, "有 providers 时 BYOK 面板要出来");
     assert.deepEqual($("byok-provider").options.map((o) => o.value), ["deepseek", "anthropic"]);
     assert.equal($("quota-badge").hidden, false);
-    assert.ok($("quota-badge").textContent.startsWith("今日免费 3/10 题"), $("quota-badge").textContent);
+    assert.ok($("quota-badge").textContent.startsWith("今日免费剩余 3/10 次"), $("quota-badge").textContent);
     assert.equal($("web-opt").hidden, false, "web_search=true ⇒ 联网勾选框可见 (即使 federation=false)");
     assert.equal($("scope-web").disabled, true, "公开档免费题: 联网置灰");
 
@@ -149,7 +149,7 @@ test("公开档: 面板 / 额度 / 联网置灰 → 填 key → 请求带头 + p
     $("byok-key").value = "sk-SECRET-1"; $("byok-key").fire("input");
     assert.deepEqual(JSON.parse(app.mem.get(KEY_LS)), { provider: "deepseek", key: "sk-SECRET-1" });
     assert.equal($("scope-web").disabled, false, "BYOK ⇒ 联网可用");
-    assert.ok($("quota-badge").textContent.includes("不占免费额度"));
+    assert.ok($("quota-badge").textContent.includes("不占用免费额度"));
     assert.ok($("topbar-model").textContent.includes("DeepSeek"));
     assert.equal($("model-select").disabled, true);
 
@@ -187,7 +187,7 @@ test("公开档: 面板 / 额度 / 联网置灰 → 填 key → 请求带头 + p
     // L3: 公开档服务端默认是内部组 "default" ⇒ 422; 非 BYOK 也必须发公开模型 id
     assert.equal(JSON.parse(app.calls[1].body).model, "free-ds");
     // done.quota 更新徽章
-    assert.ok($("quota-badge").textContent.startsWith("今日免费 2/10 题"), $("quota-badge").textContent);
+    assert.ok($("quota-badge").textContent.startsWith("今日免费剩余 2/10 次"), $("quota-badge").textContent);
   } finally { app.cleanup(); }
 });
 
@@ -199,7 +199,7 @@ test("429 free_quota_exhausted: 气泡出拒绝文案, 额度徽章归零", asyn
     await app.send("第 11 题");
     const err = app.$("messages").querySelector(".err");
     assert.ok(err && err.textContent.includes("今日免费额度已用完"), err && err.textContent);
-    assert.ok(app.$("quota-badge").textContent.startsWith("今日免费 0/10 题"), app.$("quota-badge").textContent);
+    assert.ok(app.$("quota-badge").textContent.startsWith("今日免费剩余 0/10 次"), app.$("quota-badge").textContent);
     // 额度类拒绝: 不给"重试" (照样被拒), 给"去设置填 key", 点了打开设置面板
     const btns = app.$("messages").querySelectorAll(".retry");
     assert.equal(btns.filter((b) => !b.classList.contains("open-settings")).length, 0, "额度拒绝不该有重试");
@@ -323,7 +323,7 @@ test("「未验证」提示的显示条件没有变: 所选模型 verified 不�
     assert.equal(warn.hidden, true, "验过的模型: 不显示");
     sel.value = "sonnet-5-5"; sel.fire("change");
     assert.equal(warn.hidden, false, "没验过的模型: 显示");
-    assert.equal(warn.textContent, "⚠ 这个模型还没有通过本站的抽检, 请对照回答下面的「来源」核实。");
+    assert.equal(warn.textContent, "⚠ 该模型尚未通过本站的抽检，请对照回答下方的「来源」核实。");
     sel.value = "opus-5"; sel.fire("change");
     assert.equal(warn.hidden, true, "换回验过的: 收起");
     assert.deepEqual(sel.options.map((o) => o.textContent), ["Claude Opus 5", "Claude Sonnet 5.5 ⚠未验证"]);
@@ -339,7 +339,7 @@ test("「未验证」提示的显示条件没有变: 所选模型 verified 不�
     pub.$("byok-key").value = FAKE_KEY; pub.$("byok-key").fire("input");
     assert.equal(warn.hidden, false);
     // 用自己的 key 时是另一句: 不对「这个模型」下结论 (自带 key 可选的模型里有本站验过的)
-    assert.equal(warn.textContent, "⚠ 用自己的 key 时可选的模型, 本站没有逐个抽检过, 请对照回答下面的「来源」核实。");
+    assert.equal(warn.textContent, "⚠ 使用自己的 key 时可选的模型，本站未逐一抽检，请对照回答下方的「来源」核实。");
     pub.$("byok-clear").fire("click");
     assert.equal(warn.hidden, true);
   } finally { pub.cleanup(); }
@@ -352,7 +352,7 @@ test("「未验证」提示的显示条件没有变: 所选模型 verified 不�
     assert.deepEqual(live.$("model-select").options.map((o) => o.textContent), ["DeepSeek v4 Pro (free) ⚠未验证"]);
     live.$("byok-provider").value = "deepseek"; live.$("byok-provider").fire("change");
     live.$("byok-key").value = FAKE_KEY; live.$("byok-key").fire("input");
-    assert.ok(warn.textContent.startsWith("⚠ 用自己的 key 时可选的模型"), warn.textContent);
+    assert.ok(warn.textContent.startsWith("⚠ 使用自己的 key 时可选的模型"), warn.textContent);
     live.$("lang-opt-en").fire("click");                    // 换语言: 仍是自带 key 那一句的英文, 不被静态文案盖回去
     assert.ok(warn.textContent.startsWith("⚠ The models available with your own key"), warn.textContent);
     live.$("lang-opt-ja").fire("click");
@@ -380,7 +380,7 @@ test("语言菜单: 选英文 / 日文并记住, 选「跟随系统」忘掉; �
     assert.equal($("lang-name").textContent, "English");
     assert.equal($("lang-btn").getAttribute("aria-label"), "Language: English");
     assert.equal(root.querySelectorAll(".empty")[0].children.find((c) => c.tagName === "h1").textContent, "SDTM Pedia Q&A");
-    assert.ok($("quota-badge").textContent.startsWith("Free today: 3/10"), $("quota-badge").textContent);
+    assert.ok($("quota-badge").textContent.startsWith("Free questions left today: 3/10"), $("quota-badge").textContent);
     assert.equal($("send").title, "Send (Enter)");
     assert.equal($("model-select").options[0].textContent, "DeepSeek v4 Pro (free) ⚠ unverified");
     // 说明里写的是每天的总数 (10), 不是剩余数 (3)。不查「不含 3」: 重置时刻按本机时区显示, 里面可以有任何数字。
@@ -389,14 +389,14 @@ test("语言菜单: 选英文 / 日文并记住, 选「跟随系统」忘掉; �
     $("lang-opt-ja").fire("click");
     assert.equal(mem.get(LANG_LS), "ja");
     assert.equal(h1(), "SDTM Pedia Q&A");
-    assert.ok($("quota-badge").textContent.startsWith("本日の無料 3/10 問"), $("quota-badge").textContent);
-    assert.equal($("send").title, "送信 (Enter)");
+    assert.ok($("quota-badge").textContent.startsWith("本日の無料残り 3/10 問"), $("quota-badge").textContent);
+    assert.equal($("send").title, "送信（Enter）");
     assert.ok(/1 日 10 問まで無料/.test(texts(root, ".note")[2]), texts(root, ".note")[2]);
     assert.ok($("byok-hint").textContent.startsWith("キーはこの端末のブラウザに保存されます"), $("byok-hint").textContent);
     $("lang-opt-zh").fire("click");
     assert.equal(mem.get(LANG_LS), "zh");
-    assert.ok($("quota-badge").textContent.startsWith("今日免费 3/10 题"));
-    assert.equal($("send").title, "发送 (Enter)");
+    assert.ok($("quota-badge").textContent.startsWith("今日免费剩余 3/10 次"));
+    assert.equal($("send").title, "发送（Enter）");
     $("lang-opt-auto").fire("click");                       // 跟随系统: 删掉记录 (node 里拿不到浏览器语言 ⇒ 中文)
     assert.equal(mem.has(LANG_LS), false);
     assert.equal($("lang-opt-auto").getAttribute("aria-pressed"), "true");
@@ -451,7 +451,7 @@ test("关于: 公开档七节 (含额度 / 自己的 key / 本站记录什么), 
     assert.ok(body[3].textContent.includes("DeepSeek v4 Pro (free)"), "免费题用的模型名取自 selectable_models");
     assert.ok(body[4].textContent.includes("DeepSeek、Anthropic"), "可选服务商取自 providers");
     assert.ok(body[5].textContent.includes("计数保留约 14 天"), body[5].textContent);
-    assert.ok(body[3].textContent.includes("中途出错或你点了停止也算"), body[3].textContent);
+    assert.ok(body[3].textContent.includes("中途出错或被您停止的也计入"), body[3].textContent);
     assert.ok(body[5].textContent.includes("最多 100 个字符"));
     pub.$("about-close").fire("click");
     assert.equal(pub.$("about").hidden, true);
@@ -474,24 +474,24 @@ test("key 的去向说明按档位选: 公开档说经 Cloudflare, 私有档 (�
   const pub = await boot({ info: PUBLIC_INFO, askResp: () => fakeStream([DONE_OK]) });
   try {
     const hint = pub.$("byok-hint").textContent;
-    assert.ok(hint.includes("经 Cloudflare 发到本站服务器"), hint);
-    assert.ok(hint.includes("不占免费额度"), "公开档的说明要讲额度");
+    assert.ok(hint.includes("经 Cloudflare 发送到本站服务器"), hint);
+    assert.ok(hint.includes("不占用免费额度"), "公开档的说明要讲额度");
     pub.$("about-btn").fire("click");
     const byok = pub.$("about-body").children.find((s) => s.dataset.sec === "byok").textContent;
-    assert.ok(byok.includes("经 Cloudflare 再到本站服务器") && byok.includes("不能改"), byok);
+    assert.ok(byok.includes("经 Cloudflare 再到达本站服务器") && byok.includes("不可更改"), byok);
   } finally { pub.cleanup(); }
   // 私有档实例开了自带 key: /api/info 有 providers, 没有 tier / quota
   const priv = await boot({ info: { ...PRIVATE_INFO, providers: PUBLIC_INFO.providers }, askResp: () => fakeStream([DONE_OK]) });
   try {
     assert.equal(priv.$("byok-section").hidden, false);
     const hint = priv.$("byok-hint").textContent;
-    assert.ok(hint.startsWith("key 保存在你这台设备的浏览器里"), hint);
+    assert.ok(hint.startsWith("key 保存在您这台设备的浏览器中"), hint);
     assert.ok(!hint.includes("Cloudflare") && !hint.includes("免费额度"), hint);
     assert.ok(hint.includes("只在内存中使用") && hint.includes("不写入磁盘、不写入日志"), hint);
     priv.$("about-btn").fire("click");
     assert.deepEqual(priv.$("about-body").children.map((s) => s.dataset.sec), ["what", "source", "official", "byok", "feedback"]);
     const byok = priv.$("about-body").children[3].textContent;
-    assert.ok(!byok.includes("Cloudflare") && !byok.includes("不能改") && !byok.includes("免费"), byok);
+    assert.ok(!byok.includes("Cloudflare") && !/不能改|不可更改/.test(byok) && !byok.includes("免费"), byok);
   } finally { priv.cleanup(); }
 });
 
@@ -502,7 +502,7 @@ test("site_cap_reached: 免费访客给「去填 key」; 已在用自己的 key 
   const free = await boot({ info: PUBLIC_INFO, askResp: refuse });
   try {
     await free.send("q");
-    assert.ok(free.$("messages").querySelector(".err").textContent.includes("填入自己的 API key 仍可使用"));
+    assert.ok(free.$("messages").querySelector(".err").textContent.includes("填写自己的 API key 仍可使用"));
     assert.equal(free.root.querySelectorAll(".open-settings").length, 1);
     assert.equal(free.root.querySelectorAll(".retry").length, 1, "只有「去填 key」这一个按钮 (它带 retry 样式)");
   } finally { free.cleanup(); }
@@ -513,7 +513,7 @@ test("site_cap_reached: 免费访客给「去填 key」; 已在用自己的 key 
     await own.send("q");
     assert.ok("X-LLM-Api-Key" in own.calls[0].headers, "前提: 这次请求用的是自己的 key");
     const err = own.$("messages").querySelector(".err").textContent;
-    assert.ok(err.includes("自带 key") && !err.includes("填入自己的 API key"), err);
+    assert.ok(err.includes("自带 key") && !/填[入写]自己的 API key/.test(err), err);
     assert.equal(own.root.querySelectorAll(".open-settings").length, 0);
     assert.equal(own.root.querySelectorAll(".retry").length, 0, "额度类拒绝: 也不给重试");
   } finally { own.cleanup(); }
@@ -530,13 +530,13 @@ test("流内 error 事件的拒绝: 同样按「这次请求是否用了自己�
   try {
     await a.send("q");
     const err = a.$("messages").querySelector(".err").textContent;
-    assert.ok(err.includes("自带 key") && !err.includes("填入自己的 API key"), err);
+    assert.ok(err.includes("自带 key") && !/填[入写]自己的 API key/.test(err), err);
     assert.equal(a.root.querySelectorAll(".open-settings").length, 0);
   } finally { a.cleanup(); }
   const b = await boot({ info: PUBLIC_INFO, askResp: sse(cap) });        // 免费访客走同一条路径: 还是原来那句 + 按钮
   try {
     await b.send("q");
-    assert.ok(b.$("messages").querySelector(".err").textContent.includes("填入自己的 API key 仍可使用"));
+    assert.ok(b.$("messages").querySelector(".err").textContent.includes("填写自己的 API key 仍可使用"));
     assert.equal(b.root.querySelectorAll(".open-settings").length, 1);
   } finally { b.cleanup(); }
   // 服务端给的是 id ("deepseek"), 界面上说显示名 —— 这里把显示名改得与 id 不同, 才分得出用的是哪个 (规则 6-D)
@@ -545,7 +545,7 @@ test("流内 error 事件的拒绝: 同样按「这次请求是否用了自己�
   try {
     await c.send("q");
     const err = c.$("messages").querySelector(".err").textContent;
-    assert.ok(err.includes("(深度求索 DS)") && !err.includes("(deepseek)"), err);
+    assert.ok(err.includes("（深度求索 DS）") && !err.includes("(deepseek)"), err);
   } finally { c.cleanup(); }
   const d = await boot({ info, stored: own, askResp: () => ({ ok: false, status: 502, headers: { get: () => null },
     json: async () => ({ detail: { code: "byok_provider_error", message: "x", provider: "deepseek", upstream_status: 500 } }) }) });

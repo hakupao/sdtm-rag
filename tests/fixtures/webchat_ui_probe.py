@@ -203,3 +203,68 @@ def private_byok_state(page, url) -> dict:
     page.wait_for_selector("#settings-panel:not([hidden])")
     page.select_option("#byok-provider", "anthropic")
     return dump(page)
+
+
+# ── 私有档才有的徽标 / 标签 (2026-12-18 文案长尾: 私有档英文 / 日文界面查漏翻) ──
+# 联邦判定 chip、每条来源的库徽章、研读包徽章 (挂上 / 手动关 / 未自动挂载)、确定性核验徽章 (过 / 未过 / 未运行)、
+# 折叠的首次答案与分隔线、画面页一行 (有页 / 无页)。服务端下发的原因字符串这里用 ASCII (那是服务端的字, 不归界面管)。
+def _src(i, corpus, source="domains/AE.md"):
+    return {"chunk_id": f"c{i}", "source": source, "domain": "AE", "file_type": "spec", "section": f"§{i}",
+            "similarity": 0.9, "text_preview": "AETERM", "corpus": corpus}
+
+
+_DOSSIER_ON = {"attached": True, "sections": ["s1", "s2"], "chars": 12345, "reason": "auto:mapping", "sha": "abc123"}
+_DONE = {"model_id": "opus-5", "verified": True, "web_status": "off", "web_searches_ok": 0,
+         "models_used": ["opus-5"], "fell_back": False, "continue_rounds": 0, "truncated": False}
+
+PRIVATE_RICH_ASKS = [
+    # 1) 两库 + 研读包挂上 + 首轮未过、重答后过 (语言未判) + 画面页有页 (R1)
+    [("sources", {"sources": [_src(1, "cdisc"), _src(2, "study", "study/st01/cards/VS.md")],
+                  "routed_corpus": "both", "dossier": _DOSSIER_ON}),
+     ("token", {"text": "First draft."}),
+     ("grounding", {"ok": False, "reasons": ["unknown OID X1"]}),
+     ("regenerate", {"reasons": ["unknown OID X1"]}),
+     ("token", {"text": "Final answer."}),
+     ("done", {**_DONE, "dossier": _DOSSIER_ON, "pdf_pages": [{"pdf": "annotated", "page": 3}], "pdf_trigger": "R1",
+               "grounding": {"final": {"ok": True, "lang_observed": None},
+                             "first": {"ok": False, "reasons": ["unknown OID X1"]}, "regenerated": True}})],
+    # 2) 只查本研究 + 研读包手动关 + 画面页规则命中但没有页 (R2)
+    [("sources", {"sources": [_src(1, "study", "study/st01/cards/VS.md")], "routed_corpus": "study",
+                  "dossier": {"attached": False, "reason": "forced_off"}}),
+     ("token", {"text": "Answer two."}),
+     ("done", {**_DONE, "pdf_pages": [], "pdf_trigger": "R2"})],
+    # 3) 只查标准 + 研读包命中但当前模型不自动挂 + 未过核验 (时间不足未重答)
+    [("sources", {"sources": [_src(1, "cdisc")], "routed_corpus": "cdisc",
+                  "dossier": {"attached": False, "reason": "auto:paused"}}),
+     ("token", {"text": "Answer three."}),
+     ("done", {**_DONE, "grounding": {"final": {"ok": False, "reasons": ["lang mismatch"]}, "first": None,
+                                      "regenerated": False, "regenerate_error": "budget"}})],
+    # 4) 研读包挂上但核验没跑 (中性徽章)
+    [("sources", {"sources": [_src(1, "cdisc")], "routed_corpus": "cdisc", "dossier": _DOSSIER_ON}),
+     ("token", {"text": "Answer four."}),
+     ("done", {**_DONE, "dossier": _DOSSIER_ON})],
+]
+
+
+def _sse_route(body: bytes):
+    return lambda route: route.fulfill(status=200, content_type="text/event-stream", body=body)
+
+
+def private_rich_state(page, url) -> dict:
+    """私有档 (联邦开): 依次问 PRIVATE_RICH_ASKS 四题, 把来源区、折叠的首次答案、片段全部展开后抓一次。"""
+    stub(page, PRIVATE_INFO)
+    ready(page, url)
+    for i, frames in enumerate(PRIVATE_RICH_ASKS, 1):
+        page.unroute("**/api/ask_stream")
+        body = b"".join(f"event: {ev}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n".encode() for ev, data in frames)
+        page.route("**/api/ask_stream", _sse_route(body))
+        ask(page, f"question {i}")
+        for _ in range(100):   # 不用 wait_for_function: 它在页面里 eval 字符串, 被本站 CSP 拦下
+            if page.locator(".turn.assistant .turn-tools .flag-btn").count() >= i:
+                break
+            page.wait_for_timeout(50)
+        else:
+            raise AssertionError(f"第 {i} 题没答完")
+    page.evaluate("document.querySelectorAll('details').forEach((d) => { d.open = true; })")
+    page.wait_for_timeout(100)
+    return dump(page)

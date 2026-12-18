@@ -6,39 +6,48 @@
 //                              ⇒ 中性徽章「核验未运行」—— 不说的话它与「过了」之外的沉默分不开。
 //   {final.ok:true, …}       → 过 (regenerated=true 时是重答后过, 首轮原因要说出来)。
 //   {final.ok:false, …}      → 未过 (已重答仍不过 / 重答调用失败), 琥珀色 + 原因。
+// 界面文案在 js/i18n.js (grounding.*), 跟界面当前语言; 原因 (reasons) 是服务端给的字, 原样显示。
 // ⚠ 形状校验全在这里: onDone 是 `?? null` 零校验, 这里一抛异常死的是整段对话历史的渲染。
+
+import { t } from "./i18n.js";
+
+// 前端中断时自己合成的原因: 存语言无关的码, 显示时按界面语言译出。旧存档里的中文原句一并映射。
+export const FIRST_VERDICT_MISSING = "first_verdict_missing";
+const LEGACY_FIRST_MISSING = "首轮判定未收到";
 
 function reasonsText(result) {
   const rs = result && Array.isArray(result.reasons)
-    ? result.reasons.filter((r) => typeof r === "string" && r) : [];
-  return rs.length ? rs.join("; ") : "原因未知";
+    ? result.reasons.filter((r) => typeof r === "string" && r)
+      .map((r) => (r === FIRST_VERDICT_MISSING || r === LEGACY_FIRST_MISSING ? t("grounding.reasonFirstMissing") : r))
+    : [];
+  return rs.length ? rs.join(t("grounding.reasonSep")) : t("grounding.reasonUnknown");
 }
 
 export function groundingBadgeView(g, dossier) {
   if (g == null) {
     return dossier && dossier.attached === true
-      ? { text: "· 确定性核验未运行", level: "neutral" } : null;
+      ? { text: t("grounding.notRun"), level: "neutral" } : null;
   }
   if (typeof g !== "object" || Array.isArray(g)) return null;
   const f = g.final;
   if (!f || typeof f !== "object" || Array.isArray(f)) return null;
   // 全等 true: 值经 JSON 往返 (localStorage / SSE) 到达, 字符串 "true" 不算过。
   // 正文太短, 语言没判 (后端 lang_observed=null): 说出来, 否则「过」看起来包含了语言核验。
-  const langNote = f.lang_observed === null ? "（语言未判）" : "";
+  const langNote = f.lang_observed === null ? t("grounding.langUnknown") : "";
   if (f.ok === true) {
     if (g.regenerated === true) {
-      return { text: `✓ 重答后通过确定性核验 (首次未过: ${reasonsText(g.first)})${langNote}`, level: "ok" };
+      return { text: t("grounding.passedAfterRegen", { reasons: reasonsText(g.first), lang: langNote }), level: "ok" };
     }
-    return { text: `✓ 确定性核验通过${langNote}`, level: "ok" };
+    return { text: t("grounding.passed", { lang: langNote }), level: "ok" };
   }
   let note = "";
-  if (g.regenerated === true) note = " (已重答 1 次)";
-  else if (g.regenerate_error === "interrupted") note = " (重答中断)";
-  else if (g.regenerate_error === "budget") note = " (时间不足, 未重答)";
+  if (g.regenerated === true) note = t("grounding.noteRegenerated");
+  else if (g.regenerate_error === "interrupted") note = t("grounding.noteInterrupted");
+  else if (g.regenerate_error === "budget") note = t("grounding.noteBudget");
   else if (typeof g.regenerate_error === "string" && g.regenerate_error) {
-    note = ` (重答失败: ${g.regenerate_error})`;
+    note = t("grounding.noteRegenFailed", { error: g.regenerate_error });
   }
-  return { text: `⚠ 未过确定性核验${note}: ${reasonsText(f)}${langNote}`, level: "warn" };
+  return { text: t("grounding.failed", { note, reasons: reasonsText(f), lang: langNote }), level: "warn" };
 }
 
 // 后端 GateRun.payload() 的键 (重答失败时的完整形状)。前端中断时自己合成同形状的 grounding;
@@ -49,13 +58,13 @@ export const GROUNDING_KEYS = ["final", "first", "regenerated", "regenerate_erro
 // 重答失败同形状的 payload —— 存档与徽章都得说「未过 + 重答中断」, 不能退成「核验未运行」。
 export function interruptedGrounding(lastVerdict) {
   const final = lastVerdict && typeof lastVerdict === "object" && !Array.isArray(lastVerdict)
-    ? lastVerdict : { ok: false, reasons: ["首轮判定未收到"] };
+    ? lastVerdict : { ok: false, reasons: [FIRST_VERDICT_MISSING] };
   return { final, first: null, regenerated: false, regenerate_error: "interrupted" };
 }
 
 // 首轮与最终轮之间那条可见分隔线的文字。首轮折叠在线上方 (render.js renderFirstAnswer)。
 export function regenerateDividerLabel(reasons) {
-  return `⟳ 首次答案未过确定性核验: ${reasonsText({ reasons })} · 以下为重答`;
+  return t("grounding.divider", { reasons: reasonsText({ reasons }) });
 }
 
 // 流结束时, 哪一篇算「这条消息的答案」(content, 也是下一问 history 唯一会带上的东西):
@@ -104,7 +113,7 @@ export function renderGroundingBadge(turn, g, dossier) {
   if (!view) return;
   const el = document.createElement("div");
   el.className = `grounding-badge ${view.level}`;
-  el.title = "研读包答案的确定性核验: 引用的 EDC OID 是否都在一览中、答题语言是否与问句一致";
+  el.title = t("grounding.title");
   el.textContent = view.text;
   // 紧跟研读包徽章 (说的是同一件事的成色); 没有就挂在 .turn-meta 之后。
   const anchor = turn.querySelector(":scope > .dossier-badge") || turn.querySelector(":scope > .turn-meta");

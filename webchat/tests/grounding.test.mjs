@@ -17,25 +17,25 @@ test("null / 缺键 = 闸没跑 ⇒ 不画 (研读包没挂时 DOM 与上线前�
 
 test("首轮就过", () => {
   assert.deepEqual(groundingBadgeView({ final: OK, first: null, regenerated: false }),
-                   { text: "✓ 确定性核验通过", level: "ok" });
+                   { text: "✓ 通过确定性核验", level: "ok" });
 });
 
 test("重答后过: 首轮原因要说出来 (否则看不出这条答案重答过)", () => {
   assert.deepEqual(groundingBadgeView({ final: OK, first: BAD, regenerated: true }),
-                   { text: "✓ 重答后通过确定性核验 (首次未过: 一览中不存在的 OID 1 个: ITEM_Z9; 答题语言 ja ≠ 问句语言 zh)",
+                   { text: "✓ 重答后通过确定性核验（首次未通过：一览中不存在的 OID 1 个: ITEM_Z9；答题语言 ja ≠ 问句语言 zh）",
                      level: "ok" });
 });
 
 test("未过 (已重答仍不过) ⇒ 琥珀色 + 原因", () => {
   assert.deepEqual(groundingBadgeView({ final: BAD, first: BAD, regenerated: true }),
-                   { text: "⚠ 未过确定性核验 (已重答 1 次): 一览中不存在的 OID 1 个: ITEM_Z9; 答题语言 ja ≠ 问句语言 zh",
+                   { text: "⚠ 未通过确定性核验（已重答 1 次）：一览中不存在的 OID 1 个: ITEM_Z9；答题语言 ja ≠ 问句语言 zh",
                      level: "warn" });
 });
 
 test("重答调用失败 ⇒ 未过 + 失败类名", () => {
   assert.deepEqual(groundingBadgeView({ final: BAD, first: null, regenerated: false,
                                         regenerate_error: "TimeoutError" }),
-                   { text: "⚠ 未过确定性核验 (重答失败: TimeoutError): 一览中不存在的 OID 1 个: ITEM_Z9; 答题语言 ja ≠ 问句语言 zh",
+                   { text: "⚠ 未通过确定性核验（重答失败：TimeoutError）：一览中不存在的 OID 1 个: ITEM_Z9；答题语言 ja ≠ 问句语言 zh",
                      level: "warn" });
 });
 
@@ -44,7 +44,7 @@ test("畸形输入 ⇒ null 或降级, 绝不抛", () => {
     assert.equal(groundingBadgeView(g), null);
   }
   assert.deepEqual(groundingBadgeView({ final: { ok: false, reasons: "nope" } }),
-                   { text: "⚠ 未过确定性核验: 原因未知", level: "warn" });
+                   { text: "⚠ 未通过确定性核验：原因未知", level: "warn" });
   // ok 必须是真 true (JSON 往返后的 "true" 不算过)
   assert.equal(groundingBadgeView({ final: { ok: "true" } }).level, "warn");
 });
@@ -65,7 +65,7 @@ test("挂上但 grounding 缺 ⇒ 核验未运行", () => {
 
 test("分隔线标签带原因; 缺失/畸形也照画", () => {
   assert.equal(regenerateDividerLabel(BAD.reasons),
-               "⟳ 首次答案未过确定性核验: 一览中不存在的 OID 1 个: ITEM_Z9; 答题语言 ja ≠ 问句语言 zh · 以下为重答");
+               "⟳ 首次答案未通过确定性核验：一览中不存在的 OID 1 个: ITEM_Z9；答题语言 ja ≠ 问句语言 zh · 以下为重答");
   assert.ok(regenerateDividerLabel(null).includes("原因未知"));
   assert.ok(regenerateDividerLabel([1, null]).includes("原因未知"));
 });
@@ -100,7 +100,7 @@ test("settleAnswer: 重答中停止/断流 ⇒ 还原首轮, 合成「重答中�
   assert.deepEqual(r.grounding, { final: BAD, first: null, regenerated: false,
                                   regenerate_error: "interrupted" });
   assert.deepEqual(groundingBadgeView(r.grounding, { attached: true }),
-                   { text: "⚠ 未过确定性核验 (重答中断): 一览中不存在的 OID 1 个: ITEM_Z9; 答题语言 ja ≠ 问句语言 zh",
+                   { text: "⚠ 未通过确定性核验（重答中断）：一览中不存在的 OID 1 个: ITEM_Z9；答题语言 ja ≠ 问句语言 zh",
                      level: "warn" });
 });
 
@@ -113,16 +113,16 @@ test("interruptedGrounding 的形状 = 后端 GateRun.payload() 的键 (Python �
 test("语言未判 ⇒ 徽章加后缀", () => {
   const f = { ...OK, lang_observed: null };
   assert.equal(groundingBadgeView({ final: f, first: null, regenerated: false }).text,
-               "✓ 确定性核验通过（语言未判）");
+               "✓ 通过确定性核验（语言未判定）");
   assert.equal(groundingBadgeView({ final: { ...BAD, lang_observed: null, reasons: ["x"] },
                                     first: null, regenerated: true }).text,
-               "⚠ 未过确定性核验 (已重答 1 次): x（语言未判）");
+               "⚠ 未通过确定性核验（已重答 1 次）：x（语言未判定）");
 });
 
 test("时间预算不足 ⇒ 说清楚没重答的原因", () => {
   assert.equal(groundingBadgeView({ final: BAD, first: null, regenerated: false,
                                     regenerate_error: "budget" }).text,
-               "⚠ 未过确定性核验 (时间不足, 未重答): 一览中不存在的 OID 1 个: ITEM_Z9; 答题语言 ja ≠ 问句语言 zh");
+               "⚠ 未通过确定性核验（时间不足，未重答）：一览中不存在的 OID 1 个: ITEM_Z9；答题语言 ja ≠ 问句语言 zh");
 });
 
 test("history 只取 content: 没过闸的首轮不进下一问的上下文", () => {
@@ -155,4 +155,23 @@ test("⚑ note 带 grounding 行 (在 dossier 行之后)", () => {
                '答弱了\ndossier: {"attached":true,"reason":"forced_on","sha":"abc"}\n'
                + 'grounding: {"ok":true,"regenerated":false,"reasons":[]}');
   assert.equal(flagNote("x", {}), "x");
+});
+
+test("前端合成的「未收到首轮判定」存语言无关的码, 按界面语言显示 (旧存档的中文原句同样译出)", async () => {
+  const { setLang } = await import("../js/i18n.js");
+  const { FIRST_VERDICT_MISSING } = await import("../js/grounding.js");
+  const g = interruptedGrounding(null);
+  assert.deepEqual(g.final.reasons, [FIRST_VERDICT_MISSING]);
+  const legacy = { final: { ok: false, reasons: ["首轮判定未收到"] }, first: null, regenerated: false,
+                   regenerate_error: "interrupted" };
+  try {
+    for (const [l, want] of [["zh", "未收到首轮判定"], ["en", "first-round verdict not received"], ["ja", "初回の判定を受信できず"]]) {
+      setLang(l);
+      for (const x of [g, legacy]) {
+        const text = groundingBadgeView(x, { attached: true }).text;
+        assert.ok(text.endsWith(want), `${l}: ${text}`);
+        if (l !== "zh") assert.ok(!/首轮/.test(text), `${l}: ${text}`);
+      }
+    }
+  } finally { setLang("zh"); }
 });

@@ -13,16 +13,10 @@
 //
 // 规则文案取自 server/pdf_trigger.py 的 R1/R2/R3。改那边的判据时这里要一起改 —— 说错触发
 // 理由比不说更坏, 用户会照着一个不存在的规则去解释为什么这次附了图。
-export const PDF_RULE_HINT = {
-  R1: "R1: 命中卡片含 ≥2 个非显示活动 × 提问带时点/差异类词 (visit / 時点 / 違い …)",
-  R2: "R2: 命中卡片含条件式来自别处的项目 × 提问带条件/显示类词 (条件 / いつ / 表示 …)",
-  R3: "R3: 提问带画面/布局类词 (画面 / レイアウト / 並び …) × 命中卡片过关联性下限",
-};
-
-const LEAD_PAGES = "画面页附图";
-const LEAD_NONE = "画面页: 未附图 (渲染失败)";
-const HINT_PAGES = "答案里「画面目視判読 p.NN」的出处就是以下页。";
-const HINT_NONE = "触发规则命中, 但没有一页渲染成功, 本次答案不含画面判读依据。";
+// 文案在 js/i18n.js (pdf.*), 跟界面当前语言; 规则说明按规则号取 (pdf.rule.R1 …)。
+import { t } from "./i18n.js";
+export const PDF_RULE_HINT = { R1: () => t("pdf.rule.R1"), R2: () => t("pdf.rule.R2"), R3: () => t("pdf.rule.R3") };
+const ruleHint = (rule) => (Object.prototype.hasOwnProperty.call(PDF_RULE_HINT, rule) ? PDF_RULE_HINT[rule]() : "");
 
 // `{pdf, page}` → "annotated p.174"。元素级形状由后端保证 (那里是
 // `{"pdf": i.pdf, "page": i.page}`, ImagePart 的字段是 str/int), 故这里不加逐元素防御 ——
@@ -42,20 +36,21 @@ export function pdfPagesSummary(pdfPages) {
 // 一行徽章, 是整段对话历史渲染不出来。
 export function pdfAttachView(pdfPages, pdfTrigger) {
   const rule = typeof pdfTrigger === "string" && pdfTrigger ? pdfTrigger : null;
-  const hint = (rule && PDF_RULE_HINT[rule]) || "";
+  const hint = rule ? ruleHint(rule) : "";
+  const HINT_PAGES = t("pdf.hint"), HINT_NONE = t("pdf.hintNone");
   const pages = Array.isArray(pdfPages) ? pdfPages : null;
   if (pages && pages.length) {
     return {
       mode: "pages",
-      lead: LEAD_PAGES,
+      lead: t("pdf.lead"),
       chips: pages.map(pdfPageLabel),
-      rule: rule ? `规则 ${rule}` : "",
+      rule: rule ? t("pdf.rule", { rule }) : "",
       hint: hint ? `${HINT_PAGES}\n${hint}` : HINT_PAGES,
     };
   }
   // 规则命中却没有页 —— 空列表 (描画全失败) 与"通道压根没动"必须分开说 (M4)。
   if (rule) {
-    return { mode: "none", lead: LEAD_NONE, chips: [], rule: `规则 ${rule}`,
+    return { mode: "none", lead: t("pdf.leadNone"), chips: [], rule: t("pdf.rule", { rule }),
              hint: hint ? `${HINT_NONE}\n${hint}` : HINT_NONE };
   }
   return null;

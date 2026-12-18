@@ -22,7 +22,7 @@ const CJK = /[぀-ヿ一-鿿]/;
 
 // 日文格与中文格 / 英文格一字不差也说得通的 (专名、同形的汉字词); 其余逐条都要真的译过 (防止把中文原样抄进日文格)。
 // app.title: 站名 (2026-12-10 统一为 SDTM Pedia Q&A, 英日同名)。
-const JA_SAME_OK = ["app.title", "list.sep", "send.stopAria", "src.open", "site.github", "site.by", "about.author.h", "about.author.github"];
+const JA_SAME_OK = ["app.title", "list.sep", "grounding.reasonSep", "send.stopAria", "src.open", "site.github", "site.by", "about.author.h", "about.author.github"];
 const KANA = /[぀-ヿ]/;
 test("每条文案: 中文、英文、日文三格都有字; 占位符三格一致; 英文格没有中日文字符; 日文格真的译过", () => {
   const all = keys();
@@ -47,14 +47,14 @@ test("每条文案: 中文、英文、日文三格都有字; 占位符三格一�
 test("t(): 按当前语言取; 占位符给了就换、没给保持原样; 不认识的 key 原样返回", () => {
   try {
     assert.equal(setLang("zh"), "zh");
-    assert.equal(t("sources", { n: 3 }), "来源 (3)");
-    assert.equal(t("sources"), "来源 ({n})");
+    assert.equal(t("sources", { n: 3 }), "来源（3）");
+    assert.equal(t("sources"), "来源（{n}）");
     assert.equal(t("no.such.key"), "no.such.key");
     assert.equal(setLang("en"), "en");
     assert.equal(getLang(), "en");
     assert.equal(t("sources", { n: 3 }), "Sources (3)");
     assert.equal(setLang("ja"), "ja");
-    assert.equal(t("sources", { n: 3 }), "出典 (3)");
+    assert.equal(t("sources", { n: 3 }), "出典（3）");
     assert.equal(setLang("fr"), "zh", "不认识的语言 ⇒ zh");
   } finally { setLang("zh"); }
 });
@@ -140,8 +140,9 @@ const PROMISE_KEYS = ["byok.hintPublic", "byok.hintPrivate", "about.byok.2pub", 
   "about.records.1", "about.records.2", "about.records.3", "about.records.4", "about.records.5",
   "about.records.6", "about.records.7", "about.source.public", "notes.scope.p",
   "about.quota.1", "about.quota.reset", "about.quota.2", "about.quota.count", "about.quota.3", "about.quota.4",
-  "notes.quota.p", "notes.byok.p", "about.what.p", "about.source.p", "model.warning", "model.warningOwnKey"];
-const PROMISE_SHA = "a969ad19834c8c78a9be327e0503c3d8a7d44a5a559eff28a90a5a21e63d62ef"; // 2026-12-10 notes.quota.p、about.quota.1 中文格改书面语, 语义未变 (见 p3_4c_productize.md 末节)
+  "notes.quota.p", "notes.byok.p", "about.what.p", "about.source.p", "model.warning", "model.warningOwnKey",
+  "quota.rules"];
+const PROMISE_SHA = "0e6074b5b522b2395dab9269f367179002d73a67bbbdeeda75ca4e696a9d6c72"; // 2026-12-18 中文格全角标点 + 书面化, 语义未变 (见 p3_4c_productize.md 末节「补记 (2026-12-18)」)
 
 test("承诺类文案: 该有的话在、不该有的话不在 (中英都查)", () => {
   // 2026-11-29 裁定: 写「只在内存中使用, 不写入磁盘、不写入日志」; 不写「只在本次请求里使用」, 不写多久之后清除。
@@ -159,9 +160,9 @@ test("承诺类文案: 该有的话在、不该有的话不在 (中英都查)", 
   // 本站记录什么: 数字要在句子里 (100 个字符 / 保留天数走占位符)。
   assert.ok(entry("about.records.1")[0].includes("100 个字符") && entry("about.records.1")[1].includes("100 characters"));
   for (const s of entry("about.records.2")) assert.ok(s.includes("{days}") && /IP/.test(s) && /cookie/.test(s), s);
-  // 私有档的 key 一节不说「地址不能改」(私有档服务端认自定义地址, 只是这个界面不提供); 公开档说。
-  assert.ok(entry("about.byok.k4pub")[0].includes("不能改") && entry("about.byok.k4pub")[1].includes("cannot be changed"));
-  assert.ok(!entry("about.byok.k4priv")[0].includes("不能改") && !/cannot/.test(entry("about.byok.k4priv")[1]));
+  // 私有档的 key 一节不说「地址不能改」(私有档服务端认自定义地址, 只是这个界面不提供); 公开档说。(2026-12-18 中文改为「不可更改」)
+  assert.ok(entry("about.byok.k4pub")[0].includes("不可更改") && entry("about.byok.k4pub")[1].includes("cannot be changed"));
+  assert.ok(!/不可更改|不能改/.test(entry("about.byok.k4priv")[0]) && !/cannot/.test(entry("about.byok.k4priv")[1]));
   // Cloudflare 那一条只陈述事实 (加密在那里解开, 内容对它可见), 不替它承诺任何处理方式。
   assert.ok(entry("about.records.6")[0].includes("对它可见") && entry("about.records.6")[1].includes("visible to it"));
   assert.equal(RETENTION_DAYS, 14, "保留天数改了: 先核对 server/quota.py 的 quota_retention_days (另有 pytest 钉住两边相等)");
@@ -210,7 +211,7 @@ test("承诺类文案 (日文格): 该有的话在、不该有的话不在", () 
 });
 
 // 日文承诺句的指纹 (与中英的分开: 中英那份 2026-11-29 核实过、一个字没动; 日文是 2026-12-10 新加的)。
-const PROMISE_SHA_JA = "3dad7129a8b13ecd4e8a5fed7d6fa4d68dc3e9eb7506da85bf565e6c1dd50f2b";
+const PROMISE_SHA_JA = "c998eda61f4b23b66a8aaf48f1945a47ca2834e2456372c1190d351849a85186"; // 2026-12-18 日文格括号 / 冒号改全角 (p3_4c_productize.md 末节)
 test("承诺类文案的指纹 (日文格): 任何一个字变了都要先重新核实", () => {
   const h = createHash("sha256");
   for (const k of PROMISE_KEYS) h.update(k + "\u0000" + entry(k)[2] + "\u0001");
@@ -234,12 +235,12 @@ test("notices 的文案跟界面当前语言: 额度徽标 / 拒绝 / 服务错�
   const q = { free_remaining: 3, free_per_day: 10, reset_at: "2026-11-30T00:00:00Z", byok: false };
   try {
     setLang("zh");
-    assert.ok(quotaText(q).startsWith("今日免费 3/10 题"));
+    assert.ok(quotaText(q).startsWith("今日免费剩余 3/10 次"));
     assert.ok(refusalText({ code: "free_quota_exhausted" }).startsWith("今日免费额度已用完"));
     assert.equal(httpErrorView(500, null).text, "服务错误 500");
-    assert.equal(httpErrorView(422, { detail: "bad" }).text, "服务错误 422: bad");
+    assert.equal(httpErrorView(422, { detail: "bad" }).text, "服务错误 422：bad");
     setLang("en");
-    assert.ok(quotaText(q).startsWith("Free today: 3/10"));
+    assert.ok(quotaText(q).startsWith("Free questions left today: 3/10"));
     assert.ok(refusalText({ code: "free_quota_exhausted" }).startsWith("Today's free questions are used up"));
     assert.equal(httpErrorView(500, null).text, "Server error 500");
     assert.equal(httpErrorView(422, { detail: "bad" }).text, "Server error 422: bad");
@@ -251,14 +252,17 @@ test("notices 的文案跟界面当前语言: 额度徽标 / 拒绝 / 服务错�
 // zh_pre_3_4c.json = 这些 key 在 3.4c 之前的中文原文 (生成办法: 表里每条中文按占位符切开, 各段都能在提交 4fe4694 的
 // webchat 源码里找到原文的才收)。私有档的中文界面要逐字不变, 所以这里是字面比较; 有意改某一句时连这个文件一起改。
 const REWORDED_2026_12_10 = ["app.title", "input.placeholder", "empty.lead", "flag.placeholder"];
+// 2026-12-18 文案长尾 (全角标点、书面语、私有档标签补译): 逐句「原文 → 新文」在 zh_reworded_2026_12_18.json, 由下面「2026-12-18 改写」测试钉住。
+const REWORDED_2026_12_18 = JSON.parse(readFileSync(join(WEBCHAT, "tests", "zh_reworded_2026_12_18.json"), "utf8"));
 test("3.4c 之前就有的中文文案一个字都没变", () => {
   const pinned = JSON.parse(readFileSync(join(WEBCHAT, "tests", "zh_pre_3_4c.json"), "utf8"));
   const pinnedKeys = Object.keys(pinned);
-  assert.ok(pinnedKeys.length >= 75, `只钉了 ${pinnedKeys.length} 条`);
+  assert.ok(pinnedKeys.length >= 40, `只钉了 ${pinnedKeys.length} 条`);   // 2026-12-18 拿出 34 条 (改写, 见 REWORDED_2026_12_18)
   // model.warning 原本在这份快照里; 2026-11-29 按协调方的裁定有意改写 (下面单独有一条测试钉新句), 所以拿了出来。
   assert.ok(!("model.warning" in pinned));
   // 2026-12-10 对外内容审查 (R-3 站名、R-6 书面化) 有意改写的四条, 同样拿了出来, 由下面「2026-12-10 改写」那条测试钉新句。
   for (const k of REWORDED_2026_12_10) assert.ok(!(k in pinned), k);
+  for (const k of Object.keys(REWORDED_2026_12_18)) assert.ok(!(k in pinned), k);
   for (const k of pinnedKeys) {
     assert.ok(entry(k), `原有的文案 key 不见了: ${k}`);
     assert.equal(entry(k)[0], pinned[k], `${k} 的中文变了`);
@@ -266,23 +270,26 @@ test("3.4c 之前就有的中文文案一个字都没变", () => {
   // 表里的每条要么在快照里, 要么属于 3.4c 新增的那几组 —— 防止把一条原有文案从快照里悄悄拿掉。
   // 2026-12 换皮新增: src.* (来源卡片) / site.* (公开档首屏、侧栏作者区)。
   // 2026-12 第二轮新增: theme.* (主题切换)。
-  const NEW = ["about.", "notes.", "lang.", "quota.rules", "byok.hint", "byok.more", "list.sep", "model.warning", "src.", "site.", "theme."];
-  const unaccounted = keys().filter((k) => !(k in pinned) && !REWORDED_2026_12_10.includes(k) && !NEW.some((p) => k.startsWith(p)));
+  // 2026-12-18 新增: scope. / dossier. / corpus. / grounding. / pdf. (私有档标签从代码搬进表)。
+  const NEW = ["about.", "notes.", "lang.", "quota.rules", "byok.hint", "byok.more", "list.sep", "model.warning", "src.", "site.", "theme.",
+    "scope.", "dossier.", "corpus.", "grounding.", "pdf."];
+  const unaccounted = keys().filter((k) => !(k in pinned) && !REWORDED_2026_12_10.includes(k) && !(k in REWORDED_2026_12_18)
+    && !NEW.some((p) => k.startsWith(p)));
   assert.deepEqual(unaccounted, []);
 });
 
 // ── 「未验证」那行提示的措辞 (2026-11-29 改写; 显示条件由 app_tier.test.mjs 的两个方向钉着, 没有动) ──
 test("「未验证」提示: 只说核实得了的事 (还没有通过本站的抽检 + 请对照来源核实), 不定性、不用内部用语", () => {
   const [zh, en] = entry("model.warning");
-  assert.equal(zh, "⚠ 这个模型还没有通过本站的抽检, 请对照回答下面的「来源」核实。");
+  assert.equal(zh, "⚠ 该模型尚未通过本站的抽检，请对照回答下方的「来源」核实。");   // 2026-12-18 书面化
   assert.equal(en, "⚠ This model has not yet passed this site's spot check; please check each answer against the “Sources” listed under it.");
   // 「来源 / Sources」就是回答下面那个折叠区的名字 (同一张表里的 sources): 提示里说的东西页面上找得到
-  assert.ok(zh.includes(entry("sources")[0].replace(" ({n})", "")) && en.includes(entry("sources")[1].replace(" ({n})", "")));
+  assert.ok(zh.includes(entry("sources")[0].replace("（{n}）", "")) && en.includes(entry("sources")[1].replace(" ({n})", "")));
   // 用自己的 key 时的那一句: 说的是「这一组模型没有逐个抽检过」, 不对某一个模型下结论 (自带 key 可选的模型里有本站验过的)。
   const [ozh, oen] = entry("model.warningOwnKey");
-  assert.equal(ozh, "⚠ 用自己的 key 时可选的模型, 本站没有逐个抽检过, 请对照回答下面的「来源」核实。");
+  assert.equal(ozh, "⚠ 使用自己的 key 时可选的模型，本站未逐一抽检，请对照回答下方的「来源」核实。");
   assert.equal(oen, "⚠ The models available with your own key have not each been spot-checked by this site; please check each answer against the “Sources” listed under it.");
-  assert.ok(!ozh.includes("这个模型") && !/\bthis model\b/i.test(oen), "自带 key 那句不能说成「这个模型没通过」");
+  assert.ok(!/这个模型|该模型/.test(ozh) && !/\bthis model\b/i.test(oen), "自带 key 那句不能说成「这个模型没通过」");
   assert.ok(ozh.includes("来源") && oen.includes("Sources"));
   for (const s of [zh, en, ozh, oen]) {
     for (const re of [/编造/, /捏造/, /幻觉/, /错误的/, /不可靠/, /不可信/, /边界/, /fabricat/i, /hallucinat/i, /unreliable/i, /untrust/i, /\bwrong\b/i, /make(s)? (things )?up/i]) {
@@ -307,4 +314,49 @@ test("2026-12-10 改写: 站名与书面化的几句", () => {
   const html = src("index.html");
   assert.ok(html.includes("<title>SDTM Pedia 问答</title>"));
   assert.ok(html.includes('placeholder="请输入与 SDTM 相关的问题……"'));
+});
+
+// ── 2026-12-18 文案长尾: 中文格全角标点 + 书面语; 私有档标签 (检索范围 / 研读包 / 库判定 / 确定性核验 / 画面页) 补齐三语 ──
+// 私有档中文界面跟着变; 浏览器基线 (tests/test_webchat_i18n_browser.py) 用同一份 zh_reworded_2026_12_18.json 换句比对。
+test("2026-12-18 改写: 逐句钉住新句; 旧句与新句不同 (旧句与 HEAD 逐字核对见 step_copy_audit.md); 中文格没有半角逗号 / 分号 / 括号", () => {
+  const ks = Object.keys(REWORDED_2026_12_18);
+  assert.ok(ks.length >= 100, `只登记了 ${ks.length} 条`);
+  for (const k of ks) {
+    const { old, new: nw } = REWORDED_2026_12_18[k];
+    assert.ok(entry(k), `登记的 key 不在表里: ${k}`);
+    assert.equal(entry(k)[0], nw, `${k} 的中文与登记的新句不一致`);
+    assert.notEqual(old, nw, k);
+  }
+  // 中文格: 句中不再用半角逗号、分号、冒号 + 空格、半角括号 (占位符、ASCII 专名里的除外)
+  const zhBad = /[\u4e00-\u9fff」）][,;] |[\u4e00-\u9fff]: | \([^)]*[\u4e00-\u9fff][^)]*\)/;
+  const skip = new Set(["list.sep"]);
+  for (const k of keys()) if (!skip.has(k)) assert.ok(!zhBad.test(entry(k)[0]), `${k}: 中文格还有半角标点: ${entry(k)[0]}`);
+  // 日文格: 括号用全角 (ASCII 专名在括号里也一样)
+  for (const k of keys()) assert.ok(!/\([^)]*[\u3040-\u30ff\u4e00-\u9fff][^)]*\)/.test(entry(k)[2]), `${k}: 日文格还有半角括号: ${entry(k)[2]}`);
+  // 私有档标签: 中文格是中文 (不再是日文的「標準」「両方」「検索範囲」)
+  for (const k of ["scope.title", "scope.cdisc", "corpus.cdisc", "corpus.both"]) assert.ok(!/[標両検]/.test(entry(k)[0]), k);
+  // index.html 里的默认文字 (脚本没跑起来时看到的) 与表一致
+  const html = src("index.html");
+  for (const k of ["scope.cdisc", "scope.study", "dossier.auto", "dossier.on", "dossier.off", "footnote", "model.warning"]) {
+    assert.ok(html.includes(`>${entry(k)[0]}<`), `index.html 里 ${k} 的默认文字不是新句`);
+  }
+  for (const k of ["scope.title", "dossier.modeTitle", "web.title", "send.title"]) assert.ok(html.includes(`title="${entry(k)[0]}"`), k);
+});
+
+test("额度徽标 (2026-12-18 用词): 写明剩余数 / 每日上限; 单位与说明区一致; title 说明 UTC 0 点重置", () => {
+  const q = { free_remaining: 9, free_per_day: 10, reset_at: "2026-11-30T00:00:00Z", byok: false };
+  try {
+    setLang("zh");
+    assert.match(quotaText(q), /^今日免费剩余 9\/10 次 · \d\d:\d\d 重置$/);
+    assert.equal(t("site.notesQuota", { n: 10 }), "每日可免费提问 10 次");
+    assert.ok(t("notes.quota.p").includes("次") && !/[题題]/.test(t("notes.quota.p") + t("site.notesQuota")));
+    assert.ok(t("quota.rules").includes("UTC 0 点"));
+    setLang("en");
+    assert.match(quotaText(q), /^Free questions left today: 9\/10 · resets at \d\d:\d\d$/);
+    assert.ok(t("quota.rules").includes("00:00 UTC"));
+    setLang("ja");
+    assert.match(quotaText(q), /^本日の無料残り 9\/10 問 · \d\d:\d\d にリセット$/);
+    assert.ok(t("quota.rules").includes("UTC 0 時"));
+  } finally { setLang("zh"); }
+  assert.ok(src("index.html").includes('id="quota-badge" class="topbar-model" type="button" data-i18n-title="quota.rules"'));
 });

@@ -23,7 +23,7 @@ test("§2.3 每个 code 都有 zh 与 en 文案, 且不是 code 原样回显", (
 test("site_busy (v1.2) 带重试秒数, 且不算额度类拒绝 (重试按钮保留)", async () => {
   const { isQuotaRefusal } = await import("../js/notices.js");
   assert.ok(refusalText({ code: "site_busy", retry_after_s: 15 }, "zh").includes("15 秒"));
-  assert.ok(refusalText({ code: "site_busy" }, "en", "15").includes("15s"));
+  assert.ok(refusalText({ code: "site_busy" }, "en", "15").includes("15 seconds"));
   assert.equal(isQuotaRefusal({ code: "site_busy" }), false);
   assert.equal(isQuotaRefusal({ code: "site_cap_reached" }), true);
 });
@@ -34,8 +34,8 @@ test("429 文案带重置时间 / 重试秒数; Retry-After 头兜底", () => {
   const en = refusalText({ code: "free_quota_exhausted", reset_at: RESET }, "en");
   assert.ok(en.includes("free questions") && en.includes(hhmm(RESET)), en);
   assert.ok(refusalText({ code: "rate_limited", retry_after_s: 7 }, "zh").includes("7 秒"));
-  assert.ok(refusalText({ code: "rate_limited" }, "en", "12").includes("12s"));
-  assert.ok(refusalText({ code: "site_cap_reached", reset_at: RESET }, "zh").includes("本站今日免费总额度"));
+  assert.ok(refusalText({ code: "rate_limited" }, "en", "12").includes("12 seconds"));
+  assert.ok(refusalText({ code: "site_cap_reached", reset_at: RESET }, "zh").includes("本站今日的免费总额度"));
   assert.ok(refusalText({ code: "model_not_allowed", allowed: ["a", "b"] }, "zh").includes("a, b"));
   assert.ok(refusalText({ code: "byok_provider_error", provider: "deepseek", upstream_status: 500 }, "en").includes("HTTP 500"));
 });
@@ -52,7 +52,7 @@ test("httpErrorView: 对象 detail / 字符串 detail / 其它 三种形态", ()
   assert.ok(r.text.includes("今日免费额度已用完"));
   assert.equal(r.detail.code, "free_quota_exhausted");
   // 私有档未知模型 422 的旧形态: 字符串 detail 当文案
-  assert.deepEqual(httpErrorView(422, { detail: "unknown model x" }), { text: "服务错误 422: unknown model x", detail: null });
+  assert.deepEqual(httpErrorView(422, { detail: "unknown model x" }), { text: "服务错误 422：unknown model x", detail: null });
   // FastAPI 校验错误数组 / 非 JSON / 无 body ⇒ 与改前逐字相同
   assert.deepEqual(httpErrorView(422, { detail: [{ loc: ["body"] }] }), { text: "服务错误 422", detail: null });
   assert.deepEqual(httpErrorView(502, null), { text: "服务错误 502", detail: null });
@@ -67,15 +67,15 @@ test("downgradeLines: 已知按表出文案 (zh/en), 未知 reason / capability 
                 { capability: "web_tools", reason: "weird_reason" },
                 { capability: "teleport", reason: "nope" }];
   const zh = downgradeLines(list, "zh");
-  assert.equal(zh[0], "⚠ 本次未联网: 所选模型不支持工具调用");
-  assert.ok(zh[1].includes("免费额度不联网"));
-  assert.equal(zh[2], "⚠ 未附 PDF 画面: 所选模型不支持看图");
-  assert.equal(zh[3], "⚠ 未自动挂载研读包: 所选模型上下文太短");
-  assert.equal(zh[4], "⚠ 本次未联网: weird_reason");
-  assert.equal(zh[5], "⚠ teleport: nope");
+  assert.equal(zh[0], "⚠ 本次未联网：所选模型不支持工具调用");
+  assert.ok(zh[1].includes("免费提问不联网"));
+  assert.equal(zh[2], "⚠ 未附 PDF 画面：所选模型不支持图像输入");
+  assert.equal(zh[3], "⚠ 未自动载入研读包：所选模型的上下文长度不足");
+  assert.equal(zh[4], "⚠ 本次未联网：weird_reason");
+  assert.equal(zh[5], "⚠ teleport：nope");
   const en = downgradeLines(list, "en");
-  assert.equal(en[0], "⚠ Web search off: the model has no tool calling");
-  assert.equal(en[2], "⚠ PDF page images not attached: the model has no vision");
+  assert.equal(en[0], "⚠ Web search off: the selected model does not support tool calling");
+  assert.equal(en[2], "⚠ PDF page images not attached: the selected model does not accept images");
 });
 
 test("downgradeLines: 畸形输入 ⇒ [], 绝不抛", () => {
@@ -118,11 +118,11 @@ test("quotaText: 缺失 = 不显示; 免费题显示剩余/总数/重置; BYOK �
   assert.equal(quotaText(undefined), null);
   assert.equal(quotaText({ free_remaining: "3" }), null);
   const q = { free_remaining: 3, free_per_day: 10, reset_at: RESET, byok: false };
-  assert.equal(quotaText(q, false, "zh"), `今日免费 3/10 题 · ${hhmm(RESET)} 重置`);
-  assert.equal(quotaText(q, false, "en"), `Free today: 3/10 · resets ${hhmm(RESET)}`);
-  assert.equal(quotaText({ ...q, reset_at: undefined }, false, "zh"), "今日免费 3/10 题");
-  assert.ok(quotaText(q, true, "zh").includes("不占免费额度"));
-  assert.ok(quotaText({ ...q, byok: true }, false, "zh").includes("不占免费额度"));
+  assert.equal(quotaText(q, false, "zh"), `今日免费剩余 3/10 次 · ${hhmm(RESET)} 重置`);
+  assert.equal(quotaText(q, false, "en"), `Free questions left today: 3/10 · resets at ${hhmm(RESET)}`);
+  assert.equal(quotaText({ ...q, reset_at: undefined }, false, "zh"), "今日免费剩余 3/10 次");
+  assert.ok(quotaText(q, true, "zh").includes("不占用免费额度"));
+  assert.ok(quotaText({ ...q, byok: true }, false, "zh").includes("不占用免费额度"));
 });
 
 // ── 3.4c 独立审查 (页面承诺核对) 指出的两处: 同一个 code 在两种情形下说的话不能一样 ──
@@ -135,9 +135,9 @@ test("site_cap_reached: 免费访客与自带 key 的访客看到的是两句话
     assert.equal(refusalText(d, lang), free, "不给 ctx = 按免费访客 (与 3.4c 之前相同)");
     assert.ok(own.includes(hhmm(RESET)), own);
   }
-  assert.ok(refusalText(d, "zh", null, { byok: false }).includes("填入自己的 API key 仍可使用"));
+  assert.ok(refusalText(d, "zh", null, { byok: false }).includes("填写自己的 API key 仍可使用"));
   const zh = refusalText(d, "zh", null, { byok: true });
-  assert.ok(zh.includes("自带 key") && !zh.includes("填入自己的 API key") && !zh.includes("免费"), zh);
+  assert.ok(zh.includes("自带 key") && !/填[入写]自己的 API key/.test(zh) && !zh.includes("免费"), zh);
   const en = refusalText(d, "en", null, { byok: true });
   assert.ok(en.includes("own-key") && !/still works|free budget/.test(en), en);
 });
@@ -146,9 +146,9 @@ test("rate_limited: 等几十秒的说秒数; 等到下次重置的 (按天的�
   const at = (s) => { const t = new Date(Date.now() + s * 1000); return `${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`; };
   assert.equal(DAILY_LIMIT_MIN_S, 120);
   // 边界两侧各钉一次
-  assert.equal(refusalText({ code: "rate_limited", retry_after_s: 120 }, "zh"), "请求太频繁, 请 120 秒后再试。");
+  assert.equal(refusalText({ code: "rate_limited", retry_after_s: 120 }, "zh"), "请求过于频繁，请 120 秒后再试。");
   const day = refusalText({ code: "rate_limited", retry_after_s: 121 }, "zh");
-  assert.ok(!day.includes("太频繁") && !day.includes("121") && day.includes("今日上限"), day);
+  assert.ok(!/太频繁|过于频繁/.test(day) && !day.includes("121") && day.includes("今日上限"), day);
   // 43210 秒 ≈ 12 小时: 3.4c 之前显示「请 43210 秒后再试」
   const far = 43210, want = at(far);
   const zh = refusalText({ code: "rate_limited", retry_after_s: far }, "zh");
@@ -157,7 +157,7 @@ test("rate_limited: 等几十秒的说秒数; 等到下次重置的 (按天的�
   assert.ok(en.includes(want) && en.startsWith("Today's limit has been reached") && !en.includes(String(far)), en);
   // Retry-After 头兜底的那条路也一样
   assert.ok(refusalText({ code: "rate_limited" }, "zh", String(far)).includes("今日上限"));
-  assert.equal(refusalText({ code: "rate_limited" }, "en", "7"), "Too many requests — please retry in 7s.");
+  assert.equal(refusalText({ code: "rate_limited" }, "en", "7"), "Too many requests. Please try again in 7 seconds.");
 });
 
 test("拒绝文案里的服务商: 知道显示名就用显示名, 不知道才用服务端给的 id", () => {
@@ -169,7 +169,7 @@ test("拒绝文案里的服务商: 知道显示名就用显示名, 不知道才�
 
 test("额度徽标 (自带 key): 中英都说了「不占免费额度」", () => {
   const q = { free_remaining: 3, free_per_day: 10, reset_at: RESET, byok: true };
-  assert.equal(quotaText(q, true, "zh"), "使用自己的 API key · 不占免费额度");
+  assert.equal(quotaText(q, true, "zh"), "正在使用自己的 API key · 不占用免费额度");
   assert.equal(quotaText(q, true, "en"), "Using your own API key · free quota not used");
 });
 
@@ -200,7 +200,7 @@ test("notices 的三张表: 日文与中文 / 英文的 code 完全一致; 日�
   }
   assert.ok(n >= 35, `只查了 ${n} 条`);   // 16 条拒绝 × 2 种参数 + 3 + 4 = 39
   assert.equal(refusalText({ code: "byok_provider_error" }, "ja"), "プロバイダがエラーを返しました。しばらくしてからもう一度お試しください。");
-  assert.ok(quotaText({ free_remaining: 2, free_per_day: 10, reset_at: null }, false, "ja").startsWith("本日の無料 2/10 問"));
+  assert.ok(quotaText({ free_remaining: 2, free_per_day: 10, reset_at: null }, false, "ja").startsWith("本日の無料残り 2/10 問"));
   assert.equal(downgradeLines([{ capability: "web_tools", reason: "free_tier_no_web" }], "ja")[0],
-    "⚠ 今回は Web 検索なし: 無料の質問では Web を検索しません。自分の API キーを入力すると使えます");
+    "⚠ 今回は Web 検索なし：無料の質問では Web を検索しません。自分の API キーを入力すると使えます");
 });

@@ -74,18 +74,18 @@
             </section>
             <section>
               <h3 data-i18n="settings.display">显示</h3>
-              <label><input type="checkbox" id="show-citations" /> <span data-i18n="settings.citations">显示正文行内出处 (调试用)</span></label>
-              <div class="hint" data-i18n="settings.citationsHint">关闭时出处只在底部「来源」里看; 生成中不可切换。</div>
+              <label><input type="checkbox" id="show-citations" /> <span data-i18n="settings.citations">显示正文行内出处（调试用）</span></label>
+              <div class="hint" data-i18n="settings.citationsHint">关闭时，出处仅在回答下方的「来源」中显示；生成过程中不可切换。</div>
             </section>
             <!-- BYOK: /api/info 没有 providers 时整块保持 hidden (私有档 / 旧服务端与改前一致) -->
             <section id="byok-section" hidden>
-              <h3 data-i18n="byok.heading">自己的 API key (可选)</h3>
+              <h3 data-i18n="byok.heading">自己的 API key（可选）</h3>
               <label class="field"><span data-i18n="byok.provider">服务商</span>
-                <select id="byok-provider"><option value="" data-i18n="byok.none">不用 · 使用本站额度</option></select>
+                <select id="byok-provider"><option value="" data-i18n="byok.none">不使用 · 使用本站额度</option></select>
               </label>
               <label class="field"><span data-i18n="byok.model">模型</span> <select id="byok-model"></select></label>
               <label class="field"><span data-i18n="byok.key">API key</span>
-                <input id="byok-key" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 key" data-i18n-placeholder="byok.keyPlaceholder" />
+                <input id="byok-key" type="password" autocomplete="off" spellcheck="false" placeholder="请粘贴 key" data-i18n-placeholder="byok.keyPlaceholder" />
               </label>
               <div class="byok-actions">
                 <button id="byok-clear" type="button" data-i18n="byok.clear">清除 key</button>
@@ -94,7 +94,7 @@
               <!-- 这一段是对访客的承诺, 文案在 js/i18n.js (byok.hintPublic / byok.hintPrivate), 由 app.js 按档位填;
                    每一句的核实依据: .work/10_split_and_public/evidence/checkpoints/p3_4c_productize.md -->
               <div id="byok-hint" class="hint"></div>
-              <button id="byok-more" class="link-btn" type="button" data-i18n="byok.more">key 的保存和使用 · 详细说明</button>
+              <button id="byok-more" class="link-btn" type="button" data-i18n="byok.more">key 的保存与使用 · 详细说明</button>
             </section>
           </div>
         </div>
@@ -113,33 +113,33 @@
               <select id="model-select" title="答题模型" data-i18n-title="model.select"></select>
               <!-- 联邦检索范围; /api/info 的 federation=false 时保持 hidden (见 app.js loadModelName)。
                    两个都不勾 = auto (LLM 判库), 勾选则显式指定并绕过路由。 -->
-              <fieldset id="scope" title="検索範囲 (未選択 = 自動判定)" hidden>
+              <fieldset id="scope" title="检索范围（均不勾选时自动判定）" data-i18n-title="scope.title" hidden>
                 <span class="opt-sep" aria-hidden="true"></span>
-                <label class="pill"><input type="checkbox" id="scope-cdisc" /> CDISC 標準</label>
-                <label class="pill"><input type="checkbox" id="scope-study" /> 本研究 (ST01)</label>
-                <select id="scope-dossier" class="pill-select" aria-label="研读模式"
-                        title="研读模式: 域级映射题整段喂入 PRT 章节 + EDC 全项目一览。Claude Opus 5 下映射题自动挂载; 其他模型命中时徽章提示, 需要时选「研读:开」">
-                  <option value="auto" selected>研读 · 自动</option>
-                  <option value="on">研读 · 开</option>
-                  <option value="off">研读 · 关</option>
+                <label class="pill"><input type="checkbox" id="scope-cdisc" /> <span data-i18n="scope.cdisc">CDISC 标准</span></label>
+                <label class="pill"><input type="checkbox" id="scope-study" /> <span data-i18n="scope.study">本研究（ST01）</span></label>
+                <select id="scope-dossier" class="pill-select" aria-label="研读模式" data-i18n-aria-label="dossier.mode"
+                        title="研读模式：域级映射类问题将整段载入 PRT 章节与 EDC 全项目一览。使用 Claude Opus 5 时，映射类问题自动载入；使用其他模型时，命中后由徽标提示，如需载入请选择「研读：开」。" data-i18n-title="dossier.modeTitle">
+                  <option value="auto" selected data-i18n="dossier.auto">研读：自动</option>
+                  <option value="on" data-i18n="dossier.on">研读：开</option>
+                  <option value="off" data-i18n="dossier.off">研读：关</option>
                 </select>
               </fieldset>
               <!-- 联网与检索范围正交, 不属于 study 区 (P2 2.1): 显隐看 /api/info.web_search (缺键 ⇒ 随 federation, 同改前);
                    公开档免费题不联网 ⇒ 置灰 (见 js/byok.js webState)。 -->
-              <label class="pill" id="web-opt" title="让模型自行决定是否搜索公开网络 (业界实践参考, 非标准依据)" hidden>
+              <label class="pill" id="web-opt" title="由模型自行决定是否搜索公开网络（用于参考业界实践，不作为标准依据）" hidden>
                 <input type="checkbox" id="scope-web" /> <span data-i18n="web.label">联网参考</span>
               </label>
             </div>
-            <button id="send" type="submit" aria-label="发送" title="发送 (Enter)">
+            <button id="send" type="submit" aria-label="发送" title="发送（Enter）">
               <svg class="ic-send" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <svg class="ic-stop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg>
             </button>
           </div>
         </div>
-        <div id="model-warning" class="hint warn" data-i18n="model.warning" hidden>⚠ 这个模型还没有通过本站的抽检, 请对照回答下面的「来源」核实。</div>
+        <div id="model-warning" class="hint warn" data-i18n="model.warning" hidden>⚠ 该模型尚未通过本站的抽检，请对照回答下方的「来源」核实。</div>
         <!-- 公开档: 今日免费题用完且没有填自己的 key 时显示 (app.js setQuota); 私有档永远 hidden。 -->
         <div id="quota-note" class="hint warn" hidden></div>
-        <p class="footnote" data-i18n="footnote">Enter 发送 · Shift+Enter 换行 · 回答由模型生成, 请以 CDISC 标准原文为准。</p>
+        <p class="footnote" data-i18n="footnote">Enter 发送 · Shift+Enter 换行 · 回答由模型生成，请以 CDISC 标准原文为准。</p>
       </form>
     </main>
   </div>

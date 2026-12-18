@@ -17,16 +17,16 @@ test("附上了页: 每页一枚 chip + 规则文字 + 指回正文出处的提�
   assert.equal(v.rule, "规则 R1");
   // 提示必须把这一行和答案正文里的出处串起来, 否则用户不知道这些页码是干什么的
   assert.match(v.hint, /画面目視判読/);
-  assert.match(v.hint, /^R1: /m);
+  assert.match(v.hint, /^R1：/m);
 });
 
 test("触发了但一页都没画出来 (M4): 说出来, 不塌成 null", () => {
   const v = pdfAttachView([], "R2");
   assert.equal(v.mode, "none");
-  assert.equal(v.lead, "画面页: 未附图 (渲染失败)");
+  assert.equal(v.lead, "画面页：未附图（渲染失败）");
   assert.deepEqual(v.chips, []);
   assert.equal(v.rule, "规则 R2");
-  assert.match(v.hint, /^R2: /m);
+  assert.match(v.hint, /^R2：/m);
 });
 
 test("空列表但没有规则名 ⇒ 仍然什么都不画 (老存档/老后端没有这两个键)", () => {
@@ -36,7 +36,7 @@ test("空列表但没有规则名 ⇒ 仍然什么都不画 (老存档/老后端
 test("规则名未知时不编造解释, 但规则本身照样报出来", () => {
   const v = pdfAttachView([{ pdf: "annotated", page: 7 }], "R9");
   assert.equal(v.rule, "规则 R9");
-  assert.equal(v.hint.includes("R9:"), false);
+  assert.equal(/R9[:：]/.test(v.hint), false);
   assert.equal(Object.keys(PDF_RULE_HINT).length, 3);
 });
 

@@ -146,7 +146,7 @@ test("流内 error 事件带 code ⇒ 拒绝文案 + detail; 旧的无 code 形�
   const a = await capture({}, fakeResponse([
     'event: token\ndata: {"text":"半截"}\n\n',
     'event: error\ndata: {"code":"site_cap_reached","message":"封顶","reset_at":"2026-11-27T00:00:00Z"}\n\n']));
-  assert.ok(a.errs[0].m.includes("本站今日免费总额度"), a.errs[0].m);
+  assert.ok(a.errs[0].m.includes("本站今日的免费总额度"), a.errs[0].m);
   assert.equal(a.errs[0].d.code, "site_cap_reached");
   const b = await capture({}, fakeResponse(['event: error\ndata: {"message":"LLM stream failed"}\n\n']));
   assert.deepEqual(b.errs, [{ m: "LLM stream failed", d: undefined }]);
