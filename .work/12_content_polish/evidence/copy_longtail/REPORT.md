@@ -202,4 +202,4 @@ PYTHONPATH=<含一个 import 即抛 ImportError 的 playwright 包的目录> .ve
 `pr-review-toolkit:code-reviewer`: **PASS 有条件** —— `site_busy` 重复键 (新加三条是死代码) 已删并加防重复断言; 检索 502 只钉一处已补三路径测试; 日文措辞统一。原文与处理见 `step_round3_review.md`。
 
 ## 上线
-见 `../deploy_r3/DEPLOY.md`。
+见 `../deploy_r3/DEPLOY.md`: main 快进到 `b31d27a` 并推送; 只构建 run 311 (Playwright 浏览器安装 32 秒, CI 3870 passed / 60 skipped, 浏览器测试被跳过 0); 测试端口两条检索闸逐题 recall 0 差、13 个响应头探测逐项相同; 正式部署 run 312 两个 job 都 success, 中断私有站约 11 秒、公开站约 8 秒; 部署后隔离 PASS、两站 27/27 文件与提交相同、公开站中英真问各一题无出处残留。

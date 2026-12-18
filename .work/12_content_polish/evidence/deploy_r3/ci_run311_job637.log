@@ -1,0 +1,1319 @@
+2026-12-18T03:16:04.4030862Z mini-deploy(version:v0.6.1) received task 484 of job deploy, be triggered by event: workflow_dispatch
+2026-12-18T03:16:04.4036926Z workflow prepared
+2026-12-18T03:16:04.4038659Z evaluating expression 'always()'
+2026-12-18T03:16:04.4039778Z expression 'always()' evaluated to 'true'
+2026-12-18T03:16:04.4039894Z 🚀  Start image=docker.gitea.com/runner-images:ubuntu-latest
+2026-12-18T03:16:04.4085925Z   🐳  docker pull image=docker.gitea.com/runner-images:ubuntu-latest platform= username= forcePull=false
+2026-12-18T03:16:04.4086046Z   🐳  docker pull docker.gitea.com/runner-images:ubuntu-latest
+2026-12-18T03:16:04.4190298Z Image exists? true
+2026-12-18T03:16:04.4509868Z Cleaning up network for job deploy, and network name is: GITEA-ACTIONS-TASK-484-WORKFLOW-sdtm-rag-JOB-deploy-6adce542dd2ad546d575fffff6cec00a14d32732d6ae752d6d333a051f695aed-deploy-network
+2026-12-18T03:16:04.4696409Z   🐳  docker create image=docker.gitea.com/runner-images:ubuntu-latest platform= entrypoint=["/bin/sleep" "3600"] cmd=[] network="GITEA-ACTIONS-TASK-484-WORKFLOW-sdtm-rag-JOB-deploy-6adce542dd2ad546d575fffff6cec00a14d32732d6ae752d6d333a051f695aed-deploy-network"
+2026-12-18T03:16:04.5108419Z Custom container.Config from options ==> &{Hostname: Domainname: User: AttachStdin:false AttachStdout:true AttachStderr:true ExposedPorts:map[] Tty:false OpenStdin:false StdinOnce:false Env:[] Cmd:[] Healthcheck:<nil> ArgsEscaped:false Image: Volumes:map[] WorkingDir: Entrypoint:[] NetworkDisabled:false MacAddress: OnBuild:[] Labels:map[] StopSignal: StopTimeout:<nil> Shell:[]}
+2026-12-18T03:16:04.5108788Z Merged container.Config ==> &{Hostname: Domainname: User: AttachStdin:false AttachStdout:true AttachStderr:true ExposedPorts:map[] Tty:false OpenStdin:false StdinOnce:false Env:[RUNNER_TOOL_CACHE=/opt/hostedtoolcache RUNNER_OS=Linux RUNNER_ARCH=ARM64 RUNNER_TEMP=/tmp LANG=C.UTF-8] Cmd:[] Healthcheck:<nil> ArgsEscaped:false Image:docker.gitea.com/runner-images:ubuntu-latest Volumes:map[] WorkingDir:/workspace/bojiang/sdtm-rag Entrypoint:[/bin/sleep 3600] NetworkDisabled:false MacAddress: OnBuild:[] Labels:map[] StopSignal: StopTimeout:<nil> Shell:[]}
+2026-12-18T03:16:04.5109109Z Custom container.HostConfig from options ==> &{Binds:[/etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro] ContainerIDFile: LogConfig:{Type: Config:map[]} NetworkMode:GITEA-ACTIONS-TASK-484-WORKFLOW-sdtm-rag-JOB-deploy-6adce542dd2ad546d575fffff6cec00a14d32732d6ae752d6d333a051f695aed-deploy-network PortBindings:map[] RestartPolicy:{Name:no MaximumRetryCount:0} AutoRemove:false VolumeDriver: VolumesFrom:[] ConsoleSize:[0 0] Annotations:map[] CapAdd:[] CapDrop:[] CgroupnsMode: DNS:[] DNSOptions:[] DNSSearch:[] ExtraHosts:[] GroupAdd:[] IpcMode: Cgroup: Links:[] OomScoreAdj:0 PidMode: Privileged:false PublishAllPorts:false ReadonlyRootfs:false SecurityOpt:[] StorageOpt:map[] Tmpfs:map[] UTSMode: UsernsMode: ShmSize:0 Sysctls:map[] Runtime: Isolation: Resources:{CPUShares:0 Memory:2147483648 NanoCPUs:2000000000 CgroupParent: BlkioWeight:0 BlkioWeightDevice:[] BlkioDeviceReadBps:[] BlkioDeviceWriteBps:[] BlkioDeviceReadIOps:[] BlkioDeviceWriteIOps:[] CPUPeriod:0 CPUQuota:0 CPURealtimePeriod:0 CPURealtimeRuntime:0 CpusetCpus: CpusetMems: Devices:[] DeviceCgroupRules:[] DeviceRequests:[] KernelMemory:0 KernelMemoryTCP:0 MemoryReservation:0 MemorySwap:2147483648 MemorySwappiness:0x58c0574ee3c8 OomKillDisable:0x58c0574ee2c3 PidsLimit:0x58c0574ee428 Ulimits:[] CPUCount:0 CPUPercent:0 IOMaximumIOps:0 IOMaximumBandwidth:0} Mounts:[] MaskedPaths:[] ReadonlyPaths:[] Init:<nil>}
+2026-12-18T03:16:04.5109459Z --network and --net in the options will be ignored.
+2026-12-18T03:16:04.5109648Z Merged container.HostConfig ==> &{Binds:[/var/run/docker.sock:/var/run/docker.sock /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro] ContainerIDFile: LogConfig:{Type: Config:map[]} NetworkMode:GITEA-ACTIONS-TASK-484-WORKFLOW-sdtm-rag-JOB-deploy-6adce542dd2ad546d575fffff6cec00a14d32732d6ae752d6d333a051f695aed-deploy-network PortBindings:map[] RestartPolicy:{Name:no MaximumRetryCount:0} AutoRemove:true VolumeDriver: VolumesFrom:[] ConsoleSize:[0 0] Annotations:map[] CapAdd:[] CapDrop:[] CgroupnsMode: DNS:[] DNSOptions:[] DNSSearch:[] ExtraHosts:[] GroupAdd:[] IpcMode: Cgroup: Links:[] OomScoreAdj:0 PidMode: Privileged:false PublishAllPorts:false ReadonlyRootfs:false SecurityOpt:[] StorageOpt:map[] Tmpfs:map[] UTSMode: UsernsMode: ShmSize:0 Sysctls:map[] Runtime: Isolation: Resources:{CPUShares:0 Memory:2147483648 NanoCPUs:2000000000 CgroupParent: BlkioWeight:0 BlkioWeightDevice:[] BlkioDeviceReadBps:[] BlkioDeviceWriteBps:[] BlkioDeviceReadIOps:[] BlkioDeviceWriteIOps:[] CPUPeriod:0 CPUQuota:0 CPURealtimePeriod:0 CPURealtimeRuntime:0 CpusetCpus: CpusetMems: Devices:[] DeviceCgroupRules:[] DeviceRequests:[] KernelMemory:0 KernelMemoryTCP:0 MemoryReservation:0 MemorySwap:2147483648 MemorySwappiness:0x58c0574ee3c8 OomKillDisable:0x58c0574ee2c3 PidsLimit:0x58c0574ee428 Ulimits:[] CPUCount:0 CPUPercent:0 IOMaximumIOps:0 IOMaximumBandwidth:0} Mounts:[{Type:volume Source:act-toolcache Target:/opt/hostedtoolcache ReadOnly:false Consistency: BindOptions:<nil> VolumeOptions:<nil> TmpfsOptions:<nil> ClusterOptions:<nil>} {Type:volume Source:GITEA-ACTIONS-TASK-484-WORKFLOW-sdtm-rag-JOB-deploy-6adce542dd2ad546d575fffff6cec00a14d32732d6ae752d6d333a051f695aed-env Target:/var/run/act ReadOnly:false Consistency: BindOptions:<nil> VolumeOptions:<nil> TmpfsOptions:<nil> ClusterOptions:<nil>} {Type:volume Source:GITEA-ACTIONS-TASK-484-WORKFLOW-sdtm-rag-JOB-deploy-6adce542dd2ad546d575fffff6cec00a14d32732d6ae752d6d333a051f695aed Target:/workspace/bojiang/sdtm-rag ReadOnly:false Consistency: BindOptions:<nil> VolumeOptions:<nil> TmpfsOptions:<nil> ClusterOptions:<nil>}] MaskedPaths:[] ReadonlyPaths:[] Init:<nil>}
+2026-12-18T03:16:04.5569849Z Created container name=GITEA-ACTIONS-TASK-484-WORKFLOW-sdtm-rag-JOB-deploy-6adce542dd2ad546d575fffff6cec00a14d32732d6ae752d6d333a051f695aed id=12e6e0f23153542c62b81f3ef8b2d5251943808b172e07a6485234bbb3b1be27 from image docker.gitea.com/runner-images:ubuntu-latest (platform: )
+2026-12-18T03:16:04.5570224Z ENV ==> [RUNNER_TOOL_CACHE=/opt/hostedtoolcache RUNNER_OS=Linux RUNNER_ARCH=ARM64 RUNNER_TEMP=/tmp LANG=C.UTF-8]
+2026-12-18T03:16:04.5570317Z   🐳  docker run image=docker.gitea.com/runner-images:ubuntu-latest platform= entrypoint=["/bin/sleep" "3600"] cmd=[] network="GITEA-ACTIONS-TASK-484-WORKFLOW-sdtm-rag-JOB-deploy-6adce542dd2ad546d575fffff6cec00a14d32732d6ae752d6d333a051f695aed-deploy-network"
+2026-12-18T03:16:04.5570488Z Starting container: 12e6e0f23153542c62b81f3ef8b2d5251943808b172e07a6485234bbb3b1be27
+2026-12-18T03:16:04.6182421Z Started container: 12e6e0f23153542c62b81f3ef8b2d5251943808b172e07a6485234bbb3b1be27
+2026-12-18T03:16:04.6430969Z Writing entry to tarball workflow/event.json len:3181
+2026-12-18T03:16:04.6431288Z Writing entry to tarball workflow/envs.txt len:0
+2026-12-18T03:16:04.6431381Z Extracting content to '/var/run/act/'
+2026-12-18T03:16:04.6522012Z   ☁  git clone 'https://github.com/actions/checkout' # ref=v4
+2026-12-18T03:16:04.6522202Z   cloning https://github.com/actions/checkout to /root/.cache/act/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab
+2026-12-18T03:16:05.1875410Z Unable to pull refs/heads/v4: non-fast-forward update
+2026-12-18T03:16:05.1875689Z Cloned https://github.com/actions/checkout to /root/.cache/act/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab
+2026-12-18T03:16:05.1915935Z Checked out v4
+2026-12-18T03:16:05.2006319Z evaluating expression ''
+2026-12-18T03:16:05.2006543Z expression '' evaluated to 'true'
+2026-12-18T03:16:05.2006597Z ⭐ Run Main actions/checkout@v4
+2026-12-18T03:16:05.2006775Z Writing entry to tarball workflow/outputcmd.txt len:0
+2026-12-18T03:16:05.2006896Z Writing entry to tarball workflow/statecmd.txt len:0
+2026-12-18T03:16:05.2006950Z Writing entry to tarball workflow/pathcmd.txt len:0
+2026-12-18T03:16:05.2006995Z Writing entry to tarball workflow/envs.txt len:0
+2026-12-18T03:16:05.2007026Z Writing entry to tarball workflow/SUMMARY.md len:0
+2026-12-18T03:16:05.2007066Z Extracting content to '/var/run/act'
+2026-12-18T03:16:05.2024666Z ::group::Run actions/checkout@v4
+2026-12-18T03:16:05.2024834Z with:
+2026-12-18T03:16:05.2024901Z   submodules: true
+2026-12-18T03:16:05.5407973Z ::add-matcher::/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/problem-matcher.json
+2026-12-18T03:16:05.5409685Z Syncing repository: bojiang/sdtm-rag
+2026-12-18T03:16:05.5411295Z ::group::Getting Git version info
+2026-12-18T03:16:05.5411852Z Working directory is '/workspace/bojiang/sdtm-rag'
+2026-12-18T03:16:05.5426375Z [command]/usr/bin/git version
+2026-12-18T03:16:05.5448570Z git version 2.56.0
+2026-12-18T03:16:05.5457455Z ::endgroup::
+2026-12-18T03:16:05.5465797Z Temporarily overriding HOME='/tmp/867d57c2-b7e6-428e-8a8c-92bbab111d0a' before making global git config changes
+2026-12-18T03:16:05.5465952Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T03:16:05.5468417Z [command]/usr/bin/git config --global --add safe.directory /workspace/bojiang/sdtm-rag
+2026-12-18T03:16:05.5484555Z Deleting the contents of '/workspace/bojiang/sdtm-rag'
+2026-12-18T03:16:05.5486904Z ::group::Initializing the repository
+2026-12-18T03:16:05.5489144Z [command]/usr/bin/git init /workspace/bojiang/sdtm-rag
+2026-12-18T03:16:05.5511180Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-18T03:16:05.5511337Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-18T03:16:05.5511396Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-18T03:16:05.5511441Z hint: call:
+2026-12-18T03:16:05.5511479Z hint:
+2026-12-18T03:16:05.5511515Z hint: 	git config --global init.defaultBranch <name>
+2026-12-18T03:16:05.5511547Z hint:
+2026-12-18T03:16:05.5511579Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-18T03:16:05.5511667Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-18T03:16:05.5511706Z hint:
+2026-12-18T03:16:05.5511739Z hint: 	git branch -m <name>
+2026-12-18T03:16:05.5511773Z hint:
+2026-12-18T03:16:05.5511818Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-18T03:16:05.5512838Z Initialized empty Git repository in /workspace/bojiang/sdtm-rag/.git/
+2026-12-18T03:16:05.5516363Z [command]/usr/bin/git remote add origin https://192.168.100.58/bojiang/sdtm-rag
+2026-12-18T03:16:05.5530563Z ::endgroup::
+2026-12-18T03:16:05.5530662Z ::group::Disabling automatic garbage collection
+2026-12-18T03:16:05.5532220Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T03:16:05.5543617Z ::endgroup::
+2026-12-18T03:16:05.5543699Z ::group::Setting up auth
+2026-12-18T03:16:05.5546636Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T03:16:05.5559183Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T03:16:05.5664774Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/192\.168\.100\.58\/\.extraheader
+2026-12-18T03:16:05.5675592Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/192\.168\.100\.58\/\.extraheader' && git config --local --unset-all 'http.https://192.168.100.58/.extraheader' || :"
+2026-12-18T03:16:05.5770232Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T03:16:05.5783044Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T03:16:05.5876932Z [command]/usr/bin/git config --local http.https://192.168.100.58/.extraheader AUTHORIZATION: basic ***
+2026-12-18T03:16:05.5892505Z ::endgroup::
+2026-12-18T03:16:05.5892599Z ::group::Fetching the repository
+2026-12-18T03:16:05.5896557Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b31d27af7599e5986e2b70c83058fd0c5a1f0fdd:refs/remotes/origin/main
+2026-12-18T03:16:08.3015352Z From https://192.168.100.58/bojiang/sdtm-rag
+2026-12-18T03:16:08.3015709Z  * [new ref]         b31d27af7599e5986e2b70c83058fd0c5a1f0fdd -> origin/main
+2026-12-18T03:16:08.3023217Z ::endgroup::
+2026-12-18T03:16:08.3023347Z ::group::Determining the checkout info
+2026-12-18T03:16:08.3025025Z ::endgroup::
+2026-12-18T03:16:08.3028960Z [command]/usr/bin/git sparse-checkout disable
+2026-12-18T03:16:08.3048226Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-18T03:16:08.3060292Z ::group::Checking out the ref
+2026-12-18T03:16:08.3061951Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-18T03:16:08.6214783Z Switched to a new branch 'main'
+2026-12-18T03:16:08.6215209Z branch 'main' set up to track 'origin/main'.
+2026-12-18T03:16:08.6225320Z ::endgroup::
+2026-12-18T03:16:08.6225467Z ::group::Setting up auth for fetching submodules
+2026-12-18T03:16:08.6228725Z [command]/usr/bin/git config --global http.https://192.168.100.58/.extraheader AUTHORIZATION: basic ***
+2026-12-18T03:16:08.6249085Z [command]/usr/bin/git config --global --unset-all url.https://192.168.100.58/.insteadOf
+2026-12-18T03:16:08.6261373Z [command]/usr/bin/git config --global --add url.https://192.168.100.58/.insteadOf git@192.168.100.58:
+2026-12-18T03:16:08.6273603Z [command]/usr/bin/git config --global --add url.https://192.168.100.58/.insteadOf org-3@github.com:
+2026-12-18T03:16:08.6284982Z ::endgroup::
+2026-12-18T03:16:08.6285121Z ::group::Fetching submodules
+2026-12-18T03:16:08.6286624Z [command]/usr/bin/git submodule sync
+2026-12-18T03:16:08.6392975Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --depth=1
+2026-12-18T03:16:08.6487460Z Submodule 'vendor/sdtm-pedia' (https://github.com/hakupao/sdtm-pedia.git) registered for path 'vendor/sdtm-pedia'
+2026-12-18T03:16:08.6498366Z Cloning into '/workspace/bojiang/sdtm-rag/vendor/sdtm-pedia'...
+2026-12-18T03:16:15.1516372Z From https://github.com/hakupao/sdtm-pedia
+2026-12-18T03:16:15.1518454Z  * branch            b2bd8376e51e4d9e751fc49834a87a103a722b2e -> FETCH_HEAD
+2026-12-18T03:16:15.8890474Z Submodule path 'vendor/sdtm-pedia': checked out 'b2bd8376e51e4d9e751fc49834a87a103a722b2e'
+2026-12-18T03:16:15.8909755Z [command]/usr/bin/git submodule foreach git config --local gc.auto 0
+2026-12-18T03:16:15.9066632Z Entering 'vendor/sdtm-pedia'
+2026-12-18T03:16:15.9080375Z ::endgroup::
+2026-12-18T03:16:15.9080525Z ::group::Persisting credentials for submodules
+2026-12-18T03:16:15.9084524Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/192\.168\.100\.58\/\.insteadOf' && git config --local --unset-all 'url.https://192.168.100.58/.insteadOf' || :"
+2026-12-18T03:16:15.9183695Z Entering 'vendor/sdtm-pedia'
+2026-12-18T03:16:15.9230427Z [command]/usr/bin/git submodule foreach sh -c "git config --local 'http.https://192.168.100.58/.extraheader' 'AUTHORIZATION: basic ***' && git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-18T03:16:15.9329629Z Entering 'vendor/sdtm-pedia'
+2026-12-18T03:16:15.9345608Z file:/workspace/bojiang/sdtm-rag/.git/modules/vendor/sdtm-pedia/config	remote.origin.url
+2026-12-18T03:16:15.9358901Z [command]/usr/bin/git submodule foreach git config --local --add 'url.https://192.168.100.58/.insteadOf' 'git@192.168.100.58:'
+2026-12-18T03:16:15.9455679Z Entering 'vendor/sdtm-pedia'
+2026-12-18T03:16:15.9469205Z [command]/usr/bin/git submodule foreach git config --local --add 'url.https://192.168.100.58/.insteadOf' 'org-3@github.com:'
+2026-12-18T03:16:15.9563980Z Entering 'vendor/sdtm-pedia'
+2026-12-18T03:16:15.9576022Z ::endgroup::
+2026-12-18T03:16:15.9597451Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T03:16:15.9608342Z b31d27af7599e5986e2b70c83058fd0c5a1f0fdd
+2026-12-18T03:16:15.9615412Z ::remove-matcher owner=checkout-git::
+2026-12-18T03:16:15.9746605Z ::endgroup::
+2026-12-18T03:16:16.0221634Z ::group::Run set -o pipefail
+2026-12-18T03:16:16.0221795Z set -o pipefail
+2026-12-18T03:16:16.0221855Z curl -LsSf https://astral.sh/uv/0.11.17/install.sh | sh
+2026-12-18T03:16:16.0221900Z export PATH="$HOME/.local/bin:$PATH"
+2026-12-18T03:16:16.0221943Z uv sync --frozen --extra dev
+2026-12-18T03:16:16.0221980Z uv pip install --python .venv/bin/python "playwright==1.66.0"
+2026-12-18T03:16:16.0222040Z start=$(date +%s)
+2026-12-18T03:16:16.0222073Z .venv/bin/python -m playwright install --with-deps --only-shell chromium
+2026-12-18T03:16:16.0222103Z echo "playwright 浏览器安装耗时: $(( $(date +%s) - start )) 秒"
+2026-12-18T03:16:16.0222146Z .venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs | tee /tmp/pytest_ci.txt
+2026-12-18T03:16:16.0222194Z if grep -E '^SKIPPED .*(playwright|chromium/chrome)' /tmp/pytest_ci.txt; then
+2026-12-18T03:16:16.0222240Z   echo "浏览器闸被跳过 (playwright / chromium 不可用), 判失败"; exit 1
+2026-12-18T03:16:16.0222290Z fi
+2026-12-18T03:16:16.0222328Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T03:16:16.0222373Z ::endgroup::
+2026-12-18T03:16:16.2505456Z downloading uv 0.11.17 aarch64-unknown-linux-gnu
+2026-12-18T03:16:17.9552147Z installing to /root/.local/bin
+2026-12-18T03:16:17.9655968Z   uv
+2026-12-18T03:16:17.9678319Z   uvx
+2026-12-18T03:16:17.9747702Z everything's installed!
+2026-12-18T03:16:18.2462591Z 
+2026-12-18T03:16:18.2463102Z To add $HOME/.local/bin to your PATH, either restart your shell or run:
+2026-12-18T03:16:18.2463735Z 
+2026-12-18T03:16:18.2463922Z     source $HOME/.local/bin/env (sh, bash, zsh)
+2026-12-18T03:16:18.2464054Z     source $HOME/.local/bin/env.fish (fish)
+2026-12-18T03:16:18.3129187Z Using CPython 3.12.3 interpreter at: /usr/bin/python3
+2026-12-18T03:16:18.3129667Z Creating virtual environment at: .venv
+2026-12-18T03:16:18.3347136Z    Building sdtm-rag @ file:///workspace/bojiang/sdtm-rag
+2026-12-18T03:16:18.4374723Z Downloading streamlit (8.8MiB)
+2026-12-18T03:16:18.4375850Z Downloading tiktoken (1.1MiB)
+2026-12-18T03:16:18.4542305Z Downloading pygments (1.2MiB)
+2026-12-18T03:16:18.4545738Z Downloading tokenizers (3.2MiB)
+2026-12-18T03:16:18.4546708Z Downloading litellm (14.6MiB)
+2026-12-18T03:16:18.4549620Z Downloading numpy (14.9MiB)
+2026-12-18T03:16:18.4551812Z Downloading onnxruntime (15.3MiB)
+2026-12-18T03:16:18.4556427Z Downloading uvloop (4.1MiB)
+2026-12-18T03:16:18.4559644Z Downloading openai (1.3MiB)
+2026-12-18T03:16:18.4560921Z Downloading ruff (10.3MiB)
+2026-12-18T03:16:18.4564346Z Downloading mypy (13.4MiB)
+2026-12-18T03:16:18.4565746Z Downloading pyarrow (43.6MiB)
+2026-12-18T03:16:18.4566856Z Downloading pydeck (10.8MiB)
+2026-12-18T03:16:18.4567909Z Downloading hf-xet (4.1MiB)
+2026-12-18T03:16:18.4569146Z Downloading chromadb (21.6MiB)
+2026-12-18T03:16:18.4570264Z Downloading pydantic-core (1.9MiB)
+2026-12-18T03:16:18.4571775Z Downloading kubernetes (4.4MiB)
+2026-12-18T03:16:18.4574193Z Downloading ast-serialize (1.2MiB)
+2026-12-18T03:16:18.4579165Z Downloading pandas (9.9MiB)
+2026-12-18T03:16:18.4580382Z Downloading aiohttp (1.8MiB)
+2026-12-18T03:16:18.4581679Z Downloading grpcio (6.3MiB)
+2026-12-18T03:16:18.4583052Z Downloading pillow (6.1MiB)
+2026-12-18T03:16:18.6753832Z Downloading pyreadstat (2.4MiB)
+2026-12-18T03:16:19.6953768Z  Downloaded tiktoken
+2026-12-18T03:16:19.6972979Z  Downloaded pygments
+2026-12-18T03:16:19.7281081Z  Downloaded ast-serialize
+2026-12-18T03:16:19.8099889Z  Downloaded openai
+2026-12-18T03:16:20.1107835Z  Downloaded pydantic-core
+2026-12-18T03:16:20.1601929Z  Downloaded aiohttp
+2026-12-18T03:16:20.6412931Z  Downloaded tokenizers
+2026-12-18T03:16:20.6503451Z  Downloaded pyreadstat
+2026-12-18T03:16:21.0570415Z  Downloaded hf-xet
+2026-12-18T03:16:21.0671758Z  Downloaded uvloop
+2026-12-18T03:16:21.1811937Z       Built sdtm-rag @ file:///workspace/bojiang/sdtm-rag
+2026-12-18T03:16:21.1833296Z  Downloaded kubernetes
+2026-12-18T03:16:21.6841772Z  Downloaded pillow
+2026-12-18T03:16:21.7394261Z  Downloaded grpcio
+2026-12-18T03:16:22.3691206Z  Downloaded streamlit
+2026-12-18T03:16:22.6975300Z  Downloaded pandas
+2026-12-18T03:16:22.7997946Z  Downloaded ruff
+2026-12-18T03:16:22.8411766Z  Downloaded pydeck
+2026-12-18T03:16:23.2927375Z  Downloaded mypy
+2026-12-18T03:16:23.4516665Z  Downloaded litellm
+2026-12-18T03:16:23.5340190Z  Downloaded numpy
+2026-12-18T03:16:23.5441096Z  Downloaded onnxruntime
+2026-12-18T03:16:23.8312410Z  Downloaded chromadb
+2026-12-18T03:16:24.5154052Z  Downloaded pyarrow
+2026-12-18T03:16:24.5156202Z Prepared 130 packages in 6.18s
+2026-12-18T03:16:24.5161416Z warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+2026-12-18T03:16:24.5161673Z          If the cache and target directories are on different filesystems, hardlinking may not be supported.
+2026-12-18T03:16:24.5161924Z          If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+2026-12-18T03:16:26.5355572Z Installed 130 packages in 2.01s
+2026-12-18T03:16:26.5361995Z  + aiohappyeyeballs==2.6.2
+2026-12-18T03:16:26.5362096Z  + aiohttp==3.14.5
+2026-12-18T03:16:26.5362169Z  + aiosignal==1.4.0
+2026-12-18T03:16:26.5362281Z  + altair==6.2.1
+2026-12-18T03:16:26.5362325Z  + annotated-doc==0.0.4
+2026-12-18T03:16:26.5362555Z  + annotated-types==0.7.0
+2026-12-18T03:16:26.5362611Z  + anthropic==0.107.1
+2026-12-18T03:16:26.5362648Z  + anyio==4.16.0
+2026-12-18T03:16:26.5362683Z  + ast-serialize==0.5.0
+2026-12-18T03:16:26.5362758Z  + attrs==26.1.0
+2026-12-18T03:16:26.5362793Z  + bcrypt==5.0.0
+2026-12-18T03:16:26.5363131Z  + blinker==1.9.0
+2026-12-18T03:16:26.5363289Z  + bm25s==0.3.9
+2026-12-18T03:16:26.5363352Z  + build==1.5.0
+2026-12-18T03:16:26.5363409Z  + cachetools==7.1.4
+2026-12-18T03:16:26.5363476Z  + certifi==2026.11.20
+2026-12-18T03:16:26.5363532Z  + charset-normalizer==3.4.7
+2026-12-18T03:16:26.5363569Z  + chromadb==1.5.9
+2026-12-18T03:16:26.5363605Z  + click==8.4.1
+2026-12-18T03:16:26.5363687Z  + distro==1.9.0
+2026-12-18T03:16:26.5363744Z  + docstring-parser==0.18.0
+2026-12-18T03:16:26.5366879Z  + durationpy==0.10
+2026-12-18T03:16:26.5366947Z  + et-xmlfile==2.0.0
+2026-12-18T03:16:26.5367070Z  + fastapi==0.136.3
+2026-12-18T03:16:26.5367121Z  + fastuuid==0.14.0
+2026-12-18T03:16:26.5367159Z  + filelock==3.29.1
+2026-12-18T03:16:26.5367256Z  + flatbuffers==25.12.19
+2026-12-18T03:16:26.5367348Z  + frozenlist==1.8.0
+2026-12-18T03:16:26.5367384Z  + fsspec==2026.4.0
+2026-12-18T03:16:26.5367523Z  + gitdb==4.0.12
+2026-12-18T03:16:26.5367605Z  + gitpython==3.1.50
+2026-12-18T03:16:26.5367673Z  + googleapis-common-protos==1.75.0
+2026-12-18T03:16:26.5367712Z  + grpcio==1.81.0
+2026-12-18T03:16:26.5367770Z  + h11==0.16.0
+2026-12-18T03:16:26.5367806Z  + hf-xet==1.5.1
+2026-12-18T03:16:26.5368811Z  + httpcore==1.0.9
+2026-12-18T03:16:26.5369051Z  + httptools==0.8.0
+2026-12-18T03:16:26.5369114Z  + httpx==0.28.1
+2026-12-18T03:16:26.5369153Z  + huggingface-hub==1.16.1
+2026-12-18T03:16:26.5369191Z  + idna==3.18
+2026-12-18T03:16:26.5369281Z  + importlib-metadata==8.9.0
+2026-12-18T03:16:26.5369329Z  + importlib-resources==7.1.0
+2026-12-18T03:16:26.5369558Z  + iniconfig==2.3.0
+2026-12-18T03:16:26.5369618Z  + itsdangerous==2.2.0
+2026-12-18T03:16:26.5369666Z  + jinja2==3.1.6
+2026-12-18T03:16:26.5369699Z  + jiter==0.15.0
+2026-12-18T03:16:26.5369743Z  + jsonschema==4.26.0
+2026-12-18T03:16:26.5369845Z  + jsonschema-specifications==2025.9.1
+2026-12-18T03:16:26.5369884Z  + kubernetes==36.0.2
+2026-12-18T03:16:26.5369918Z  + librt==0.11.0
+2026-12-18T03:16:26.5369951Z  + litellm==1.88.6
+2026-12-18T03:16:26.5370156Z  + markdown-it-py==4.2.0
+2026-12-18T03:16:26.5370212Z  + markupsafe==3.0.3
+2026-12-18T03:16:26.5370273Z  + mdurl==0.1.2
+2026-12-18T03:16:26.5370368Z  + mmh3==5.2.1
+2026-12-18T03:16:26.5370419Z  + multidict==6.9.1
+2026-12-18T03:16:26.5370568Z  + mypy==2.1.0
+2026-12-18T03:16:26.5370657Z  + mypy-extensions==1.1.0
+2026-12-18T03:16:26.5370756Z  + narwhals==2.22.1
+2026-12-18T03:16:26.5370836Z  + neo4j==6.2.0
+2026-12-18T03:16:26.5370877Z  + numpy==2.4.6
+2026-12-18T03:16:26.5370953Z  + oauthlib==3.3.1
+2026-12-18T03:16:26.5370987Z  + onnxruntime==1.26.0
+2026-12-18T03:16:26.5371054Z  + openai==2.41.0
+2026-12-18T03:16:26.5371094Z  + openpyxl==3.1.5
+2026-12-18T03:16:26.5371173Z  + opentelemetry-api==1.42.1
+2026-12-18T03:16:26.5371239Z  + opentelemetry-exporter-otlp-proto-common==1.42.1
+2026-12-18T03:16:26.5371284Z  + opentelemetry-exporter-otlp-proto-grpc==1.42.1
+2026-12-18T03:16:26.5371369Z  + opentelemetry-proto==1.42.1
+2026-12-18T03:16:26.5371410Z  + opentelemetry-sdk==1.42.1
+2026-12-18T03:16:26.5371450Z  + opentelemetry-semantic-conventions==0.63b1
+2026-12-18T03:16:26.5371486Z  + orjson==3.11.9
+2026-12-18T03:16:26.5371544Z  + overrides==7.7.0
+2026-12-18T03:16:26.5371641Z  + packaging==26.2
+2026-12-18T03:16:26.5371679Z  + pandas==3.0.3
+2026-12-18T03:16:26.5371786Z  + pathspec==1.1.1
+2026-12-18T03:16:26.5371820Z  + pillow==12.2.0
+2026-12-18T03:16:26.5371854Z  + pluggy==1.6.0
+2026-12-18T03:16:26.5371891Z  + propcache==0.5.2
+2026-12-18T03:16:26.5371954Z  + protobuf==6.33.6
+2026-12-18T03:16:26.5372078Z  + pyarrow==24.0.0
+2026-12-18T03:16:26.5372118Z  + pybase64==1.4.3
+2026-12-18T03:16:26.5372274Z  + pydantic==2.13.4
+2026-12-18T03:16:26.5372366Z  + pydantic-core==2.46.4
+2026-12-18T03:16:26.5372426Z  + pydantic-settings==2.16.3
+2026-12-18T03:16:26.5372495Z  + pydeck==0.9.2
+2026-12-18T03:16:26.5372637Z  + pygments==2.20.0
+2026-12-18T03:16:26.5372725Z  + pypika==0.51.1
+2026-12-18T03:16:26.5372811Z  + pyproject-hooks==1.2.0
+2026-12-18T03:16:26.5372929Z  + pyreadstat==1.3.5
+2026-12-18T03:16:26.5372997Z  + pytest==9.0.3
+2026-12-18T03:16:26.5373097Z  + pytest-asyncio==1.4.0
+2026-12-18T03:16:26.5373187Z  + python-dateutil==2.9.0.post0
+2026-12-18T03:16:26.5373267Z  + python-dotenv==1.2.2
+2026-12-18T03:16:26.5373330Z  + python-multipart==0.0.32
+2026-12-18T03:16:26.5373399Z  + pytz==2026.2
+2026-12-18T03:16:26.5373512Z  + pyyaml==6.0.3
+2026-12-18T03:16:26.5373564Z  + referencing==0.37.0
+2026-12-18T03:16:26.5373619Z  + regex==2026.5.9
+2026-12-18T03:16:26.5373668Z  + requests==2.34.2
+2026-12-18T03:16:26.5373752Z  + requests-oauthlib==2.0.0
+2026-12-18T03:16:26.5373800Z  + rich==15.0.0
+2026-12-18T03:16:26.5373831Z  + rpds-py==2026.5.1
+2026-12-18T03:16:26.5373936Z  + ruff==0.15.16
+2026-12-18T03:16:26.5374006Z  + sdtm-rag==0.1.0a0 (from file:///workspace/bojiang/sdtm-rag)
+2026-12-18T03:16:26.5374059Z  + shellingham==1.5.4
+2026-12-18T03:16:26.5374088Z  + six==1.17.0
+2026-12-18T03:16:26.5374157Z  + smmap==5.0.3
+2026-12-18T03:16:26.5374214Z  + sniffio==1.3.1
+2026-12-18T03:16:26.5374293Z  + starlette==1.3.1
+2026-12-18T03:16:26.5374527Z  + streamlit==1.58.0
+2026-12-18T03:16:26.5374595Z  + structlog==26.1.0
+2026-12-18T03:16:26.5374650Z  + tenacity==9.1.4
+2026-12-18T03:16:26.5374724Z  + tiktoken==0.13.0
+2026-12-18T03:16:26.5374822Z  + tokenizers==0.23.1
+2026-12-18T03:16:26.5374859Z  + toml==0.10.2
+2026-12-18T03:16:26.5375044Z  + tqdm==4.68.1
+2026-12-18T03:16:26.5375167Z  + typer==0.26.7
+2026-12-18T03:16:26.5375374Z  + types-pyyaml==6.0.12.20260518
+2026-12-18T03:16:26.5375437Z  + typing-extensions==4.16.0
+2026-12-18T03:16:26.5375494Z  + typing-inspection==0.4.2
+2026-12-18T03:16:26.5375557Z  + urllib3==2.8.0
+2026-12-18T03:16:26.5375608Z  + uvicorn==0.49.0
+2026-12-18T03:16:26.5375654Z  + uvloop==0.22.1
+2026-12-18T03:16:26.5375771Z  + watchdog==6.0.0
+2026-12-18T03:16:26.5375824Z  + watchfiles==1.2.0
+2026-12-18T03:16:26.5375938Z  + websocket-client==1.9.0
+2026-12-18T03:16:26.5376007Z  + websockets==16.0
+2026-12-18T03:16:26.5376099Z  + yarl==1.25.1
+2026-12-18T03:16:26.5376160Z  + zipp==4.1.0
+2026-12-18T03:16:27.1307447Z Resolved 2 packages in 544ms
+2026-12-18T03:16:27.1402677Z Downloading playwright (51.2MiB)
+2026-12-18T03:16:28.7788298Z  Downloaded playwright
+2026-12-18T03:16:28.7790736Z Prepared 2 packages in 1.64s
+2026-12-18T03:16:28.7798997Z warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+2026-12-18T03:16:28.7799348Z          If the cache and target directories are on different filesystems, hardlinking may not be supported.
+2026-12-18T03:16:28.7799676Z          If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+2026-12-18T03:16:28.8378886Z Installed 2 packages in 58ms
+2026-12-18T03:16:28.8379444Z  + greenlet==3.5.6
+2026-12-18T03:16:28.8379567Z  + playwright==1.66.0
+2026-12-18T03:16:29.0071151Z Installing dependencies...
+2026-12-18T03:16:29.6824243Z Get:1 http://ports.ubuntu.com/ubuntu-ports noble InRelease [256 kB]
+2026-12-18T03:16:30.6669478Z Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease [126 kB]
+2026-12-18T03:16:30.9142812Z Get:3 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease [126 kB]
+2026-12-18T03:16:31.1646954Z Get:4 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease [126 kB]
+2026-12-18T03:16:31.4110769Z Get:5 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages [19.0 MB]
+2026-12-18T03:16:32.6665739Z Get:6 http://ports.ubuntu.com/ubuntu-ports noble/multiverse arm64 Packages [274 kB]
+2026-12-18T03:16:32.6703730Z Get:7 http://ports.ubuntu.com/ubuntu-ports noble/restricted arm64 Packages [113 kB]
+2026-12-18T03:16:32.6704593Z Get:8 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 Packages [1776 kB]
+2026-12-18T03:16:32.6882588Z Get:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 Packages [1998 kB]
+2026-12-18T03:16:32.7277716Z Get:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/restricted arm64 Packages [3768 kB]
+2026-12-18T03:16:32.9174783Z Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 Packages [2315 kB]
+2026-12-18T03:16:32.9875789Z Get:12 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse arm64 Packages [114 kB]
+2026-12-18T03:16:32.9885863Z Get:13 http://ports.ubuntu.com/ubuntu-ports noble-backports/main arm64 Packages [49.0 kB]
+2026-12-18T03:16:32.9894441Z Get:14 http://ports.ubuntu.com/ubuntu-ports noble-backports/multiverse arm64 Packages [669 B]
+2026-12-18T03:16:32.9895211Z Get:15 http://ports.ubuntu.com/ubuntu-ports noble-backports/universe arm64 Packages [36.3 kB]
+2026-12-18T03:16:33.1242623Z Get:16 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted arm64 Packages [3639 kB]
+2026-12-18T03:16:33.2374430Z Get:17 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 Packages [1707 kB]
+2026-12-18T03:16:33.2788723Z Get:18 http://ports.ubuntu.com/ubuntu-ports noble-security/universe arm64 Packages [1755 kB]
+2026-12-18T03:16:33.5929312Z Get:19 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse arm64 Packages [122 kB]
+2026-12-18T03:16:33.6683702Z Fetched 37.3 MB in 5s (8106 kB/s)
+2026-12-18T03:16:34.0970194Z Reading package lists...
+2026-12-18T03:16:34.5672224Z Reading package lists...
+2026-12-18T03:16:34.6731821Z Building dependency tree...
+2026-12-18T03:16:34.6739023Z Reading state information...
+2026-12-18T03:16:34.7872030Z libcairo2 is already the newest version (1.18.0-3build1).
+2026-12-18T03:16:34.7872390Z libcairo2 set to manually installed.
+2026-12-18T03:16:34.7872808Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+2026-12-18T03:16:34.7873037Z libglib2.0-0t64 set to manually installed.
+2026-12-18T03:16:34.7873094Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+2026-12-18T03:16:34.7873464Z libx11-6 set to manually installed.
+2026-12-18T03:16:34.7873523Z libxcb1 is already the newest version (1.15-1ubuntu2).
+2026-12-18T03:16:34.7873567Z libxcb1 set to manually installed.
+2026-12-18T03:16:34.7873708Z libxext6 is already the newest version (2:1.3.4-1build2).
+2026-12-18T03:16:34.7873786Z libxext6 set to manually installed.
+2026-12-18T03:16:34.7873879Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+2026-12-18T03:16:34.7874044Z libfontconfig1 set to manually installed.
+2026-12-18T03:16:34.7874128Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+2026-12-18T03:16:34.7874180Z libfreetype6 set to manually installed.
+2026-12-18T03:16:34.7874222Z The following additional packages will be installed:
+2026-12-18T03:16:34.7874322Z   at-spi2-common dbus dbus-bin dbus-daemon dbus-session-bus-common
+2026-12-18T03:16:34.7874386Z   dbus-system-bus-common libasound2-data libavahi-client3 libavahi-common-data
+2026-12-18T03:16:34.7874607Z   libavahi-common3 libdrm-amdgpu1 libdrm-common libfontenc1 libgl1
+2026-12-18T03:16:34.7874665Z   libgl1-mesa-dri libglvnd0 libglx-mesa0 libglx0 libllvm20 libpangocairo-1.0-0
+2026-12-18T03:16:34.7874840Z   libpangoft2-1.0-0 libvulkan1 libx11-xcb1 libxaw7 libxcb-dri3-0 libxcb-glx0
+2026-12-18T03:16:34.7874968Z   libxcb-present0 libxcb-randr0 libxcb-sync1 libxcb-xfixes0 libxfont2 libxi6
+2026-12-18T03:16:34.7875439Z   libxkbfile1 libxmu6 libxmuu1 libxpm4 libxshmfence1 libxxf86vm1
+2026-12-18T03:16:34.7876861Z   mesa-libgallium x11-xkb-utils xauth xfonts-encodings xfonts-utils xkb-data
+2026-12-18T03:16:34.7876988Z   xserver-common
+2026-12-18T03:16:34.7881633Z Suggested packages:
+2026-12-18T03:16:34.7881763Z   default-dbus-session-bus | dbus-session-bus alsa-utils libasound2-plugins
+2026-12-18T03:16:34.7881956Z   cups-common
+2026-12-18T03:16:34.7882147Z Recommended packages:
+2026-12-18T03:16:34.7882190Z   fonts-ipafont-mincho fonts-liberation-sans-narrow fonts-tlwg-loma
+2026-12-18T03:16:34.7900453Z   alsa-ucm-conf alsa-topology-conf at-spi2-core mesa-vulkan-drivers
+2026-12-18T03:16:34.7900983Z   | vulkan-icd xfonts-base
+2026-12-18T03:16:34.8455154Z The following NEW packages will be installed:
+2026-12-18T03:16:34.8456254Z   at-spi2-common fonts-freefont-ttf fonts-ipafont-gothic fonts-liberation
+2026-12-18T03:16:34.8456485Z   fonts-noto-color-emoji fonts-tlwg-loma-otf fonts-unifont fonts-wqy-zenhei
+2026-12-18T03:16:34.8456550Z   libasound2-data libasound2t64 libatk-bridge2.0-0t64 libatk1.0-0t64
+2026-12-18T03:16:34.8456689Z   libatspi2.0-0t64 libavahi-client3 libavahi-common-data libavahi-common3
+2026-12-18T03:16:34.8456785Z   libcups2t64 libdrm-amdgpu1 libdrm-common libdrm2 libfontenc1 libgbm1 libgl1
+2026-12-18T03:16:34.8457511Z   libgl1-mesa-dri libglvnd0 libglx-mesa0 libglx0 libllvm20 libnspr4 libnss3
+2026-12-18T03:16:34.8457706Z   libvulkan1 libx11-xcb1 libxaw7 libxcb-dri3-0 libxcb-glx0 libxcb-present0
+2026-12-18T03:16:34.8457762Z   libxcb-randr0 libxcb-sync1 libxcb-xfixes0 libxcomposite1 libxdamage1
+2026-12-18T03:16:34.8457843Z   libxfixes3 libxfont2 libxi6 libxkbcommon0 libxkbfile1 libxmu6 libxmuu1
+2026-12-18T03:16:34.8459580Z   libxpm4 libxrandr2 libxshmfence1 libxxf86vm1 mesa-libgallium x11-xkb-utils
+2026-12-18T03:16:34.8459767Z   xauth xfonts-cyrillic xfonts-encodings xfonts-scalable xfonts-utils xkb-data
+2026-12-18T03:16:34.8459855Z   xserver-common xvfb
+2026-12-18T03:16:34.8461873Z The following packages will be upgraded:
+2026-12-18T03:16:34.8462412Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-18T03:16:34.8465408Z   libdbus-1-3 libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+2026-12-18T03:16:35.4013836Z 9 upgraded, 62 newly installed, 0 to remove and 168 not upgraded.
+2026-12-18T03:16:35.4015773Z Need to get 80.0 MB of archives.
+2026-12-18T03:16:35.4016113Z After this operation, 305 MB of additional disk space will be used.
+2026-12-18T03:16:35.4016358Z Get:1 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+2026-12-18T03:16:38.6312065Z Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 dbus-system-bus-common all 1.14.10-4ubuntu4.2 [82.4 kB]
+2026-12-18T03:16:38.6367820Z Get:3 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 dbus-session-bus-common all 1.14.10-4ubuntu4.2 [81.2 kB]
+2026-12-18T03:16:38.6456056Z Get:4 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 dbus-daemon arm64 1.14.10-4ubuntu4.2 [115 kB]
+2026-12-18T03:16:38.6561791Z Get:5 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 dbus-bin arm64 1.14.10-4ubuntu4.2 [38.8 kB]
+2026-12-18T03:16:38.6581693Z Get:6 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 dbus arm64 1.14.10-4ubuntu4.2 [23.9 kB]
+2026-12-18T03:16:38.6586518Z Get:7 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libdbus-1-3 arm64 1.14.10-4ubuntu4.2 [211 kB]
+2026-12-18T03:16:38.6646814Z Get:8 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 xkb-data all 2.41-2ubuntu1.1 [397 kB]
+2026-12-18T03:16:38.6890647Z Get:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libdrm-common all 2.4.125-1ubuntu0.1~24.04.2 [9250 B]
+2026-12-18T03:16:38.6894780Z Get:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libdrm2 arm64 2.4.125-1ubuntu0.1~24.04.2 [42.9 kB]
+2026-12-18T03:16:38.9800950Z Get:11 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxkbcommon0 arm64 1.6.0-1build1 [122 kB]
+2026-12-18T03:16:38.9848692Z Get:12 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxmuu1 arm64 2:1.1.3-3build2 [9140 B]
+2026-12-18T03:16:39.2592508Z Get:13 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 xauth arm64 1:1.1.2-1build1 [25.3 kB]
+2026-12-18T03:16:39.2620008Z Get:14 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 at-spi2-common all 2.52.0-1build1 [8674 B]
+2026-12-18T03:16:39.2658632Z Get:15 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+2026-12-18T03:16:39.8335896Z Get:16 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 fonts-liberation all 1:2.1.5-3 [1603 kB]
+2026-12-18T03:16:39.9531780Z Get:17 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 fonts-noto-color-emoji all 2.047-0ubuntu0.24.04.1 [9764 kB]
+2026-12-18T03:16:40.9757396Z Get:18 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+2026-12-18T03:16:40.9784195Z Get:19 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+2026-12-18T03:16:41.2760024Z Get:20 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+2026-12-18T03:16:42.0010410Z Get:21 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+2026-12-18T03:16:42.0013928Z Get:22 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libasound2t64 arm64 1.2.11-1ubuntu0.6 [388 kB]
+2026-12-18T03:16:42.0623885Z Get:23 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libatk1.0-0t64 arm64 2.52.0-1build1 [55.1 kB]
+2026-12-18T03:16:42.0642847Z Get:24 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libxi6 arm64 2:1.8.1-1ubuntu0.2 [33.5 kB]
+2026-12-18T03:16:42.0649866Z Get:25 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libatspi2.0-0t64 arm64 2.52.0-1build1 [80.9 kB]
+2026-12-18T03:16:42.0705070Z Get:26 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libatk-bridge2.0-0t64 arm64 2.52.0-1build1 [66.3 kB]
+2026-12-18T03:16:42.0728750Z Get:27 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libavahi-common-data arm64 0.8-13ubuntu6.3 [30.2 kB]
+2026-12-18T03:16:42.0880943Z Get:28 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libavahi-common3 arm64 0.8-13ubuntu6.3 [23.4 kB]
+2026-12-18T03:16:42.0900129Z Get:29 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libavahi-client3 arm64 0.8-13ubuntu6.3 [27.2 kB]
+2026-12-18T03:16:42.2764721Z Get:30 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libcups2t64 arm64 2.4.7-1.2ubuntu7.17 [279 kB]
+2026-12-18T03:16:42.2882187Z Get:31 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libdrm-amdgpu1 arm64 2.4.125-1ubuntu0.1~24.04.2 [21.9 kB]
+2026-12-18T03:16:42.5567957Z Get:32 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libfontenc1 arm64 1:1.1.8-1build1 [13.9 kB]
+2026-12-18T03:16:42.5575049Z Get:33 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libllvm20 arm64 1:20.1.2-0ubuntu1~24.04.3 [29.3 MB]
+2026-12-18T03:16:45.4108372Z Get:34 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libx11-xcb1 arm64 2:1.8.7-1ubuntu0.1 [7870 B]
+2026-12-18T03:16:45.4111676Z Get:35 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxcb-dri3-0 arm64 1.15-1ubuntu2 [7196 B]
+2026-12-18T03:16:45.4117422Z Get:36 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxcb-present0 arm64 1.15-1ubuntu2 [5866 B]
+2026-12-18T03:16:45.4119808Z Get:37 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxcb-randr0 arm64 1.15-1ubuntu2 [18.4 kB]
+2026-12-18T03:16:45.4126079Z Get:38 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxcb-sync1 arm64 1.15-1ubuntu2 [9682 B]
+2026-12-18T03:16:45.4130360Z Get:39 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxcb-xfixes0 arm64 1.15-1ubuntu2 [10.6 kB]
+2026-12-18T03:16:45.4133529Z Get:40 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxshmfence1 arm64 1.3-1build5 [4938 B]
+2026-12-18T03:16:45.4137990Z Get:41 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 mesa-libgallium arm64 25.2.8-0ubuntu0.24.04.5 [12.1 MB]
+2026-12-18T03:16:46.5554957Z Get:42 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libgbm1 arm64 25.2.8-0ubuntu0.24.04.5 [35.0 kB]
+2026-12-18T03:16:46.5557902Z Get:43 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libvulkan1 arm64 1.3.275.0-1build1 [150 kB]
+2026-12-18T03:16:46.6465484Z Get:44 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libgl1-mesa-dri arm64 25.2.8-0ubuntu0.24.04.5 [36.9 kB]
+2026-12-18T03:16:46.6491807Z Get:45 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxcb-glx0 arm64 1.15-1ubuntu2 [25.5 kB]
+2026-12-18T03:16:46.6504022Z Get:46 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxxf86vm1 arm64 1:1.1.4-1build4 [9130 B]
+2026-12-18T03:16:46.6506788Z Get:47 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libglx-mesa0 arm64 25.2.8-0ubuntu0.24.04.5 [111 kB]
+2026-12-18T03:16:46.6537066Z Get:48 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libnspr4 arm64 2:4.35-1.1build1 [114 kB]
+2026-12-18T03:16:46.6568293Z Get:49 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libnss3 arm64 2:3.98-1ubuntu0.3 [1407 kB]
+2026-12-18T03:16:46.7818089Z Get:50 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpangocairo-1.0-0 arm64 1.52.1+ds-1ubuntu0.24.04.1 [27.4 kB]
+2026-12-18T03:16:46.8304338Z Get:51 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpangoft2-1.0-0 arm64 1.52.1+ds-1ubuntu0.24.04.1 [41.9 kB]
+2026-12-18T03:16:46.8339174Z Get:52 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpango-1.0-0 arm64 1.52.1+ds-1ubuntu0.24.04.1 [228 kB]
+2026-12-18T03:16:47.1098269Z Get:53 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxmu6 arm64 2:1.1.3-3build2 [47.5 kB]
+2026-12-18T03:16:47.1137942Z Get:54 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libxpm4 arm64 1:3.5.17-1ubuntu0.24.04.2 [35.3 kB]
+2026-12-18T03:16:47.1152543Z Get:55 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxaw7 arm64 2:1.0.14-1build2 [183 kB]
+2026-12-18T03:16:47.1275875Z Get:56 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxcomposite1 arm64 1:0.4.5-1build3 [6336 B]
+2026-12-18T03:16:47.1281157Z Get:57 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxdamage1 arm64 1:1.1.6-1build1 [6236 B]
+2026-12-18T03:16:47.1287108Z Get:58 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxfixes3 arm64 1:6.0.0-2build1 [11.2 kB]
+2026-12-18T03:16:47.1295074Z Get:59 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libxfont2 arm64 1:2.0.6-1+deb13u1build0.24.04.2 [89.8 kB]
+2026-12-18T03:16:47.1335994Z Get:60 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxkbfile1 arm64 1:1.1.0-1build4 [69.4 kB]
+2026-12-18T03:16:47.4004786Z Get:61 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libxrandr2 arm64 2:1.5.2-2build1 [19.6 kB]
+2026-12-18T03:16:47.6672397Z Get:62 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 x11-xkb-utils arm64 7.7+8build2 [165 kB]
+2026-12-18T03:16:47.6736490Z Get:63 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+2026-12-18T03:16:47.6946734Z Get:64 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 xfonts-utils arm64 1:7.7+6build3 [93.1 kB]
+2026-12-18T03:16:47.6965936Z Get:65 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+2026-12-18T03:16:47.7094383Z Get:66 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+2026-12-18T03:16:47.7223704Z Get:67 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 xserver-common all 2:21.1.12-1ubuntu1.9 [35.0 kB]
+2026-12-18T03:16:47.7228283Z Get:68 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libglvnd0 arm64 1.7.0-1build1 [60.6 kB]
+2026-12-18T03:16:47.7238826Z Get:69 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libglx0 arm64 1.7.0-1build1 [33.2 kB]
+2026-12-18T03:16:47.7249439Z Get:70 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libgl1 arm64 1.7.0-1build1 [106 kB]
+2026-12-18T03:16:47.9396416Z Get:71 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 xvfb arm64 2:21.1.12-1ubuntu1.9 [873 kB]
+2026-12-18T03:16:48.3101153Z debconf: delaying package configuration, since apt-utils is not installed
+2026-12-18T03:16:48.3286021Z Fetched 80.0 MB in 13s (6100 kB/s)
+2026-12-18T03:16:48.3432129Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-18T03:16:48.4079552Z (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 27397 files and directories currently installed.)
+2026-12-18T03:16:48.4083999Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+2026-12-18T03:16:48.4124935Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-18T03:16:48.5720206Z Preparing to unpack .../01-dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+2026-12-18T03:16:48.5744775Z Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-18T03:16:48.5940882Z Preparing to unpack .../02-dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+2026-12-18T03:16:48.5963296Z Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-18T03:16:48.6091193Z Preparing to unpack .../03-dbus-daemon_1.14.10-4ubuntu4.2_arm64.deb ...
+2026-12-18T03:16:48.6111229Z Unpacking dbus-daemon (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-18T03:16:48.6275999Z Preparing to unpack .../04-dbus-bin_1.14.10-4ubuntu4.2_arm64.deb ...
+2026-12-18T03:16:48.6297773Z Unpacking dbus-bin (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-18T03:16:48.6485221Z Preparing to unpack .../05-dbus_1.14.10-4ubuntu4.2_arm64.deb ...
+2026-12-18T03:16:48.6521212Z Unpacking dbus (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-18T03:16:48.6701389Z Preparing to unpack .../06-libdbus-1-3_1.14.10-4ubuntu4.2_arm64.deb ...
+2026-12-18T03:16:48.6734778Z Unpacking libdbus-1-3:arm64 (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-18T03:16:48.6876023Z Selecting previously unselected package xkb-data.
+2026-12-18T03:16:48.6883978Z Preparing to unpack .../07-xkb-data_2.41-2ubuntu1.1_all.deb ...
+2026-12-18T03:16:48.6890394Z Unpacking xkb-data (2.41-2ubuntu1.1) ...
+2026-12-18T03:16:48.7286123Z Selecting previously unselected package libdrm-common.
+2026-12-18T03:16:48.7295212Z Preparing to unpack .../08-libdrm-common_2.4.125-1ubuntu0.1~24.04.2_all.deb ...
+2026-12-18T03:16:48.7303787Z Unpacking libdrm-common (2.4.125-1ubuntu0.1~24.04.2) ...
+2026-12-18T03:16:48.7395967Z Selecting previously unselected package libdrm2:arm64.
+2026-12-18T03:16:48.7404647Z Preparing to unpack .../09-libdrm2_2.4.125-1ubuntu0.1~24.04.2_arm64.deb ...
+2026-12-18T03:16:48.7416077Z Unpacking libdrm2:arm64 (2.4.125-1ubuntu0.1~24.04.2) ...
+2026-12-18T03:16:48.7540665Z Selecting previously unselected package libxkbcommon0:arm64.
+2026-12-18T03:16:48.7550533Z Preparing to unpack .../10-libxkbcommon0_1.6.0-1build1_arm64.deb ...
+2026-12-18T03:16:48.7561913Z Unpacking libxkbcommon0:arm64 (1.6.0-1build1) ...
+2026-12-18T03:16:48.7671358Z Selecting previously unselected package libxmuu1:arm64.
+2026-12-18T03:16:48.7679562Z Preparing to unpack .../11-libxmuu1_2%3a1.1.3-3build2_arm64.deb ...
+2026-12-18T03:16:48.7687595Z Unpacking libxmuu1:arm64 (2:1.1.3-3build2) ...
+2026-12-18T03:16:48.7767744Z Selecting previously unselected package xauth.
+2026-12-18T03:16:48.7775781Z Preparing to unpack .../12-xauth_1%3a1.1.2-1build1_arm64.deb ...
+2026-12-18T03:16:48.7782920Z Unpacking xauth (1:1.1.2-1build1) ...
+2026-12-18T03:16:48.7865375Z Selecting previously unselected package at-spi2-common.
+2026-12-18T03:16:48.7873353Z Preparing to unpack .../13-at-spi2-common_2.52.0-1build1_all.deb ...
+2026-12-18T03:16:48.7882207Z Unpacking at-spi2-common (2.52.0-1build1) ...
+2026-12-18T03:16:48.7959001Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-18T03:16:48.7966932Z Preparing to unpack .../14-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+2026-12-18T03:16:48.7973693Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-18T03:16:48.8919576Z Selecting previously unselected package fonts-liberation.
+2026-12-18T03:16:48.8928691Z Preparing to unpack .../15-fonts-liberation_1%3a2.1.5-3_all.deb ...
+2026-12-18T03:16:48.8936717Z Unpacking fonts-liberation (1:2.1.5-3) ...
+2026-12-18T03:16:48.9241940Z Selecting previously unselected package fonts-noto-color-emoji.
+2026-12-18T03:16:48.9250738Z Preparing to unpack .../16-fonts-noto-color-emoji_2.047-0ubuntu0.24.04.1_all.deb ...
+2026-12-18T03:16:48.9259729Z Unpacking fonts-noto-color-emoji (2.047-0ubuntu0.24.04.1) ...
+2026-12-18T03:16:48.9966670Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-18T03:16:48.9975961Z Preparing to unpack .../17-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+2026-12-18T03:16:48.9983621Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-18T03:16:49.0084038Z Selecting previously unselected package fonts-unifont.
+2026-12-18T03:16:49.0098208Z Preparing to unpack .../18-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+2026-12-18T03:16:49.0112469Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+2026-12-18T03:16:49.1734750Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-18T03:16:49.1743758Z Preparing to unpack .../19-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+2026-12-18T03:16:49.1792399Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-18T03:16:49.4666155Z Selecting previously unselected package libasound2-data.
+2026-12-18T03:16:49.4675135Z Preparing to unpack .../20-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+2026-12-18T03:16:49.4681936Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) ...
+2026-12-18T03:16:49.4818806Z Selecting previously unselected package libasound2t64:arm64.
+2026-12-18T03:16:49.4827184Z Preparing to unpack .../21-libasound2t64_1.2.11-1ubuntu0.6_arm64.deb ...
+2026-12-18T03:16:49.4835609Z Unpacking libasound2t64:arm64 (1.2.11-1ubuntu0.6) ...
+2026-12-18T03:16:49.4985183Z Selecting previously unselected package libatk1.0-0t64:arm64.
+2026-12-18T03:16:49.4993474Z Preparing to unpack .../22-libatk1.0-0t64_2.52.0-1build1_arm64.deb ...
+2026-12-18T03:16:49.5002642Z Unpacking libatk1.0-0t64:arm64 (2.52.0-1build1) ...
+2026-12-18T03:16:49.5113892Z Selecting previously unselected package libxi6:arm64.
+2026-12-18T03:16:49.5122305Z Preparing to unpack .../23-libxi6_2%3a1.8.1-1ubuntu0.2_arm64.deb ...
+2026-12-18T03:16:49.5129303Z Unpacking libxi6:arm64 (2:1.8.1-1ubuntu0.2) ...
+2026-12-18T03:16:49.5219024Z Selecting previously unselected package libatspi2.0-0t64:arm64.
+2026-12-18T03:16:49.5228529Z Preparing to unpack .../24-libatspi2.0-0t64_2.52.0-1build1_arm64.deb ...
+2026-12-18T03:16:49.5238198Z Unpacking libatspi2.0-0t64:arm64 (2.52.0-1build1) ...
+2026-12-18T03:16:49.5341222Z Selecting previously unselected package libatk-bridge2.0-0t64:arm64.
+2026-12-18T03:16:49.5349294Z Preparing to unpack .../25-libatk-bridge2.0-0t64_2.52.0-1build1_arm64.deb ...
+2026-12-18T03:16:49.5356730Z Unpacking libatk-bridge2.0-0t64:arm64 (2.52.0-1build1) ...
+2026-12-18T03:16:49.5451677Z Selecting previously unselected package libavahi-common-data:arm64.
+2026-12-18T03:16:49.5463491Z Preparing to unpack .../26-libavahi-common-data_0.8-13ubuntu6.3_arm64.deb ...
+2026-12-18T03:16:49.5474538Z Unpacking libavahi-common-data:arm64 (0.8-13ubuntu6.3) ...
+2026-12-18T03:16:49.5608354Z Selecting previously unselected package libavahi-common3:arm64.
+2026-12-18T03:16:49.5617659Z Preparing to unpack .../27-libavahi-common3_0.8-13ubuntu6.3_arm64.deb ...
+2026-12-18T03:16:49.5625882Z Unpacking libavahi-common3:arm64 (0.8-13ubuntu6.3) ...
+2026-12-18T03:16:49.5727472Z Selecting previously unselected package libavahi-client3:arm64.
+2026-12-18T03:16:49.5737343Z Preparing to unpack .../28-libavahi-client3_0.8-13ubuntu6.3_arm64.deb ...
+2026-12-18T03:16:49.5745840Z Unpacking libavahi-client3:arm64 (0.8-13ubuntu6.3) ...
+2026-12-18T03:16:49.5839064Z Selecting previously unselected package libcups2t64:arm64.
+2026-12-18T03:16:49.5847215Z Preparing to unpack .../29-libcups2t64_2.4.7-1.2ubuntu7.17_arm64.deb ...
+2026-12-18T03:16:49.5854965Z Unpacking libcups2t64:arm64 (2.4.7-1.2ubuntu7.17) ...
+2026-12-18T03:16:49.5986485Z Selecting previously unselected package libdrm-amdgpu1:arm64.
+2026-12-18T03:16:49.5994953Z Preparing to unpack .../30-libdrm-amdgpu1_2.4.125-1ubuntu0.1~24.04.2_arm64.deb ...
+2026-12-18T03:16:49.6002589Z Unpacking libdrm-amdgpu1:arm64 (2.4.125-1ubuntu0.1~24.04.2) ...
+2026-12-18T03:16:49.6086938Z Selecting previously unselected package libfontenc1:arm64.
+2026-12-18T03:16:49.6094942Z Preparing to unpack .../31-libfontenc1_1%3a1.1.8-1build1_arm64.deb ...
+2026-12-18T03:16:49.6101939Z Unpacking libfontenc1:arm64 (1:1.1.8-1build1) ...
+2026-12-18T03:16:49.6191302Z Selecting previously unselected package libllvm20:arm64.
+2026-12-18T03:16:49.6198835Z Preparing to unpack .../32-libllvm20_1%3a20.1.2-0ubuntu1~24.04.3_arm64.deb ...
+2026-12-18T03:16:49.6206032Z Unpacking libllvm20:arm64 (1:20.1.2-0ubuntu1~24.04.3) ...
+2026-12-18T03:16:50.5120468Z Selecting previously unselected package libx11-xcb1:arm64.
+2026-12-18T03:16:50.5120988Z Preparing to unpack .../33-libx11-xcb1_2%3a1.8.7-1ubuntu0.1_arm64.deb ...
+2026-12-18T03:16:50.5198754Z Unpacking libx11-xcb1:arm64 (2:1.8.7-1ubuntu0.1) ...
+2026-12-18T03:16:50.5629273Z Selecting previously unselected package libxcb-dri3-0:arm64.
+2026-12-18T03:16:50.5650796Z Preparing to unpack .../34-libxcb-dri3-0_1.15-1ubuntu2_arm64.deb ...
+2026-12-18T03:16:50.5660725Z Unpacking libxcb-dri3-0:arm64 (1.15-1ubuntu2) ...
+2026-12-18T03:16:50.5915528Z Selecting previously unselected package libxcb-present0:arm64.
+2026-12-18T03:16:50.5924532Z Preparing to unpack .../35-libxcb-present0_1.15-1ubuntu2_arm64.deb ...
+2026-12-18T03:16:50.5933973Z Unpacking libxcb-present0:arm64 (1.15-1ubuntu2) ...
+2026-12-18T03:16:50.6031837Z Selecting previously unselected package libxcb-randr0:arm64.
+2026-12-18T03:16:50.6040190Z Preparing to unpack .../36-libxcb-randr0_1.15-1ubuntu2_arm64.deb ...
+2026-12-18T03:16:50.6049580Z Unpacking libxcb-randr0:arm64 (1.15-1ubuntu2) ...
+2026-12-18T03:16:50.6141800Z Selecting previously unselected package libxcb-sync1:arm64.
+2026-12-18T03:16:50.6149745Z Preparing to unpack .../37-libxcb-sync1_1.15-1ubuntu2_arm64.deb ...
+2026-12-18T03:16:50.6157225Z Unpacking libxcb-sync1:arm64 (1.15-1ubuntu2) ...
+2026-12-18T03:16:50.6246793Z Selecting previously unselected package libxcb-xfixes0:arm64.
+2026-12-18T03:16:50.6254709Z Preparing to unpack .../38-libxcb-xfixes0_1.15-1ubuntu2_arm64.deb ...
+2026-12-18T03:16:50.6262461Z Unpacking libxcb-xfixes0:arm64 (1.15-1ubuntu2) ...
+2026-12-18T03:16:50.6353882Z Selecting previously unselected package libxshmfence1:arm64.
+2026-12-18T03:16:50.6361552Z Preparing to unpack .../39-libxshmfence1_1.3-1build5_arm64.deb ...
+2026-12-18T03:16:50.6371408Z Unpacking libxshmfence1:arm64 (1.3-1build5) ...
+2026-12-18T03:16:50.6459209Z Selecting previously unselected package mesa-libgallium:arm64.
+2026-12-18T03:16:50.6467098Z Preparing to unpack .../40-mesa-libgallium_25.2.8-0ubuntu0.24.04.5_arm64.deb ...
+2026-12-18T03:16:50.6475873Z Unpacking mesa-libgallium:arm64 (25.2.8-0ubuntu0.24.04.5) ...
+2026-12-18T03:16:50.9277645Z Selecting previously unselected package libgbm1:arm64.
+2026-12-18T03:16:50.9286708Z Preparing to unpack .../41-libgbm1_25.2.8-0ubuntu0.24.04.5_arm64.deb ...
+2026-12-18T03:16:50.9293915Z Unpacking libgbm1:arm64 (25.2.8-0ubuntu0.24.04.5) ...
+2026-12-18T03:16:50.9395962Z Selecting previously unselected package libvulkan1:arm64.
+2026-12-18T03:16:50.9404520Z Preparing to unpack .../42-libvulkan1_1.3.275.0-1build1_arm64.deb ...
+2026-12-18T03:16:50.9413470Z Unpacking libvulkan1:arm64 (1.3.275.0-1build1) ...
+2026-12-18T03:16:50.9542394Z Selecting previously unselected package libgl1-mesa-dri:arm64.
+2026-12-18T03:16:50.9550736Z Preparing to unpack .../43-libgl1-mesa-dri_25.2.8-0ubuntu0.24.04.5_arm64.deb ...
+2026-12-18T03:16:50.9577418Z Unpacking libgl1-mesa-dri:arm64 (25.2.8-0ubuntu0.24.04.5) ...
+2026-12-18T03:16:50.9715046Z Selecting previously unselected package libxcb-glx0:arm64.
+2026-12-18T03:16:50.9729527Z Preparing to unpack .../44-libxcb-glx0_1.15-1ubuntu2_arm64.deb ...
+2026-12-18T03:16:50.9739802Z Unpacking libxcb-glx0:arm64 (1.15-1ubuntu2) ...
+2026-12-18T03:16:50.9835822Z Selecting previously unselected package libxxf86vm1:arm64.
+2026-12-18T03:16:50.9843872Z Preparing to unpack .../45-libxxf86vm1_1%3a1.1.4-1build4_arm64.deb ...
+2026-12-18T03:16:50.9851967Z Unpacking libxxf86vm1:arm64 (1:1.1.4-1build4) ...
+2026-12-18T03:16:50.9944505Z Selecting previously unselected package libglx-mesa0:arm64.
+2026-12-18T03:16:50.9952237Z Preparing to unpack .../46-libglx-mesa0_25.2.8-0ubuntu0.24.04.5_arm64.deb ...
+2026-12-18T03:16:50.9960076Z Unpacking libglx-mesa0:arm64 (25.2.8-0ubuntu0.24.04.5) ...
+2026-12-18T03:16:51.0068299Z Selecting previously unselected package libnspr4:arm64.
+2026-12-18T03:16:51.0076547Z Preparing to unpack .../47-libnspr4_2%3a4.35-1.1build1_arm64.deb ...
+2026-12-18T03:16:51.0086836Z Unpacking libnspr4:arm64 (2:4.35-1.1build1) ...
+2026-12-18T03:16:51.0203710Z Selecting previously unselected package libnss3:arm64.
+2026-12-18T03:16:51.0212200Z Preparing to unpack .../48-libnss3_2%3a3.98-1ubuntu0.3_arm64.deb ...
+2026-12-18T03:16:51.0221002Z Unpacking libnss3:arm64 (2:3.98-1ubuntu0.3) ...
+2026-12-18T03:16:51.0544791Z Preparing to unpack .../49-libpangocairo-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_arm64.deb ...
+2026-12-18T03:16:51.0568573Z Unpacking libpangocairo-1.0-0:arm64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+2026-12-18T03:16:51.0723501Z Preparing to unpack .../50-libpangoft2-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_arm64.deb ...
+2026-12-18T03:16:51.0751844Z Unpacking libpangoft2-1.0-0:arm64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+2026-12-18T03:16:51.0893547Z Preparing to unpack .../51-libpango-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_arm64.deb ...
+2026-12-18T03:16:51.0918232Z Unpacking libpango-1.0-0:arm64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+2026-12-18T03:16:51.1068518Z Selecting previously unselected package libxmu6:arm64.
+2026-12-18T03:16:51.1076943Z Preparing to unpack .../52-libxmu6_2%3a1.1.3-3build2_arm64.deb ...
+2026-12-18T03:16:51.1084732Z Unpacking libxmu6:arm64 (2:1.1.3-3build2) ...
+2026-12-18T03:16:51.1176599Z Selecting previously unselected package libxpm4:arm64.
+2026-12-18T03:16:51.1184324Z Preparing to unpack .../53-libxpm4_1%3a3.5.17-1ubuntu0.24.04.2_arm64.deb ...
+2026-12-18T03:16:51.1194410Z Unpacking libxpm4:arm64 (1:3.5.17-1ubuntu0.24.04.2) ...
+2026-12-18T03:16:51.1281522Z Selecting previously unselected package libxaw7:arm64.
+2026-12-18T03:16:51.1290556Z Preparing to unpack .../54-libxaw7_2%3a1.0.14-1build2_arm64.deb ...
+2026-12-18T03:16:51.1297337Z Unpacking libxaw7:arm64 (2:1.0.14-1build2) ...
+2026-12-18T03:16:51.1411472Z Selecting previously unselected package libxcomposite1:arm64.
+2026-12-18T03:16:51.1421217Z Preparing to unpack .../55-libxcomposite1_1%3a0.4.5-1build3_arm64.deb ...
+2026-12-18T03:16:51.1428453Z Unpacking libxcomposite1:arm64 (1:0.4.5-1build3) ...
+2026-12-18T03:16:51.1516200Z Selecting previously unselected package libxdamage1:arm64.
+2026-12-18T03:16:51.1524076Z Preparing to unpack .../56-libxdamage1_1%3a1.1.6-1build1_arm64.deb ...
+2026-12-18T03:16:51.1532040Z Unpacking libxdamage1:arm64 (1:1.1.6-1build1) ...
+2026-12-18T03:16:51.1621518Z Selecting previously unselected package libxfixes3:arm64.
+2026-12-18T03:16:51.1628996Z Preparing to unpack .../57-libxfixes3_1%3a6.0.0-2build1_arm64.deb ...
+2026-12-18T03:16:51.1638431Z Unpacking libxfixes3:arm64 (1:6.0.0-2build1) ...
+2026-12-18T03:16:51.1720775Z Selecting previously unselected package libxfont2:arm64.
+2026-12-18T03:16:51.1728116Z Preparing to unpack .../58-libxfont2_1%3a2.0.6-1+deb13u1build0.24.04.2_arm64.deb ...
+2026-12-18T03:16:51.1734497Z Unpacking libxfont2:arm64 (1:2.0.6-1+deb13u1build0.24.04.2) ...
+2026-12-18T03:16:51.1829539Z Selecting previously unselected package libxkbfile1:arm64.
+2026-12-18T03:16:51.1837121Z Preparing to unpack .../59-libxkbfile1_1%3a1.1.0-1build4_arm64.deb ...
+2026-12-18T03:16:51.1844927Z Unpacking libxkbfile1:arm64 (1:1.1.0-1build4) ...
+2026-12-18T03:16:51.1940914Z Selecting previously unselected package libxrandr2:arm64.
+2026-12-18T03:16:51.1948553Z Preparing to unpack .../60-libxrandr2_2%3a1.5.2-2build1_arm64.deb ...
+2026-12-18T03:16:51.1956367Z Unpacking libxrandr2:arm64 (2:1.5.2-2build1) ...
+2026-12-18T03:16:51.2035978Z Selecting previously unselected package x11-xkb-utils.
+2026-12-18T03:16:51.2043662Z Preparing to unpack .../61-x11-xkb-utils_7.7+8build2_arm64.deb ...
+2026-12-18T03:16:51.2051472Z Unpacking x11-xkb-utils (7.7+8build2) ...
+2026-12-18T03:16:51.2169841Z Selecting previously unselected package xfonts-encodings.
+2026-12-18T03:16:51.2177951Z Preparing to unpack .../62-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+2026-12-18T03:16:51.2185549Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-18T03:16:51.2329286Z Selecting previously unselected package xfonts-utils.
+2026-12-18T03:16:51.2340133Z Preparing to unpack .../63-xfonts-utils_1%3a7.7+6build3_arm64.deb ...
+2026-12-18T03:16:51.2348343Z Unpacking xfonts-utils (1:7.7+6build3) ...
+2026-12-18T03:16:51.2483573Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-18T03:16:51.2491362Z Preparing to unpack .../64-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+2026-12-18T03:16:51.2499641Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-18T03:16:51.2644471Z Selecting previously unselected package xfonts-scalable.
+2026-12-18T03:16:51.2652418Z Preparing to unpack .../65-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+2026-12-18T03:16:51.2659261Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-18T03:16:51.2764816Z Selecting previously unselected package xserver-common.
+2026-12-18T03:16:51.2772461Z Preparing to unpack .../66-xserver-common_2%3a21.1.12-1ubuntu1.9_all.deb ...
+2026-12-18T03:16:51.2780230Z Unpacking xserver-common (2:21.1.12-1ubuntu1.9) ...
+2026-12-18T03:16:51.2875957Z Selecting previously unselected package libglvnd0:arm64.
+2026-12-18T03:16:51.2883653Z Preparing to unpack .../67-libglvnd0_1.7.0-1build1_arm64.deb ...
+2026-12-18T03:16:51.2893267Z Unpacking libglvnd0:arm64 (1.7.0-1build1) ...
+2026-12-18T03:16:51.3053908Z Selecting previously unselected package libglx0:arm64.
+2026-12-18T03:16:51.3062217Z Preparing to unpack .../68-libglx0_1.7.0-1build1_arm64.deb ...
+2026-12-18T03:16:51.3069667Z Unpacking libglx0:arm64 (1.7.0-1build1) ...
+2026-12-18T03:16:51.3174067Z Selecting previously unselected package libgl1:arm64.
+2026-12-18T03:16:51.3182107Z Preparing to unpack .../69-libgl1_1.7.0-1build1_arm64.deb ...
+2026-12-18T03:16:51.3192946Z Unpacking libgl1:arm64 (1.7.0-1build1) ...
+2026-12-18T03:16:51.3312016Z Selecting previously unselected package xvfb.
+2026-12-18T03:16:51.3319872Z Preparing to unpack .../70-xvfb_2%3a21.1.12-1ubuntu1.9_arm64.deb ...
+2026-12-18T03:16:51.3326722Z Unpacking xvfb (2:21.1.12-1ubuntu1.9) ...
+2026-12-18T03:16:51.3602140Z Setting up libxcb-dri3-0:arm64 (1.15-1ubuntu2) ...
+2026-12-18T03:16:51.3630009Z Setting up libx11-xcb1:arm64 (2:1.8.7-1ubuntu0.1) ...
+2026-12-18T03:16:51.3653100Z Setting up libxmu6:arm64 (2:1.1.3-3build2) ...
+2026-12-18T03:16:51.3677018Z Setting up libxdamage1:arm64 (1:1.1.6-1build1) ...
+2026-12-18T03:16:51.3699382Z Setting up libxcb-xfixes0:arm64 (1.15-1ubuntu2) ...
+2026-12-18T03:16:51.3721621Z Setting up libxpm4:arm64 (1:3.5.17-1ubuntu0.24.04.2) ...
+2026-12-18T03:16:51.3747368Z Setting up libxi6:arm64 (2:1.8.1-1ubuntu0.2) ...
+2026-12-18T03:16:51.3771618Z Setting up fonts-noto-color-emoji (2.047-0ubuntu0.24.04.1) ...
+2026-12-18T03:16:51.3795133Z Setting up libglvnd0:arm64 (1.7.0-1build1) ...
+2026-12-18T03:16:51.3821221Z Setting up libxcb-glx0:arm64 (1.15-1ubuntu2) ...
+2026-12-18T03:16:51.3845686Z Setting up libpango-1.0-0:arm64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+2026-12-18T03:16:51.3867998Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-18T03:16:51.3948073Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-18T03:16:51.3977504Z Setting up xkb-data (2.41-2ubuntu1.1) ...
+2026-12-18T03:16:51.4000924Z Setting up libxaw7:arm64 (2:1.0.14-1build2) ...
+2026-12-18T03:16:51.4027070Z Setting up libxxf86vm1:arm64 (1:1.1.4-1build4) ...
+2026-12-18T03:16:51.4052511Z Setting up libxcb-present0:arm64 (1.15-1ubuntu2) ...
+2026-12-18T03:16:51.4078204Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+2026-12-18T03:16:51.4102757Z Setting up libfontenc1:arm64 (1:1.1.8-1build1) ...
+2026-12-18T03:16:51.4124318Z Setting up libasound2t64:arm64 (1.2.11-1ubuntu0.6) ...
+2026-12-18T03:16:51.4147986Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-18T03:16:51.4167132Z Setting up libnspr4:arm64 (2:4.35-1.1build1) ...
+2026-12-18T03:16:51.4190712Z Setting up libxfixes3:arm64 (1:6.0.0-2build1) ...
+2026-12-18T03:16:51.4215039Z Setting up libxcb-sync1:arm64 (1.15-1ubuntu2) ...
+2026-12-18T03:16:51.4240748Z Setting up libavahi-common-data:arm64 (0.8-13ubuntu6.3) ...
+2026-12-18T03:16:51.4261006Z Setting up libdbus-1-3:arm64 (1.14.10-4ubuntu4.2) ...
+2026-12-18T03:16:51.4280757Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-18T03:16:51.4304755Z Setting up libxrandr2:arm64 (2:1.5.2-2build1) ...
+2026-12-18T03:16:51.4329162Z Setting up libllvm20:arm64 (1:20.1.2-0ubuntu1~24.04.3) ...
+2026-12-18T03:16:51.4354758Z Setting up libvulkan1:arm64 (1.3.275.0-1build1) ...
+2026-12-18T03:16:51.4379489Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-18T03:16:51.4455374Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-18T03:16:51.4473590Z Setting up libxshmfence1:arm64 (1.3-1build5) ...
+2026-12-18T03:16:51.4498627Z Setting up at-spi2-common (2.52.0-1build1) ...
+2026-12-18T03:16:51.4523302Z Setting up libxcb-randr0:arm64 (1.15-1ubuntu2) ...
+2026-12-18T03:16:51.4551780Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+2026-12-18T03:16:51.4578493Z Setting up fonts-liberation (1:2.1.5-3) ...
+2026-12-18T03:16:51.4604407Z Setting up libxkbfile1:arm64 (1:1.1.0-1build4) ...
+2026-12-18T03:16:51.4627168Z Setting up libpangoft2-1.0-0:arm64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+2026-12-18T03:16:51.4648602Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+2026-12-18T03:16:51.4848618Z Setting up libdrm-common (2.4.125-1ubuntu0.1~24.04.2) ...
+2026-12-18T03:16:51.4870571Z Setting up libxcomposite1:arm64 (1:0.4.5-1build3) ...
+2026-12-18T03:16:51.4893116Z Setting up libxfont2:arm64 (1:2.0.6-1+deb13u1build0.24.04.2) ...
+2026-12-18T03:16:51.4915355Z Setting up libxmuu1:arm64 (2:1.1.3-3build2) ...
+2026-12-18T03:16:51.4942522Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+2026-12-18T03:16:51.4963696Z Setting up libpangocairo-1.0-0:arm64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+2026-12-18T03:16:51.4994245Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+2026-12-18T03:16:51.5026692Z Setting up libxkbcommon0:arm64 (1.6.0-1build1) ...
+2026-12-18T03:16:51.5053886Z Setting up libatk1.0-0t64:arm64 (2.52.0-1build1) ...
+2026-12-18T03:16:51.5076365Z Setting up x11-xkb-utils (7.7+8build2) ...
+2026-12-18T03:16:51.5100609Z Setting up libavahi-common3:arm64 (0.8-13ubuntu6.3) ...
+2026-12-18T03:16:51.5128765Z Setting up libnss3:arm64 (2:3.98-1ubuntu0.3) ...
+2026-12-18T03:16:51.5153966Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+2026-12-18T03:16:51.5363591Z Setting up xfonts-utils (1:7.7+6build3) ...
+2026-12-18T03:16:51.5399715Z Setting up libatspi2.0-0t64:arm64 (2.52.0-1build1) ...
+2026-12-18T03:16:51.5419758Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+2026-12-18T03:16:51.5535647Z Setting up libdrm2:arm64 (2.4.125-1ubuntu0.1~24.04.2) ...
+2026-12-18T03:16:51.5552748Z Setting up xauth (1:1.1.2-1build1) ...
+2026-12-18T03:16:51.5567568Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-18T03:16:51.5759496Z Setting up xserver-common (2:21.1.12-1ubuntu1.9) ...
+2026-12-18T03:16:51.5773301Z Setting up libavahi-client3:arm64 (0.8-13ubuntu6.3) ...
+2026-12-18T03:16:51.5788702Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-18T03:16:51.5919309Z Setting up libdrm-amdgpu1:arm64 (2.4.125-1ubuntu0.1~24.04.2) ...
+2026-12-18T03:16:51.5939304Z Setting up libatk-bridge2.0-0t64:arm64 (2.52.0-1build1) ...
+2026-12-18T03:16:51.5954625Z Setting up mesa-libgallium:arm64 (25.2.8-0ubuntu0.24.04.5) ...
+2026-12-18T03:16:51.5969837Z Setting up libgbm1:arm64 (25.2.8-0ubuntu0.24.04.5) ...
+2026-12-18T03:16:51.5987477Z Setting up libgl1-mesa-dri:arm64 (25.2.8-0ubuntu0.24.04.5) ...
+2026-12-18T03:16:51.6018029Z Setting up libcups2t64:arm64 (2.4.7-1.2ubuntu7.17) ...
+2026-12-18T03:16:51.6032283Z Setting up libglx-mesa0:arm64 (25.2.8-0ubuntu0.24.04.5) ...
+2026-12-18T03:16:51.6046904Z Setting up libglx0:arm64 (1.7.0-1build1) ...
+2026-12-18T03:16:51.6061260Z Setting up libgl1:arm64 (1.7.0-1build1) ...
+2026-12-18T03:16:51.6075927Z Setting up xvfb (2:21.1.12-1ubuntu1.9) ...
+2026-12-18T03:16:51.6092004Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+2026-12-18T03:16:51.6750761Z Processing triggers for libc-bin (2.39-0ubuntu8.9) ...
+2026-12-18T03:16:51.9393316Z Downloading Chrome Headless Shell 160.0.8195.19 (playwright chromium-headless-shell v1259) from https://cdn.playwright.dev/builds/cft/160.0.8195.19/linux-arm64/chrome-headless-shell-linux-arm64.zip
+2026-12-18T03:16:52.5488040Z |                                                                                |   0% of 128.2 MiB
+2026-12-18T03:16:53.6288192Z |■■■■■■■■                                                                        |  10% of 128.2 MiB
+2026-12-18T03:16:54.0105460Z |■■■■■■■■■■■■■■■■                                                                |  20% of 128.2 MiB
+2026-12-18T03:16:54.4228089Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 128.2 MiB
+2026-12-18T03:16:54.9287691Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 128.2 MiB
+2026-12-18T03:16:55.2821480Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 128.2 MiB
+2026-12-18T03:16:55.5688632Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 128.2 MiB
+2026-12-18T03:16:55.9431691Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 128.2 MiB
+2026-12-18T03:16:56.2981704Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 128.2 MiB
+2026-12-18T03:16:56.6619286Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 128.2 MiB
+2026-12-18T03:16:57.7521039Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 128.2 MiB
+2026-12-18T03:16:59.6008454Z Chrome Headless Shell 160.0.8195.19 (playwright chromium-headless-shell v1259) downloaded to /root/.cache/ms-playwright/chromium_headless_shell-1259
+2026-12-18T03:16:59.6010940Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux-arm64.zip
+2026-12-18T03:16:59.8902927Z |                                                                                |   0% of 1.9 MiB
+2026-12-18T03:16:59.9140204Z |■■■■■■■■                                                                        |  10% of 1.9 MiB
+2026-12-18T03:16:59.9330252Z |■■■■■■■■■■■■■■■■                                                                |  20% of 1.9 MiB
+2026-12-18T03:16:59.9360805Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 1.9 MiB
+2026-12-18T03:16:59.9500844Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 1.9 MiB
+2026-12-18T03:16:59.9582953Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 1.9 MiB
+2026-12-18T03:16:59.9658601Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 1.9 MiB
+2026-12-18T03:16:59.9733361Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 1.9 MiB
+2026-12-18T03:16:59.9768896Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 1.9 MiB
+2026-12-18T03:16:59.9877977Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 1.9 MiB
+2026-12-18T03:16:59.9973978Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 1.9 MiB
+2026-12-18T03:17:00.0477134Z FFmpeg (playwright ffmpeg v1013) downloaded to /root/.cache/ms-playwright/ffmpeg-1013
+2026-12-18T03:17:00.0598704Z playwright 浏览器安装耗时: 32 秒
+2026-12-18T03:17:10.4222284Z ........................................................................ [  1%]
+2026-12-18T03:17:10.6237074Z ........................................................................ [  3%]
+2026-12-18T03:17:17.7385930Z ........................................................................ [  5%]
+2026-12-18T03:18:03.6388387Z ........................................................................ [  7%]
+2026-12-18T03:18:30.7541327Z ..........................................................sssssssss..... [  9%]
+2026-12-18T03:18:30.8207796Z ........................................................................ [ 10%]
+2026-12-18T03:18:30.8438429Z ........................................................................ [ 12%]
+2026-12-18T03:18:31.4157439Z ........................................................................ [ 14%]
+2026-12-18T03:18:31.4494755Z ........................................................................ [ 16%]
+2026-12-18T03:18:32.0597393Z ..................................................ss.s.................. [ 18%]
+2026-12-18T03:18:32.6611631Z ........................................................................ [ 20%]
+2026-12-18T03:18:32.7403205Z ........................................................................ [ 21%]
+2026-12-18T03:18:32.7849138Z ..................................................................s..... [ 23%]
+2026-12-18T03:18:36.3199977Z ........................................................................ [ 25%]
+2026-12-18T03:18:37.5569338Z ........................................................................ [ 27%]
+2026-12-18T03:18:37.7631330Z ........................................................................ [ 29%]
+2026-12-18T03:18:38.1822535Z .......s................................................................ [ 31%]
+2026-12-18T03:18:39.9450573Z ........................................................................ [ 32%]
+2026-12-18T03:18:41.0316972Z ........................................................................ [ 34%]
+2026-12-18T03:18:55.1335394Z ........................................................................ [ 36%]
+2026-12-18T03:18:55.4006640Z ........................................................................ [ 38%]
+2026-12-18T03:18:55.5058990Z ........................................................................ [ 40%]
+2026-12-18T03:18:57.4817010Z ............................ssssssssss.sss.sssssssss.................... [ 42%]
+2026-12-18T03:18:57.6005971Z ........................................................................ [ 43%]
+2026-12-18T03:19:02.8008507Z ........................................................................ [ 45%]
+2026-12-18T03:19:02.9645042Z ........................................................................ [ 47%]
+2026-12-18T03:19:03.6741342Z ........................................................................ [ 49%]
+2026-12-18T03:19:04.3812707Z ........................................................................ [ 51%]
+2026-12-18T03:19:04.9253201Z ........................................................................ [ 53%]
+2026-12-18T03:19:06.2678779Z ........................................................................ [ 54%]
+2026-12-18T03:19:06.8037566Z .............................................................sssssss.... [ 56%]
+2026-12-18T03:19:06.8961275Z ........................................................................ [ 58%]
+2026-12-18T03:19:07.8370849Z ........................................................................ [ 60%]
+2026-12-18T03:19:08.1045667Z ........................................................................ [ 62%]
+2026-12-18T03:19:09.4480992Z ........................................................................ [ 64%]
+2026-12-18T03:19:11.7216538Z .........s.............................................................. [ 65%]
+2026-12-18T03:19:13.1338223Z ........................................................................ [ 67%]
+2026-12-18T03:19:27.5517456Z ........................................................................ [ 69%]
+2026-12-18T03:19:50.4967618Z ........................................................................ [ 71%]
+2026-12-18T03:19:57.4202829Z .....................................................................s.. [ 73%]
+2026-12-18T03:19:57.9058808Z ...................s......................s............................. [ 75%]
+2026-12-18T03:19:58.6676413Z ........................................................................ [ 76%]
+2026-12-18T03:20:01.6202818Z ........................................................................ [ 78%]
+2026-12-18T03:20:01.6518880Z ........................................................................ [ 80%]
+2026-12-18T03:20:01.6731708Z ........................................................................ [ 82%]
+2026-12-18T03:20:02.1549285Z ..............................................ssss..sssss.ss............ [ 84%]
+2026-12-18T03:20:02.1962990Z ........................................................................ [ 86%]
+2026-12-18T03:20:02.2397849Z ........................................................................ [ 87%]
+2026-12-18T03:20:02.2662065Z ........................................................................ [ 89%]
+2026-12-18T03:20:03.5587787Z ....................s................................................... [ 91%]
+2026-12-18T03:20:22.0180644Z ........................................................................ [ 93%]
+2026-12-18T03:20:46.1793341Z ........................................................................ [ 95%]
+2026-12-18T03:20:50.3718547Z .................s...................................................... [ 97%]
+2026-12-18T03:20:50.4141995Z ........................................................................ [ 98%]
+2026-12-18T03:20:50.6978130Z ..........................................                               [100%]
+2026-12-18T03:20:50.6978577Z =============================== warnings summary ===============================
+2026-12-18T03:20:50.6978875Z .venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+2026-12-18T03:20:50.6979232Z   /workspace/bojiang/sdtm-rag/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+2026-12-18T03:20:50.6979438Z     from starlette.testclient import TestClient as TestClient  # noqa
+2026-12-18T03:20:50.6979678Z 
+2026-12-18T03:20:50.6979737Z .venv/lib/python3.12/site-packages/starlette/testclient.py:53
+2026-12-18T03:20:50.6979874Z   /workspace/bojiang/sdtm-rag/.venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+2026-12-18T03:20:50.6980107Z     _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+2026-12-18T03:20:50.6980269Z 
+2026-12-18T03:20:50.6980327Z tests/test_byok_key_retention.py::test_real_uvicorn_keep_alive_connection_does_not_keep_the_header
+2026-12-18T03:20:50.6980439Z   /workspace/bojiang/sdtm-rag/.venv/lib/python3.12/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+2026-12-18T03:20:50.6980627Z     warnings.warn(  # deprecated in 14.0 - 2024-11-09
+2026-12-18T03:20:50.6980699Z 
+2026-12-18T03:20:50.6980756Z tests/test_byok_key_retention.py::test_real_uvicorn_keep_alive_connection_does_not_keep_the_header
+2026-12-18T03:20:50.6980909Z   /workspace/bojiang/sdtm-rag/.venv/lib/python3.12/site-packages/uvicorn/protocols/websockets/websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+2026-12-18T03:20:50.6981026Z     from websockets.server import WebSocketServerProtocol
+2026-12-18T03:20:50.6981096Z 
+2026-12-18T03:20:50.6981140Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-12-18T03:20:50.6981199Z =========================== short test summary info ============================
+2026-12-18T03:20:50.6981289Z SKIPPED [1] tests/test_catalog_workflow_pools.py:56: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6981514Z SKIPPED [1] tests/test_catalog_workflow_pools.py:69: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6981611Z SKIPPED [1] tests/test_catalog_workflow_pools.py:90: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6981857Z SKIPPED [1] tests/test_catalog_workflow_pools.py:111: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6981971Z SKIPPED [1] tests/test_catalog_workflow_pools.py:128: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6982073Z SKIPPED [1] tests/test_catalog_workflow_pools.py:160: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6982265Z SKIPPED [1] tests/test_catalog_workflow_pools.py:196: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6982492Z SKIPPED [1] tests/test_catalog_workflow_pools.py:212: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6982825Z SKIPPED [1] tests/test_catalog_workflow_pools.py:220: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6982870Z SKIPPED [1] tests/test_docs_engine_parity.py:124: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6983164Z SKIPPED [1] tests/test_docs_engine_parity.py:148: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6983349Z SKIPPED [1] tests/test_docs_engine_parity.py:220: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6983433Z SKIPPED [1] tests/test_federation_api.py:27: study data not present: /workspace/bojiang/sdtm-rag/data/study/st01/cards
+2026-12-18T03:20:50.6983688Z SKIPPED [1] tests/test_kb_crossref_completeness.py:184: 本机无索引; 跑 .venv/bin/python -m scripts.ingest 后此闸才生效
+2026-12-18T03:20:50.6983781Z SKIPPED [1] tests/test_main_signal_wiring.py:108: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6983824Z SKIPPED [1] tests/test_main_signal_wiring.py:123: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6983940Z SKIPPED [1] tests/test_main_signal_wiring.py:135: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6984061Z SKIPPED [1] tests/test_main_study_docs_wiring.py:93: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6984112Z SKIPPED [1] tests/test_main_study_docs_wiring.py:102: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6984155Z SKIPPED [1] tests/test_main_study_docs_wiring.py:109: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6984293Z SKIPPED [1] tests/test_main_study_docs_wiring.py:123: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6984375Z SKIPPED [1] tests/test_main_study_docs_wiring.py:146: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6984498Z SKIPPED [1] tests/test_main_study_docs_wiring.py:153: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6984534Z SKIPPED [1] tests/test_main_study_docs_wiring.py:161: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6984618Z SKIPPED [1] tests/test_main_study_docs_wiring.py:197: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6984665Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:110: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6984889Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:129: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6985061Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:153: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6985180Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:160: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6985281Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:166: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6985333Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:178: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6985487Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:185: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6985622Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:197: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6985724Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:203: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6985769Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:212: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6985811Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:226: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6985844Z SKIPPED [1] tests/test_parse_workflow_sheets.py:52: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6985880Z SKIPPED [1] tests/test_parse_workflow_sheets.py:63: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6985925Z SKIPPED [1] tests/test_parse_workflow_sheets.py:72: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6985968Z SKIPPED [1] tests/test_parse_workflow_sheets.py:83: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6986103Z SKIPPED [1] tests/test_parse_workflow_sheets.py:95: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6986188Z SKIPPED [1] tests/test_parse_workflow_sheets.py:104: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6986269Z SKIPPED [1] tests/test_parse_workflow_sheets.py:113: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6986421Z SKIPPED [1] tests/test_rag_variable_index_sections.py:266: 本机无索引; 跑 .venv/bin/python -m scripts.ingest 后此闸才生效
+2026-12-18T03:20:50.6986474Z SKIPPED [1] tests/test_run_routing_eval.py:561: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6986581Z SKIPPED [1] tests/test_run_routing_eval.py:824: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:50.6986760Z SKIPPED [1] tests/test_section_gold_exists.py:52: needs live index: Collection [sdtm_kb_v1] does not exist
+2026-12-18T03:20:51.3592515Z SKIPPED [2] tests/test_terminology_usage_line.py:56: needs live index: Collection [sdtm_kb_v1] does not exist
+2026-12-18T03:20:51.3593480Z SKIPPED [2] tests/test_u3_gold_redline.py:160: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:51.3593869Z SKIPPED [1] tests/test_u3_gold_redline.py:177: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:51.3594013Z SKIPPED [1] tests/test_u3_gold_redline.py:191: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:51.3594118Z SKIPPED [1] tests/test_u3_gold_redline.py:205: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:51.3594169Z SKIPPED [1] tests/test_u3_gold_redline.py:214: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:51.3594215Z SKIPPED [1] tests/test_u3_gold_redline.py:230: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:51.3594260Z SKIPPED [1] tests/test_u3_gold_redline.py:278: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:51.3594347Z SKIPPED [1] tests/test_u3_gold_redline.py:294: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:51.3594392Z SKIPPED [1] tests/test_validate_study_endpoint.py:66: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-18T03:20:51.3594437Z SKIPPED [1] tests/test_webchat_site_config.py:41: submodule 里没有 kb-* tag (浅克隆不带 tag; 「KB 更新」流程会 fetch tag)
+2026-12-18T03:20:51.3594602Z 3870 passed, 60 skipped, 3 deselected, 4 warnings in 230.25s (0:03:50)
+2026-12-18T03:20:52.2175918Z ::group::Run [ -n "$REGISTRY_TOKEN" ] || { echo "缺少仓库密钥 REGISTRY_TOKEN"; exit 1; }
+2026-12-18T03:20:52.2176089Z [ -n "$REGISTRY_TOKEN" ] || { echo "缺少仓库密钥 REGISTRY_TOKEN"; exit 1; }
+2026-12-18T03:20:52.2176159Z echo "$REGISTRY_TOKEN" | docker login "$REGISTRY" -u "$ACTOR" --password-stdin
+2026-12-18T03:20:52.2176213Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T03:20:52.2176277Z env:
+2026-12-18T03:20:52.2176311Z   REGISTRY_TOKEN: ***
+2026-12-18T03:20:52.2176348Z   ACTOR: bojiang
+2026-12-18T03:20:52.2176376Z ::endgroup::
+2026-12-18T03:20:52.3927458Z 
+2026-12-18T03:20:52.3940038Z WARNING! Your credentials are stored unencrypted in '/root/.docker/config.json'.
+2026-12-18T03:20:52.3940255Z Configure a credential helper to remove this warning. See
+2026-12-18T03:20:52.3940329Z https://docs.docker.com/go/credential-store/
+2026-12-18T03:20:52.3940385Z 
+2026-12-18T03:20:52.3940445Z Login Succeeded
+2026-12-18T03:20:52.4357838Z ::group::Run TAG="$INPUT_TAG"
+2026-12-18T03:20:52.4358008Z TAG="$INPUT_TAG"
+2026-12-18T03:20:52.4358067Z [ -n "$TAG" ] || TAG="$SHA"
+2026-12-18T03:20:52.4358119Z [[ "$TAG" =~ ^[0-9a-f]{40}$ ]] || { echo "标签必须是 40 位小写 commit SHA"; exit 1; }
+2026-12-18T03:20:52.4358185Z echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+2026-12-18T03:20:52.4358221Z echo "部署标签：$TAG"
+2026-12-18T03:20:52.4358259Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T03:20:52.4358310Z env:
+2026-12-18T03:20:52.4358342Z   SHA: b31d27af7599e5986e2b70c83058fd0c5a1f0fdd
+2026-12-18T03:20:52.4358383Z ::endgroup::
+2026-12-18T03:20:52.4507794Z 部署标签：b31d27af7599e5986e2b70c83058fd0c5a1f0fdd
+2026-12-18T03:20:52.4925518Z ::group::Run docker build -f deploy/container/Dockerfile -t "$IMAGE:$TAG" .
+2026-12-18T03:20:52.4925664Z docker build -f deploy/container/Dockerfile -t "$IMAGE:$TAG" .
+2026-12-18T03:20:52.4925718Z docker push "$IMAGE:$TAG"
+2026-12-18T03:20:52.4925751Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T03:20:52.4925799Z env:
+2026-12-18T03:20:52.4925826Z   TAG: b31d27af7599e5986e2b70c83058fd0c5a1f0fdd
+2026-12-18T03:20:52.4925858Z ::endgroup::
+2026-12-18T03:20:52.8393574Z #0 building with "default" instance using docker driver
+2026-12-18T03:20:52.8394709Z 
+2026-12-18T03:20:52.8394829Z #1 [internal] load build definition from Dockerfile
+2026-12-18T03:20:52.8394963Z #1 transferring dockerfile: 2.05kB done
+2026-12-18T03:20:52.8395057Z #1 DONE 0.0s
+2026-12-18T03:20:52.8395131Z 
+2026-12-18T03:20:52.8395208Z #2 [internal] load metadata for ghcr.io/astral-sh/uv:0.11.17
+2026-12-18T03:20:54.1674970Z #2 DONE 1.5s
+2026-12-18T03:20:54.1676188Z 
+2026-12-18T03:20:54.1676388Z #3 [internal] load metadata for docker.io/library/python:3.14.4-slim
+2026-12-18T03:20:54.7600603Z #3 DONE 2.1s
+2026-12-18T03:20:54.8744897Z 
+2026-12-18T03:20:54.8745429Z #4 [stage-1  1/11] FROM docker.io/library/python:3.14.4-slim@sha256:2ca02f32b4d9d893863367ce07ec1972819f476dd38d8612f2a9cb6a41cbb727
+2026-12-18T03:20:54.8745521Z #4 resolve docker.io/library/python:3.14.4-slim@sha256:2ca02f32b4d9d893863367ce07ec1972819f476dd38d8612f2a9cb6a41cbb727 0.0s done
+2026-12-18T03:20:54.8745597Z #4 extracting sha256:9ebf9a1d0c9ca1bcb377e9dba38a3fdd3e89cf37164f4245286c24f8cd50a39e
+2026-12-18T03:20:54.9893011Z #4 ...
+2026-12-18T03:20:54.9893322Z 
+2026-12-18T03:20:54.9893385Z #5 [internal] load build context
+2026-12-18T03:20:54.9893444Z #5 transferring context: 13.19MB 0.1s done
+2026-12-18T03:20:54.9893518Z #5 DONE 0.1s
+2026-12-18T03:20:55.1388920Z 
+2026-12-18T03:20:55.1389477Z #6 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.11.17@sha256:03bdc89bb9798628846e60c3a9ad19006c8c3c724ccd2985a33145c039a0577b
+2026-12-18T03:20:55.1389627Z #6 resolve ghcr.io/astral-sh/uv:0.11.17@sha256:03bdc89bb9798628846e60c3a9ad19006c8c3c724ccd2985a33145c039a0577b 0.0s done
+2026-12-18T03:20:55.1389716Z #6 sha256:312566ba343c99e633a32426b8988c5babb5aad8baf750d991758928d90aabd2 0B / 23.65MB 0.3s
+2026-12-18T03:20:55.1389784Z #6 sha256:4db653b08ff27ffb6111aa594e10a7a7eae41d2dd9ae8e987fa7806efc9619f1 0B / 96B 0.2s
+2026-12-18T03:20:55.2421609Z #6 sha256:4db653b08ff27ffb6111aa594e10a7a7eae41d2dd9ae8e987fa7806efc9619f1 96B / 96B 0.4s done
+2026-12-18T03:20:55.5884365Z #6 ...
+2026-12-18T03:20:55.5884990Z 
+2026-12-18T03:20:55.5885059Z #4 [stage-1  1/11] FROM docker.io/library/python:3.14.4-slim@sha256:2ca02f32b4d9d893863367ce07ec1972819f476dd38d8612f2a9cb6a41cbb727
+2026-12-18T03:20:55.5885217Z #4 extracting sha256:9ebf9a1d0c9ca1bcb377e9dba38a3fdd3e89cf37164f4245286c24f8cd50a39e 0.4s done
+2026-12-18T03:20:55.5885349Z #4 extracting sha256:a31c4e147be7a2f1573503ad599786b283b6922f6ac04af2218e8d28be53c7aa 0.0s done
+2026-12-18T03:20:55.5885421Z #4 extracting sha256:c76390185799a5a51b77380c8ce003e85bfd208a1aba79c8a46a47070479d8fe 0.2s done
+2026-12-18T03:20:55.5885508Z #4 extracting sha256:8e86e5ab3004d041099543681b2fa49706acedfc13bff732e895504879438584 done
+2026-12-18T03:20:55.5885583Z #4 DONE 0.7s
+2026-12-18T03:20:55.5885641Z 
+2026-12-18T03:20:55.5885700Z #6 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.11.17@sha256:03bdc89bb9798628846e60c3a9ad19006c8c3c724ccd2985a33145c039a0577b
+2026-12-18T03:20:55.7398993Z #6 sha256:312566ba343c99e633a32426b8988c5babb5aad8baf750d991758928d90aabd2 4.19MB / 23.65MB 0.9s
+2026-12-18T03:20:55.8897839Z #6 sha256:312566ba343c99e633a32426b8988c5babb5aad8baf750d991758928d90aabd2 7.34MB / 23.65MB 1.1s
+2026-12-18T03:20:56.0417538Z #6 sha256:312566ba343c99e633a32426b8988c5babb5aad8baf750d991758928d90aabd2 10.49MB / 23.65MB 1.2s
+2026-12-18T03:20:56.3407290Z #6 sha256:312566ba343c99e633a32426b8988c5babb5aad8baf750d991758928d90aabd2 12.58MB / 23.65MB 1.5s
+2026-12-18T03:20:56.4906975Z #6 sha256:312566ba343c99e633a32426b8988c5babb5aad8baf750d991758928d90aabd2 15.73MB / 23.65MB 1.7s
+2026-12-18T03:20:56.6413441Z #6 sha256:312566ba343c99e633a32426b8988c5babb5aad8baf750d991758928d90aabd2 18.87MB / 23.65MB 1.8s
+2026-12-18T03:20:56.7914215Z #6 sha256:312566ba343c99e633a32426b8988c5babb5aad8baf750d991758928d90aabd2 20.97MB / 23.65MB 2.0s
+2026-12-18T03:20:57.1420355Z #6 sha256:312566ba343c99e633a32426b8988c5babb5aad8baf750d991758928d90aabd2 23.65MB / 23.65MB 2.1s done
+2026-12-18T03:20:57.1420867Z #6 extracting sha256:312566ba343c99e633a32426b8988c5babb5aad8baf750d991758928d90aabd2
+2026-12-18T03:20:57.1754478Z #6 extracting sha256:312566ba343c99e633a32426b8988c5babb5aad8baf750d991758928d90aabd2 0.2s done
+2026-12-18T03:20:57.1754758Z #6 DONE 2.4s
+2026-12-18T03:20:57.3586900Z 
+2026-12-18T03:20:57.3587579Z #6 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.11.17@sha256:03bdc89bb9798628846e60c3a9ad19006c8c3c724ccd2985a33145c039a0577b
+2026-12-18T03:20:57.3587654Z #6 extracting sha256:4db653b08ff27ffb6111aa594e10a7a7eae41d2dd9ae8e987fa7806efc9619f1 done
+2026-12-18T03:20:57.3587701Z #6 DONE 2.4s
+2026-12-18T03:20:57.3587822Z 
+2026-12-18T03:20:57.3587936Z #7 [stage-1  2/11] COPY --from=uv /uv /usr/local/bin/uv
+2026-12-18T03:20:57.5085742Z #7 DONE 0.3s
+2026-12-18T03:20:57.6877929Z 
+2026-12-18T03:20:57.6878364Z #8 [stage-1  3/11] WORKDIR /app
+2026-12-18T03:20:57.6878541Z #8 DONE 0.0s
+2026-12-18T03:20:57.6878594Z 
+2026-12-18T03:20:57.6878630Z #9 [stage-1  4/11] COPY pyproject.toml uv.lock README.md ./
+2026-12-18T03:20:57.6878667Z #9 DONE 0.0s
+2026-12-18T03:20:57.6878743Z 
+2026-12-18T03:20:57.6878776Z #10 [stage-1  5/11] RUN uv sync --frozen --no-install-project
+2026-12-18T03:20:57.7503047Z #10 0.213 Using CPython 3.14.4 interpreter at: /usr/local/bin/python3
+2026-12-18T03:20:57.7503352Z #10 0.213 Creating virtual environment at: /opt/venv
+2026-12-18T03:20:57.9366745Z #10 0.399 Downloading aiohttp (1.8MiB)
+2026-12-18T03:20:58.0939920Z #10 0.400 Downloading tiktoken (1.1MiB)
+2026-12-18T03:20:58.0940342Z #10 0.401 Downloading pydantic-core (1.9MiB)
+2026-12-18T03:20:58.0940451Z #10 0.401 Downloading pygments (1.2MiB)
+2026-12-18T03:20:58.0940506Z #10 0.401 Downloading tokenizers (3.2MiB)
+2026-12-18T03:20:58.0940554Z #10 0.401 Downloading pandas (10.0MiB)
+2026-12-18T03:20:58.0940593Z #10 0.402 Downloading uvloop (4.1MiB)
+2026-12-18T03:20:58.0940635Z #10 0.403 Downloading pyarrow (43.6MiB)
+2026-12-18T03:20:58.0940675Z #10 0.403 Downloading numpy (15.0MiB)
+2026-12-18T03:20:58.0940715Z #10 0.403 Downloading onnxruntime (15.3MiB)
+2026-12-18T03:20:58.0940791Z #10 0.403 Downloading streamlit (8.8MiB)
+2026-12-18T03:20:58.0940857Z #10 0.404 Downloading hf-xet (4.1MiB)
+2026-12-18T03:20:58.0940895Z #10 0.404 Downloading pillow (6.1MiB)
+2026-12-18T03:20:58.0940928Z #10 0.405 Downloading litellm (14.6MiB)
+2026-12-18T03:20:58.0940963Z #10 0.405 Downloading kubernetes (4.4MiB)
+2026-12-18T03:20:58.0940998Z #10 0.405 Downloading chromadb (21.6MiB)
+2026-12-18T03:20:58.0941031Z #10 0.405 Downloading grpcio (6.3MiB)
+2026-12-18T03:20:58.0941074Z #10 0.405 Downloading pydeck (10.8MiB)
+2026-12-18T03:20:58.0941108Z #10 0.406 Downloading openai (1.3MiB)
+2026-12-18T03:20:58.2096196Z #10 0.672 Downloading pyreadstat (2.4MiB)
+2026-12-18T03:21:01.6723841Z #10 4.134  Downloaded tiktoken
+2026-12-18T03:21:01.8890239Z #10 4.351  Downloaded pygments
+2026-12-18T03:21:02.1342809Z #10 4.596  Downloaded openai
+2026-12-18T03:21:02.7322149Z #10 5.195  Downloaded aiohttp
+2026-12-18T03:21:02.8991887Z #10 5.362  Downloaded pydantic-core
+2026-12-18T03:21:03.3518753Z #10 5.814  Downloaded pyreadstat
+2026-12-18T03:21:04.0187441Z #10 6.481  Downloaded tokenizers
+2026-12-18T03:21:04.5599686Z #10 7.022  Downloaded uvloop
+2026-12-18T03:21:04.7720025Z #10 7.084  Downloaded hf-xet
+2026-12-18T03:21:04.7906706Z #10 7.253  Downloaded kubernetes
+2026-12-18T03:21:05.6368845Z #10 8.099  Downloaded pillow
+2026-12-18T03:21:05.8677524Z #10 8.180  Downloaded grpcio
+2026-12-18T03:21:07.1272982Z #10 9.590  Downloaded streamlit
+2026-12-18T03:21:07.6031458Z #10 10.07  Downloaded pandas
+2026-12-18T03:21:07.9061656Z #10 10.37  Downloaded pydeck
+2026-12-18T03:21:08.7470221Z #10 11.21  Downloaded litellm
+2026-12-18T03:21:08.9612774Z #10 11.27  Downloaded numpy
+2026-12-18T03:21:09.1700295Z #10 11.63  Downloaded onnxruntime
+2026-12-18T03:21:09.5760053Z #10 12.04  Downloaded chromadb
+2026-12-18T03:21:10.6513750Z #10 13.11  Downloaded pyarrow
+2026-12-18T03:21:10.8022525Z #10 13.11 Prepared 116 packages in 12.88s
+2026-12-18T03:21:12.1105846Z #10 14.57 Installed 116 packages in 1.45s
+2026-12-18T03:21:16.1675482Z #10 18.63 Bytecode compiled 11656 files in 4.05s
+2026-12-18T03:21:16.3206352Z #10 18.63  + aiohappyeyeballs==2.6.2
+2026-12-18T03:21:16.3207912Z #10 18.63  + aiohttp==3.14.5
+2026-12-18T03:21:16.3208026Z #10 18.63  + aiosignal==1.4.0
+2026-12-18T03:21:16.3208535Z #10 18.63  + altair==6.2.1
+2026-12-18T03:21:16.3208645Z #10 18.63  + annotated-doc==0.0.4
+2026-12-18T03:21:16.3208708Z #10 18.63  + annotated-types==0.7.0
+2026-12-18T03:21:16.3208813Z #10 18.63  + anthropic==0.107.1
+2026-12-18T03:21:16.3208948Z #10 18.63  + anyio==4.16.0
+2026-12-18T03:21:16.3209124Z #10 18.63  + attrs==26.1.0
+2026-12-18T03:21:16.3209425Z #10 18.63  + bcrypt==5.0.0
+2026-12-18T03:21:16.3209620Z #10 18.63  + blinker==1.9.0
+2026-12-18T03:21:16.3209860Z #10 18.63  + bm25s==0.3.9
+2026-12-18T03:21:16.3209935Z #10 18.63  + build==1.5.0
+2026-12-18T03:21:16.3210022Z #10 18.63  + cachetools==7.1.4
+2026-12-18T03:21:16.3210173Z #10 18.63  + certifi==2026.11.20
+2026-12-18T03:21:16.3210258Z #10 18.63  + charset-normalizer==3.4.7
+2026-12-18T03:21:16.3210381Z #10 18.63  + chromadb==1.5.9
+2026-12-18T03:21:16.3210864Z #10 18.63  + click==8.4.1
+2026-12-18T03:21:16.3210923Z #10 18.63  + distro==1.9.0
+2026-12-18T03:21:16.3210962Z #10 18.63  + docstring-parser==0.18.0
+2026-12-18T03:21:16.3210999Z #10 18.63  + durationpy==0.10
+2026-12-18T03:21:16.3211122Z #10 18.63  + et-xmlfile==2.0.0
+2026-12-18T03:21:16.3211194Z #10 18.63  + fastapi==0.136.3
+2026-12-18T03:21:16.3211229Z #10 18.63  + fastuuid==0.14.0
+2026-12-18T03:21:16.3211338Z #10 18.63  + filelock==3.29.1
+2026-12-18T03:21:16.3211494Z #10 18.63  + flatbuffers==25.12.19
+2026-12-18T03:21:16.3211594Z #10 18.63  + frozenlist==1.8.0
+2026-12-18T03:21:16.3211630Z #10 18.63  + fsspec==2026.4.0
+2026-12-18T03:21:16.3211705Z #10 18.63  + gitdb==4.0.12
+2026-12-18T03:21:16.3211745Z #10 18.63  + gitpython==3.1.50
+2026-12-18T03:21:16.3211780Z #10 18.63  + googleapis-common-protos==1.75.0
+2026-12-18T03:21:16.3211836Z #10 18.63  + grpcio==1.81.0
+2026-12-18T03:21:16.3212596Z #10 18.63  + h11==0.16.0
+2026-12-18T03:21:16.3212653Z #10 18.63  + hf-xet==1.5.1
+2026-12-18T03:21:16.3212830Z #10 18.63  + httpcore==1.0.9
+2026-12-18T03:21:16.3212924Z #10 18.63  + httptools==0.8.0
+2026-12-18T03:21:16.3212992Z #10 18.63  + httpx==0.28.1
+2026-12-18T03:21:16.3213357Z #10 18.63  + huggingface-hub==1.16.1
+2026-12-18T03:21:16.3213554Z #10 18.63  + idna==3.18
+2026-12-18T03:21:16.3213628Z #10 18.63  + importlib-metadata==8.9.0
+2026-12-18T03:21:16.3213686Z #10 18.63  + importlib-resources==7.1.0
+2026-12-18T03:21:16.3213774Z #10 18.63  + itsdangerous==2.2.0
+2026-12-18T03:21:16.3214020Z #10 18.63  + jinja2==3.1.6
+2026-12-18T03:21:16.3214071Z #10 18.63  + jiter==0.15.0
+2026-12-18T03:21:16.3214129Z #10 18.63  + jsonschema==4.26.0
+2026-12-18T03:21:16.3214674Z #10 18.63  + jsonschema-specifications==2025.9.1
+2026-12-18T03:21:16.3215004Z #10 18.63  + kubernetes==36.0.2
+2026-12-18T03:21:16.3215241Z #10 18.63  + litellm==1.88.6
+2026-12-18T03:21:16.3215319Z #10 18.63  + markdown-it-py==4.2.0
+2026-12-18T03:21:16.3215416Z #10 18.63  + markupsafe==3.0.3
+2026-12-18T03:21:16.3215512Z #10 18.63  + mdurl==0.1.2
+2026-12-18T03:21:16.3215557Z #10 18.63  + mmh3==5.2.1
+2026-12-18T03:21:16.3216369Z #10 18.63  + multidict==6.9.1
+2026-12-18T03:21:16.3216449Z #10 18.63  + narwhals==2.22.1
+2026-12-18T03:21:16.3216497Z #10 18.63  + numpy==2.4.6
+2026-12-18T03:21:16.3216535Z #10 18.63  + oauthlib==3.3.1
+2026-12-18T03:21:16.3216583Z #10 18.63  + onnxruntime==1.26.0
+2026-12-18T03:21:16.3216618Z #10 18.63  + openai==2.41.0
+2026-12-18T03:21:16.3216827Z #10 18.63  + openpyxl==3.1.5
+2026-12-18T03:21:16.3216945Z #10 18.63  + opentelemetry-api==1.42.1
+2026-12-18T03:21:16.3217622Z #10 18.63  + opentelemetry-exporter-otlp-proto-common==1.42.1
+2026-12-18T03:21:16.3217790Z #10 18.63  + opentelemetry-exporter-otlp-proto-grpc==1.42.1
+2026-12-18T03:21:16.3217895Z #10 18.63  + opentelemetry-proto==1.42.1
+2026-12-18T03:21:16.3217995Z #10 18.63  + opentelemetry-sdk==1.42.1
+2026-12-18T03:21:16.3218305Z #10 18.63  + opentelemetry-semantic-conventions==0.63b1
+2026-12-18T03:21:16.3218343Z #10 18.63  + orjson==3.11.9
+2026-12-18T03:21:16.3218508Z #10 18.63  + overrides==7.7.0
+2026-12-18T03:21:16.3218613Z #10 18.63  + packaging==26.2
+2026-12-18T03:21:16.3218648Z #10 18.63  + pandas==3.0.3
+2026-12-18T03:21:16.3218676Z #10 18.63  + pillow==12.2.0
+2026-12-18T03:21:16.3218760Z #10 18.63  + propcache==0.5.2
+2026-12-18T03:21:16.3218856Z #10 18.63  + protobuf==6.33.6
+2026-12-18T03:21:16.3218900Z #10 18.63  + pyarrow==24.0.0
+2026-12-18T03:21:16.3218963Z #10 18.63  + pybase64==1.4.3
+2026-12-18T03:21:16.3219011Z #10 18.63  + pydantic==2.13.4
+2026-12-18T03:21:16.3219039Z #10 18.63  + pydantic-core==2.46.4
+2026-12-18T03:21:16.3219068Z #10 18.63  + pydantic-settings==2.16.3
+2026-12-18T03:21:16.3219098Z #10 18.63  + pydeck==0.9.2
+2026-12-18T03:21:16.3219125Z #10 18.63  + pygments==2.20.0
+2026-12-18T03:21:16.3219152Z #10 18.63  + pypika==0.51.1
+2026-12-18T03:21:16.3219226Z #10 18.63  + pyproject-hooks==1.2.0
+2026-12-18T03:21:16.3219274Z #10 18.63  + pyreadstat==1.3.5
+2026-12-18T03:21:16.3219384Z #10 18.63  + python-dateutil==2.9.0.post0
+2026-12-18T03:21:16.3219461Z #10 18.63  + python-dotenv==1.2.2
+2026-12-18T03:21:16.3219605Z #10 18.63  + python-multipart==0.0.32
+2026-12-18T03:21:16.3219709Z #10 18.63  + pyyaml==6.0.3
+2026-12-18T03:21:16.3220023Z #10 18.63  + referencing==0.37.0
+2026-12-18T03:21:16.3220222Z #10 18.63  + regex==2026.5.9
+2026-12-18T03:21:16.3220345Z #10 18.63  + requests==2.34.2
+2026-12-18T03:21:16.3220480Z #10 18.63  + requests-oauthlib==2.0.0
+2026-12-18T03:21:16.3220564Z #10 18.63  + rich==15.0.0
+2026-12-18T03:21:16.3220678Z #10 18.63  + rpds-py==2026.5.1
+2026-12-18T03:21:16.3220769Z #10 18.63  + shellingham==1.5.4
+2026-12-18T03:21:16.3220877Z #10 18.63  + six==1.17.0
+2026-12-18T03:21:16.3221005Z #10 18.63  + smmap==5.0.3
+2026-12-18T03:21:16.3221107Z #10 18.63  + sniffio==1.3.1
+2026-12-18T03:21:16.3221210Z #10 18.63  + starlette==1.3.1
+2026-12-18T03:21:16.3221298Z #10 18.63  + streamlit==1.58.0
+2026-12-18T03:21:16.3221410Z #10 18.63  + structlog==26.1.0
+2026-12-18T03:21:16.3221524Z #10 18.63  + tenacity==9.1.4
+2026-12-18T03:21:16.3221592Z #10 18.63  + tiktoken==0.13.0
+2026-12-18T03:21:16.3221743Z #10 18.63  + tokenizers==0.23.1
+2026-12-18T03:21:16.3221924Z #10 18.63  + toml==0.10.2
+2026-12-18T03:21:16.3221994Z #10 18.63  + tqdm==4.68.1
+2026-12-18T03:21:16.3222108Z #10 18.63  + typer==0.26.7
+2026-12-18T03:21:16.3222216Z #10 18.63  + typing-extensions==4.16.0
+2026-12-18T03:21:16.3222298Z #10 18.63  + typing-inspection==0.4.2
+2026-12-18T03:21:16.3222384Z #10 18.63  + urllib3==2.8.0
+2026-12-18T03:21:16.3222553Z #10 18.63  + uvicorn==0.49.0
+2026-12-18T03:21:16.3222609Z #10 18.63  + uvloop==0.22.1
+2026-12-18T03:21:16.3222643Z #10 18.63  + watchdog==6.0.0
+2026-12-18T03:21:16.3222690Z #10 18.63  + watchfiles==1.2.0
+2026-12-18T03:21:16.3222795Z #10 18.63  + websocket-client==1.9.0
+2026-12-18T03:21:16.3222842Z #10 18.63  + websockets==16.0
+2026-12-18T03:21:16.3222875Z #10 18.63  + yarl==1.25.1
+2026-12-18T03:21:16.3223027Z #10 18.63  + zipp==4.1.0
+2026-12-18T03:21:16.7158989Z #10 DONE 19.2s
+2026-12-18T03:21:16.8674056Z 
+2026-12-18T03:21:16.8674590Z #11 [stage-1  6/11] COPY vendor/sdtm-pedia/knowledge_base ./vendor/sdtm-pedia/knowledge_base
+2026-12-18T03:21:16.9425757Z #11 DONE 0.2s
+2026-12-18T03:21:17.0579500Z 
+2026-12-18T03:21:17.0580025Z #12 [stage-1  7/11] COPY server ./server
+2026-12-18T03:21:17.0580370Z #12 DONE 0.0s
+2026-12-18T03:21:17.0580517Z 
+2026-12-18T03:21:17.0580588Z #13 [stage-1  8/11] COPY ui ./ui
+2026-12-18T03:21:17.0580638Z #13 DONE 0.0s
+2026-12-18T03:21:17.0580966Z 
+2026-12-18T03:21:17.0581041Z #14 [stage-1  9/11] COPY webchat ./webchat
+2026-12-18T03:21:17.0581086Z #14 DONE 0.0s
+2026-12-18T03:21:17.0581133Z 
+2026-12-18T03:21:17.0581234Z #15 [stage-1 10/11] COPY scripts ./scripts
+2026-12-18T03:21:17.0581285Z #15 DONE 0.0s
+2026-12-18T03:21:17.2413241Z 
+2026-12-18T03:21:17.2413728Z #16 [stage-1 11/11] COPY eval ./eval
+2026-12-18T03:21:17.2413800Z #16 DONE 0.0s
+2026-12-18T03:21:17.2414082Z 
+2026-12-18T03:21:17.2414263Z #17 exporting to image
+2026-12-18T03:21:17.2414325Z #17 exporting layers
+2026-12-18T03:21:43.8389855Z #17 exporting layers 26.7s done
+2026-12-18T03:21:44.0122746Z #17 exporting manifest sha256:45be0c901f47fd32a725a292a6049e6d20a07df34d129b9b4cbc411dcc15ff3e done
+2026-12-18T03:21:44.0123650Z #17 exporting config sha256:e83d0f55d8d89d57756ad6c758e9134a58c2f418301f1e18396d0fedb07c3cee done
+2026-12-18T03:21:44.0123776Z #17 exporting attestation manifest sha256:6abb423a02ed7d8854ff2712534fc9f0de8eaa674d61ad7596d46ac3ed031656 done
+2026-12-18T03:21:44.0124248Z #17 exporting manifest list sha256:7cdaeb0ea7151748b215b28342c83edd41e9188789fd1ba7562c622a2aa1cd76 done
+2026-12-18T03:21:44.0124819Z #17 naming to 192.168.100.58/bojiang/sdtm-rag:b31d27af7599e5986e2b70c83058fd0c5a1f0fdd done
+2026-12-18T03:21:44.0125006Z #17 unpacking to 192.168.100.58/bojiang/sdtm-rag:b31d27af7599e5986e2b70c83058fd0c5a1f0fdd
+2026-12-18T03:21:50.6063157Z #17 unpacking to 192.168.100.58/bojiang/sdtm-rag:b31d27af7599e5986e2b70c83058fd0c5a1f0fdd 6.7s done
+2026-12-18T03:21:50.6868966Z #17 DONE 33.5s
+2026-12-18T03:21:50.7305317Z The push refers to repository [192.168.100.58/bojiang/sdtm-rag]
+2026-12-18T03:21:50.8650389Z 44136fa355b3: Waiting
+2026-12-18T03:21:50.8651478Z d5153da8093f: Waiting
+2026-12-18T03:21:50.8651573Z a31c4e147be7: Waiting
+2026-12-18T03:21:50.8651941Z 9ebf9a1d0c9c: Waiting
+2026-12-18T03:21:50.9642452Z 44136fa355b3: Waiting
+2026-12-18T03:21:50.9646029Z a31c4e147be7: Layer already exists
+2026-12-18T03:21:50.9646372Z 9ebf9a1d0c9c: Layer already exists
+2026-12-18T03:21:50.9647266Z c76390185799: Waiting
+2026-12-18T03:21:50.9647313Z 8e86e5ab3004: Waiting
+2026-12-18T03:21:51.0675297Z 44136fa355b3: Already exists
+2026-12-18T03:21:51.0676154Z 1b7b4f14a160: Waiting
+2026-12-18T03:21:51.0676426Z 89119e2c7ff9: Waiting
+2026-12-18T03:21:51.0676837Z c76390185799: Layer already exists
+2026-12-18T03:21:51.0677038Z 8e86e5ab3004: Layer already exists
+2026-12-18T03:21:51.0677340Z 3f303be905a0: Waiting
+2026-12-18T03:21:51.1674427Z 1f793c7be761: Waiting
+2026-12-18T03:21:51.1675818Z 3f303be905a0: Waiting
+2026-12-18T03:21:51.1675983Z 41a261caabae: Waiting
+2026-12-18T03:21:51.1676034Z d5153da8093f: Pushed
+2026-12-18T03:21:51.1676145Z 1b7b4f14a160: Waiting
+2026-12-18T03:21:51.1676261Z 89119e2c7ff9: Waiting
+2026-12-18T03:21:51.2648054Z 3f303be905a0: Waiting
+2026-12-18T03:21:51.2648755Z 1f793c7be761: Waiting
+2026-12-18T03:21:51.3654466Z 3f303be905a0: Waiting
+2026-12-18T03:21:51.3654963Z 1f793c7be761: Waiting
+2026-12-18T03:21:51.4644638Z 89119e2c7ff9: Pushed
+2026-12-18T03:21:51.4645461Z 3f303be905a0: Waiting
+2026-12-18T03:21:51.4645966Z 7983a888b766: Waiting
+2026-12-18T03:21:52.0656365Z 5cbe3fb69f5b: Waiting
+2026-12-18T03:21:52.0657261Z 3f303be905a0: Pushed
+2026-12-18T03:21:52.1650824Z 5cbe3fb69f5b: Waiting
+2026-12-18T03:21:52.2649004Z 7983a888b766: Pushed
+2026-12-18T03:21:52.2650334Z 5cbe3fb69f5b: Waiting
+2026-12-18T03:21:52.2650573Z f8a6df3ac71e: Waiting
+2026-12-18T03:21:52.3651233Z f8a6df3ac71e: Waiting
+2026-12-18T03:21:52.5648517Z ff0419b4619f: Waiting
+2026-12-18T03:21:52.5649494Z 5cbe3fb69f5b: Pushed
+2026-12-18T03:21:52.6685615Z ff0419b4619f: Waiting
+2026-12-18T03:21:52.7689045Z ff0419b4619f: Waiting
+2026-12-18T03:21:52.7692780Z f09da1a351e1: Waiting
+2026-12-18T03:21:52.7693409Z 1f793c7be761: Pushed
+2026-12-18T03:21:52.8653547Z f09da1a351e1: Waiting
+2026-12-18T03:21:52.9650322Z f09da1a351e1: Waiting
+2026-12-18T03:21:52.9652140Z f8a6df3ac71e: Pushed
+2026-12-18T03:21:53.2646293Z ff0419b4619f: Pushed
+2026-12-18T03:21:53.4644932Z f09da1a351e1: Pushed
+2026-12-18T03:21:58.1657182Z 1b7b4f14a160: Pushed
+2026-12-18T03:23:09.6637770Z 41a261caabae: Pushed
+2026-12-18T03:23:10.1713333Z b31d27af7599e5986e2b70c83058fd0c5a1f0fdd: digest: sha256:7cdaeb0ea7151748b215b28342c83edd41e9188789fd1ba7562c622a2aa1cd76 size: 856
+2026-12-18T03:23:10.3341840Z ::group::Run docker logout "$REGISTRY" || true
+2026-12-18T03:23:10.3341975Z docker logout "$REGISTRY" || true
+2026-12-18T03:23:10.3342041Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T03:23:10.3342103Z ::endgroup::
+2026-12-18T03:23:10.3602835Z Removing login credentials for 192.168.100.58
+2026-12-18T03:23:10.3751906Z evaluating expression 'always()'
+2026-12-18T03:23:10.3752129Z expression 'always()' evaluated to 'true'
+2026-12-18T03:23:10.3752188Z ⭐ Run Post actions/checkout@v4
+2026-12-18T03:23:10.3752279Z Writing entry to tarball workflow/outputcmd.txt len:0
+2026-12-18T03:23:10.3752364Z Writing entry to tarball workflow/statecmd.txt len:0
+2026-12-18T03:23:10.3752412Z Writing entry to tarball workflow/pathcmd.txt len:0
+2026-12-18T03:23:10.3752455Z Writing entry to tarball workflow/envs.txt len:0
+2026-12-18T03:23:10.3752492Z Writing entry to tarball workflow/SUMMARY.md len:0
+2026-12-18T03:23:10.3752542Z Extracting content to '/var/run/act'
+2026-12-18T03:23:10.3770198Z run post step for 'actions/checkout@v4'
+2026-12-18T03:23:10.3770707Z executing remote job container: [node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js]
+2026-12-18T03:23:10.3863473Z   🐳  docker exec cmd=[node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js] user= workdir=
+2026-12-18T03:23:10.3863563Z Exec command '[node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js]'
+2026-12-18T03:23:10.3863749Z Working directory '/workspace/bojiang/sdtm-rag'
+2026-12-18T03:23:10.4493851Z [command]/usr/bin/git version
+2026-12-18T03:23:10.4514999Z git version 2.56.0
+2026-12-18T03:23:10.4524538Z ***
+2026-12-18T03:23:10.4531745Z Temporarily overriding HOME='/tmp/d5df753e-a88c-43bb-a3a0-77b80e68518f' before making global git config changes
+2026-12-18T03:23:10.4531984Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T03:23:10.4533971Z [command]/usr/bin/git config --global --add safe.directory /workspace/bojiang/sdtm-rag
+2026-12-18T03:23:10.4549989Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T03:23:10.4563643Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T03:23:10.4734672Z Entering 'vendor/sdtm-pedia'
+2026-12-18T03:23:10.4773283Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/192\.168\.100\.58\/\.extraheader
+2026-12-18T03:23:10.4785417Z http.https://192.168.100.58/.extraheader
+2026-12-18T03:23:10.4790835Z [command]/usr/bin/git config --local --unset-all http.https://192.168.100.58/.extraheader
+2026-12-18T03:23:10.4803854Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/192\.168\.100\.58\/\.extraheader' && git config --local --unset-all 'http.https://192.168.100.58/.extraheader' || :"
+2026-12-18T03:23:10.4894932Z Entering 'vendor/sdtm-pedia'
+2026-12-18T03:23:10.4903797Z http.https://192.168.100.58/.extraheader
+2026-12-18T03:23:10.4926017Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T03:23:10.4938840Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T03:23:10.5028698Z Entering 'vendor/sdtm-pedia'
+2026-12-18T03:23:10.5036032Z file:/workspace/bojiang/sdtm-rag/.git/modules/vendor/sdtm-pedia/config	remote.origin.url
+2026-12-18T03:23:10.5051682Z [command]/usr/bin/git config --file /workspace/bojiang/sdtm-rag/.git/modules/vendor/sdtm-pedia/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T03:23:10.5107066Z   ✅  Success - Post actions/checkout@v4
+2026-12-18T03:23:10.5162721Z Cleaning up container for job deploy
+2026-12-18T03:23:11.3988462Z Removed container: 12e6e0f23153542c62b81f3ef8b2d5251943808b172e07a6485234bbb3b1be27
+2026-12-18T03:23:11.4001911Z   🐳  docker volume rm GITEA-ACTIONS-TASK-484-WORKFLOW-sdtm-rag-JOB-deploy-6adce542dd2ad546d575fffff6cec00a14d32732d6ae752d6d333a051f695aed
+2026-12-18T03:23:11.8457526Z   🐳  docker volume rm GITEA-ACTIONS-TASK-484-WORKFLOW-sdtm-rag-JOB-deploy-6adce542dd2ad546d575fffff6cec00a14d32732d6ae752d6d333a051f695aed-env
+2026-12-18T03:23:11.8981647Z Cleaning up network for job deploy, and network name is: GITEA-ACTIONS-TASK-484-WORKFLOW-sdtm-rag-JOB-deploy-6adce542dd2ad546d575fffff6cec00a14d32732d6ae752d6d333a051f695aed-deploy-network
+2026-12-18T03:23:11.9341195Z 🏁  Job succeeded
+2026-12-18T03:23:11.9395448Z expression '${{ steps.tag.outputs.tag }}' rewritten to 'format('{0}', steps.tag.outputs.tag)'
+2026-12-18T03:23:11.9395654Z evaluating expression 'format('{0}', steps.tag.outputs.tag)'
+2026-12-18T03:23:11.9396069Z expression 'format('{0}', steps.tag.outputs.tag)' evaluated to '%!t(string=b31d27af7599e5986e2b70c83058fd0c5a1f0fdd)'

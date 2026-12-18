@@ -14,8 +14,8 @@
     "S9": "done",
     "S10": "done"
   },
-  "status": "第二轮完成; 本地提交, 未 push / 未部署; 上线待主人同意",
-  "next_step": "第三轮 T4 上线",
+  "status": "done (三轮全部上线 2026-12-18)",
+  "next_step": "无 (本单元收尾); 待主人: 登录过期 401 英文原句 (审查第 5 条)",
   "round2": {
     "started": "2026-12-18",
     "decided_by": "bot 受托代裁",
@@ -38,8 +38,8 @@
       "T1": "done",
       "T2": "done (pr-review-toolkit:code-reviewer: PASS 有条件, 已处理)",
       "T3": "done",
-      "T4": "in_progress",
-      "T5": "pending"
+      "T4": "done (run 311 只构建 / run 312 部署, 镜像 b31d27a, 两站上线; evidence/deploy_r3/DEPLOY.md)",
+      "T5": "done"
     }
   }
 }

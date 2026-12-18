@@ -1,0 +1,21 @@
+AESER 与 AESEV 的区别
+
+二者都是 AE 域中的 Record Qualifier，但描述的是不同维度：AESEV 描述事件的严重程度（强度），AESER 描述事件是否符合法规定义的“严重不良事件”（seriousness）。 两者相互独立，严重程度高不等于属于严重事件。
+
+项目	AESEV	AESER
+Label	Severity/Intensity	Serious Event
+Type	Char	Char
+Role	Record Qualifier	Record Qualifier
+Core	Perm	Exp
+Controlled Terms	C66769（Severity/Intensity Scale for Adverse Events，非扩展）	C66742（No Yes Response）
+含义	事件的严重程度或强度	事件是否为严重事件（是/否）
+
+AESEV：取值为 MILD、MODERATE、SEVERE 等强度等级。C66769 的取值包括 MILD（C41338）、MODERATE（C41339）、SEVERE（C41340）。
+
+AESER：使用 No Yes Response codelist（C66742），用于标识事件是否为严重事件。当 CRF 逐项收集严重性类别时，AESER 可由各类别变量推导得出。
+
+与严重性类别变量的关系：AESER 通常与一组原因类变量配合使用，包括 AESCAN、AESCONG、AESDISAB、AESDTH、AESHOSP、AESLIFE、AESOD、AESMIE、AESINTV、AEUNANT，它们同样使用 C66742。若 CRF 先问“Serious?”再勾选类别，则选“否”时类别变量可为空；选“是”时至少应有一个类别为“Y”。AESCAN 和 AESOD 不属于 ICH 严重事件定义，仅用于沿用旧指南的研究中。
+
+示例对照：在 AE Example 1 中，第 1 行 AESEV 为 SEVERE，但 AESER 为 N，说明强度为重度的事件不一定是严重事件；第 3 行 AESER 为 Y（AESHOSP、AESLIFE 为 Y），AESEV 为 MODERATE，说明中度事件也可以是严重事件。
+
+其他相关规则：若研究采用 CTCAE 等标准毒性分级，应使用 AETOXGR 代替 AESEV。通常 AESEV 与 AETOXGR 只填其一，个别情况下两者可同时填写。

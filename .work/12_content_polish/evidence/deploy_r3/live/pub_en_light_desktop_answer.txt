@@ -1,0 +1,20 @@
+AESER is the overall regulatory seriousness flag, and AESEV is the clinical severity or intensity of the event. They answer different questions, so an event can be severe but not serious, or serious but only moderate.
+
+Attribute	AESER	AESEV
+Label	Serious Event	Severity/Intensity
+Type	Char	Char
+Role	Record Qualifier	Record Qualifier
+Core	Exp	Perm
+Controlled Terms	C66742 (No Yes Response)	C66769 (Severity/Intensity Scale for Adverse Events)
+Meaning	Whether the event meets any seriousness criterion	How intense the event is
+
+AESEV is defined as "the severity or intensity of the event," with examples "MILD," "MODERATE," and "SEVERE". Its codelist C66769 is non-extensible and contains MILD (C41338), MODERATE (C41339), and SEVERE (C41340).
+
+AESER uses the No Yes Response codelist (C66742) and is a yes/no flag. The seriousness reasons are captured separately in qualifiers such as AESCONG, AESDISAB, AESDTH, AESHOSP, AESLIFE, AESMIE, and AESINTV, all of which use C66742. If the CRF asks "Serious?" first, the category variables may be null when the answer is No. If the answer is Yes, at least one category should be "Y." If the CRF collects each category separately, AESER can be derived from them.
+
+The examples show why the two are independent. In Example 1, the PULMONARY EMBOLISM record has AESEV = MODERATE and AESER = Y, with AESHOSP and AESLIFE set to Y. The non-serious events in that example have AESER = N.
+
+Two related points:
+
+If the study grades events with CTCAE, AETOXGR should be used instead of AESEV. Usually only one of the two is populated.
+The knowledge base context does not include the individual C66742 value codes, so I can't confirm them here. They should be checked in the terminology file.
