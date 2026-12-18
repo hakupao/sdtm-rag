@@ -1,0 +1,4 @@
+{"unit": "12_content_polish round 2 (copy long tail)", "branch": "hakupao/webchat-copy-cleanup", "started": "2026-12-18",
+ "steps": {"S1": "done", "S2": "done", "S3": "done", "S4": "done", "S5": "done", "S6": "done", "S7": "done", "S8": "done", "S9": "done", "S10": "done"},
+ "status": "本地提交完成, 未 push / 未部署; 上线待主人同意 (只构建 → 测试端口 → 正式部署)",
+ "next_step": "主人拍板 (见 RETROSPECTIVE_copy_longtail.md 缺口与 worker 汇报) 后上线"}

@@ -1,0 +1,24 @@
+# 12 内容整理 · 第二轮: 问答站文案长尾 (2026-12-18)
+
+Tier 2。分支 `hakupao/webchat-copy-cleanup`, 只本地提交, 不 push / 不部署 (公开部署开关开着, push main 即部署)。
+上一轮处理记录: `evidence/rag/AUDIT_FIXES.md` (R-6「长尾未做」即本轮第 1 项); 审查清单 `sdtm-pedia/.work/12_content_polish/AUDIT.md`。
+
+| # | step | 产物 / 验收 |
+|---|---|---|
+| S1 | 私有档未翻译标签机械找全: 加私有档 en-US 无中日文、ja-JP 无中文的浏览器测试, 桩里让库判定 chip、每条来源库徽章、研读包徽章 (三态)、确定性核验徽章、折叠首轮、画面页行都渲染出来; 先跑红, 红单即「全部找出来」的清单 | `evidence/copy_longtail/s1_red.txt` |
+| S2 | 把这些标签搬进 `i18n.js` 三语 (index.html 检索范围控件、render.js 库标签与折叠首轮、dossier.js、grounding.js、pdfpages.js); 服务端下发的字符串 (核验原因、422 detail) 不改, 列为残留 | 测试转绿 |
+| S3 | 长尾文案: 中文全角标点 + 书面语; 日文括号与冒号统一; 英文去口语。承诺类句子只动标点与不改语义的措辞, 重新核对 `p3_4c_productize.md` 后更新两个指纹 | 私有档逐句原文→新文表 `evidence/copy_longtail/CHANGES.md` |
+| S4 | 额度徽标用词: 三语正式说法, 写明剩余次数与每日上限; 徽标显示本地时刻, title 里写明 UTC 0 点; 题/次/問统一 | 窄屏 + 641–1280 顶栏几何测试通过 |
+| S5 | 基线 / 测试同步: zh_pre_3_4c.json 拿掉改写的 key + 新日期测试钉新句; 浏览器测试加 `_REWORDED_2026_12_18`; index.html 默认文字 | node + pytest 全绿 |
+| S6 | `docs/project_details{,_CN}.md` (及 README 中英) 测试数与跳过原因按最终提交实测改准, 写明环境 | `evidence/copy_longtail/pytest_ci_equiv.txt` (无 Playwright, 同 CI) + `pytest_with_playwright.txt` |
+| S7 | 浏览器检查两档 × 三语截图 | `evidence/copy_longtail/shots/` |
+| S8 | run 289 部署记录独立审查 (`oh-my-claudecode:verifier`), 报告原样存档 | `evidence/deploy/REVIEW_run289.md` |
+| S9 | 文案改动独立审查 (规则 D, 另一 subagent_type) + 规则 A 抽检 | `evidence/copy_longtail/step_copy_audit.md` |
+| S10 | retro + PROGRESS 不动 (未上线); 汇报 | `docs/retrospectives/RETROSPECTIVE_copy_longtail.md` |
+
+## 规则 A 预登记
+本轮属「改写」: 长尾句子逐句改写。抽检 N = 15 条 (从 CHANGES.md 改动清单按行号等距抽取, 不由撰写者挑) + 承诺类句子全部 (PROMISE_KEYS 中改动的每一条)。
+判据: 每条三语语义一致; 与改前语义一致 (承诺类对照 `p3_4c_productize.md` 核实表); 无新增绝对化用语。由独立 reviewer 执行。
+
+## 边界
+不改服务端行为、不改检索、不改系统提示词 ⇒ 不跑检索闸。README 首图若含改动的字, 列为待重拍或重拍。

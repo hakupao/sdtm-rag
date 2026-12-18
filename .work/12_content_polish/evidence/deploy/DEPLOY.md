@@ -86,3 +86,15 @@ sh $E/hash_check.sh $TAG https://sdtm.bojiang.org http://localhost:18200
 # 隔离: 见 docs/plans/P3_4_tunnel_drill.md 第 3 步的 LAN / NET 与 probe 命令, 再 isolation_probe.py judge --isolated-net 10.201.8.0/24
 # 派发 (各一次): POST <Gitea API>/repos/bojiang/sdtm-rag/actions/workflows/sdtm-rag.yml/dispatches, 正文见第 2 / 4 步
 ```
+
+## 独立审查后更正 (2026-12-18)
+
+审查报告原文: `REVIEW_run289.md` (审查方 `oh-my-claudecode:verifier`, 结论「PASS 有条件」, 未发现需要回滚的问题)。上文原样保留 (规则 B), 以下更正以本节为准:
+
+- **第 4 步「轮询只记到 10:38:45」不对** (审查发现 1): `poll_deploy.log` 首行 10:36:48、末行 10:43:47, 共 391 行, 约 410 秒, 即按预定跑完; 小结缺口 ③「ssh 后台跑会提前结束」没有证据, 撤回。
+  日志里另有一处此前没写: 10:40:22.536 公开侧一次 `pubhealth=000000` (curl `--max-time 1` 超时, 前后均为 200), 原因未查 (可能碰上每分钟一次的隔离巡检); 记为部署后孤立的单次失败样本。
+  复核: `head -1 poll_deploy.log; tail -1 poll_deploy.log; wc -l poll_deploy.log; grep -n 'pubhealth=000' poll_deploy.log`
+- **测试端口「逐题 0 差」只对 recall 成立** (审查发现 3): `testport_out.txt` 里 `top5_sources_diff_count` CDISC 为 1 题、study 为 3 题, 记录与提交说明都没写。本次改动不碰检索, 多半是同分排序噪声, 但没有证据, 记为未解释。复核: `grep -n top5 testport_out.txt`
+- **隔离判定的输入文件与 run 285 逐字节相同** (审查发现 2): `cmp ../../../11_showcase_redesign/evidence/deploy/iso_after.json iso_after.json` 相同, 文件里没有时间与镜像标识, 无法证明是 run 289 之后取的; judge 输出与 `nft list table` 没有归档。结论降为「判定逻辑可复核, 取样时间未证实」。
+- `hash_check.sh` 在 n=0 或有不同时退出码 1, 并打印对照提交号 (审查发现 6)。
+- 下次上线时补存 (审查建议 2、4、5): judge 输出 + `nft list table` + 探测时间; run 的 job 日志或 API 回包 (去敏); 私有站浏览器检查的 JSON 摘要 (不含地址、不含截图)。镜像 `sha256:fc28e46eb687…` 是本地镜像 ID, 不是 registry digest (审查发现 7)。

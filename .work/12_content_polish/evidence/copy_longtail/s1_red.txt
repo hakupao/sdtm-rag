@@ -1,0 +1,69 @@
+## en-US: 42 处
+- 首次答案 (未过确定性核验, 已折叠; 不进入后续对话上下文)
+- ⟳ 首次答案未过确定性核验: unknown OID X1 · 以下为重答
+- 判定: 両方
+- 📖 研读包 · 2 章 · 12,345 字 · auto:mapping · abc123
+- ✓ 重答后通过确定性核验 (首次未过: unknown OID X1)（语言未判）
+- 画面页附图
+- 规则 R1
+- 標準
+- 本研究
+- 判定: 本研究
+- 📖 研读包 · 已手动关闭
+- 画面页: 未附图 (渲染失败)
+- 规则 R2
+- 判定: 標準
+- 📖 研读包 · 当前模型未启用自动挂载（本题命中；需要时选「研读:开」）
+- ⚠ 未过确定性核验 (时间不足, 未重答): lang mismatch
+- · 确定性核验未运行
+- CDISC 標準
+- 本研究 (ST01)
+- 研读 · 自动
+- 研读 · 开
+- 研读 · 关
+- title@dossier-badge=本题跳过了 study 侧检索, 整段喂入 PRT 章节 + EDC 全项目一览
+- title@grounding-badge ok=研读包答案的确定性核验: 引用的 EDC OID 是否都在一览中、答题语言是否与问句一致
+- title@pdf-lead=答案里「画面目視判読 p.NN」的出处就是以下页。
+R1: 命中卡片含 ≥2 个非显示活动 × 提问带时点/差异类词 (visit / 時点 / 違い …)
+- title@pdf-rule=答案里「画面目視判読 p.NN」的出处就是以下页。
+R1: 命中卡片含 ≥2 个非显示活动 × 提问带时点/差异类词 (visit / 時点 / 違い …)
+- title@pdf-lead=触发规则命中, 但没有一页渲染成功, 本次答案不含画面判读依据。
+R2: 命中卡片含条件式来自别处的项目 × 提问带条件/显示类词 (条件 / いつ / 表示 …)
+- title@pdf-rule=触发规则命中, 但没有一页渲染成功, 本次答案不含画面判读依据。
+R2: 命中卡片含条件式来自别处的项目 × 提问带条件/显示类词 (条件 / いつ / 表示 …)
+- title@grounding-badge warn=研读包答案的确定性核验: 引用的 EDC OID 是否都在一览中、答题语言是否与问句一致
+- title@grounding-badge neutral=研读包答案的确定性核验: 引用的 EDC OID 是否都在一览中、答题语言是否与问句一致
+- title@scope=検索範囲 (未選択 = 自動判定)
+- title@scope-dossier=研读模式: 域级映射题整段喂入 PRT 章节 + EDC 全项目一览。Claude Opus 5 下映射题自动挂载; 其他模型命中时徽章提示, 需要时选「研读:开」
+- aria-label@scope-dossier=研读模式
+- option@scope-dossier=研读 · 自动
+- option@scope-dossier=研读 · 开
+- option@scope-dossier=研读 · 关
+## ja-JP: 25 处
+- 首次答案 (未过确定性核验, 已折叠; 不进入后续对话上下文)
+- ⟳ 首次答案未过确定性核验: unknown OID X1 · 以下为重答
+- 📖 研读包 · 2 章 · 12,345 字 · auto:mapping · abc123
+- ✓ 重答后通过确定性核验 (首次未过: unknown OID X1)（语言未判）
+- 📖 研读包 · 已手动关闭
+- 📖 研读包 · 当前模型未启用自动挂载（本题命中；需要时选「研读:开」）
+- ⚠ 未过确定性核验 (时间不足, 未重答): lang mismatch
+- 研读 · 自动
+- 研读 · 开
+- 研读 · 关
+- title@dossier-badge=本题跳过了 study 侧检索, 整段喂入 PRT 章节 + EDC 全项目一览
+- title@grounding-badge ok=研读包答案的确定性核验: 引用的 EDC OID 是否都在一览中、答题语言是否与问句一致
+- title@pdf-lead=答案里「画面目視判読 p.NN」的出处就是以下页。
+R1: 命中卡片含 ≥2 个非显示活动 × 提问带时点/差异类词 (visit / 時点 / 違い …)
+- title@pdf-rule=答案里「画面目視判読 p.NN」的出处就是以下页。
+R1: 命中卡片含 ≥2 个非显示活动 × 提问带时点/差异类词 (visit / 時点 / 違い …)
+- title@pdf-lead=触发规则命中, 但没有一页渲染成功, 本次答案不含画面判读依据。
+R2: 命中卡片含条件式来自别处的项目 × 提问带条件/显示类词 (条件 / いつ / 表示 …)
+- title@pdf-rule=触发规则命中, 但没有一页渲染成功, 本次答案不含画面判读依据。
+R2: 命中卡片含条件式来自别处的项目 × 提问带条件/显示类词 (条件 / いつ / 表示 …)
+- title@grounding-badge warn=研读包答案的确定性核验: 引用的 EDC OID 是否都在一览中、答题语言是否与问句一致
+- title@grounding-badge neutral=研读包答案的确定性核验: 引用的 EDC OID 是否都在一览中、答题语言是否与问句一致
+- title@scope-dossier=研读模式: 域级映射题整段喂入 PRT 章节 + EDC 全项目一览。Claude Opus 5 下映射题自动挂载; 其他模型命中时徽章提示, 需要时选「研读:开」
+- aria-label@scope-dossier=研读模式
+- option@scope-dossier=研读 · 自动
+- option@scope-dossier=研读 · 开
+- option@scope-dossier=研读 · 关
