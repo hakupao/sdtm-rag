@@ -50,7 +50,7 @@
 | 38 | `web.s.other` | 两档 | ⚠ 本次未联网 ({status}) | ⚠ 本次未联网（{status}） |
 | 39 | `about.what.p` | 两档 | 针对 CDISC SDTM 标准的检索增强问答: 先从知识库里检索相关段落, 再由大语言模型据此作答, 并列出检索到的来源。 | 针对 CDISC SDTM 标准的检索增强问答：先从知识库中检索相关段落，再由大语言模型据此作答，并列出检索到的来源。 |
 | 40 | `about.what.code` | 两档 | 源代码 (sdtm-rag) | 源代码（sdtm-rag） |
-| 41 | `about.source.p` | 两档 | 知识库来自 sdtm-pedia: 把 CDISC 公开发布的 SDTM v2.0、SDTMIG v3.4 和受控术语整理成的 Markdown 文档。 | 知识库来自 sdtm-pedia：由 CDISC 公开发布的 SDTM v2.0、SDTMIG v3.4 与受控术语整理而成的 Markdown 文档。 |
+| 41 | `about.source.p` | 两档 | 知识库来自 sdtm-pedia: 把 CDISC 公开发布的 SDTM v2.0、SDTMIG v3.4 和受控术语整理成的 Markdown 文档。 | 知识库来自 sdtm-pedia：该项目以 CDISC 公开发布的 SDTM v2.0、SDTMIG v3.4 与受控术语为依据，整理成 Markdown 文档。 |
 | 42 | `about.source.link` | 两档 | sdtm-pedia (知识库) | sdtm-pedia（知识库） |
 | 43 | `about.official.p` | 两档 | 本站与 CDISC 没有隶属、赞助或背书关系。SDTM、SDTMIG 和受控术语是 CDISC 的标准, 正式依据请查 CDISC 发布的原文。回答由模型生成, 可能有错或遗漏, 不能代替标准原文。 | 本站与 CDISC 没有隶属、赞助或背书关系。SDTM、SDTMIG 和受控术语是 CDISC 的标准，正式依据请查阅 CDISC 发布的原文。回答由模型生成，可能存在错误或遗漏，不能代替标准原文。 |
 | 44 | `about.byok.1` | 两档 | 在设置里选一家服务商、填你自己的 API key 就可以用它提问。现在可选: {providers}。 | 在设置中选择服务商并填写您自己的 API key，即可使用该 key 提问。当前可选：{providers}。 |
@@ -140,6 +140,9 @@
 | `notes.quota.reset` | 公开档 | ja |  (毎日 {time} にリセット) | （毎日 {time} にリセット） |
 | `notes.byok.p` | 公开档 | zh | 额度用完或想换个模型时, 可以在设置里选一家服务商、填自己的 API key。这样提问不占免费额度, 模型调用的费用记在你的服务商账户上。 | 额度用完或希望换用其他模型时，可在设置中选择服务商并填写自己的 API key。使用自己的 key 提问不占用免费额度，模型调用的费用计入您的服务商账户。 |
 | `notes.more` | 公开档 | zh | 关于本站 · 本站会记录什么 · key 怎么保存 | 关于本站 · 本站记录的内容 · key 的保存方式 |
+| `quota.rulesByok` | 公开档 | zh | (新 key, 与旧硬编码相同) | 额度规则：使用自己的 key 提问不占用免费额度；免费额度每日 UTC 0 点重置（点击查看详情） |
+| `quota.rulesByok` | 公开档 | en | (新 key) | Quota rules: questions asked with your own key do not use the free quota; the free quota resets daily at 00:00 UTC (click for details) |
+| `quota.rulesByok` | 公开档 | ja | (新 key) | 無料枠のルール：自分のキーでの質問は無料枠を使いません。無料枠は毎日 UTC 0 時にリセット（クリックで詳細） |
 | `quota.rules` | 公开档 | zh | 额度规则 | 额度规则：每日 UTC 0 点重置，徽标显示的是您设备所在时区的时刻（点击查看详情） |
 | `quota.rules` | 公开档 | en | Quota rules | Quota rules: resets daily at 00:00 UTC; the badge shows the time in your device's time zone (click for details) |
 | `quota.rules` | 公开档 | ja | 無料枠のルール | 無料枠のルール：毎日 UTC 0 時にリセット。バッジの時刻は端末のタイムゾーンで表示（クリックで詳細） |
@@ -181,7 +184,9 @@
 | `about.what.p` | 两档 | zh | 针对 CDISC SDTM 标准的检索增强问答: 先从知识库里检索相关段落, 再由大语言模型据此作答, 并列出检索到的来源。 | 针对 CDISC SDTM 标准的检索增强问答：先从知识库中检索相关段落，再由大语言模型据此作答，并列出检索到的来源。 |
 | `about.what.code` | 两档 | zh | 源代码 (sdtm-rag) | 源代码（sdtm-rag） |
 | `about.what.code` | 两档 | ja | ソースコード (sdtm-rag) | ソースコード（sdtm-rag） |
-| `about.source.p` | 两档 | zh | 知识库来自 sdtm-pedia: 把 CDISC 公开发布的 SDTM v2.0、SDTMIG v3.4 和受控术语整理成的 Markdown 文档。 | 知识库来自 sdtm-pedia：由 CDISC 公开发布的 SDTM v2.0、SDTMIG v3.4 与受控术语整理而成的 Markdown 文档。 |
+| `about.source.p` | 两档 | zh | 知识库来自 sdtm-pedia: 把 CDISC 公开发布的 SDTM v2.0、SDTMIG v3.4 和受控术语整理成的 Markdown 文档。 | 知识库来自 sdtm-pedia：该项目以 CDISC 公开发布的 SDTM v2.0、SDTMIG v3.4 与受控术语为依据，整理成 Markdown 文档。 |
+| `about.source.p` | 两档 | en | The knowledge base is sdtm-pedia: the SDTM v2.0, SDTMIG v3.4 and controlled terminology that CDISC has publicly released, restructured into Markdown. | The knowledge base is sdtm-pedia, a project that restructures the SDTM v2.0, SDTMIG v3.4 and controlled terminology publicly released by CDISC into Markdown. |
+| `about.source.p` | 两档 | ja | ナレッジベースは sdtm-pedia です。CDISC が公開している SDTM v2.0、SDTMIG v3.4 と統制用語を Markdown に整理したものです。 | ナレッジベースは sdtm-pedia です。このプロジェクトが、CDISC の公開している SDTM v2.0、SDTMIG v3.4 と統制用語をもとに Markdown に整理しました。 |
 | `about.source.public` | 公开档 | zh | 本站只收录这些公开标准的内容, 不含任何真实临床研究的数据。 | 本站仅收录上述公开标准的内容，不含任何真实临床研究的数据。 |
 | `about.source.link` | 两档 | zh | sdtm-pedia (知识库) | sdtm-pedia（知识库） |
 | `about.source.link` | 两档 | ja | sdtm-pedia (ナレッジベース) | sdtm-pedia（ナレッジベース） |
@@ -260,6 +265,15 @@
 | `dossier.attached` | 私有档 | zh | (新 key, 与旧硬编码相同) | 📖 研读包 · {n} 章 · {chars} 字 · {reason} · {sha} |
 | `dossier.attached` | 私有档 | en | (新 key) | 📖 Study dossier · {n} sections · {chars} characters · {reason} · {sha} |
 | `dossier.attached` | 私有档 | ja | (新 key) | 📖 スタディ資料パック · {n} 章 · {chars} 文字 · {reason} · {sha} |
+| `dossier.reason.forced_on` | 私有档 | zh | (新 key, 与旧硬编码相同) | 手动开启 |
+| `dossier.reason.forced_on` | 私有档 | en | (新 key) | turned on manually |
+| `dossier.reason.forced_on` | 私有档 | ja | (新 key) | 手動で有効 |
+| `dossier.reason.auto` | 私有档 | zh | (新 key, 与旧硬编码相同) | 自动载入（映射类问题） |
+| `dossier.reason.auto` | 私有档 | en | (新 key) | auto (mapping question) |
+| `dossier.reason.auto` | 私有档 | ja | (新 key) | 自動（マッピング系の質問） |
+| `dossier.reason.other` | 私有档 | zh | (新 key, 与旧硬编码相同) | 其他（{code}） |
+| `dossier.reason.other` | 私有档 | en | (新 key) | other ({code}) |
+| `dossier.reason.other` | 私有档 | ja | (新 key) | その他（{code}） |
 | `dossier.forcedOff` | 私有档 | zh | (新 key, 与旧硬编码相同) | 📖 研读包 · 已手动关闭 |
 | `dossier.forcedOff` | 私有档 | en | (新 key) | 📖 Study dossier · turned off manually |
 | `dossier.forcedOff` | 私有档 | ja | (新 key) | 📖 スタディ資料パック · 手動でオフ |
@@ -314,9 +328,21 @@
 | `grounding.reasonUnknown` | 私有档 | zh | (新 key, 与旧硬编码相同) | 原因未知 |
 | `grounding.reasonUnknown` | 私有档 | en | (新 key) | reason unknown |
 | `grounding.reasonUnknown` | 私有档 | ja | (新 key) | 原因不明 |
-| `grounding.reasonFirstMissing` | 私有档 | zh | (新 key, 与旧硬编码相同) | 未收到首轮判定 |
+| `grounding.reasonFirstMissing` | 私有档 | zh | (新 key, 与旧硬编码相同) | 首轮判定未收到 |
 | `grounding.reasonFirstMissing` | 私有档 | en | (新 key) | first-round verdict not received |
 | `grounding.reasonFirstMissing` | 私有档 | ja | (新 key) | 初回の判定を受信できず |
+| `grounding.reason.empty_answer` | 私有档 | zh | (新 key, 与旧硬编码相同) | 答案为空 |
+| `grounding.reason.empty_answer` | 私有档 | en | (新 key) | the answer is empty |
+| `grounding.reason.empty_answer` | 私有档 | ja | (新 key) | 回答が空 |
+| `grounding.reason.unknown_oids` | 私有档 | zh | (新 key, 与旧硬编码相同) | 一览中不存在的 OID {count} 个：{oids} |
+| `grounding.reason.unknown_oids` | 私有档 | en | (新 key) | {count} OID(s) not found in the item list: {oids} |
+| `grounding.reason.unknown_oids` | 私有档 | ja | (新 key) | 一覧にない OID {count} 件：{oids} |
+| `grounding.reason.lang_mismatch` | 私有档 | zh | (新 key, 与旧硬编码相同) | 答题语言 {observed} ≠ 问句语言 {expected} |
+| `grounding.reason.lang_mismatch` | 私有档 | en | (新 key) | answer language {observed} ≠ question language {expected} |
+| `grounding.reason.lang_mismatch` | 私有档 | ja | (新 key) | 回答の言語 {observed} ≠ 質問の言語 {expected} |
+| `grounding.reason.other` | 私有档 | zh | (新 key, 与旧硬编码相同) | 未识别的原因（{code}） |
+| `grounding.reason.other` | 私有档 | en | (新 key) | unrecognized reason ({code}) |
+| `grounding.reason.other` | 私有档 | ja | (新 key) | 不明な理由（{code}） |
 | `grounding.reasonSep` | 私有档 | zh | ;  | ； |
 | `grounding.reasonSep` | 私有档 | en | (新 key) | ;  |
 | `grounding.reasonSep` | 私有档 | ja | (新 key) | ； |
@@ -355,115 +381,29 @@
 
 ```diff
 diff --git a/webchat/js/notices.js b/webchat/js/notices.js
-index e5e260e..126b040 100644
+index 126b040..c183bf8 100644
 --- a/webchat/js/notices.js
 +++ b/webchat/js/notices.js
-@@ -20,2 +20,2 @@ export const REFUSAL = {
--    free_quota_exhausted: (d) => `今日免费额度已用完${d.reset ? ` (${d.reset} 重置)` : ""}。可在设置里填入自己的 API key 继续提问。`,
--    site_cap_reached: (d) => `本站今日免费总额度已用完, 免费提问暂停${d.reset ? ` (${d.reset} 恢复)` : ""}; 填入自己的 API key 仍可使用。`,
-+    free_quota_exhausted: (d) => `今日免费额度已用完${d.reset ? `（${d.reset} 重置）` : ""}。可在设置中填写自己的 API key 继续提问。`,
-+    site_cap_reached: (d) => `本站今日的免费总额度已用完，免费提问暂停${d.reset ? `（${d.reset} 恢复）` : ""}；填写自己的 API key 仍可使用。`,
-@@ -24,3 +24,3 @@ export const REFUSAL = {
--    site_cap_reached_byok: (d) => `本站今日留给自带 key 提问的辅助调用额度 (检索等) 已用完${d.reset ? `, ${d.reset} 恢复` : ""}。`,
--    free_tier_disabled: () => "免费提问暂时关闭; 填入自己的 API key 仍可使用。",
--    rate_limited: (d) => `请求太频繁, 请${d.retry ? ` ${d.retry} 秒后` : "稍后"}再试。`,
-+    site_cap_reached_byok: (d) => `本站今日为自带 key 提问预留的辅助调用额度（检索等）已用完${d.reset ? `，${d.reset} 恢复` : ""}。`,
-+    free_tier_disabled: () => "免费提问暂时关闭；填写自己的 API key 仍可使用。",
-+    rate_limited: (d) => `请求过于频繁，请${d.retry ? ` ${d.retry} 秒后` : "稍后"}再试。`,
-@@ -29,4 +29,4 @@ export const REFUSAL = {
--    daily_limit: (d) => `已达今日上限, 请在 ${d.retryAt} 之后再试。`,
--    byok_key_invalid: (d) => `API key 无效或无权限${d.provider ? ` (${d.provider})` : ""}。请在设置里检查或清除 key。`,
--    byok_provider_error: (d) => `${d.provider || "服务商"} 返回错误${d.upstream ? ` (HTTP ${d.upstream})` : ""}, 请稍后再试。`,
--    model_not_allowed: (d) => `所选模型不可用${d.allowed ? `。可选: ${d.allowed}` : ""}`,
-+    daily_limit: (d) => `已达今日上限，请在 ${d.retryAt} 之后再试。`,
-+    byok_key_invalid: (d) => `API key 无效或无权限${d.provider ? `（${d.provider}）` : ""}。请在设置中检查或清除 key。`,
-+    byok_provider_error: (d) => `${d.provider ? `${d.provider} ` : "服务商"}返回错误${d.upstream ? `（HTTP ${d.upstream}）` : ""}，请稍后再试。`,
-+    model_not_allowed: (d) => `所选模型不可用${d.allowed ? `。可选：${d.allowed}` : ""}。`,
-@@ -34,6 +34,6 @@ export const REFUSAL = {
--    not_on_this_tier: (d) => `本站不提供该功能${d.feature ? ` (${d.feature})` : ""}。`,
--    request_too_large: (d) => `请求过大${d.limit ? ` (上限 ${d.limit} 字节)` : ""}, 请缩短问题或新开对话。`,
--    provider_required: () => "请在设置里选择这个 API key 对应的服务商。",
--    byok_key_missing: (d) => `已选服务商${d.provider ? ` ${d.provider}` : ""}, 但没有填 API key。`,
--    site_busy: (d) => `当前提问的人较多, 请${d.retry ? ` ${d.retry} 秒后` : "稍后"}再试。`,
--    storage_full: () => "反馈记录已满, 暂时无法提交。",
-+    not_on_this_tier: (d) => `本站不提供该功能${d.feature ? `（${d.feature}）` : ""}。`,
-+    request_too_large: (d) => `请求过大${d.limit ? `（上限 ${d.limit} 字节）` : ""}，请缩短问题或新建对话。`,
-+    provider_required: () => "请在设置中选择该 API key 对应的服务商。",
-+    byok_key_missing: (d) => `已选择服务商${d.provider ? ` ${d.provider}` : ""}，但未填写 API key。`,
-+    site_busy: (d) => `当前提问人数较多，请${d.retry ? ` ${d.retry} 秒后` : "稍后"}再试。`,
-+    storage_full: () => "反馈记录已满，暂时无法提交。",
-@@ -42 +42 @@ export const REFUSAL = {
--    free_quota_exhausted: (d) => `Today's free questions are used up${d.reset ? ` (resets at ${d.reset})` : ""}. Add your own API key in Settings to keep going.`,
-+    free_quota_exhausted: (d) => `Today's free questions are used up${d.reset ? ` (resets at ${d.reset})` : ""}. Add your own API key in Settings to continue.`,
-@@ -46,5 +46,5 @@ export const REFUSAL = {
--    rate_limited: (d) => `Too many requests — please retry${d.retry ? ` in ${d.retry}s` : " shortly"}.`,
--    daily_limit: (d) => `Today's limit has been reached; please retry after ${d.retryAt}.`,
--    byok_key_invalid: (d) => `API key invalid or not authorized${d.provider ? ` (${d.provider})` : ""}. Check or clear it in Settings.`,
--    byok_provider_error: (d) => `${d.provider || "The provider"} returned an error${d.upstream ? ` (HTTP ${d.upstream})` : ""}; please retry later.`,
--    model_not_allowed: (d) => `That model is not available${d.allowed ? `. Allowed: ${d.allowed}` : ""}`,
-+    rate_limited: (d) => `Too many requests. Please try again${d.retry ? ` in ${d.retry} seconds` : " shortly"}.`,
-+    daily_limit: (d) => `Today's limit has been reached. Please try again after ${d.retryAt}.`,
-+    byok_key_invalid: (d) => `The API key is invalid or not authorized${d.provider ? ` (${d.provider})` : ""}. Check or clear it in Settings.`,
-+    byok_provider_error: (d) => `${d.provider || "The provider"} returned an error${d.upstream ? ` (HTTP ${d.upstream})` : ""}. Please try again later.`,
-+    model_not_allowed: (d) => `The selected model is not available${d.allowed ? `. Available models: ${d.allowed}` : ""}.`,
-@@ -53,5 +53,5 @@ export const REFUSAL = {
--    request_too_large: (d) => `Request too large${d.limit ? ` (limit ${d.limit} bytes)` : ""}; shorten it or start a new chat.`,
--    provider_required: () => "Pick the provider this API key belongs to in Settings.",
--    byok_key_missing: (d) => `Provider${d.provider ? ` ${d.provider}` : ""} selected but no API key entered.`,
--    site_busy: (d) => `The site is busy right now — please retry${d.retry ? ` in ${d.retry}s` : " shortly"}.`,
--    storage_full: () => "The feedback log is full; flags cannot be saved right now.",
-+    request_too_large: (d) => `The request is too large${d.limit ? ` (limit: ${d.limit} bytes)` : ""}. Shorten the question or start a new chat.`,
-+    provider_required: () => "In Settings, select the provider that this API key belongs to.",
-+    byok_key_missing: (d) => `A provider${d.provider ? ` (${d.provider})` : ""} is selected, but no API key has been entered.`,
-+    site_busy: (d) => `The site is busy. Please try again${d.retry ? ` in ${d.retry} seconds` : " shortly"}.`,
-+    storage_full: () => "The feedback log is full; flags cannot be saved at the moment.",
-@@ -60,3 +60,3 @@ export const REFUSAL = {
--    free_quota_exhausted: (d) => `本日の無料枠を使い切りました${d.reset ? ` (${d.reset} にリセット)` : ""}。設定で自分の API キーを入力すると質問を続けられます。`,
--    site_cap_reached: (d) => `本サイトの本日の無料予算を使い切ったため、無料の質問を停止しています${d.reset ? ` (${d.reset} に再開)` : ""}。自分の API キーなら引き続き使えます。`,
--    site_cap_reached_byok: (d) => `自分のキーでの質問を支える補助的な呼び出し (検索など) の本日の予算を使い切りました${d.reset ? `。${d.reset} に再開します` : ""}。`,
-+    free_quota_exhausted: (d) => `本日の無料枠を使い切りました${d.reset ? `（${d.reset} にリセット）` : ""}。設定で自分の API キーを入力すると質問を続けられます。`,
-+    site_cap_reached: (d) => `本サイトの本日の無料予算を使い切ったため、無料の質問を停止しています${d.reset ? `（${d.reset} に再開）` : ""}。自分の API キーなら引き続き使えます。`,
-+    site_cap_reached_byok: (d) => `自分のキーでの質問を支える補助的な呼び出し（検索など）の本日の予算を使い切りました${d.reset ? `。${d.reset} に再開します` : ""}。`,
-@@ -66,3 +66,3 @@ export const REFUSAL = {
--    byok_key_invalid: (d) => `API キーが無効か、権限がありません${d.provider ? ` (${d.provider})` : ""}。設定でキーを確認または削除してください。`,
--    byok_provider_error: (d) => `${d.provider ? `${d.provider} ` : "プロバイダ"}がエラーを返しました${d.upstream ? ` (HTTP ${d.upstream})` : ""}。しばらくしてからもう一度お試しください。`,
--    model_not_allowed: (d) => `選んだモデルは使えません${d.allowed ? `。選べるモデル: ${d.allowed}` : ""}`,
-+    byok_key_invalid: (d) => `API キーが無効か、権限がありません${d.provider ? `（${d.provider}）` : ""}。設定でキーを確認または削除してください。`,
-+    byok_provider_error: (d) => `${d.provider ? `${d.provider} ` : "プロバイダ"}がエラーを返しました${d.upstream ? `（HTTP ${d.upstream}）` : ""}。しばらくしてからもう一度お試しください。`,
-+    model_not_allowed: (d) => `選んだモデルは使えません${d.allowed ? `。選べるモデル：${d.allowed}` : ""}。`,
-@@ -70,2 +70,2 @@ export const REFUSAL = {
--    not_on_this_tier: (d) => `本サイトではこの機能を提供していません${d.feature ? ` (${d.feature})` : ""}。`,
--    request_too_large: (d) => `リクエストが大きすぎます${d.limit ? ` (上限 ${d.limit} バイト)` : ""}。質問を短くするか、新しいチャットを始めてください。`,
-+    not_on_this_tier: (d) => `本サイトではこの機能を提供していません${d.feature ? `（${d.feature}）` : ""}。`,
-+    request_too_large: (d) => `リクエストが大きすぎます${d.limit ? `（上限 ${d.limit} バイト）` : ""}。質問を短くするか、新しいチャットを始めてください。`,
-@@ -73 +73 @@ export const REFUSAL = {
--    byok_key_missing: (d) => `プロバイダ${d.provider ? ` ${d.provider}` : ""}を選びましたが、API キーが入力されていません。`,
-+    byok_key_missing: (d) => `プロバイダ${d.provider ? `（${d.provider}）` : ""}を選びましたが、API キーが入力されていません。`,
-@@ -134 +134 @@ export const CAPABILITY = {
--  zh: { web_tools: "本次未联网", vision: "未附 PDF 画面", dossier_auto: "未自动挂载研读包" },
-+  zh: { web_tools: "本次未联网", vision: "未附 PDF 画面", dossier_auto: "未自动载入研读包" },
-@@ -139,4 +139,4 @@ export const REASON = {
--  zh: { no_tool_calling: "所选模型不支持工具调用", no_vision: "所选模型不支持看图",
--        context_too_small: "所选模型上下文太短", free_tier_no_web: "免费额度不联网, 填入自己的 API key 后可用" },
--  en: { no_tool_calling: "the model has no tool calling", no_vision: "the model has no vision",
--        context_too_small: "the model's context window is too small", free_tier_no_web: "free questions do not search the web; add your own API key" },
-+  zh: { no_tool_calling: "所选模型不支持工具调用", no_vision: "所选模型不支持图像输入",
-+        context_too_small: "所选模型的上下文长度不足", free_tier_no_web: "免费提问不联网检索，填写自己的 API key 后可用" },
-+  en: { no_tool_calling: "the selected model does not support tool calling", no_vision: "the selected model does not accept images",
-+        context_too_small: "the selected model's context window is too small", free_tier_no_web: "free questions do not search the web; add your own API key to enable it" },
-@@ -155 +155 @@ export function downgradeLines(list, lang = uiLang()) {
--      return `⚠ ${caps[d.capability] || d.capability}${why ? `: ${why}` : ""}`;
-+      return `⚠ ${caps[d.capability] || d.capability}${why ? `${lang === "en" ? ": " : "："}${why}` : ""}`;
-@@ -178 +178 @@ export function quotaText(q, byokActive = false, lang = uiLang()) {
--      || "使用自己的 API key · 不占免费额度";
-+      || "正在使用自己的 API key · 不占用免费额度";
-@@ -181,3 +181,5 @@ export function quotaText(q, byokActive = false, lang = uiLang()) {
--  if (lang === "en") return `Free today: ${q.free_remaining}/${q.free_per_day}${reset ? ` · resets ${reset}` : ""}`;
--  if (lang === "ja") return `本日の無料 ${q.free_remaining}/${q.free_per_day} 問${reset ? ` · ${reset} にリセット` : ""}`;
--  return `今日免费 ${q.free_remaining}/${q.free_per_day} 题${reset ? ` · ${reset} 重置` : ""}`;
-+  // 2026-12-18 用词: 写明「剩余 / 每日上限」(剩余数/上限), 单位与说明区一致 (次 / 問 / questions);
-+  // 重置时刻按设备时区显示, 「每日 UTC 0 点」写在徽标的 title (quota.rules) 里。
-+  if (lang === "en") return `Free questions left today: ${q.free_remaining}/${q.free_per_day}${reset ? ` · resets at ${reset}` : ""}`;
-+  if (lang === "ja") return `本日の無料残り ${q.free_remaining}/${q.free_per_day} 問${reset ? ` · ${reset} にリセット` : ""}`;
-+  return `今日免费剩余 ${q.free_remaining}/${q.free_per_day} 次${reset ? ` · ${reset} 重置` : ""}`;
+@@ -34,0 +35 @@ export const REFUSAL = {
++    question_empty: () => "问题不能为空。",
+@@ -52,0 +54 @@ export const REFUSAL = {
++    question_empty: () => "The question must not be empty.",
+@@ -70,0 +73 @@ export const REFUSAL = {
++    question_empty: () => "質問を入力してください。",
+@@ -96 +99,8 @@ function variant(code, d, ctx, retry) {
+-// detail = §2.3 的 {code, message, ...}。未知 code ⇒ 服务端 message (再不行 code 原值)。
++// 不认识的 code: 不显示服务端的 message (它是给维护者的中文 / 英文原句, 不跟界面语言), 用兜底句带上 code 便于排查。
++const REFUSAL_FALLBACK = {
++  zh: (c) => (c ? `请求被拒绝（${c}）。` : "请求被拒绝。"),
++  en: (c) => (c ? `The request was refused (${c}).` : "The request was refused."),
++  ja: (c) => (c ? `リクエストが拒否されました（${c}）。` : "リクエストが拒否されました。"),
++};
++
++// detail = §2.3 的 {code, message, ...}。未知 code ⇒ 兜底句 (按语言, 带 code)。
+@@ -104,2 +114,3 @@ export function refusalText(detail, lang = uiLang(), retryAfter = null, ctx = nu
+-  const fn = (REFUSAL[lang] || REFUSAL.zh)[code];
+-  if (!fn) return str(d.message) || raw || ({ en: "Request refused", ja: "リクエストが拒否されました" }[lang] || "请求被拒绝");
++  const table = REFUSAL[lang] || REFUSAL.zh;
++  const fn = Object.prototype.hasOwnProperty.call(table, code) ? table[code] : null;
++  if (!fn) return (REFUSAL_FALLBACK[lang] || REFUSAL_FALLBACK.zh)(raw);
 ```

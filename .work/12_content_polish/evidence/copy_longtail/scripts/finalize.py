@@ -21,12 +21,14 @@ L = ["", "## 补记 (2026-12-18): 承诺类文案标点统一 + 书面化 (文�
 "范围: `.work/12_content_polish` 第二轮 (问答站文案长尾)。原则: 只换标点 (中文全角、日文括号与冒号全角)、口语改书面语 (你→您、里→中、点→点击、记在→计入、占→占用、这样提问→使用自己的 key 提问 …),",
 "**说的事不变** —— 不加、不减任何一项承诺; 必含词 (只在内存中使用 / 不写入磁盘 / 不写入日志 / 未加密 / 100 个字符 / 对它可见 / Cloudflare 有无) 照旧由 `i18n.test.mjs` 钉住;",
 "唯一的措辞闸变化: `about.byok.k4pub`「不能改」→「不可更改」, 断言同步改为查「不可更改」(私有档那句仍断言不出现)。",
-"对着代码重核的依据与 2026-11-29 核实表相同 (本轮不改服务端任何行为)。逐句如下 (只列有变化的格):", "",
+"对着代码重核的依据与 2026-11-29 核实表相同。逐句如下 (只列有变化的格):", "",
+"**第二轮 (同日, bot 受托代裁) 两处措辞改动, 不止标点**: `about.source.p` 改写主语 (原句「由 CDISC…整理而成」可能被读成 CDISC 本身做的整理; 新句写明是 sdtm-pedia 项目据 CDISC 公开标准整理, 与 `vendor/sdtm-pedia/DISCLAIMER.md`「independent … NOT an official CDISC product」一致, 未新增承诺); 新增 `quota.rulesByok`: 自带 key 时徽标不显示重置时刻, title 换成这句, 不再说「徽标显示的时刻」; 「自带 key 不占用免费额度」依据 `server/quota.py` 第 420 行 (`if st.byok or not metered: return`), UTC 0 点重置同 `quota.rules`。", "",
 "| key | 格 | 原文 | 新文 |", "|---|---|---|---|"]
 for k in PK:
     for i, n in ((0, "zh"), (1, "en"), (2, "ja")):
-        if old[k][i] != new[k][i]:
-            L.append(f"| `{k}` | {n} | {old[k][i]} | {new[k][i]} |")
+        o = old[k][i] if k in old else "(新增)"
+        if o != new[k][i]:
+            L.append(f"| `{k}` | {n} | {o} | {new[k][i]} |")
 L += ["", "独立复核 (规则 D) 与规则 A 抽检结论见 `.work/12_content_polish/evidence/copy_longtail/step_copy_audit.md`; 两个指纹 (`PROMISE_SHA`、`PROMISE_SHA_JA`) 已按新句更新。", ""]
 cp = f"{R}/.work/10_split_and_public/evidence/checkpoints/p3_4c_productize.md"
 c = open(cp, encoding="utf-8").read()

@@ -496,7 +496,9 @@ SDTM_RAG_CHROMA_DIR_OVERRIDE=<主仓 data/chroma 的副本> .venv/bin/python -m 
 范围: `.work/12_content_polish` 第二轮 (问答站文案长尾)。原则: 只换标点 (中文全角、日文括号与冒号全角)、口语改书面语 (你→您、里→中、点→点击、记在→计入、占→占用、这样提问→使用自己的 key 提问 …),
 **说的事不变** —— 不加、不减任何一项承诺; 必含词 (只在内存中使用 / 不写入磁盘 / 不写入日志 / 未加密 / 100 个字符 / 对它可见 / Cloudflare 有无) 照旧由 `i18n.test.mjs` 钉住;
 唯一的措辞闸变化: `about.byok.k4pub`「不能改」→「不可更改」, 断言同步改为查「不可更改」(私有档那句仍断言不出现)。
-对着代码重核的依据与 2026-11-29 核实表相同 (本轮不改服务端任何行为)。逐句如下 (只列有变化的格):
+对着代码重核的依据与 2026-11-29 核实表相同。逐句如下 (只列有变化的格):
+
+**第二轮 (同日, bot 受托代裁) 两处措辞改动, 不止标点**: `about.source.p` 改写主语 (原句「由 CDISC…整理而成」可能被读成 CDISC 本身做的整理; 新句写明是 sdtm-pedia 项目据 CDISC 公开标准整理, 与 `vendor/sdtm-pedia/DISCLAIMER.md`「independent … NOT an official CDISC product」一致, 未新增承诺); 新增 `quota.rulesByok`: 自带 key 时徽标不显示重置时刻, title 换成这句, 不再说「徽标显示的时刻」; 「自带 key 不占用免费额度」依据 `server/quota.py` 第 420 行 (`if st.byok or not metered: return`), UTC 0 点重置同 `quota.rules`。
 
 | key | 格 | 原文 | 新文 |
 |---|---|---|---|
@@ -538,11 +540,16 @@ SDTM_RAG_CHROMA_DIR_OVERRIDE=<主仓 data/chroma 的副本> .venv/bin/python -m 
 | `notes.quota.p` | zh | 每个浏览器每日可免费提问 {n} 次{reset}。同一 IP 另有合计上限，全站每天还有总预算；任一用完，免费提问会暂停到重置。 | 每个浏览器每日可免费提问 {n} 次{reset}。同一 IP 另有合计上限，全站每日另有总预算；任一额度用完后，免费提问将暂停至重置。 |
 | `notes.byok.p` | zh | 额度用完或想换个模型时, 可以在设置里选一家服务商、填自己的 API key。这样提问不占免费额度, 模型调用的费用记在你的服务商账户上。 | 额度用完或希望换用其他模型时，可在设置中选择服务商并填写自己的 API key。使用自己的 key 提问不占用免费额度，模型调用的费用计入您的服务商账户。 |
 | `about.what.p` | zh | 针对 CDISC SDTM 标准的检索增强问答: 先从知识库里检索相关段落, 再由大语言模型据此作答, 并列出检索到的来源。 | 针对 CDISC SDTM 标准的检索增强问答：先从知识库中检索相关段落，再由大语言模型据此作答，并列出检索到的来源。 |
-| `about.source.p` | zh | 知识库来自 sdtm-pedia: 把 CDISC 公开发布的 SDTM v2.0、SDTMIG v3.4 和受控术语整理成的 Markdown 文档。 | 知识库来自 sdtm-pedia：由 CDISC 公开发布的 SDTM v2.0、SDTMIG v3.4 与受控术语整理而成的 Markdown 文档。 |
+| `about.source.p` | zh | 知识库来自 sdtm-pedia: 把 CDISC 公开发布的 SDTM v2.0、SDTMIG v3.4 和受控术语整理成的 Markdown 文档。 | 知识库来自 sdtm-pedia：该项目以 CDISC 公开发布的 SDTM v2.0、SDTMIG v3.4 与受控术语为依据，整理成 Markdown 文档。 |
+| `about.source.p` | en | The knowledge base is sdtm-pedia: the SDTM v2.0, SDTMIG v3.4 and controlled terminology that CDISC has publicly released, restructured into Markdown. | The knowledge base is sdtm-pedia, a project that restructures the SDTM v2.0, SDTMIG v3.4 and controlled terminology publicly released by CDISC into Markdown. |
+| `about.source.p` | ja | ナレッジベースは sdtm-pedia です。CDISC が公開している SDTM v2.0、SDTMIG v3.4 と統制用語を Markdown に整理したものです。 | ナレッジベースは sdtm-pedia です。このプロジェクトが、CDISC の公開している SDTM v2.0、SDTMIG v3.4 と統制用語をもとに Markdown に整理しました。 |
 | `model.warning` | zh | ⚠ 这个模型还没有通过本站的抽检, 请对照回答下面的「来源」核实。 | ⚠ 该模型尚未通过本站的抽检，请对照回答下方的「来源」核实。 |
 | `model.warningOwnKey` | zh | ⚠ 用自己的 key 时可选的模型, 本站没有逐个抽检过, 请对照回答下面的「来源」核实。 | ⚠ 使用自己的 key 时可选的模型，本站未逐一抽检，请对照回答下方的「来源」核实。 |
 | `quota.rules` | zh | 额度规则 | 额度规则：每日 UTC 0 点重置，徽标显示的是您设备所在时区的时刻（点击查看详情） |
 | `quota.rules` | en | Quota rules | Quota rules: resets daily at 00:00 UTC; the badge shows the time in your device's time zone (click for details) |
 | `quota.rules` | ja | 無料枠のルール | 無料枠のルール：毎日 UTC 0 時にリセット。バッジの時刻は端末のタイムゾーンで表示（クリックで詳細） |
+| `quota.rulesByok` | zh | (新增) | 额度规则：使用自己的 key 提问不占用免费额度；免费额度每日 UTC 0 点重置（点击查看详情） |
+| `quota.rulesByok` | en | (新增) | Quota rules: questions asked with your own key do not use the free quota; the free quota resets daily at 00:00 UTC (click for details) |
+| `quota.rulesByok` | ja | (新增) | 無料枠のルール：自分のキーでの質問は無料枠を使いません。無料枠は毎日 UTC 0 時にリセット（クリックで詳細） |
 
 独立复核 (规则 D) 与规则 A 抽检结论见 `.work/12_content_polish/evidence/copy_longtail/step_copy_audit.md`; 两个指纹 (`PROMISE_SHA`、`PROMISE_SHA_JA`) 已按新句更新。

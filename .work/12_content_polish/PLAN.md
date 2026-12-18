@@ -22,3 +22,19 @@ Tier 2。分支 `hakupao/webchat-copy-cleanup`, 只本地提交, 不 push / 不�
 
 ## 边界
 不改服务端行为、不改检索、不改系统提示词 ⇒ 不跑检索闸。README 首图若含改动的字, 列为待重拍或重拍。
+
+## 第二轮 (2026-12-18, 同日) —— 裁定 (bot 受托代裁)
+
+协调方代主人裁定如下 (标注「bot 受托代裁」, 主人可推翻); 仍只做本地提交, 不 push、不部署。
+
+| # | 裁定 (bot 受托代裁) | 落点 |
+|---|---|---|
+| R1 | CI 装 Playwright, 私有档两道浏览器闸在 CI 也跑; 不改部署触发条件与开关; 安装超 ~2 分钟要说明并建议缓存 | `.gitea/workflows/sdtm-rag.yml`「测试」步; `tests/test_workflow_conditions.py` |
+| R2 | 服务端下发字串改 code: 核验原因 (`reason_codes`)、422 detail (`question_empty` / `model_not_allowed`)、研读包 `{reason}` 内部码; 前端按 code 出三语, 不认识的 code 有兜底句; 补测试 | `server/{dossier_gate,router,providers}.py`; `webchat/js/{grounding,dossier,notices}.js` |
+| R3 | 私有档登录页三语, 规则同主界面 (跟随系统, 无匹配用英文) | `server/auth.py`; `tests/test_login_i18n.py` |
+| R4 | 低 1 接受现状 (REPORT 注明原因); 低 8 改写 `about.source.p`, 三语同步, 重算指纹 | `i18n.js`; p3_4c 末节 |
+| R5 | 自带 key 时徽标 title 不提「徽标显示的时刻」 | `quota.rulesByok`; `app.js setQuota` |
+| R6 | 私有档第 2 题「画面页：未附图」上方空白: 先查是否既有, 再修; 修前修后截图 | `render.js` 类名; `evidence/copy_longtail/gap/` |
+| R7 | `docs/PROGRESS.md` 回滚镜像上线时再改, 本轮不动 | — |
+
+收尾: node + CI 同等 pytest (含 Playwright) + 两档三语截图; 不同 subagent_type 的 reviewer 独立审查本轮改动 (`evidence/copy_longtail/step_round2_review.md`)。

@@ -1,0 +1,17 @@
+{
+ "zh-CN": {
+  "gap_px": 8,
+  "margin_top": "8px",
+  "cls": "pdf-attach no-pages"
+ },
+ "en-US": {
+  "gap_px": 8,
+  "margin_top": "8px",
+  "cls": "pdf-attach no-pages"
+ },
+ "ja-JP": {
+  "gap_px": 8,
+  "margin_top": "8px",
+  "cls": "pdf-attach no-pages"
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "leftovers": {
+  "pub_zh_01_home": [],
+  "pub_zh_02_settings": [],
+  "pub_zh_03_about": [],
+  "pub_zh_04_answer": [],
+  "pub_zh_05_exhausted": [],
+  "prv_zh_01_home": [],
+  "prv_zh_02_badges_top": [],
+  "prv_zh_03_badges_bottom": [],
+  "pub_en_01_home": [],
+  "pub_en_02_settings": [],
+  "pub_en_03_about": [],
+  "pub_en_04_answer": [],
+  "pub_en_05_exhausted": [],
+  "prv_en_01_home": [],
+  "prv_en_02_badges_top": [],
+  "prv_en_03_badges_bottom": [],
+  "pub_ja_01_home": [],
+  "pub_ja_02_settings": [],
+  "pub_ja_03_about": [],
+  "pub_ja_04_answer": [],
+  "pub_ja_05_exhausted": [],
+  "prv_ja_01_home": [],
+  "prv_ja_02_badges_top": [],
+  "prv_ja_03_badges_bottom": []
+ },
+ "console_errors": [
+  "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+  "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+  "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+ ]
+}

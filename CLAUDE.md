@@ -50,7 +50,7 @@ git submodule update --init --depth 1 && uv sync --extra dev
 node --test webchat/tests/*.test.mjs
 ```
 
-CI 有 KB (submodule) 无 data/: `local_data` 测试 (见 `-rs`) 在 CI skip; 两条检索闸 CI 不跑, 改检索须本机跑。只改 `tests/` 不触发 CI (workflow 路径过滤不含 tests)。
+CI 有 KB (submodule) 无 data/: `local_data` 测试 (见 `-rs`) 在 CI skip; CI 装 Playwright (浏览器闸被 skip 即判失败); 两条检索闸 CI 不跑, 改检索须本机跑。只改 `tests/` 不触发 CI (workflow 路径过滤不含 tests)。
 改 `eval/run_eval.py` 判据前后跑 `python -m eval.tests_support.gold_semantics_diff`; study gold 改动跑 `eval/lint_gold.py`。
 
 ## Key Paths
