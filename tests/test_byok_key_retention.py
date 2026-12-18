@@ -879,7 +879,7 @@ def test_continue_round_failure_on_both_endpoints_leaves_no_holder(real_wire):
     _status, text = _post(real_wire, "/api/ask_stream", body, parts)
     ev = _events(text)
     assert [e for e, _d in ev if e != "sources"] == ["token", "token", "continue", "error"]
-    assert ev[-1][1] == {"message": "LLM stream failed"}
+    assert ev[-1][1] == {"code": "stream_failed", "message": "LLM stream failed"}
     assert [r["mode"] for r in real_wire.stub.stats()] == ["trunc", *["e500"] * 3, "trunc", *["e500"] * 6]
     assert ks.join(parts) not in text
     left = _swept_holders(real_wire, parts)

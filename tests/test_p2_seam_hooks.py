@@ -375,3 +375,22 @@ def test_main_installs_provider_log_processors():
     import server.main as main_mod
     assert "*providers.log_processors()" in inspect.getsource(main_mod)
     assert isinstance(providers.log_processors(), list)   # L1 fills it (redaction); P2.0 shipped []
+
+
+@pytest.mark.parametrize("path,body", [
+    ("/api/ask", {"question": "q", "corpus": "cdisc"}),
+    ("/api/ask_stream", {"question": "q", "corpus": "cdisc"}),
+    ("/api/ask_compare", {"question": "q", "models": ["a", "b"]}),
+])
+def test_retrieval_failure_is_a_coded_502(harness, spy, monkeypatch, path, body):  # noqa: F811
+    """检索抛普通异常 ⇒ 502 + code (前端按界面语言出文案; 2026-12-18 第三轮)。"""
+    client, _rec, _router = harness
+
+    def reserve(ctx, p, kw):
+        if p == "embedding":
+            raise RuntimeError("vector store down")
+
+    monkeypatch.setattr(quota, "reserve", reserve)
+    r = client.post(path, json=body)
+    assert r.status_code == 502
+    assert r.json()["detail"]["code"] == "retrieval_unavailable"

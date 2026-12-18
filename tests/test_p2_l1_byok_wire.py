@@ -358,7 +358,7 @@ def test_stream_log_line_with_upstream_error_containing_key_is_redacted(harness,
                     headers={providers.BYOK_KEY_HEADER: ODD})
     text = rendered_log.getvalue()
     ev = _events(r.text)
-    assert ev[-1] == ("error", {"message": "LLM stream failed"})
+    assert ev[-1] == ("error", {"code": "stream_failed", "message": "LLM stream failed"})
     assert "stream_failed" in text and "echo again" in text and "Traceback" in text
     assert ODD not in text and ODD not in r.text
 

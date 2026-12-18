@@ -505,8 +505,7 @@ def maybe_attach_dossier(request: Request, question: str, chunks, routed: str | 
             # 检索炸了要报 502 (与两个端点开头那次检索同口径), 不能穿透成 500 ——
             # "上游检索暂时不可用"是调用方能重试的, 500 只会被当成本服务的 bug。
             log.error("dossier_cdisc_refetch_failed", error=str(e), exc_info=True)
-            raise HTTPException(status_code=502,
-                                detail="Retrieval service temporarily unavailable.") from e
+            raise ServiceRefusal(502, "retrieval_unavailable", "Retrieval service temporarily unavailable.") from e
         for c in cd:
             c.corpus = "cdisc"
         chunks = list(cd)
@@ -561,7 +560,7 @@ def ask(body: AskRequest, request: Request):
         raise
     except Exception as e:
         log.error("retrieve_failed", error=str(e), exc_info=True)
-        raise HTTPException(status_code=502, detail="Retrieval service temporarily unavailable.") from e
+        raise ServiceRefusal(502, "retrieval_unavailable", "Retrieval service temporarily unavailable.") from e
 
     # 画面 PDF 通道看的是**过滤前**的 chunks (spec §5: 两条通道并存且互不知情)。研读包丢掉
     # study 侧 card 是为了不让它们再进 context, 不是说这些 card 对"该不该附画面"的判断也不
@@ -733,7 +732,7 @@ def ask(body: AskRequest, request: Request):
         raise
     except Exception as e:
         log.error("llm_failed", error=str(e), model=body.model, exc_info=True)
-        raise HTTPException(status_code=502, detail="LLM service temporarily unavailable.") from e
+        raise ServiceRefusal(502, "llm_unavailable", "LLM service temporarily unavailable.") from e
 
     # 计数闸看的是**拼接后的全文** —— 分轮跑会把跨接缝的那句话判漏。
     answer = "".join(answer_parts)
@@ -850,7 +849,7 @@ async def ask_stream(body: AskStreamRequest, request: Request):
         raise
     except Exception as e:
         log.error("stream_retrieve_failed", error=str(e), exc_info=True)
-        raise HTTPException(status_code=502, detail="Retrieval service temporarily unavailable.") from e
+        raise ServiceRefusal(502, "retrieval_unavailable", "Retrieval service temporarily unavailable.") from e
 
     # 画面 PDF 通道看的是**过滤前**的 chunks (spec §5: 两条通道并存且互不知情)。研读包丢掉
     # study 侧 card 是为了不让它们再进 context, 不是说这些 card 对"该不该附画面"的判断也不
@@ -1265,7 +1264,8 @@ async def ask_stream(body: AskStreamRequest, request: Request):
             yield sse("error", dict(e.detail))
         except Exception as e:  # noqa: BLE001 — 流已开, 以事件形式暴露
             log.error("stream_failed", error=str(e), exc_info=True)
-            yield sse("error", {"message": "LLM stream failed"})
+            # code 供前端按界面语言出文案 (2026-12-18 第三轮); message 留给日志与老前端
+            yield sse("error", {"code": "stream_failed", "message": "LLM stream failed"})
 
     return StreamingResponse(
         finalizing(gen(), ctx), media_type="text/event-stream",
@@ -1428,7 +1428,7 @@ async def ask_compare(body: AskCompareRequest, request: Request):
         raise
     except Exception as e:
         log.error("retrieve_failed", error=str(e), exc_info=True)
-        raise HTTPException(status_code=502, detail="Retrieval service temporarily unavailable.") from e
+        raise ServiceRefusal(502, "retrieval_unavailable", "Retrieval service temporarily unavailable.") from e
 
     context = rag.format_context(chunks)
     history_dicts = [{"role": m.role, "content": m.content} for m in body.history]

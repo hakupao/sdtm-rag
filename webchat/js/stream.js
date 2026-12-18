@@ -73,12 +73,13 @@ export async function streamAsk({ question, history, corpus, web, model, dossier
     else if (ev.event === "grounding") onGrounding?.(ev.data || {});
     else if (ev.event === "regenerate") onRegenerate?.(ev.data || {});
     else if (ev.event === "done") { terminal = true; onDone(ev.data || {}); }
-    // 流已开后 hook 拒绝: error 事件带 code (§2.4); 旧的无 code 形态原样走老路。
+    // 流已开后的错误: error 事件带 code (§2.4; 生成失败 = stream_failed), 按界面语言出文案。
+    // 没有 code 的老形态 (旧后端): 不显示服务端的英文 message, 用「生成失败」(2026-12-18 第三轮)。
     else if (ev.event === "error") {
       terminal = true;
       const d = ev.data || {};
       if (typeof d.code === "string" && d.code) onError(refusalText(d, undefined, null, rctx), d, rctx);
-      else onError(d.message || t("err.genFailed"));
+      else onError(t("err.genFailed"));
     }
   };
   try {

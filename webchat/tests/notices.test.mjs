@@ -48,6 +48,17 @@ test("未知 code ⇒ 按界面语言的兜底句 (带 code), 不显示服务端
   assert.equal(refusalText({ message: "x" }, "en"), "The request was refused.");
   // 服务端 422 已改为带 code (2026-12-18 第二轮): 空问题 / 私有档未知模型
   assert.equal(refusalText({ code: "question_empty", message: "question must not be empty" }, "en"), "The question must not be empty.");
+  // 第三轮: 502 与流内生成失败也带 code, 三语
+  for (const [code, msg] of [["retrieval_unavailable", "Retrieval service temporarily unavailable."],
+                             ["llm_unavailable", "LLM service temporarily unavailable."], ["stream_failed", "LLM stream failed"]]) {
+    for (const lang of ["zh", "en", "ja"]) {
+      const txt = refusalText({ code, message: msg }, lang);
+      assert.ok(!txt.includes(msg) && !txt.includes(code), `${code}/${lang}: ${txt}`);
+      if (lang !== "en") assert.ok(!/[A-Za-z]{4,}/.test(txt), `${code}/${lang}: ${txt}`);
+    }
+  }
+  assert.equal(httpErrorView(502, { detail: { code: "retrieval_unavailable", message: "x" } }, null, "ja").text,
+               "検索サービスが一時的に利用できません。しばらくしてからもう一度お試しください。");
   assert.ok(refusalText({ code: "model_not_allowed", allowed: ["opus-5"], message: "unknown model 'x'" }, "ja").includes("opus-5"));
   assert.equal(typeof refusalText(null, "zh"), "string");
   assert.equal(typeof refusalText({ code: "free_quota_exhausted", reset_at: "garbage" }, "zh"), "string");

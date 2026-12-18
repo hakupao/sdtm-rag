@@ -142,14 +142,18 @@ test("开流前错误的旧形态: 无 json / 无 headers 的响应 ⇒ 「服�
   assert.deepEqual(r.errs, [{ m: "服务错误 502", d: null }]);
 });
 
-test("流内 error 事件带 code ⇒ 拒绝文案 + detail; 旧的无 code 形态 ⇒ 原 message", async () => {
+test("流内 error 事件带 code ⇒ 拒绝文案 + detail; 旧的无 code 形态 ⇒「生成失败」(不显示服务端英文)", async () => {
   const a = await capture({}, fakeResponse([
     'event: token\ndata: {"text":"半截"}\n\n',
     'event: error\ndata: {"code":"site_cap_reached","message":"封顶","reset_at":"2026-11-27T00:00:00Z"}\n\n']));
   assert.ok(a.errs[0].m.includes("本站今日的免费总额度"), a.errs[0].m);
   assert.equal(a.errs[0].d.code, "site_cap_reached");
   const b = await capture({}, fakeResponse(['event: error\ndata: {"message":"LLM stream failed"}\n\n']));
-  assert.deepEqual(b.errs, [{ m: "LLM stream failed", d: undefined }]);
+  assert.deepEqual(b.errs, [{ m: "生成失败", d: undefined }]);
+  // 新后端: 生成失败带 code stream_failed
+  const c = await capture({}, fakeResponse(['event: error\ndata: {"code":"stream_failed","message":"LLM stream failed"}\n\n']));
+  assert.equal(c.errs[0].m, "生成过程中出错，请重试。");
+  assert.equal(c.errs[0].d.code, "stream_failed");
 });
 
 test("sources / done 的 downgrades 与 quota 原样交给回调 (第三参 / data)", async () => {

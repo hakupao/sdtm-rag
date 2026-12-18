@@ -319,7 +319,7 @@ def test_refetch_failure_is_502_not_500():
     app.state.rag.retrieve = _boom
     r = c.post("/api/ask", json={"question": Q_MAP, "history": []})
     assert r.status_code == 502
-    assert r.json()["detail"] == "Retrieval service temporarily unavailable."
+    assert r.json()["detail"] == {"code": "retrieval_unavailable", "message": "Retrieval service temporarily unavailable."}
 
 
 def test_pdf_channel_sees_prefilter_chunks():
