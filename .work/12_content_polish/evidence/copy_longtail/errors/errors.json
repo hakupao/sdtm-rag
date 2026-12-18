@@ -1,0 +1,47 @@
+{
+ "zh-CN/retrieval_502": {
+  "text": "⚠ 检索服务暂时不可用，请稍后重试。",
+  "server_message_shown": [],
+  "retry_button": true
+ },
+ "zh-CN/llm_502": {
+  "text": "⚠ 模型服务暂时不可用，请稍后重试。",
+  "server_message_shown": [],
+  "retry_button": true
+ },
+ "zh-CN/stream_failed": {
+  "text": "⚠ 生成过程中出错，请重试。",
+  "server_message_shown": [],
+  "retry_button": true
+ },
+ "en-US/retrieval_502": {
+  "text": "⚠ The retrieval service is temporarily unavailable. Please try again later.",
+  "server_message_shown": [],
+  "retry_button": true
+ },
+ "en-US/llm_502": {
+  "text": "⚠ The model service is temporarily unavailable. Please try again later.",
+  "server_message_shown": [],
+  "retry_button": true
+ },
+ "en-US/stream_failed": {
+  "text": "⚠ An error occurred while generating the answer. Please try again.",
+  "server_message_shown": [],
+  "retry_button": true
+ },
+ "ja-JP/retrieval_502": {
+  "text": "⚠ 検索サービスが一時的に利用できません。しばらくしてからもう一度お試しください。",
+  "server_message_shown": [],
+  "retry_button": true
+ },
+ "ja-JP/llm_502": {
+  "text": "⚠ モデルのサービスが一時的に利用できません。しばらくしてからもう一度お試しください。",
+  "server_message_shown": [],
+  "retry_button": true
+ },
+ "ja-JP/stream_failed": {
+  "text": "⚠ 回答の生成中にエラーが発生しました。もう一度お試しください。",
+  "server_message_shown": [],
+  "retry_button": true
+ }
+}

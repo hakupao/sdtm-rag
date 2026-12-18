@@ -58,7 +58,7 @@
   - `checks.json` 记录每张截图的残留扫描结果：全部为 0。
   - 控制台报错 3 条，都是额度用完桩预期的 429。
 - `readme_before/` 与 `readme_after/`：README 首图（`docs/assets/screenshots/qa-*.png`）重拍前后的对比。
-- 截图里没有出现 itms.work；整个 diff 用 grep 查也是 0 处。
+- 截图里没有出现 <内部域名>；整个 diff 用 grep 查也是 0 处。
 
 ## 6. 独立审查结论（规则 D）
 - **run 289 部署记录**（`oh-my-claudecode:verifier`，报告见 `../deploy/REVIEW_run289.md`）：PASS 有条件。
@@ -168,3 +168,38 @@
 4. **仍是服务端英文原句的地方：** 502 检索或 LLM 暂不可用、流内 error 事件的 message、`/api/ask_compare` 的 422。界面上显示为「服务错误 502：Retrieval service temporarily unavailable.」，没有翻译。是否也改成 code 需要主人决定。
 5. **登录页只跟随系统语言**，读不到主界面里手动选择的语言。
 6. **`docs/PROGRESS.md` 的回滚镜像**（仍写 `66cb55d`）等上线时更新。
+
+# 第三轮 (2026-12-18, 主人授权上线)
+
+主人原话 (经协调方转达):「先把剩下的英文出错提示也改成三语，再上线」。
+
+## 改动
+| 场景 | 改前 (界面上看到的) | 改后 code | 中 / 英 / 日 |
+|---|---|---|---|
+| 检索失败 (502, 4 处: 问答 / 流式 / 对比 / 研读包补取) | 「服务错误 502：Retrieval service temporarily unavailable.」 | `retrieval_unavailable` | 检索服务暂时不可用，请稍后重试。/ The retrieval service is temporarily unavailable. Please try again later. / 検索サービスが一時的に利用できません。しばらくしてからもう一度お試しください。 |
+| 模型首轮失败 (502) | 「服务错误 502：LLM service temporarily unavailable.」 | `llm_unavailable` | 模型服务暂时不可用，请稍后重试。/ The model service is temporarily unavailable. Please try again later. / モデルのサービスが一時的に利用できません。しばらくしてからもう一度お試しください。 |
+| 回答流中途出错 (SSE error) | 「LLM stream failed」 | `stream_failed` | 生成过程中出错，请重试。/ An error occurred while generating the answer. Please try again. / 回答の生成中にエラーが発生しました。もう一度お試しください。 |
+| 流内 error 没有 code (老服务端) | 服务端原句 | — | 「生成失败」(`err.genFailed`, 三语既有) |
+
+- 服务端仍带英文 `message` (日志与老前端用); 前端只认 code, 不认识的 code 显示既有兜底句「请求被拒绝（code）。」。
+- 未改: flag 500、对比 422/504、DM 上传 422 —— webchat 调不到这些接口。登录过期 401 (`authentication required`, 只在私有档开登录时) 改动前就有, 不在本轮范围, 见审查第 5 条。
+
+## 测试
+- 新增: `test_every_server_refusal_code_has_text_in_all_three_languages` (扫 `server/*.py` 所有拒绝 / 错误 code, 三语表都要有、不得重复); `test_retrieval_failure_is_a_coded_502` (三条路径); node 两例 (流内 `stream_failed` / 无 code)。变异各拦得住 (见 `step_round3_review.md`)。
+- 本机最终工作树: node **166/166** (`node_r3b.txt`); CI 同等 pytest (含 Playwright) **3870 passed / 60 skipped / 3 deselected**, 浏览器测试被跳过 0 (`pytest_r3b.txt`); 屏蔽 Playwright 时见 `pytest_r3b_no_playwright.txt`。
+```bash
+node --test webchat/tests/*.test.mjs
+.venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs
+PYTHONPATH=<含一个 import 即抛 ImportError 的 playwright 包的目录> .venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs
+.venv/bin/python .work/12_content_polish/evidence/copy_longtail/errors/error_shots.py
+```
+
+## 截图
+- 错误态三语: `errors/{retrieval_502,llm_502,stream_failed}_{zh-CN,en-US,ja-JP}.png` + `errors/errors.json` (9 个组合都显示三语文案、无服务端英文原句、有重试按钮)。
+- 两档三语全界面: `shots_r3/` (24 张, `shots_r3.log`: 残留 0; 控制台错误 3 条, 都是预期的 429)。拍于去掉重复 `site_busy` 与统一日文措辞之前, 这两处只影响错误态文案, 不出现在全界面截图里。
+
+## 独立审查 (规则 D)
+`pr-review-toolkit:code-reviewer`: **PASS 有条件** —— `site_busy` 重复键 (新加三条是死代码) 已删并加防重复断言; 检索 502 只钉一处已补三路径测试; 日文措辞统一。原文与处理见 `step_round3_review.md`。
+
+## 上线
+见 `../deploy_r3/DEPLOY.md`。

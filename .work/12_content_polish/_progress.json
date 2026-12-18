@@ -1,34 +1,45 @@
 {
- "unit": "12_content_polish round 2 (copy long tail)",
- "branch": "hakupao/webchat-copy-cleanup",
- "started": "2026-12-18",
- "steps": {
-  "S1": "done",
-  "S2": "done",
-  "S3": "done",
-  "S4": "done",
-  "S5": "done",
-  "S6": "done",
-  "S7": "done",
-  "S8": "done",
-  "S9": "done",
-  "S10": "done"
- },
- "status": "第二轮完成; 本地提交, 未 push / 未部署; 上线待主人同意",
- "next_step": "主人同意后上线: 只构建 → 测试端口 → 正式部署 (公开站随之部署); 首次 CI 带 Playwright, 看安装耗时",
- "round2": {
+  "unit": "12_content_polish round 2 (copy long tail)",
+  "branch": "hakupao/webchat-copy-cleanup",
   "started": "2026-12-18",
-  "decided_by": "bot 受托代裁",
   "steps": {
-   "R1": "done",
-   "R2": "done",
-   "R3": "done",
-   "R4": "done",
-   "R5": "done",
-   "R6": "done",
-   "R7": "skip (上线时再改)",
-   "tests": "done",
-   "review": "done (code-reviewer: PASS 有条件)"
+    "S1": "done",
+    "S2": "done",
+    "S3": "done",
+    "S4": "done",
+    "S5": "done",
+    "S6": "done",
+    "S7": "done",
+    "S8": "done",
+    "S9": "done",
+    "S10": "done"
+  },
+  "status": "第二轮完成; 本地提交, 未 push / 未部署; 上线待主人同意",
+  "next_step": "第三轮 T4 上线",
+  "round2": {
+    "started": "2026-12-18",
+    "decided_by": "bot 受托代裁",
+    "steps": {
+      "R1": "done",
+      "R2": "done",
+      "R3": "done",
+      "R4": "done",
+      "R5": "done",
+      "R6": "done",
+      "R7": "skip (上线时再改)",
+      "tests": "done",
+      "review": "done (code-reviewer: PASS 有条件)"
+    }
+  },
+  "round3": {
+    "started": "2026-12-18",
+    "authorized_by": "主人 (经协调方转达): 先把剩下的英文出错提示也改成三语，再上线",
+    "steps": {
+      "T1": "done",
+      "T2": "done (pr-review-toolkit:code-reviewer: PASS 有条件, 已处理)",
+      "T3": "done",
+      "T4": "in_progress",
+      "T5": "pending"
+    }
   }
- }
 }

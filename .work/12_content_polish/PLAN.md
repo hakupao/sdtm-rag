@@ -38,3 +38,17 @@ Tier 2。分支 `hakupao/webchat-copy-cleanup`, 只本地提交, 不 push / 不�
 | R7 | `docs/PROGRESS.md` 回滚镜像上线时再改, 本轮不动 | — |
 
 收尾: node + CI 同等 pytest (含 Playwright) + 两档三语截图; 不同 subagent_type 的 reviewer 独立审查本轮改动 (`evidence/copy_longtail/step_round2_review.md`)。
+
+## 第三轮 (2026-12-18, 同日) —— 主人授权上线
+
+主人原话 (经协调方转达):「先把剩下的英文出错提示也改成三语，再上线」。授权本轮 push 到 origin/main 并部署, 只限这批文案改动。
+
+| # | 内容 | 落点 / 判据 |
+|---|---|---|
+| T1 | 服务不可用 (502: 检索 / 模型) 与回答流里的 error 改 code (`retrieval_unavailable` / `llm_unavailable` / `stream_failed`), 前端 REFUSAL 表三语, 不认识的 code 走兜底句; 无 code 的老形态显示「生成失败」 | `server/router.py`; `webchat/js/{notices,stream}.js`; 扫码覆盖测试 + 检索 502 三路径测试 |
+| T2 | 不同 subagent_type 独立审查 (`pr-review-toolkit:code-reviewer`) | `evidence/copy_longtail/step_round3_review.md` |
+| T3 | node + CI 同等 pytest (含 Playwright) + 两档三语截图 + 错误态三语截图 | `evidence/copy_longtail/{node_r3b,pytest_r3b}.txt`, `shots_r3/`, `errors/` |
+| T4 | 上线: 快进 main → push → 只构建 (记 Playwright 安装耗时) → 测试端口 (两档三语抽看 / 检索闸 0 差 / 响应头一致) → 正式部署 (两站) → 部署后核对 (隔离 / 线上文件 = 提交 / 公开站中英真问) | `evidence/deploy_r3/DEPLOY.md` |
+| T5 | `docs/PROGRESS.md` 现状与回滚镜像改准, `[skip ci]` 提交并 push | — |
+
+任何一步失败: 停, 按规则 B 归档 `docs/evidence/failures/`, 回报; 回滚先回报再动。
