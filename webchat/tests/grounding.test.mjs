@@ -157,7 +157,7 @@ test("⚑ note 带 grounding 行 (在 dossier 行之后)", () => {
   assert.equal(flagNote("x", {}), "x");
 });
 
-test("前端合成的「未收到首轮判定」存语言无关的码, 按界面语言显示 (旧存档的中文原句同样译出)", async () => {
+test("前端合成的「首轮判定未收到」存语言无关的码, 按界面语言显示 (旧存档的中文原句同样译出)", async () => {
   const { setLang } = await import("../js/i18n.js");
   const { FIRST_VERDICT_MISSING } = await import("../js/grounding.js");
   const g = interruptedGrounding(null);
@@ -165,7 +165,7 @@ test("前端合成的「未收到首轮判定」存语言无关的码, 按界面
   const legacy = { final: { ok: false, reasons: ["首轮判定未收到"] }, first: null, regenerated: false,
                    regenerate_error: "interrupted" };
   try {
-    for (const [l, want] of [["zh", "未收到首轮判定"], ["en", "first-round verdict not received"], ["ja", "初回の判定を受信できず"]]) {
+    for (const [l, want] of [["zh", "首轮判定未收到"], ["en", "first-round verdict not received"], ["ja", "初回の判定を受信できず"]]) {
       setLang(l);
       for (const x of [g, legacy]) {
         const text = groundingBadgeView(x, { attached: true }).text;

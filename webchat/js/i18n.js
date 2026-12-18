@@ -648,7 +648,7 @@ const M = {
   "grounding.reasonUnknown": ["原因未知",
     "reason unknown",
     "原因不明"],
-  "grounding.reasonFirstMissing": ["未收到首轮判定",
+  "grounding.reasonFirstMissing": ["首轮判定未收到",
     "first-round verdict not received",
     "初回の判定を受信できず"],
   "grounding.reasonSep": ["；",
