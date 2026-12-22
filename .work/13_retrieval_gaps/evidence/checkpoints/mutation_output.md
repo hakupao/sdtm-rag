@@ -64,3 +64,7 @@
 
 共 61 个变异; 没有被测试抓住的: 无
 还原自证: eval/prod_wirein/check_code_grounding.py=一致, eval/run_eval.py=一致, server/attribute_filter.py=一致, server/config.py=一致, server/grounding.py=一致, server/main.py=一致, server/rag.py=一致, server/structured_answer.py=一致, server/structured_lookup.py=一致, tests/test_heldout_retrieval_gaps.py=一致
+| M62 | 域码后的并列助词「和 / 与」不算语境 (`server/structured_lookup.py`) | 红 | 1 failed, 103 passed in 5.65s | test_domain_context[LB | AssertionError: assert False is True |
+
+
+注: 上表的 61 个变异在提交 `35e2917` 上整批跑完 (全部被抓住); M62 是随后补测试 (`c6b57f5`) 时单独加跑的一条, 附在表后。
