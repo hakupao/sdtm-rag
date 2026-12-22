@@ -28,7 +28,8 @@ TESTS = ["tests/test_boot_isolation_probe.py", "tests/test_workflow_conditions.p
 
 # (编号, 拆的是哪道防线, 文件, 原文, 换成)。M01–M25 是审查前就有的 (随代码改动调整了锚点); R 开头的是独立审查者第一轮
 # 做过的 12 个 (其中 11 个当时存活, R07 当时就是红的; 见 REVIEW_code-reviewer_v1.md 第 5 节); F01–F14 对应第一轮审查后
-# 新加的防线; F15–F20 对应复核 (REVIEW_code-reviewer_v2.md) 之后的改动, 其中 F15–F17 是审查者复核时存活的 Q01、Q02、Q04。
+# 新加的防线; F15–F20 对应复核 (REVIEW_code-reviewer_v2.md) 之后的改动, 其中 F15–F17 是审查者复核时存活的 Q01、Q02、Q04;
+# F21–F22 对应第三轮聚焦复核 (REVIEW_code-reviewer_v3.md) 之后的改动。
 MUTATIONS = [
     ("M01", "judge 说 FAIL 就当泄漏 (外网不通、源地址不在网段也会停)", BP,
      '    if hit:\n        return LEAK, [f"leak:{token(t)}" for t in hit], lines\n',
@@ -166,6 +167,10 @@ MUTATIONS = [
      "wait=LOCK_WAIT if cfg.act else 0.0", "wait=LOCK_WAIT"),
     ("F20", "见过泄漏后总观测次数变少", BP,
      "                budget = max(budget, n + cfg.rechecks)\n", "                budget = n + cfg.rechecks\n"),
+    ("F21", "等锁的等待吞掉中断 (第三轮复核时存活的 U02)", BP,
+     "        sleep(LOCK_POLL)\n", "        with contextlib.suppress(BaseException):\n            sleep(LOCK_POLL)\n"),
+    ("F22", "加锁的任何错误都当成「另一个实例在跑」", BP,
+     "        except BlockingIOError:      # 被别的实例占着", "        except OSError:      # 被别的实例占着"),
 ]
 
 

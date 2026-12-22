@@ -7,7 +7,8 @@
 #               这时隔离已失效而连接器多半还在线, 立刻人工 docker stop sdtm-rag-public-cloudflared。修好后手工 docker start
 #   UNVERIFIED  未验证 (对照侧也连不上 / 外网不通 / 探测没跑成 ...): 不停连接器; 每 5 分钟重试, 共 5 次
 # 查: journalctl -b -u sdtm-rag-public-boot-probe.service -g "^boot-probe RESULT" --no-pager
-# 退出码: 0 = PASS, 1 = FAIL, 2 = UNVERIFIED, 3 = 清单有问题 / 被中断 / 脚本出错。非 0 时单元显示为 failed, 没有别的单元依赖它。
+# 退出码: 0 = PASS, 1 = FAIL, 2 = UNVERIFIED, 3 = 清单有问题 / 另一个实例一直在跑 / 被中断 / 脚本出错。
+# 非 0 时单元显示为 failed, 没有别的单元依赖它。
 # 不在开机事务里 (没有 [Install], 只由定时器拉起): 探测最长要八十分钟, 不能让开机等它。
 # KillMode=mixed + TimeoutStopSec: 单元被 stop (或关机) 时 SIGTERM 只发给脚本自己, 不发给它正在等的 docker 命令;
 # 脚本已确认泄漏、正在停连接器时不响应 SIGTERM, 最长约 3 分钟做完 —— TimeoutStopSec 要长过它, 否则会被 SIGKILL 打断。

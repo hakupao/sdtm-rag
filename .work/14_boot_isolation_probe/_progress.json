@@ -11,11 +11,13 @@
     "S4": "done",
     "S5": "done",
     "S6": "done",
-    "S7": "done (审查前一轮 25 个变异; 审查后扩到 52 个)",
-    "S8": "in progress (code-reviewer 第一轮: 有条件通过, M1–M3 + S1–S8 + N1–N9 已处理, 待复核)",
-    "S9": "todo",
+    "S7": "done (60 个变异, 无存活; evidence/checkpoints/mutation.md)",
+    "S8": "done (code-reviewer 三轮: 有条件通过 → 复核通过 → 增量聚焦复核无必须改; REVIEW_code-reviewer_v{1,2,3}.md + REVIEW_handling.md)",
+    "S9": "done (CI 等价全量 pytest / 推送前扫描 / retro)",
     "S10": "blocked (第二段: 装机要主人另行同意)"
   },
-  "status": "in progress",
-  "next_step": "S8 复核 → S9"
+  "status": "第一段完成, 停下汇报; 第二段 (装机) 等主人同意",
+  "next_step": "S10 (第二段: 装机与验证, 步骤见 docs/design/DESIGN_boot_isolation_probe.md 第 10 节) —— 要主人另行同意",
+  "base": "f93144d (origin/main, 2026-12-22)",
+  "open_decisions": "docs/design/DESIGN_boot_isolation_probe.md 第 12 节 Q1–Q8"
 }

@@ -749,6 +749,38 @@ def test_lock_can_wait_for_the_other_instance_to_finish(bp, tmp_path):
     got.close()
 
 
+def test_lock_wait_is_interruptible_and_only_waits_when_the_lock_is_busy(bp, monkeypatch, tmp_path):
+    lock = tmp_path / "probe.lock"
+    held = bp.acquire_lock(lock)
+    now = [0.0]
+
+    def interrupted_nap(seconds):          # 等锁期间来了 SIGTERM (时钟照走: 就算中断被吞掉, 这条测试也会结束而不是死等)
+        now[0] += seconds
+        raise bp.Interrupted("SIGTERM")
+
+    with pytest.raises(bp.Interrupted):
+        bp.acquire_lock(lock, wait=1200.0, sleep=interrupted_nap, clock=lambda: now[0])
+    assert now[0] == 15.0                                              # 第一次等待就被打断, 没有接着等
+    held.close()
+    # 加锁失败但不是「被占着」(不该发生的错误): 原样抛出, 不当成有人在跑去白等 20 分钟
+    import errno
+
+    naps = []
+    now[0] = 0.0
+
+    def broken_flock(fd, op):              # 用常量名而不是数字: 同一个数字在 macOS 和 Linux 上是不同的错误
+        raise OSError(errno.ENOLCK, "No locks available")
+
+    def nap(seconds):                      # 时钟照走: 就算这个错误被当成「被占着」, 这条测试也会等满后结束而不是死等
+        naps.append(seconds)
+        now[0] += seconds
+
+    monkeypatch.setattr(bp.fcntl, "flock", broken_flock)
+    with pytest.raises(OSError) as e:
+        bp.acquire_lock(lock, wait=1200.0, sleep=nap, clock=lambda: now[0])
+    assert not isinstance(e.value, (bp.AlreadyRunningError, BlockingIOError)) and e.value.errno == errno.ENOLCK and naps == []
+
+
 def test_main_waits_for_the_lock_only_when_the_run_may_stop_the_connector(bp, monkeypatch, tmp_path, capsys):
     waits = []
 

@@ -5,7 +5,7 @@
 
   PASS        通过。判据就是 isolation_probe.py 的 judge 给 PASS (与部署预检同一个定义), 且两侧观测的目标恰好是清单里那些。
   FAIL        确认泄漏: 隔离侧的源地址在公开网段里, 清单里至少一个内网目标是 open / refused, 并且同一次运行里
-              又观测到一次 (第一次之后每隔 CONFIRM_WAIT 秒复测, 最多 RECHECKS 次)。这时停掉隧道连接器 (公开站下线),
+              又观测到一次 (第一次之后每隔 CONFIRM_WAIT 秒复测, 至少 RECHECKS 次)。这时停掉隧道连接器 (公开站下线),
               与巡检「规则装不上就停连接器」同一个立场。结果行的 action= 写明停的结果。
   UNVERIFIED  未验证。除上面两种之外的一切: 对照侧也连不上、外网不通、源地址不在公开网段、探测容器没跑成、清单文件有问题、
               脚本自己出错或被中断、只观测到一次泄漏而复测没有再现。**不停连接器。** 无结论时隔 INTERVAL 秒重试, 共 ATTEMPTS 次。
@@ -16,7 +16,8 @@
 停连接器的调用点全文件只有一处 (run_boot_probe 末尾, leaks 到了 LEAKS_TO_STOP 之后)。走到那里时结论已定:
 先不再响应 SIGTERM / SIGINT, 把停的动作做完、把结果行写出去, 不会因为中途被打断而把「已确认泄漏」记成未验证。
 
-退出码: 0 = PASS, 1 = FAIL, 2 = UNVERIFIED, 3 = 清单 / 参数有问题、被中断或脚本自己出错 (结果行同样是 UNVERIFIED)。
+退出码: 0 = PASS, 1 = FAIL, 2 = UNVERIFIED, 3 = 清单 / 参数有问题、另一个实例一直在跑、被中断或脚本自己出错
+(结果行同样是 UNVERIFIED)。
 任何与默认值不同的参数都会让这次运行只观测、不停连接器, 除非另加 --drill-act (演练「真的停」时才用)。
 设计、装机、卸载见 docs/design/DESIGN_boot_isolation_probe.md。
 """
@@ -490,7 +491,7 @@ def acquire_lock(path: Path, wait: float = 0.0, log: Log | None = None, sleep=ti
         try:
             fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
             return handle
-        except OSError:
+        except BlockingIOError:      # 被别的实例占着; 别的错误 (不该发生) 不当成「有人在跑」去白等
             if clock() >= deadline:
                 handle.close()
                 raise AlreadyRunningError(str(path)) from None
