@@ -1,0 +1,203 @@
+{
+ "id": "h1_13",
+ "question": "--TEST 的检查名称超过 40 个字符怎么办?",
+ "n_stream_requests": 1,
+ "status": 200,
+ "event_counts": {
+  "sources": 1,
+  "token": 166,
+  "done": 1
+ },
+ "raw_answer": "根据 SDTMIG v3.4 的规定，--TEST 的长度限制为 40 个字符，原因是 SAS V5 transport 文件格式的限制。当检查名称超过 40 个字符时，处理方式如下：\n\n**1. 截断或缩写**\n发起方可以选择两种方式之一写入 --TEST：\n- 取全描述的前 40 个字符；或\n- 使用缩写为 40 个字符以内的文本串。\n[Source: chapters/ch04_general_assumptions.md -- 4.5.3.1]\n\n**2. 完整描述的保存位置**\n完整的检查名称应通过以下方式记录在study metadata中：\n- **若 annotated CRF（aCRF）包含完整文本**：在 Define-XML 中，于 --TEST 的 origin definition 里提供指向包含完整检查描述的 aCRF 页面的引用。\n- **若 aCRF 未包含完整文本**：完整文本应记录在 Define-XML 文档和/或其他提交材料中（例如 clinical study data reviewer's guide）。\n[Source: chapters/ch04_general_assumptions.md -- 4.5.3.1]\n\n**3. 对 SUPP-- 的适用**\n同样的约定也适用于 Supplemental Qualifiers（SUPP--）数据集中的限定值标签（QLABEL）。\n[Source: chapters/ch04_general_assumptions.md -- 4.5.3.1]\n\n**4. 例外情况**\nIETEST（IE 和 TI 域）是例外，允许最多 200 个字符。若超过 200 个字符，同样应在 study metadata 中描述完整文本。\n[Source: chapters/ch04_general_assumptions.md -- 4.5.3.1; domains/IE/assumptions.md -- item_3]\n\n**5. 与各域 --TEST 变量的关系**\n各域的具体 --TEST 变量（如 LBTEST、VSTEST、CVTEST、TRTEST 等）在其 spec.md 的 CDISC Notes 中均重申了\"不能超过 40 个字符\"的要求。例如，LBTEST、VSTEST 的说明中均写明 \"The value in ... cannot be longer than 40 characters\"。\n[Source: domains/LB/spec.md -- LBTEST; domains/VS/spec.md -- VSTEST]\n\n**注意**：本知识库中的上下文未包含 --TEST 超长时的 Define-XML 具体写法示例，如需具体格式，需另行查阅 Define-XML 相关材料。",
+ "others": [
+  [
+   "sources",
+   {
+    "sources": [
+     {
+      "chunk_id": "chapters/ch04_general_assumptions.md#38",
+      "source": "chapters/ch04_general_assumptions.md",
+      "domain": null,
+      "file_type": "chapter",
+      "section": "4.5.3 Text Strings that Exceed the Maximum Length for General Observation-class Domain Variables",
+      "similarity": 0.3638,
+      "text_preview": "### 4.5.3 Text Strings that Exceed the Maximum Length for General Observation-class Domain Variables\n\n#### 4.5.3.1 Test Name (--TEST) Greater than 40 Characters\n\nSponsors may have test descriptions (--TEST) longer than 40 characters in their operational database. Because the --TEST variable is meant",
+      "corpus": null
+     },
+     {
+      "chunk_id": "chapters/ch04_general_assumptions.md#9",
+      "source": "chapters/ch04_general_assumptions.md",
+      "domain": null,
+      "file_type": "chapter",
+      "section": "4.2.1 Variable-naming Conventions",
+      "similarity": 0.376,
+      "text_preview": "### 4.2.1 Variable-naming Conventions\n\nSDTM variables are named according to a set of conventions, using fragment names (see Appendix D, CDISC Variable-naming Fragments). Variables with names ending in \"CD\" are \"short\" versions of associated variables that do not include the \"CD\" suffix (e.g., --TES",
+      "corpus": null
+     },
+     {
+      "chunk_id": "chapters/ch04_general_assumptions.md#17",
+      "source": "chapters/ch04_general_assumptions.md",
+      "domain": null,
+      "file_type": "chapter",
+      "section": "4.2.9 Variable Lengths",
+      "similarity": 0.3092,
+      "text_preview": "### 4.2.9 Variable Lengths\n\nWhen variable length is referenced in the SDTMIG, this refers to the length in bytes of ASCII character strings.\n\nVery large transport files have become an issue for certain regulatory authorities (e.g., US FDA) to process. One of the main contributors to large file sizes",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/TU/spec.md#10",
+      "source": "domains/TU/spec.md",
+      "domain": "TU",
+      "file_type": "spec",
+      "section": "TUTEST",
+      "similarity": 0.4824,
+      "text_preview": "### TUTEST\n- **Order:** 11\n- **Label:** Tumor/Lesion ID Test Name\n- **Type:** Char\n- **Controlled Terms:** (TUTEST) C96783\n- **Role:** Synonym Qualifier\n- **Core:** Req\n- **CDISC Notes:** Verbatim name of the test for the tumor/lesion identification. The value in TUTEST cannot be longer than 40 char",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/IE/assumptions.md#3",
+      "source": "domains/IE/assumptions.md",
+      "domain": "IE",
+      "file_type": "assumptions",
+      "section": "item_3",
+      "similarity": 0.4711,
+      "text_preview": "3. IETEST is to be used only for the verbatim description of the inclusion or exclusion criteria. If the text is no more than 200 characters, it goes in IETEST; if the text is more than 200 characters, put meaningful text in IETEST and describe the full text in the study metadata. See Section 4.5.3.",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/CV/spec.md#10",
+      "source": "domains/CV/spec.md",
+      "domain": "CV",
+      "file_type": "spec",
+      "section": "CVTEST",
+      "similarity": 0.5032,
+      "text_preview": "### CVTEST\n- **Order:** 11\n- **Label:** Name of Cardiovascular Test\n- **Type:** Char\n- **Controlled Terms:** (CVTEST) C101846\n- **Role:** Synonym Qualifier\n- **Core:** Req\n- **CDISC Notes:** Long name For CVTESTCD. The value in CVTEST cannot be longer than 40 characters.\n\n",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/TR/spec.md#10",
+      "source": "domains/TR/spec.md",
+      "domain": "TR",
+      "file_type": "spec",
+      "section": "TRTEST",
+      "similarity": 0.4834,
+      "text_preview": "### TRTEST\n- **Order:** 11\n- **Label:** Tumor/Lesion Assessment Test Name\n- **Type:** Char\n- **Controlled Terms:** (TRTEST) C96778\n- **Role:** Synonym Qualifier\n- **Core:** Req\n- **CDISC Notes:** Verbatim name of the test or examination used to obtain the measurement or finding. The value in TRTEST ",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/LB/spec.md#8",
+      "source": "domains/LB/spec.md",
+      "domain": "LB",
+      "file_type": "spec",
+      "section": "LBTEST",
+      "similarity": 0.4415,
+      "text_preview": "### LBTEST\n- **Order:** 9\n- **Label:** Lab Test or Examination Name\n- **Type:** Char\n- **Controlled Terms:** (LBTEST) C67154\n- **Role:** Synonym Qualifier\n- **Core:** Req\n- **CDISC Notes:** Verbatim name of the test or examination used to obtain the measurement or finding. Note: Any test normally pe",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/OE/spec.md#9",
+      "source": "domains/OE/spec.md",
+      "domain": "OE",
+      "file_type": "spec",
+      "section": "OETEST",
+      "similarity": 0.4457,
+      "text_preview": "### OETEST\n- **Order:** 10\n- **Label:** Name of Ophthalmic Test or Exam\n- **Type:** Char\n- **Controlled Terms:** (OETEST) C117742\n- **Role:** Synonym Qualifier\n- **Core:** Req\n- **CDISC Notes:** Long name for the test or examination used to obtain the measurement or finding. The value in OETEST cann",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/CP/spec.md#10",
+      "source": "domains/CP/spec.md",
+      "domain": "CP",
+      "file_type": "spec",
+      "section": "CPTEST",
+      "similarity": 0.4906,
+      "text_preview": "### CPTEST\n- **Order:** 11\n- **Label:** Name of Measurement, Test or Examination\n- **Type:** Char\n- **Controlled Terms:** (CPTEST) C181174\n- **Role:** Synonym Qualifier\n- **Core:** Req\n- **CDISC Notes:** Long name for CPTESTCD. For cell phenotyping, the name (often abbreviated) of the cell populatio",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/FT/spec.md#8",
+      "source": "domains/FT/spec.md",
+      "domain": "FT",
+      "file_type": "spec",
+      "section": "FTTEST",
+      "similarity": 0.4803,
+      "text_preview": "### FTTEST\n- **Order:** 9\n- **Label:** Name of Test\n- **Type:** Char\n- **Controlled Terms:** *\n- **Role:** Synonym Qualifier\n- **Core:** Req\n- **CDISC Notes:** Verbatim name of the question used to obtain the finding. The value in FTTEST cannot be longer than 40 characters.  Controlled terminology f",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/SR/spec.md#8",
+      "source": "domains/SR/spec.md",
+      "domain": "SR",
+      "file_type": "spec",
+      "section": "SRTEST",
+      "similarity": 0.4198,
+      "text_preview": "### SRTEST\n- **Order:** 9\n- **Label:** Skin Response Test or Examination Name\n- **Type:** Char\n- **Controlled Terms:** (SRTEST) C112023\n- **Role:** Synonym Qualifier\n- **Core:** Req\n- **CDISC Notes:** Verbatim name of the test or examination used to obtain the measurement or finding. The value in SR",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/MB/spec.md#11",
+      "source": "domains/MB/spec.md",
+      "domain": "MB",
+      "file_type": "spec",
+      "section": "MBTEST",
+      "similarity": 0.4388,
+      "text_preview": "### MBTEST\n- **Order:** 12\n- **Label:** Microbiology Test or Finding Name\n- **Type:** Char\n- **Controlled Terms:** (MBTEST) C120528\n- **Role:** Synonym Qualifier\n- **Core:** Req\n- **CDISC Notes:** Verbatim name of the test or examination used to obtain the measurement or finding. The value in MBTEST",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/SC/spec.md#7",
+      "source": "domains/SC/spec.md",
+      "domain": "SC",
+      "file_type": "spec",
+      "section": "SCTEST",
+      "similarity": 0.443,
+      "text_preview": "### SCTEST\n- **Order:** 8\n- **Label:** Subject Characteristic\n- **Type:** Char\n- **Controlled Terms:** (SCTEST) C103330\n- **Role:** Synonym Qualifier\n- **Core:** Req\n- **CDISC Notes:** Verbatim name of the test or examination used to obtain the measurement or finding. The value in SCTEST cannot be l",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/VS/spec.md#7",
+      "source": "domains/VS/spec.md",
+      "domain": "VS",
+      "file_type": "spec",
+      "section": "VSTEST",
+      "similarity": 0.4264,
+      "text_preview": "### VSTEST\n- **Order:** 8\n- **Label:** Vital Signs Test Name\n- **Type:** Char\n- **Controlled Terms:** (VSTEST) C67153\n- **Role:** Synonym Qualifier\n- **Core:** Req\n- **CDISC Notes:** Verbatim name of the test or examination used to obtain the measurement or finding. The value in VSTEST cannot be lon",
+      "corpus": null
+     }
+    ],
+    "routed_corpus": null,
+    "dossier": null
+   }
+  ],
+  [
+   "done",
+   {
+    "model_used": "claude-haiku-5-5",
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "model_id": "haiku-5-5",
+    "verified": false,
+    "fell_back": false,
+    "usage": {
+     "prompt_tokens": 18821,
+     "completion_tokens": 865,
+     "total_tokens": 19686
+    },
+    "web_status": "off",
+    "web_searches_ok": 0,
+    "continue_rounds": 0,
+    "truncated": false,
+    "pdf_trigger": null,
+    "pdf_pages": null,
+    "dossier": null,
+    "quota": {
+     "free_remaining": 8,
+     "free_per_day": 10,
+     "reset_at": "2026-12-23T00:00:00Z",
+     "byok": false
+    }
+   }
+  ]
+ ]
+}

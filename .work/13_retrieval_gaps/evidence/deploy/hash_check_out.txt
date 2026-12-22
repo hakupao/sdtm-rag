@@ -1,0 +1,2 @@
+https://sdtm.bojiang.org (对照提交 aa2cc88eaf6a7b9e57fde159d22d0bd55f434386): 文件 27, 相同 27, 不同 0, 旧地址出现 0 次; 首页 HTTP 200
+<私有站根 URL> (对照提交 aa2cc88eaf6a7b9e57fde159d22d0bd55f434386): 文件 27, 相同 27, 不同 0, 旧地址出现 0 次; 首页 HTTP 200

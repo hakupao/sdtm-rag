@@ -303,6 +303,7 @@ CDISC 的 15 题与同进程比较的 15 题是同一批。以上是最终产品
 - 抽检重抽、去掉「未验证」标记、改系统提示词都不在本线, 没有做。
 - 没有动 `docs/PROGRESS.md` 与 `CLAUDE.md` (它们写的是 main 的现状; 合并时要补一行: 新开关与 `eval/heldout_gaps/`)。
 - `.work/10_split_and_public/_progress.json` 的 `todo_later` 追加了 5 条 (下标 61 ~ 65); 合并时如果 main 上这份文件也有追加, 会有一处文本冲突, 按两边都保留处理即可。
+  (补记 2026-12-22, 合并之后: main 上先多了 9 条, 合并提交 `53cb573` 里这 5 条的下标是 **70 – 74**; 写这份汇报时的 61 ~ 65 是分支上的下标。)
 - 详细进度: `../../_progress.json`; 复盘: `docs/retrospectives/RETROSPECTIVE_retrieval_gaps.md`; 第二段的失败归档: `../failures/stage2_attempts.md`。
 - main 已前进到 `e382539` (另一个 worker 的 6 个只含文档的提交, 产品代码没有变); 按协调方的要求本分支没有 rebase。
 - 没有跑的: CI (没有 push); 3 条浏览器用例 (本机没装 Playwright); 容器 / 测试端口上的任何验证。

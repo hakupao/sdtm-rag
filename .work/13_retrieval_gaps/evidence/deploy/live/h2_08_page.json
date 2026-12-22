@@ -1,0 +1,24 @@
+{
+ "cards": 15,
+ "src_go": [
+  "KB file ↗ domains/EX/assumptions.md",
+  "KB file ↗ domains/EX/spec.md",
+  "KB file ↗ domains/EX/spec.md",
+  "KB file ↗ domains/EX/spec.md",
+  "KB file ↗ domains/EX/assumptions.md",
+  "KB file ↗ domains/EX/assumptions.md",
+  "KB file ↗ domains/EX/assumptions.md",
+  "KB file ↗ domains/EX/assumptions.md",
+  "KB file ↗ domains/EC/spec.md",
+  "KB file ↗ chapters/ch04_general_assumptions.md",
+  "KB file ↗ domains/EC/assumptions.md",
+  "KB file ↗ domains/EX/examples.md",
+  "KB file ↗ model/02_observation_classes.md",
+  "KB file ↗ domains/CM/spec.md",
+  "KB file ↗ domains/EX/examples.md"
+ ],
+ "chips": [],
+ "bubbles": 2,
+ "answer_text": "",
+ "errors": []
+}

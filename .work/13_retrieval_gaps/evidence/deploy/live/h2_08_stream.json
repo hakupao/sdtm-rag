@@ -1,0 +1,203 @@
+{
+ "id": "h2_08",
+ "question": "Which variables in the EX domain have the Role Timing?",
+ "n_stream_requests": 1,
+ "status": 200,
+ "event_counts": {
+  "sources": 1,
+  "token": 73,
+  "done": 1
+ },
+ "raw_answer": "The EX domain has **12 variables with Role = Timing**:\n\n1. TAETORD\n2. EPOCH\n3. EXSTDTC\n4. EXENDTC\n5. EXSTDY\n6. EXENDY\n7. EXDUR\n8. EXTPT\n9. EXTPTNUM\n10. EXELTM\n11. EXTPTREF\n12. EXRFTDTC\n\n[Source: domains/EX/spec.md]\n\nFor the three variables whose full definitions appear in the retrieved context:\n\n- **TAETORD**: Label \"Planned Order of Element within Arm\", Type Num, Core Perm. Number giving the planned order of the element within the arm. [Source: domains/EX/spec.md]\n- **EPOCH**: Label \"Epoch\", Type Char, Controlled Terms (EPOCH) C99079, Core Perm. Trial epoch of the exposure record, e.g., \"RUN-IN\", \"TREATMENT\". [Source: domains/EX/spec.md]\n- **EXSTDTC**: Label \"Start Date/Time of Treatment\", Type Char, Controlled Terms: ISO 8601 datetime or interval, Core Exp. Date/time when administration of the treatment indicated by EXTRT and EXDOSE began. [Source: domains/EX/spec.md]\n\nThe retrieved context does not include the Label, Type, Core, or CDISC Notes for the other nine Timing variables, so I can't give their full definitions from it.",
+ "others": [
+  [
+   "sources",
+   {
+    "sources": [
+     {
+      "chunk_id": "domains/EX/assumptions.md#1",
+      "source": "domains/EX/assumptions.md",
+      "domain": "EX",
+      "file_type": "assumptions",
+      "section": "item_1",
+      "similarity": 1.0,
+      "text_preview": "1. EX structure and use\n   a. Examples of treatments represented in the EX domain include but are not limited to placebo, active comparators, and investigational products. Treatments that are not protocol-specified should be represented in the Concomitant/Prior Medications (CM) or another Interventi",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/EX/spec.md#25",
+      "source": "domains/EX/spec.md",
+      "domain": "EX",
+      "file_type": "spec",
+      "section": "TAETORD",
+      "similarity": 1.0,
+      "text_preview": "### TAETORD\n- **Order:** 26\n- **Label:** Planned Order of Element within Arm\n- **Type:** Num\n- **Controlled Terms:** \n- **Role:** Timing\n- **Core:** Perm\n- **CDISC Notes:** Number that gives the planned order of the element within the arm.\n\n",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/EX/spec.md#26",
+      "source": "domains/EX/spec.md",
+      "domain": "EX",
+      "file_type": "spec",
+      "section": "EPOCH",
+      "similarity": 1.0,
+      "text_preview": "### EPOCH\n- **Order:** 27\n- **Label:** Epoch\n- **Type:** Char\n- **Controlled Terms:** (EPOCH) C99079\n- **Role:** Timing\n- **Core:** Perm\n- **CDISC Notes:** Trial epoch of the exposure record. Examples: \"RUN-IN\", \"TREATMENT\".\n\n",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/EX/spec.md#27",
+      "source": "domains/EX/spec.md",
+      "domain": "EX",
+      "file_type": "spec",
+      "section": "EXSTDTC",
+      "similarity": 1.0,
+      "text_preview": "### EXSTDTC\n- **Order:** 28\n- **Label:** Start Date/Time of Treatment\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Exp\n- **CDISC Notes:** The date/time when administration of the treatment indicated by EXTRT and EXDOSE began.\n\n",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/EX/assumptions.md#4",
+      "source": "domains/EX/assumptions.md",
+      "domain": "EX",
+      "file_type": "assumptions",
+      "section": "item_4",
+      "similarity": 0.6109,
+      "text_preview": "4. Timing variables\n   a. The timing of exposure to study treatment is captured by the start/end date and start/end time of each constant-dosing interval. If the subject is only exposed to study medication within a clinical encounter (e.g., if an injection is administered at the clinic), VISITNUM ma",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/EX/assumptions.md#0",
+      "source": "domains/EX/assumptions.md",
+      "domain": "EX",
+      "file_type": "assumptions",
+      "section": "overview",
+      "similarity": 0.5701,
+      "text_preview": "# EX — Assumptions\n\n## §6.1.3 Exposure Domains\n\nClinical trial study designs can range from open label (where subjects and investigators know which product each subject is receiving) to blinded (where the subject, investigator, or anyone assessing the outcome is unaware of the treatment assignment(s",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/EX/assumptions.md#6",
+      "source": "domains/EX/assumptions.md",
+      "domain": "EX",
+      "file_type": "assumptions",
+      "section": "item_6",
+      "similarity": 0.5638,
+      "text_preview": "6. Additional interventions qualifiers\n   a. EX contains medications received; the inclusion of administrations not taken, not given, or missed is under evaluation. Because EX includes only treatments received, --MOOD would generally not be used in EX.\n   b. --DOSTOT is under evaluation for potentia",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/EX/assumptions.md#5",
+      "source": "domains/EX/assumptions.md",
+      "domain": "EX",
+      "file_type": "assumptions",
+      "section": "item_5",
+      "similarity": 0.5513,
+      "text_preview": "5. Collected exposure data points are to be represented in the Exposure as Collected (EC) domain. When the relationship between EC and EX records can be described in RELREC, then it should be defined. EX derivations must be described in the Define-XML document.",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/EC/spec.md#46",
+      "source": "domains/EC/spec.md",
+      "domain": "EC",
+      "file_type": "spec",
+      "section": "Related Domains",
+      "similarity": 0.5479,
+      "text_preview": "### Related Domains\n- **Same class (Interventions):** AG, CM, EX, ML, PR, SU\n- **Shared Dataset:** [EX](../EX/) — exposure as collected vs exposure\n\n",
+      "corpus": null
+     },
+     {
+      "chunk_id": "chapters/ch04_general_assumptions.md#24",
+      "source": "chapters/ch04_general_assumptions.md",
+      "domain": null,
+      "file_type": "chapter",
+      "section": "4.3.7 Use of \"Yes\" and \"No\" Values",
+      "similarity": 0.4849,
+      "text_preview": "### 4.3.7 Use of \"Yes\" and \"No\" Values\n\nVariables where the response is \"Yes\" or \"No\" (\"Y\" or \"N\") should normally be populated for both \"Y\" and \"N\" responses. This eliminates confusion regarding whether a blank response indicates \"N\" or is a missing value.\n\nHowever, some variables are collected or ",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/EC/assumptions.md#1",
+      "source": "domains/EC/assumptions.md",
+      "domain": "EC",
+      "file_type": "assumptions",
+      "section": "item_1",
+      "similarity": 0.5025,
+      "text_preview": "1. The EC domain model reflects protocol-specified study treatment administrations, as collected.\n   a. EC should be used in all cases where collected exposure information cannot or should not be directly represented in the Exposure (EX) domain. For example, administrations collected in tablets when",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/EX/examples.md#0",
+      "source": "domains/EX/examples.md",
+      "domain": "EX",
+      "file_type": "examples",
+      "section": "§6.1.3.3 Exposure/Exposure as Collected Examples",
+      "similarity": 0.5036,
+      "text_preview": "## §6.1.3.3 Exposure/Exposure as Collected Examples\n\n> Note: Examples for EX and EC are shared in Section 6.1.3.3 of the SDTMIG; EC/examples.md points here.\n\n",
+      "corpus": null
+     },
+     {
+      "chunk_id": "model/02_observation_classes.md#6",
+      "source": "model/02_observation_classes.md",
+      "domain": null,
+      "file_type": "model",
+      "section": "3.1.5 Timing Variables for All Classes",
+      "similarity": 0.5002,
+      "text_preview": "## 3.1.5 Timing Variables for All Classes\n\nThe following timing variables are available for use in any domain based on one of the 3 general observation classes, except where restricted in the assumptions for the standard domain models in the implementation guides. See Section 3.2, Special-purpose Do",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/CM/spec.md#42",
+      "source": "domains/CM/spec.md",
+      "domain": "CM",
+      "file_type": "spec",
+      "section": "Related Domains",
+      "similarity": 0.4867,
+      "text_preview": "### Related Domains\n- **Same class (Interventions):** AG, EC, EX, ML, PR, SU\n- **Event:** [AE](../AE/) — adverse events treated by concomitant medication\n- **Exposure:** [EC](../EC/) — protocol-specified vs concomitant treatments\n\n",
+      "corpus": null
+     },
+     {
+      "chunk_id": "domains/EX/examples.md#2",
+      "source": "domains/EX/examples.md",
+      "domain": "EX",
+      "file_type": "examples",
+      "section": "Example 2",
+      "similarity": 0.4824,
+      "text_preview": "## Example 2\n\nThis example shows data from an open-label study. A subject received drug X as a 20 mg/mL solution administered across 3 injection sites to deliver a total dose of 3 mg/kg. The subject's weight was 100 kg.\n\n**Exposure CRF**\n\n| | |\n|---|---|\n| Visit | 3 |\n| Date | 2009-05-10 |\n| Injecti",
+      "corpus": null
+     }
+    ],
+    "routed_corpus": null,
+    "dossier": null
+   }
+  ],
+  [
+   "done",
+   {
+    "model_used": "claude-haiku-5-5",
+    "models_used": [
+     "claude-haiku-5-5"
+    ],
+    "model_id": "haiku-5-5",
+    "verified": false,
+    "fell_back": false,
+    "usage": {
+     "prompt_tokens": 20822,
+     "completion_tokens": 940,
+     "total_tokens": 21762
+    },
+    "web_status": "off",
+    "web_searches_ok": 0,
+    "continue_rounds": 0,
+    "truncated": false,
+    "pdf_trigger": null,
+    "pdf_pages": null,
+    "dossier": null,
+    "quota": {
+     "free_remaining": 9,
+     "free_per_day": 10,
+     "reset_at": "2026-12-23T00:00:00Z",
+     "byok": false
+    }
+   }
+  ]
+ ]
+}

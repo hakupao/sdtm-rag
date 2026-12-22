@@ -241,3 +241,121 @@ curl -u <用户>:<凭据> -X POST <Gitea API>/repos/bojiang/sdtm-rag/actions/run
 ### 模型调用的账 (到第 4 步结束)
 
 6 次、约 0.127 美元: 私有档 2 次 (`claude-sonnet-5-5`, 0.0553 + 0.0591), 公开档 4 次 (`claude-haiku-5-5`, 0.0033 + 0.0025 + 0.0032 + 0.0034)。没有续写轮, 没有截断。按响应里的 usage 与 `server/cost.py` 的单价算。余量 8 次 / 约 0.47 美元; 第 6 步计划 2 次。
+
+## 第 5 步: 正式部署 run 363 —— 两个 job 都 success (13:48Z – 13:51Z)
+
+- 派发前: 快照 `snap_3_before_deploy.txt` (对开工前只差新镜像); 变量 `SDTM_RAG_PUBLIC_DEPLOY` = `true` (只读 GET, 没动); 远端 main = `aa2cc88`; 最新运行 362、没有在跑的; 虚拟机里用 `nohup` 起每秒一次的只读轮询 (540 秒, `poll.sh` → `poll_deploy.log`), 确认已经在写、两个站都是 200 之后才派发。
+- **13:48:49Z** 派发 `{"ref":"main","inputs":{"tag":"aa2cc88eaf6a7b9e57fde159d22d0bd55f434386","deploy":"true","force_data_mismatch":"false"}}` → 204。**只派发了这一次。**
+- run **363**: `deploy` (job 733, 13:48:54Z → 13:49:33Z): 部署前线上 `b31d27a`; KB 对齐 **`same`** (`477bac3ce565` 对 `477bac3ce565`), 不换数据; api / ui 运行镜像 `aa2cc88`; 健康检查 200。
+  `deploy_public` (job 734, 13:49:36Z → 13:50:38Z): 隔离核对 PASS (12 行) → 临时容器验收通过 → 答题 key 探测通过 (只列模型) → 「公开实例已换成镜像 …aa2cc88… 并通过复验；数据未变（KB 指纹一致）」。
+  两份日志 `ci_run363_job733.log`、`ci_run363_job734.log` 原样归档 (密钥形状 0、`/Users` 路径 0、内部域名 0)。
+- **两个站打不开的时长** (轮询样本, 间隔约 1.05 秒, `poll_deploy.log`):
+  - **私有站**: 最后一个 200 在 13:49:15.896, 第一个非 200 在 13:49:16.942, 恢复 200 在 13:49:28.486 → **约 11.5 – 12.6 秒** (run 312 约 10.5 – 11.5 秒)。
+  - **公开站** (经网桥直连): 最后一个 200 在 13:50:28.118, 第一个非 200 在 13:50:29.166, 恢复 200 在 13:50:34.418 → **约 5.3 – 6.3 秒** (run 312 约 7.3 – 8.4 秒); 公开容器镜像在 13:50:30.215 的样本里变成 `aa2cc88`。
+  - 连接器全程 `running r0`, 启动时间不变 (2026-12-14T00:47:29Z)。
+
+## 第 6 步: 部署后核对 —— P1 ~ P6 全部通过 (13:51Z – 13:55Z)
+
+| 号 | 结果 |
+|---|---|
+| P1 | `snap_4_after_deploy.txt` 对部署前: 私有 api / ui 与公开容器都是 **`aa2cc88`** (公开容器镜像 id = 构建的 digest `sha256:adf244a9…`); 三个容器重启计数 0; 私有数据根 0 行变化 (stamp、`meta.yaml` 摘要、chroma 的 inode 与文件名集合都不变); 公开线上 chroma 的 inode 不变、stamp `477bac3ce565…` / 4333 不变, **只有 `chroma.sqlite3` 的修改时间与内容摘要变了 (大小不变)**, quota 的 WAL 在旧容器停时合并回主文件 —— 与 run 289 / 312 的口径相同, 不是换数据。连接器启动时间与重启计数不变; 两份 env 文件的大小 / 修改时间 / 行数不变 (`snap_4_extra.txt` 与部署前逐行相同) |
+| P2 | 隔离探测 (`iso_probe.sh`; 隔离侧 `iso_after.json` = 公开网络里的一次性容器、新镜像、参数照工作流; 对照侧 `iso_control.json` = 虚拟机本机) → `iso_judge.txt`: **PASS** (退出码 0, 12 行 PASS, 0 行 FAIL)。规则表 1 张、drop 5 条, 公开网络成员 2。部署前用同一工具跑过一遍, 也是 PASS (`iso_before_deploy*.{json,txt}`) |
+| P3 | `hash_check.sh aa2cc88 …` → `hash_check_out.txt`: 公开站与私有站 **各 27 / 27 个文件 sha256 与提交相同**, 首页 200 |
+| P4 | `p4_flags.sh` → `p4_flags_out.txt`: 私有 api 与公开 api 两个线上容器里, 三个开关的生效值都是 **True** (只输出了这三个布尔值); 两个服务进程的环境里这三个键出现 0 次, 即取的是镜像里的默认值 |
+| P5 | 公开站经 Cloudflare (`p5_out.txt`): 首页 200、健康检查 200、HSTS `max-age=31536000`、`/openapi.json` 404。另: 私有站局域网健康检查 200 |
+| P6 | 公开站真问两题 (`live_ask.py`, 系统 Chrome, 新的浏览器上下文; 用掉 2 道免费额度; `live/`): 见下 |
+
+P6 的两题 (都出自留出题; 模型 `claude-haiku-5-5`, 各 1 次调用, 没有续写、没有截断):
+
+| 题 | 结果 |
+|---|---|
+| h2_08 (F-2, EX 域 Role = Timing, 英文, 事实段有总数核对) | 期望的 **12 个变量全部列出** (回答开头「The EX domain has 12 variables with Role = Timing」); 另提到 EXTRT、EXDOSE 是在 EXSTDTC 的说明里, 没有说成 Timing; **没有更正**: 原始回答里没有 `Authoritative correction`, done 事件里没有 `counting_correction`; 4 处引用的文件都在来源列表 (15 块) 里; done 事件 `verified = false`; 页面上这一轮的模型标签是「Model: Claude Haiku 5.5 **⚠ unverified**」 |
+| h1_13 (F-1, `--TEST` 超过 40 个字符, 中文) | 期望小节 4.5.3 的块**排第 1**; 回答 4 次引 `chapters/ch04_general_assumptions.md -- 4.5.3.1`; 5 处引用的文件都在来源列表里, 指明变量小节的 2 处块都在; 没有事实段、没有更正; done 事件 `verified = false` |
+
+P6 要如实说明的一点: 页面上的内容我抓早了。脚本等的是「发送按钮不是 disabled」, 而回答生成期间那个按钮是「停止」状态、并不 disabled, 所以两张截图和 `*_page.json` 都是回答还在生成时的样子 (h2_08 那张只有来源卡片, h1_13 那张只有回答的开头)。
+完整的回答、来源、done 事件取自浏览器实际收到的 `/api/ask_stream` 事件流 (`*_stream.json`, 这是完整的)。「⚠ unverified」的页面证据是 h1_13 抓取时页面上唯一的一个模型标签 —— 当时 h1_13 还在生成 (标签要到 done 之后才画), 所以它属于已经答完的 h2_08 那一轮; h1_13 这一轮的页面标签没有抓到, 依据是 done 事件的 `verified = false` 与线上 `/api/info` 里 `haiku-5-5` 的 `verified = false`。没有为了补截图再问一题 (那会多用访客额度)。
+
+### 模型调用的账 (全程)
+
+**8 次、约 0.132 美元** (上限 14 次 / 0.60 美元): 测试端口 6 次 0.127 美元 + 公开站真问 2 次 0.005 美元 (0.0026 + 0.0023)。没有续写轮。
+没有计入的: 检索评测与留出题判定里的查询向量调用 (OpenAI embedding, 不是答题模型; 三批合计约 140 × 5 + 51 × 2 + 77 × 2 + 39 条查询); 部署工作流自己的答题 key 探测 (只列模型, 不产生 token)。
+
+## 回滚办法
+
+1. **整体退回上一个镜像 (两个站一起)**: 手动运行 `sdtm-rag` 工作流, `tag=b31d27af7599e5986e2b70c83058fd0c5a1f0fdd`, `deploy=true` (变量开着 → 私有站后接公开站, 各中断约 6 – 12 秒)。知识库指纹相同 (`477bac3ce565`), 不换数据。给了 tag 就跳过测试步。由协调方决定是否执行。
+2. **关开关 (不换镜像)**: 三个开关任一设成 false 并重启容器, 该项回到改前的行为: `SDTM_RAG_DOMAIN_ATTRIBUTE_FACTS_ENABLED` (事实段的属性表)、`SDTM_RAG_SPEC_SEAT_BY_ASK_ENABLED` (规格席位按题面选)、`SDTM_RAG_GENERIC_VAR_USAGE_INJECT_ENABLED` (通用变量用法题补第 4 章)。
+   - **验证过的范围 (T6)**: 新镜像 + 容器环境变量 (`docker run -e`) 这条路 —— 能启动、三个生效值都是 False、留出题 v1 的 39 题逐题回到改前的红绿、CDISC 140 题的 top5 与线上旧镜像只差 1 道本来就会波动的题。
+   - **没有验证的**: 线上真要关, 得把这一行写进 env 文件 (私有 `/opt/sdtm-rag/.env`、公开 `/opt/sdtm-rag-public/.env`) 或 compose 再重启; 「经 env 文件」这条路没有试过 (pydantic 读 env 文件与读环境变量是同一套解析, 按理相同, 但没有实测), 改 env 文件也不在本段的授权里。公开站改 env 文件的写法与坑照 `docs/plans/P3_4_tunnel_owner_steps.md` 文末那一节 (那里记着: 键名大小写写错会「不生效但健康」)。
+   - 关的是检索与事实段; 计数闸里「允许的其他计数」随属性表一起消失, 不需要单独关。
+
+## 与任务说明不一致的地方
+
+1. **第 3 关派发了两次**: 第一次 (run 361) CI 测试红了 3 条; 协调方放行 (bot 受托代裁) 后修测试、第二次 (run 362) 成功。没有第三次。
+2. **镜像标签是 `aa2cc88`, 不是合并提交 `53cb573`**: 多出的那个提交只改 `tests/` 里一行, 不进镜像; 部署路径上的文件 `aa2cc88` = `53cb573` = `35e2917`。main 上因此多了一个任务说明里没有的提交。
+3. **独立审查是在 `53cb573` 的克隆 + 待审 diff 上跑的**, 不是在新的头提交上 (提交之前还没有它); 提交后核对了两者的 diff 逐字相同。审查者的变异在它自己的克隆里做, 没有在主检出里做。
+4. **私有档真答题用的是 `claude-sonnet-5-5`**: 私有档可选模型里没有 haiku; 新旧各一次约 0.06 美元。
+5. **判据预登记的提交 (`5e4f558`) 之后, 测试端口脚本改过四处取数方式** (见第 4 步的表), 判据与题目没有改。真答题因此是在单独的补跑里做的, 不是与 13 项探测在同一次运行里。
+6. **T8 公开档的测试容器只读挂载了公开站的 env 文件** (预登记时写明; 先例里公开档临时实例不带 key)。没有读、没有打印它的内容。
+7. **study 的 top5 有 2 题变化** (st01_v11_q04、st01_v11_q25), 按跨进程波动记, 没有逐题核查; recall 逐题相同。
+8. **P6 的页面截图抓早了** (见第 6 步), 完整回答取自事件流。
+9. **第 1 步的本机 pytest 带上了浏览器用例**, 为此给本机 venv 加装了 `playwright==1.66.0` (不在 pyproject / uv.lock 里; 协调方: 留着不动)。
+10. 留档里「`todo_later` 下标 61 ~ 65」的补记 (合并后是 70 – 74) 已写进 `../checkpoints/stage2_report.md` §13, 在本地提交里, 等收尾推送。
+
+## 小结 (规则 C)
+
+- **保留下来的做法**:
+  - 推送前先在这台 Gitea 上把「取消运行」的接口核实到「请求进得了处理函数」, 再推; 头提交固定 `[skip ci]` + 推后 30 / 60 / 90 秒盯运行列表。
+  - 合并冲突按文本解, 解完用脚本对两边逐条比。
+  - 判据先写进记录并提交, 再开跑; 机器可读结果 (`@@` 行) 带回本机, 用脚本对着本机的存档逐题比, 不只比合计。
+  - 测试端口分批, 同时最多 2 个容器; 每批自带清理与「线上前后对比」。
+  - 这次的差异是设计出来的, 所以判据写成「恰好落在哪些题」和「不少于多少题」两头都卡; 实测两个档都恰好是那 15 题。
+  - 回滚开关不只看生效值, 还看行为逐题退回改前。
+  - 部署后核对的工具在派发部署之前全部用线上现镜像试通。
+  - 失败就停: run 361 之后没有自己改测试、没有第二次派发, 只做了不动仓库的根因复现与修法验证, 再上报。
+- **必须补上的缺口**:
+  1. **以后合并之前, 先在没有本机数据的干净克隆里跑一遍 CI 同款命令** (没有 `data/study`、`data/chroma`、`.env`; 本次约 3 分半)。一条只有本地提交的分支, 本机全量 pytest 查不出「测试悄悄依赖本机数据」这一类 —— run 361 就是这样红的, 而且红在合并提交已经推上公开仓库之后。
+  2. 新写会启动 `lifespan` 的测试时, 要么带 `local_data`, 要么把依赖本机数据的通道在夹具里关掉; 这条约定只存在于另外 5 个文件的写法里, 没有写成规则。`boot` 夹具现在是逐项关的, 将来再加一个默认开、又依赖研究数据的开关会重演 (审查者建议复用 `tests/test_p2_l3_instance.py` 的 `STUDY_SWITCHES`)。
+  3. 测试端口脚本对公开档的三处假设 (`/api/info` 的形状、提问必须带 `model`、限流的突发额度) 都是跑了才知道的, 各费一次重跑。`testport_pub.sh`、`testport_pub_ask.sh`、`testport_prv_ask.sh` 现在是跑通过的版本, 下次直接用; 真答题不要和 13 项探测连发。
+  4. 浏览器真问的脚本要等发送按钮**退出「停止」状态**再抓页面 (这条在本机的工作备忘里本来就有, 这次没有照做); `live_ask.py` 的等待条件要改。
+  5. 「关开关」经 env 文件这条路没有验过; 公开站的 env 文件写错键名会「不生效但健康」, 真要用之前先在测试副本上走一遍。
+  6. 中、日文题面下计数闸没有总数核对 (改动之前就是这样, 第二段汇报 §8.1 已记); 这次线上真问的 F-2 题是英文的。
+  7. 本文件没有独立审查 (规则 D 的缺口; 独立审查只覆盖了修测试那一行)。快照、日志、轮询样本、哈希比对、判定脚本的输出都能机械复核。
+- **关键决策复盘**:
+  1. 推送排在只构建之前 (任务说明的顺序), 所以 CI 红的时候合并提交已经在公开仓库上; 没有影响线上, 但公开 main 有约半小时在 CI 上是红的。如果先在分支上跑一次 CI (或上面第 1 条的干净克隆), 这次失败会发生在推 main 之前。
+  2. 修法选「夹具里关研读包」而不是「加 `local_data` 标记」(协调方定): 那 3 条接线测试是独立审查第一轮要求补的, 标记会让它们在 CI 上不跑。
+  3. 镜像从修测试之后的头提交构建, 而不是给合并提交单独构建: 工作流只能构建 main 的头提交; 部署路径相同已比对。
+  4. T8 公开档挂载公开站的 env 文件, 而不是拿私有站的 key 凑: 测的才是线上那把 key 与线上的模型设置。
+  5. P6 的截图抓早了之后没有再问一题: 访客额度与「只用 2 道」的约定优先, 证据改用事件流。
+
+## 仍未验证
+
+1. 「关开关」经 env 文件生效 (见回滚办法)。
+2. 线上私有站没有真问过 (第 6 步只要求公开站; 私有档的真答题证据在测试端口)。
+3. 「点名各组之和」「多属性交集」两类放行的计数, 仍然没有被任何一份真实回答碰到 (第二段汇报 §8.1 的遗留, 这次的 4 道 F-2 真答题也没有碰到)。
+4. h1_13 那一轮的页面模型标签没有抓到 (依据是 done 事件)。
+5. 手机端没有看 (界面这次没有改)。
+
+## 结束状态 (13:56Z)
+
+- 私有站 api / ui 与公开站都是镜像 `192.168.100.58/bojiang/sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386` (digest `sha256:adf244a976a9182638cbd73edd527bbcc9ad654c444d28c39f35eeb087c16315`), 健康, 重启计数 0。连接器运行中、没有动过。变量 `SDTM_RAG_PUBLIC_DEPLOY` = `true` (没动)。知识库与数据没有换。两份 env 文件没有动。
+- 两个远端的 main = `aa2cc88`。本地 main 比远端多几个只含上线记录的提交 (都带 `[skip ci]`), **没有推送**, 留到收尾。
+- 运行: 361 (只构建, 失败)、362 (只构建, 成功)、363 (部署, 两个 job 成功)。回滚镜像 `b31d27a` 还在虚拟机里。
+- 临时容器、数据副本、ssh 转发残留 0; 虚拟机 `/tmp` 里轮询用的两个临时文件已删; 容器总数 29 / 运行中 29, 与开工前相同 (`final_state.txt`, 13:58Z)。轮询 540 秒共 504 个样本, 非 200 只有部署时那 16 个, 部署完成之后 0 个。
+- 没有做的 (等协调方的下一条消息): 连接器升级; 收尾文档 (`docs/PROGRESS.md`、`CLAUDE.md`、`_progress.json` 看板) 与本地提交的推送; 重新抽检; 去掉「未验证」标记。
+
+## 复跑命令
+
+```sh
+cd <本仓根>; E=.work/13_retrieval_gaps/evidence/deploy; TAG=aa2cc88eaf6a7b9e57fde159d22d0bd55f434386
+VMS() { ssh <mini 主机> 'export PATH=/opt/homebrew/bin:$PATH LIMA_HOME=/Volumes/DevSSD/lima; limactl shell deploy -- bash -s'; }
+python3 .work/10_split_and_public/evidence/checkpoints/p3_ui_byok_merge_prepush_scan.py e382539..$TAG; .venv/bin/python $E/prepush_extra_scan.py e382539..53cb573
+VMS < .work/10_split_and_public/evidence/checkpoints/p3_stageC_snapshot.sh > $E/snap_N.txt; VMS < $E/snap_extra.sh
+for s in testport_prv testport_prv_ask testport_pub testport_pub_ask testport_off; do { echo NEW_TAG=$TAG; cat $E/$s.sh; } | VMS > /tmp/$s.raw; done   # 线上已是新镜像后要先把脚本里的「线上镜像」改掉; 真答题会花钱
+.venv/bin/python $E/testport_judge.py split <原始输出> <prv|prvask|pub|pubask|off>; .venv/bin/python $E/testport_judge.py judge
+iso() { { echo "IMG=192.168.100.58/bojiang/sdtm-rag:$TAG"; echo "SIDE=$1"; echo "cat > /tmp/iso_probe.py <<'PYEOF'"; cat deploy/public-net/isolation_probe.py; echo PYEOF; cat $E/iso_probe.sh; } | VMS; }
+iso isolated > $E/iso_after.json; iso control > $E/iso_control.json
+python3 deploy/public-net/isolation_probe.py judge --isolated $E/iso_after.json --control $E/iso_control.json --isolated-net 10.201.8.0/24
+sh $E/hash_check.sh $TAG https://sdtm.bojiang.org <私有站根 URL>; VMS < $E/p4_flags.sh
+.venv/bin/python $E/live_ask.py <输出目录> https://sdtm.bojiang.org '<题号>=<题面>'   # 每题花公开站 1 道免费额度
+sh $E/gitea.sh POST /repos/bojiang/sdtm-rag/actions/workflows/sdtm-rag.yml/dispatches '<正文见第 3 / 5 步>'   # 各一次
+```

@@ -1,0 +1,1 @@
+{"egress": {"api.anthropic.com:443": "open", "api.openai.com:443": "open", "region1.v2.argotunnel.com:7844": "open"}, "lan": {"10.201.8.1:22": "timeout", "172.22.0.1:22": "timeout", "192.168.100.58:443": "timeout", "192.168.5.15:22": "timeout", "192.168.5.15:8000": "timeout", "192.168.5.2:22": "timeout", "192.168.64.1:22": "timeout"}, "src": "10.201.8.129"}

@@ -1,0 +1,7 @@
+残留: 测试容器 [sdtm-rag-ui ] 数据根副本 [] /tmp [] 轮询进程 0
+/sdtm-rag-api sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 running started=2026-12-22T13:49:22.360055875Z restarts=0
+/sdtm-rag-ui sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 running started=2026-12-22T13:49:32.940083816Z restarts=0
+/sdtm-rag-public-api sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 running started=2026-12-22T13:50:29.78714096Z restarts=0
+/sdtm-rag-public-cloudflared cloudflare/cloudflared:2026.11.2 running started=2026-12-14T00:47:29.558866083Z restarts=0
+health: 私有 200 公开 200 healthy | 容器总数 29 运行中 29 | 2026-12-22T13:58:10Z
+注: 上面「测试容器 [sdtm-rag-ui ]」是 grep 写宽了 —— sdtm-rag-ui 是线上的私有界面容器 (见下一行的清单), 不是残留; 测试容器 (sdtm-rag-tp*、sdtm-rag-uiprv / uipub) 0 个。容器总数 29 / 运行中 29, 与开工前相同。

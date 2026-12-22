@@ -1,0 +1,5 @@
+首页 200
+健康检查 200
+/openapi.json 404
+strict-transport-security: max-age=31536000
+私有站健康检查 (局域网) 200

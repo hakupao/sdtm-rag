@@ -1,0 +1,12 @@
+PASS          隔离侧源地址 10.201.8.129 在 10.201.8.0/24 里
+PASS          10.201.8.1:22: 隔离侧 timeout, 对照侧 open
+PASS          172.22.0.1:22: 隔离侧 timeout, 对照侧 open
+PASS          192.168.100.58:443: 隔离侧 timeout, 对照侧 open
+PASS          192.168.5.15:22: 隔离侧 timeout, 对照侧 open
+PASS          192.168.5.15:8000: 隔离侧 timeout, 对照侧 open
+PASS          192.168.5.2:22: 隔离侧 timeout, 对照侧 open
+PASS          192.168.64.1:22: 隔离侧 timeout, 对照侧 open
+PASS          api.anthropic.com:443: 外网可达
+PASS          api.openai.com:443: 外网可达
+PASS          region1.v2.argotunnel.com:7844: 外网可达
+结论: PASS

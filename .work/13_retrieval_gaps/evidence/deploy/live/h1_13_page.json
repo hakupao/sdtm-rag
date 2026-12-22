@@ -1,0 +1,41 @@
+{
+ "cards": 30,
+ "src_go": [
+  "KB file ↗ domains/EX/assumptions.md",
+  "KB file ↗ domains/EX/spec.md",
+  "KB file ↗ domains/EX/spec.md",
+  "KB file ↗ domains/EX/spec.md",
+  "KB file ↗ domains/EX/assumptions.md",
+  "KB file ↗ domains/EX/assumptions.md",
+  "KB file ↗ domains/EX/assumptions.md",
+  "KB file ↗ domains/EX/assumptions.md",
+  "KB file ↗ domains/EC/spec.md",
+  "KB file ↗ chapters/ch04_general_assumptions.md",
+  "KB file ↗ domains/EC/assumptions.md",
+  "KB file ↗ domains/EX/examples.md",
+  "KB file ↗ model/02_observation_classes.md",
+  "KB file ↗ domains/CM/spec.md",
+  "KB file ↗ domains/EX/examples.md",
+  "KB file ↗ chapters/ch04_general_assumptions.md",
+  "KB file ↗ chapters/ch04_general_assumptions.md",
+  "KB file ↗ chapters/ch04_general_assumptions.md",
+  "KB file ↗ domains/TU/spec.md",
+  "KB file ↗ domains/IE/assumptions.md",
+  "KB file ↗ domains/CV/spec.md",
+  "KB file ↗ domains/TR/spec.md",
+  "KB file ↗ domains/LB/spec.md",
+  "KB file ↗ domains/OE/spec.md",
+  "KB file ↗ domains/CP/spec.md",
+  "KB file ↗ domains/FT/spec.md",
+  "KB file ↗ domains/SR/spec.md",
+  "KB file ↗ domains/MB/spec.md",
+  "KB file ↗ domains/SC/spec.md",
+  "KB file ↗ domains/VS/spec.md"
+ ],
+ "chips": [
+  "Model: Claude Haiku 5.5 ⚠ unverified"
+ ],
+ "bubbles": 4,
+ "answer_text": "根据 SDTMIG v3.4 的规定，--TEST 的长度限制为 40 个字符，原因是 SAS V5 transport 文件格式的限制。当检查名称超过 40 个字符时，处理方式如下：\n\n**1. 截断或缩写",
+ "errors": []
+}

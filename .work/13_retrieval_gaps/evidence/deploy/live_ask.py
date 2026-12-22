@@ -51,17 +51,20 @@ with sync_playwright() as p:
             bubbles: document.querySelectorAll('.bubble').length,
             answer_text: ([...document.querySelectorAll('.bubble')].pop() || {}).innerText || ''})""")
         page["errors"] = list(errs)
+        # 先把页面上看到的存下来 (题已经问了、额度已经花了): 事件流取不到时至少有页面这一份
+        (out / f"{qid}_page.json").write_text(json.dumps(page, ensure_ascii=False, indent=1), encoding="utf-8")
         pg.screenshot(path=out / f"{qid}.png", full_page=True)
         rs = streams[n0:]
         rec = {"id": qid, "question": q, "n_stream_requests": len(rs)}
-        if rs:
+        try:
             r = rs[-1]; evs = parse_sse(r.text())
             kinds = {}
             for e, _ in evs: kinds[e] = kinds.get(e, 0) + 1
             rec.update(status=r.status, event_counts=kinds,
-                       raw_answer="".join(d.get("text", d.get("token", d.get("delta", ""))) if isinstance(d, dict) else str(d) for e, d in evs if e in ("token", "delta", "message")),
-                       others=[(e, d) for e, d in evs if e not in ("token", "delta", "message")])
+                       raw_answer="".join(d.get("text", "") for e, d in evs if e == "token"),        # server/router.py: sse("token", {"text": …})
+                       others=[(e, d) for e, d in evs if e != "token"])                              # sources / continue / done / error …
+        except Exception as x:
+            rec["stream_error"] = f"{type(x).__name__}: {str(x)[:200]}"
         (out / f"{qid}_stream.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
-        (out / f"{qid}_page.json").write_text(json.dumps(page, ensure_ascii=False, indent=1), encoding="utf-8")
         print(qid, "| 流状态", rec.get("status"), rec.get("event_counts"), "| 页面: 卡片", page["cards"], "模型标签", page["chips"], "答案字数", len(page["answer_text"]), "| 原始回答字数", len(rec.get("raw_answer", "")), "| 错误", errs)
     b.close()
