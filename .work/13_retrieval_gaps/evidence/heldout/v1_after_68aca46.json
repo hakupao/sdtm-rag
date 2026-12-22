@@ -501,23 +501,23 @@
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/PP/spec.md#22",
-     "section": "PPTPTREF",
-     "via_lookup": false
-    },
-    {
      "chunk_id": "domains/SV/assumptions.md#15",
      "section": "item_15",
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/FT/spec.md#36",
-     "section": "FTTPTREF",
+     "chunk_id": "domains/PP/spec.md#22",
+     "section": "PPTPTREF",
      "via_lookup": false
     },
     {
      "chunk_id": "model/02_observation_classes.md#6",
      "section": "3.1.5 Timing Variables for All Classes",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FT/spec.md#36",
+     "section": "FTTPTREF",
      "via_lookup": false
     },
     {
@@ -1290,13 +1290,13 @@
      "via_lookup": false
     },
     {
-     "chunk_id": "chapters/ch04_general_assumptions.md#2",
-     "section": "4.1.3 Additional Timing Variables",
+     "chunk_id": "domains/BE/spec.md#19",
+     "section": "BEDTC",
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/BE/spec.md#19",
-     "section": "BEDTC",
+     "chunk_id": "chapters/ch04_general_assumptions.md#2",
+     "section": "4.1.3 Additional Timing Variables",
      "via_lookup": false
     },
     {
@@ -1690,22 +1690,22 @@
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/DS/spec.md#2",
-     "section": "USUBJID",
-     "via_lookup": false
-    },
-    {
      "chunk_id": "domains/PP/spec.md#2",
      "section": "USUBJID",
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/EX/spec.md#2",
+     "chunk_id": "domains/AG/spec.md#2",
      "section": "USUBJID",
      "via_lookup": false
     },
     {
      "chunk_id": "domains/PR/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PC/spec.md#2",
      "section": "USUBJID",
      "via_lookup": false
     },
@@ -1725,13 +1725,13 @@
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/MB/spec.md#2",
+     "chunk_id": "domains/GF/spec.md#2",
      "section": "USUBJID",
      "via_lookup": false
     },
     {
-     "chunk_id": "chapters/ch08_relationships.md#12",
-     "section": "RELSUB — Specification",
+     "chunk_id": "domains/MB/spec.md#2",
+     "section": "USUBJID",
      "via_lookup": false
     }
    ]

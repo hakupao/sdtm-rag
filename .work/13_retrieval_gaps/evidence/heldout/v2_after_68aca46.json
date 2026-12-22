@@ -272,8 +272,8 @@
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/EX/assumptions.md#6",
-     "section": "item_6",
+     "chunk_id": "domains/EX/examples.md#0",
+     "section": "§6.1.3.3 Exposure/Exposure as Collected Examples",
      "via_lookup": false
     }
    ]
@@ -2073,13 +2073,13 @@
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/IE/spec.md#6",
-     "section": "IETEST",
+     "chunk_id": "domains/TI/assumptions.md#4",
+     "section": "item_4",
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/TI/assumptions.md#4",
-     "section": "item_4",
+     "chunk_id": "domains/IE/spec.md#6",
+     "section": "IETEST",
      "via_lookup": false
     }
    ]
@@ -2230,11 +2230,6 @@
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/BE/spec.md#8",
-     "section": "BETERM",
-     "via_lookup": false
-    },
-    {
      "chunk_id": "domains/BE/spec.md#11",
      "section": "BECAT",
      "via_lookup": false
@@ -2242,6 +2237,11 @@
     {
      "chunk_id": "domains/BE/spec.md#24",
      "section": "BEDUR",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/BE/spec.md#8",
+     "section": "BETERM",
      "via_lookup": false
     },
     {
