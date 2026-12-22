@@ -57,8 +57,15 @@ _VALUE: tuple[tuple[str, str, re.Pattern[str]], ...] = (
     ("Type", "Num", _any(("num", "numeric"), ("数值", "数値", "数字型"))),
     ("Type", "Char", _any(("char", "character"), ("字符", "文字型", "文字列"))),
 )
-# A bare "qualifier" (no sub-type) means every Qualifier role.
-_BARE_QUALIFIER = _any(("qualifiers?",), ("限定符", "修飾子"))
+# A bare "qualifier" (no sub-type) means every Qualifier role. "Supplemental Qualifier(s)"
+# is the SDTM name of the SUPP-- mechanism, not a variable role, so it is excluded
+# (added 2026-12-22 after the 140-question set showed two such misfires, q06 / q74 —
+# a post-hoc change to the pre-registered lexicon, driven by the gate set, not by the
+# held-out sets).
+_BARE_QUALIFIER = re.compile(
+    r"(?i:(?<![A-Za-z])(?<!supplemental )qualifiers?(?![A-Za-z]))"
+    r"|(?<!补充)限定符|(?<!補足)修飾子"
+)
 
 _VARIABLE_NOUN = _any(("variables?", "vars?"), ("变量", "変数"))
 _SET_CUE = _any(

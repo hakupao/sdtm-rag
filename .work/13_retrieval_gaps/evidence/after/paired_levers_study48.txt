@@ -1,0 +1,4 @@
+mode=study scored=48
+[both] recall 下降 [] 上升 [] | top5_sources 变 0 题 [] | 全 15 块有变 0 题 []
+[spec_seat_only] recall 下降 [] 上升 [] | top5_sources 变 0 题 [] | 全 15 块有变 0 题 []
+[generic_var_only] recall 下降 [] 上升 [] | top5_sources 变 0 题 [] | 全 15 块有变 0 题 []

@@ -39,6 +39,9 @@ def test_bare_qualifier_means_every_qualifier_role():
 
 
 @pytest.mark.parametrize("query", [
+    # 「Supplemental Qualifier(s)」是 SUPP-- 机制的名字, 不是变量角色 (140 题 q06 / q74 的误触发)
+    "What is SUPPQUAL and when should supplemental qualifiers be used instead of adding variables to a domain?",
+    "How are Supplemental Qualifier datasets named, and what variable ties each record back?",
     "What is the DM domain?",                                   # 没有属性词
     "Which domains use the EPOCH variable?",                    # 有变量名词与提问词, 没有属性词
     "Is AESER a required field in AE?",                         # 没有变量名词
