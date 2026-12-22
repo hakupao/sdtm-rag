@@ -3,7 +3,7 @@
   "tier": 3,
   "status": "P3_PUBLIC_OPEN_TO_EVERYONE",
   "current_step": "P3: 3.1/3.2/3.3 完成; 3.4 / 3.4b / 3.4c 与自带 key 留存修正都已上线。2026-11-29~30 合并第二段 (checkpoints/p3_ui_byok_deploy.md): 小修 (假 key 运行时拼接, 推送前改写未推送历史 4cd7cb9→8f0c689 / 559efe4→48023b9) → 推送 → 只构建 run 223 失败 (CI 测试被 2 GB 内存上限 OOM: CPython 3.12 早期补丁版本 _asyncio 遍历缺陷 + 全堆扫描测试; CI runner 用系统 Python 3.12) → 只改 tests/ 的修正 01f382b (Python<3.13 跳过 _asyncio 模块本身; 2 GB/3.12 容器全量 3722/0 峰值 1000 MB; 30 条变异 30/30; 审查 PASS) → 只构建 run 224 success (CI 3722/0) → 测试端口 PASS (两闸逐题 0 差, 私有档响应头逐项相同) → key 留存验收 新 0/95 vs 旧 95/95 → 正式部署 run 225 success: 私有站与公开站都是镜像 515074d466c1741cccd991bc52c98c0fde268d39; 公开站第一次走「运行中」部署路径 (阶段 G), 无 200 的时间 4.3–6.4 秒, 连接器没重启; 部署后核对全部符合; 3.4 隧道验收 2026-11-29 通过 (协调方); 2026-11-30 日本时间下午 (17:00 前不久, 分钟没有记下) 协调方删除 Access 应用 sdtm, 公开站对所有人开放, 开放前后的核对见 evidence/checkpoints/p3_public_open.md。",
-  "next_step": "每一步都要主人另行同意: ① (已做: 2026-11-30 对所有人开放; README 现状段已改, 本地提交未推送) 3.5 上线验收的其余项与 3.6 上线后观察; ② (已做: 公开站真答题 2026-11-29 隧道验收时做过; 主人 2026-11-30 自带 key 冒烟回答「都正常」, 哪几家没有记录) 3.5 其余: 各服务商规则 A 抽检、封顶、紧急开关; ③ todo_later 里本次新增: CI 用 Python 3.12 而线上 3.14 (要不要让 CI 用与镜像相同的版本, 属 workflow 改动); 本机 playwright headless shell 不出帧; _frame_holders 盲区。注意: 部署开关 SDTM_RAG_PUBLIC_DEPLOY 开着, 只改文档 / 测试的提交必须带 [skip ci]; 私有站回滚到旧镜像前先关开关 (p3_ui_byok_deploy.md「回滚办法」)。",
+  "next_step": "每一步都要主人另行同意: ① (已做: 2026-11-30 对所有人开放; README 现状段已改, 本地提交未推送) 3.5 上线验收的其余项与 3.6 上线后观察; ② (已做: 公开站真答题 2026-11-29 隧道验收时做过; 主人 2026-11-30 自带 key 冒烟回答「都正常」, 哪几家没有记录) 3.5 其余: 各服务商规则 A 抽检、封顶、紧急开关; ③ todo_later 里本次新增: CI 用 Python 3.12 而线上 3.14 (要不要让 CI 用与镜像相同的版本, 属 workflow 改动); 本机 playwright headless shell 不出帧; _frame_holders 盲区。注意: 部署开关 SDTM_RAG_PUBLIC_DEPLOY 开着, 只改文档 / 测试的提交必须带 [skip ci]; 私有站回滚到旧镜像前先关开关 (p3_ui_byok_deploy.md「回滚办法」)。 补记 (2026-12-22): 上面 ② 里的封顶、紧急开关做了一次演练 (封顶只在测试副本上验证, 紧急开关在线上打开约 45 秒后关回), 3.6 补做了一次只读统计 (首周没有本机记录, 不记为通过); 3.5 仍未完成 —— 余下: 额度耗尽与各家自带 key 的冒烟、规则 A 抽检 (结论不变); 详见 log 里 2026-12-22 的三条和 todo_later 末尾 2026-12-22 的几条。",
   "completed": [
     {
       "step": "recon",
@@ -277,7 +277,16 @@
     "两条分支带进来的完整形状的假密钥 (推送前检查只计数, 2026-11-29; 这里拆开写, 不再多出完整形状): ① p3_4c_shots.py 里截图时填进 key 框的演示值 (sk- 加 ant- 开头, 共 30 个字符, 以 not-a-real-key-000 结尾), 1 行; ② tests/test_webchat_i18n_browser.py 里的 sk- 加 test-0000, 1 行; ③ webchat/tests/app_tier.test.mjs 里的 sk- 加 abc123, 5 行。都不是真 key (本机 .env 里 8 个密钥类取值在待推送内容里 0 命中)。公开仓库的扫描器以前对假值报过警 (p3_tunnel_leg_merge_deploy.md「收尾阶段的一处测试改写」); 要不要改成运行时拼接由协调方定",
     "(2026-11-29, 第二段 p3_ui_byok_deploy) 本机浏览器测试 15 条点击超时: 深度 1 克隆 (0f5c609) + playwright 1.65.2 (浏览器缓存 chromium_headless_shell-1255) + 一行 .env, 跑 tests/test_webchat_i18n_browser.py → 15 failed / 58 passed, 全是 Page.click / dblclick 等元素「visible, enabled and stable」30 秒超时 (#settings-btn、#about-btn 等), 两次复现相同。证据: 把该文件换回改前的版本 (git show 4cd7cb9:tests/test_webchat_i18n_browser.py, 即假 key 拼接改动之前) 跑其中两条 (test_about_dialog_traps_focus_and_returns_it、test_private_tier_has_no_public_only_elements) 同样红; 换 playwright 1.65.1 也红 ⇒ 与这次改动无关; 用到假 key 的两条 (顶栏各宽度、长模型名) 通过。合并会话 (p3_ui_byok_merge.md 第 3 步) 当时同一批是全绿的 ⇒ 疑似本机环境变化 (浏览器缓存 / 显示 / 负载; 当时机器上另有别的项目的 playwright 在跑), 原因未查。复现: cd <克隆> && printf 'SDTM_RAG_AUTH_ENABLED=false\\n' > .env && LITELLM_MODE=PRODUCTION .venv/bin/python -m pytest tests/test_webchat_i18n_browser.py -q -o addopts='' -rf --tb=line。CI 没有 playwright, 不跑这批。协调方要求: 测试端口时用新镜像的容器实例跑其中至少 3 条 (关于 / 切换语言 / 窄屏侧栏), 容器实例上也超时就停。 【同日查明】原因是本机 playwright 的 headless shell (chromium_headless_shell-1255, 158.0.8127.18) 不出渲染帧: 在与本站无关的最小页面 (data: URL 里一个按钮) 上 click 同样 8 秒超时, 截图也超时; 换系统 Chrome (channel=\"chrome\", 158.0.8127.88) 正常。用系统 Chrome: 本机 Live 73 passed; 新镜像 515074d 的私有档 / 公开档容器实例各 73 passed。剩下要做的: 查清 headless shell 为什么不出帧 (或让 P.launch 在它不可用时退到系统 Chrome / 加一个启动自检), 不影响 CI (CI 没有 playwright)。",
     "(2026-11-29, 协调方要求记) CI 的测试步用的是 runner 镜像自带的 Python 3.12.3 (uv sync 选了系统 python; pyproject 只要求 >=3.11), 而线上镜像是 Python 3.14 (本机开发也是 3.14)。风险: CI 绿不代表线上的 Python 版本能跑 —— 只在 3.14 上出现的问题 CI 抓不到, 反过来 3.12 特有的问题会让 CI 红而线上无事 (run 223 就是后者: CPython 3.12 早期补丁版本 _asyncio 的遍历缺陷)。这次不改 workflow (协调方定, 会告诉主人); 要改的话: 测试步 uv sync 指定与 Dockerfile 相同的 Python 版本 (属于 .gitea/workflows 改动, 在部署路径过滤里, 需主人同意)。证据: p3_ui_byok_deploy.md「只构建第 1 次失败与根因」。",
-    "(2026-11-29, 独立审查顺带发现, LOW, 改动之前就有) tests/key_retention_support.py 的 _frame_holders 只认「局部变量直接就是 str/bytes」: 在 Python 3.12 上, 正在运行的帧若用没被 gc 跟踪的容器 (只装 str 的 tuple / dict) 拿着 key, 扫描器看不到 (3.14 上 dict 总被跟踪, 只剩 tuple 的情形)。可在说明里注明, 或让 _frame_holders 往局部变量里未跟踪的容器钻一层。"
+    "(2026-11-29, 独立审查顺带发现, LOW, 改动之前就有) tests/key_retention_support.py 的 _frame_holders 只认「局部变量直接就是 str/bytes」: 在 Python 3.12 上, 正在运行的帧若用没被 gc 跟踪的容器 (只装 str 的 tuple / dict) 拿着 key, 扫描器看不到 (3.14 上 dict 总被跟踪, 只剩 tuple 的情形)。可在说明里注明, 或让 _frame_holders 往局部变量里未跟踪的容器钻一层。",
+    "(2026-12-22, 紧急开关演练) 紧急开关要不要做成一条不容易写错的命令: 现在是手工往公开站配置文件追加一行再重启, 五种写错里三种「正常启动但不生效」(键名小写、取值留空、键名前半截拼错)、两种「公开站起不来, 等于整站下线」(取值拼错如 ture、键名后半截拼错); 确认生效只能看启动日志 quota_settings 那一行的 free_tier_disabled=True, 容器 healthy 不算数。出处: checkpoints/p3_5_cap_killswitch_drill.md「发现」第 3 条; docs/plans/P3_5_cap_killswitch_drill.md 1.3 与第 6 节末; 手工步骤已写进 docs/plans/P3_4_tunnel_owner_steps.md「只关免费题、不下线：完整步骤」",
+    "(2026-12-22, 紧急开关演练) 开关打开或全站封顶之后, 页面顶部仍显示「今日免费剩余 10/10 次」, 访客要到提问那一下才看到提示 (预先登记的现象; 要不要改另议)。出处: checkpoints/p3_5_cap_killswitch_drill.md「发现」第 4 条, A1b / A3b / B5 的页面输出",
+    "(2026-12-22, 紧急开关演练) 五种写错情形里有三种没有实测 (取值留空、键名前半截拼错、键名后半截拼错), 仍是读代码的结论; 测试副本上只试了键名小写 (能启动、不生效) 和取值 ture (起不来) 两种。出处: checkpoints/p3_5_cap_killswitch_drill.md「发现」第 3 条, A4a / A4b",
+    "(2026-12-22, 上线后观察) 公开容器日志没有轮转 (json-file, 没有配置), 跟着容器走, 每次部署清空; 额度库保留 14 天。以后做上线后观察, 要在 14 天保留期内、并且在下一次部署之前取数 —— 原定的首周 (11-30 – 12-07) 已经无法从本机补做。出处: checkpoints/p3_week1.md「保留期」与「发现」第 5 条",
+    "(2026-12-22, 上线后观察) 连接器 (cloudflared 2026.11.2) 的日志里有版本过期的提示 (保留的日志里 15 条), 目前没有功能问题; 主人 2026-12-22 定在检索修复上线那次一起升级 (经协调方派单转达)。升级时要注意的 (重建连接器会清空它的日志, 先把连接器的汇总再取一次存档; compose.tunnel.yml 命中部署路径过滤) 见 docs/plans/P3_5_cap_killswitch_drill.md 5.1。出处: checkpoints/p3_week1.md「发现」第 4 条",
+    "(2026-12-22, 上线后观察) 开放以来三次开机 (12-04 两次、12-14 一次), 隔离单元都在 docker 开始启动之前完成, 但三次之后都没有立刻跑隔离探测的记录, 最早是下一次部署时才验到 (12-10 run 289、12-18 run 312)。已另行立项: 开机后自动隔离探测, 在途 (2026-12-22, 协调方派单里说明)。出处: checkpoints/p3_week1.md「发现」第 2 条; docs/plans/P3_5_cap_killswitch_drill.md 5.2",
+    "(2026-12-22, 紧急开关演练) 以后做线上统计时要扣掉演练留下的痕迹: 12-22 账本里的 2 次免费提问和 0.0202 美元 (其中被提前断开的第一题按「提示部分 + 4096 token 缓冲、最高档单价」记了 0.0176 美元, 流完整走完的第二题 0.0027 美元)、09:40Z – 09:41Z 的 503 和两段 502、公开容器启动时间变成 12-22T09:41:03Z, 都是这次演练的。出处: checkpoints/p3_5_cap_killswitch_drill.md「发现」第 5、7 条",
+    "(2026-12-22, 紧急开关演练) 「开关打开时自带 key 照常可用」在线上没有用真 key 验过 (演练的 B6 = 主人用自己的 key 问一题, 没有做); 现有依据是测试副本上带一串编出来的 key 的请求过得了开关 (A3c) 和自动化测试。出处: checkpoints/p3_5_cap_killswitch_drill.md B 段表格 B6、「没做的」",
+    "(2026-12-22, 紧急开关演练) 封顶依据的是应用自己的估算, 与服务商后台某一天实际花费的对账 (方案 D7) 没有做, 不在这次演练的范围; 主人 2026-12-22 对两家后台三周用量的回答是「看过了, 正常」(没有具体数字)。出处: docs/plans/P3_5_cap_killswitch_drill.md 第 2 节末与 D7; checkpoints/p3_5_cap_killswitch_drill.md「没做的」; checkpoints/p3_week1.md「授权与范围」"
   ],
   "decisions_1_9": "2026-11-25 用户: CI 检测+闸+报告, 升级提交由本地「KB 更新」双推; pyproject 作者→hakupao; mini-home/lan-services 改名 .archived-20261125",
   "log": [
@@ -665,6 +674,50 @@
       ],
       "gates": "预登记先于提问; 同 5 题线上各问一次 (bec18c1, kb-2026.11.28); 本机复原上下文 chunk_id 5/5 与线上一致; 119 条全量双人判 (核对者 + verifier opus)",
       "note": "主人 2026-12-10 决定补跑 (经协调方派单)。Q2-S02 (YYYY-MM 用连字符表示缺日, 与 ch04:762 右截断相反) 与 Q3-S16 (否认 AESMIE 这类变量存在) 两条 (判分者判事实错, 核对者判存疑; 存疑从严) → Q3 不通过, Q2 不通过 (Q2-S02 有 11-29 F-8 相反先例, 沿用则上限 4/5), 最多 3/5, 不达标; Q1-S20/S30、Q4-S36、Q2-S05 待协调方裁定, 不影响结论; Haiku 5.5 维持「未验证」, 没有改标记 / 代码 / 配置; 检索缺口 F-1、F-2 仍在, Q2-S02 看来由 F-1 引起 (判断, 未做实验)"
+    },
+    {
+      "date": "2026-12-22",
+      "step": "P3.6-post-launch-readonly-stats",
+      "status": "DONE_NOT_COUNTED_AS_PASS",
+      "evidence": [
+        "checkpoints/p3_week1.md",
+        "checkpoints/p3_week1_out/",
+        "checkpoints/p3_week1_*.sh / *.py"
+      ],
+      "gates": "只读 (没有在部署机 / 虚拟机 / 容器里创建、修改、删除任何东西, 没有读 env 文件内容, 没有向公开站发提问); 取数 2026-12-22 08:20Z – 08:28Z; 记录写成时没有独立审查, 入库时 verifier 对照 7 个汇总输出核了数字 (约 114 个取值: 92 个对得上, 22 个在这 7 个输出里没有出处, 1 处相差 1, 见 checkpoints/p3_records_checkin_20261222_review.md 第 3 项)",
+      "note": "PLAN 3.6 原定的上线 7 天观察当时没有做; 主人 2026-12-22 同意安排一次只读统计 (经协调方待办项转达), 这是补做的那一次。首周 (11-30 – 12-07) 没有本机记录 (额度库已按 14 天保留期删除, 当时的容器在 12-10 部署时重建); 有数据的时段没有碰到三条阈值 —— 429 占比 0.21% (12-14 起经隧道的全部请求) / 3.0% (12-18 起 /api/ 请求), 5xx 0 次, 日费用按主人的回答记录 (两家服务商后台「看过了, 正常」, 没有具体数字; 应用估算单日最高 0.0759 美元 = 封顶的 1.5%)。**不记为通过**: 预登记的观察窗没有数据。另有发现: 停机合计约 63.4 小时 (12-11 – 12-14 那一次是主人自己关的机); 保留期内能确定来自其他网络的提问 2 次。待办见 todo_later 末尾 2026-12-22 的几条"
+    },
+    {
+      "date": "2026-12-22",
+      "step": "P3.5-cap-killswitch-drill",
+      "status": "DONE_DRILL_3_5_STILL_OPEN",
+      "evidence": [
+        "checkpoints/p3_5_cap_killswitch_drill.md",
+        "checkpoints/p3_5_cap_killswitch_drill/",
+        "checkpoints/p3_5_cap_killswitch_drill_verifier_report.md",
+        "checkpoints/p3_5_cap_killswitch_drill_draft1_as_verified.md",
+        "docs/plans/P3_5_cap_killswitch_drill.md",
+        "checkpoints/p3_5_cap_killswitch_drill_plan_review_critic_v1.md",
+        "checkpoints/p3_5_cap_killswitch_drill_plan_review_code-reviewer_v2.md",
+        "failures/p3_5_cap_killswitch_drill_plan_v2_attempt_1.md",
+        "failures/p3_5_cap_killswitch_drill_b9_attempt_1.md"
+      ],
+      "gates": "方案 v1 → critic 审 → v2 → code-reviewer 复审 (4 处必须改, v2 归档在 failures/) → v3 / v3.1 复审通过; 判据预先登记; 执行记录经 verifier 两轮核对 (第一稿 6 处文字更正, 第二轮 1 处), 核对的是记录与原始输出是否一致",
+      "note": "主人 2026-12-22 同意「两段都做」(经协调方待办项转达)。封顶: **只在测试副本上验证** (与线上同一个镜像 b31d27a; 账到线 429 site_cap_reached, 账回到线下或在昨天不再被拒, 不挡自带 key)。紧急开关: 测试副本 + **线上真实操作** (改配置文件、重启、访客经 Cloudflare 看到源站的提示、恢复), 线上免费提问关闭约 45 秒, 从动手到生效约 19 秒, 两次重启访客分别有 6–10 秒和 2–6 秒拿到 502; 配置文件逐字节恢复, 备份已删, 隔离探测 PASS。B9 (恢复后真问一题) 第一次因截图脚本截早了证据不完整, 第二次通过。**3.5 不因此记为完成**: 额度耗尽和各家自带 key 的冒烟不在这次范围; 规则 A 抽检的结论不变 (Haiku 5.5 维持「未验证」, 见 step_3_5_rule_a_audit)"
+    },
+    {
+      "date": "2026-12-22",
+      "step": "P3.5-3.6-records-checkin",
+      "status": "DONE_LOCAL_UNPUSHED",
+      "evidence": [
+        "checkpoints/p3_records_checkin_20261222_review.md",
+        "subagent_prompts/review_p3_records_checkin_20261222.md",
+        "failures/p3_records_checkin_review_attempt_1.md",
+        "failures/p3_records_checkin_review_attempt_2.md",
+        "docs/plans/P3_4_tunnel_owner_steps.md"
+      ],
+      "gates": "原件在仓库之外脱敏后再拷入, 按路径逐个 add; 推送前检查 (逐提交新增行 + 提交信息) 拦截项 0; 独立审查 (verifier, 规则 D), 同一位审查者三轮: 第一轮「有条件通过」, 2 处必须改 —— 看板把还没做的审查写成了已做、操作说明里「没关上」时的排查办法会误导人; 第二轮确认这两处改到位, 又查出 1 处必须改 —— 修改时新写的一句指示 (启动时间没有变时怎么办) 照着做会卡在「备份已存在」; 都已改, 每次改完重做本地提交; 两次不通过归档在 failures/p3_records_checkin_review_attempt_1.md、_attempt_2.md; 三轮的原样意见都在 checkpoints/p3_records_checkin_20261222_review.md, 最后一轮的结论见该文件末尾",
+      "note": "主人 2026-12-22 回答「现在入库并推送」(经协调方待办项转达)。入库: 上线后观察记录 + 7 个脚本 + 6 个汇总输出 (connector_detail_out.txt 含 journal 原始行, 没有入; connector_and_host_out.txt 里 4 个虚拟机 boot ID 打码); 演练方案 v3.1 + 两份审查意见 + 被打回的 v2; 演练执行记录 + 核对意见 + 第一稿 + 输出 + 脚本 + 5 张截图; 操作说明「只关免费题、不下线」补成完整步骤。没有入库的原件留在协调方待办项的附件里。只改文档, 提交带 [skip ci]; 推送等协调方放行"
     }
   ],
   "decisions_1_9_drill": "2026-11-26 用户: 正例不造演练改动, 用 pedia 下次真实发版 (A 本地 main 领先 67 提交/110 KB 文件, 未推)",
