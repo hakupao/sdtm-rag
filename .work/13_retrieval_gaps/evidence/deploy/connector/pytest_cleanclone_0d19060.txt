@@ -1,0 +1,9 @@
+克隆 HEAD=0d190608cf9e66885f856cb4bef644bfd5212ebd; data/study 0 data/chroma 0 .env 0; data/ 下: meta 
+server 模块来自克隆: True
+tests/test_retrieval_gap_levers.py::test_engine_defaults_are_off_and_settings_defaults_are_on
+  /private/tmp/claude-501/-Volumes-DevSSD-Project-sdtm-rag/fa3e6944-ebac-419d-b38b-a9e7d2770ec1/scratchpad/ciclone2/tests/test_retrieval_gap_levers.py:345: PydanticDeprecatedSince211: Accessing the 'model_fields' attribute on the instance is deprecated. Instead, you should access this attribute from the model class. Deprecated in Pydantic V2.11 to be removed in V3.0.
+    assert settings.model_fields["generic_var_usage_inject_enabled"].default is True
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+4053 passed, 59 skipped, 3 deselected, 16 warnings in 194.13s (0:03:14)
+clone pytest rc=

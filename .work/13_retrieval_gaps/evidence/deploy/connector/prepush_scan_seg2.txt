@@ -1,0 +1,33 @@
+范围 origin/main..HEAD: 9 个提交, 新增文本行 17202 行, 85 个文本文件; PNG 2 张
+运行时取到的本机标识 4 项 (本机账号名, 本机全名, 提交者邮箱原值, 提交者邮箱的本地部分); .env 里参与比对的取值 8 个 (不打印)
+| 口径 | 新增行 | 提交信息 |
+| home 路径 (拦截项) | 0 | 0 |
+| 本机账号名 (拦截项) | 0 | 0 |
+| 本机全名 (拦截项) | 0 | 0 |
+| 提交者邮箱原值 (拦截项) | 0 | 0 |
+| 提交者邮箱的本地部分 (拦截项) | 0 | 0 |
+| .env 里的取值 (拦截项) | 0 | 0 |
+| 邮箱 (白名单外) (拦截项) | 6 | 0 |
+| 密钥形状 (只计数) | 0 | 0 |
+| JWT 形状 (只计数) | 0 | 0 |
+| 口令赋值形状 (只计数) | 0 | 0 |
+| PNG: 元数据块 (IHDR / IDAT / IEND 之外) | 0 | — |
+| PNG: 原始字节里有本机标识 | 0 | — |
+PNG 数据块: {'IHDR': 2, 'IDAT': 61, 'IEND': 2}
+  5e4f558  [skip ci]=是  docs(13): 上线记录 —— 合并与推送、只构建 run 361 失败的归档、修测试的独立审查、run 362 成
+  ea936bd  [skip ci]=是  docs(13): 测试端口结果 (T1 ~ T9 全过)、三批脚本的补跑与本机判定输出 [skip ci]
+  42fa5d6  [skip ci]=是  docs(13): 上线记录 —— 正式部署 run 363 (两个站换成 aa2cc88)、部署后核对 P1 ~ P6
+  4774bfa  [skip ci]=是  docs(13): 上线记录补一节 —— 未推送的记录提交的推送前扫描结果 (留给收尾) [skip ci]
+  84f5d71  [skip ci]=是  docs(13): 上线记录补准 —— P6 第二题带着第一题的历史、调用次数核对、未推送提交的其余两项扫描 [skip
+  0d19060  [skip ci]=是  chore(deploy): 公开站连接器 cloudflared 2026.11.2 → 2026.12.2 (标签 
+  6b328c1  [skip ci]=是  docs(13): 上线记录的独立核对 (verifier, PASS 有条件) 与逐条更正 —— 公开档启动秒数、第 
+  5a4ed16  [skip ci]=是  docs(13): 上线记录按复核意见再更正 7 处 (一个写早了的时刻、一条不成立的理由、小结里过时的一句等); 复核
+  fcd9ba0  [skip ci]=是  docs(13): 上线记录的独立核对最后确认 PASS; 顺带改准三处措辞, 确认意见原样附入存档 [skip ci]
+--- 邮箱 (白名单外) (6)
+    5e4f558 .work/13_retrieval_gaps/evidence/deploy/ci_run361_job729.log  …@github.com
+    5e4f558 .work/13_retrieval_gaps/evidence/deploy/ci_run361_job729.log  …@github.com
+    5e4f558 .work/13_retrieval_gaps/evidence/deploy/ci_run362_job731.log  …@github.com
+    5e4f558 .work/13_retrieval_gaps/evidence/deploy/ci_run362_job731.log  …@github.com
+    42fa5d6 .work/13_retrieval_gaps/evidence/deploy/ci_run363_job733.log  …@github.com
+    42fa5d6 .work/13_retrieval_gaps/evidence/deploy/ci_run363_job733.log  …@github.com
+拦截项合计: 6
