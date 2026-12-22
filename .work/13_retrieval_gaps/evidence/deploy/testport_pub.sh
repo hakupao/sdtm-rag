@@ -53,7 +53,7 @@ c = chromadb.PersistentClient(path='/app/data/chroma')
 print('$x collections', {x.name: c.get_collection(x.name).count() for x in c.list_collections()})
 i = json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/info', timeout=10))
 json.dump(sorted(i), open('/out/info_keys.json', 'w'))
-print('$x info keys', len(i), 'chunk_count', i['chunk_count'], 'index_fresh', i['index_fresh'], '可选模型', [(m['id'], m.get('verified')) for m in i.get('selectable_models', [])], 'quota 键', sorted(i.get('quota') or {}))
+print('$x info keys', len(i), sorted(i), 'chunk_count', i.get('chunk_count'), 'index_fresh', i.get('index_fresh'), '可选模型', [(m['id'], m.get('verified')) for m in i.get('selectable_models', [])], 'quota 键', sorted(i.get('quota') or {}))
 from server.config import settings
 from server import quota
 print('$x 开关 (只有布尔与档位):', {'instance': settings.instance, 'auth_enabled': settings.auth_enabled, 'rate_limit_enabled': settings.rate_limit_enabled, 'security_headers_enabled': settings.security_headers_enabled, 'quota_app_enabled': quota.app_enabled(settings), 'web_search_enabled': settings.web_search_enabled})
@@ -63,7 +63,7 @@ done
 python3 - <<'PY'
 import json
 n = json.load(open("/tmp/tpp/new/out/info_keys.json")); o = json.load(open("/tmp/tpp/old/out/info_keys.json"))
-assert len(n) >= 10 and len(o) >= 10, "没有取到 /api/info 的键"
+assert len(n) >= 5 and len(o) >= 5, "没有取到 /api/info 的键"      # 公开档的 /api/info 只有 7 个键
 print("/api/info 键集 new/old:", len(n), len(o), "相同" if n == o else f"不同 只在新 {sorted(set(n)-set(o))} 只在旧 {sorted(set(o)-set(n))}")
 PY
 

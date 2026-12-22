@@ -1,0 +1,24 @@
+NEW=aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 OLD=b31d27af7599e5986e2b70c83058fd0c5a1f0fdd
+new health ok
+old health ok
+ASK q03 status 200
+ASK h2_01 status 200
+ASK B03 status 200
+ASK q03 status 200
+第 13 项探测 (真答题 q03) status new/old: 200 200 | 头名相同: True | 头值相同: True | cookie 名与属性相同: True ['sdtm_visitor'] [['httponly', 'max-age', 'path', 'samesite', 'secure']] | 头名: ['connection', 'content-length', 'content-security-policy', 'content-type', 'date', 'referrer-policy', 'server', 'set-cookie', 'strict-transport-security', 'x-content-type-options', 'x-frame-options']
+ASK new q03: 200 model_used claude-haiku-5-5 usage {'prompt_tokens': 24082, 'completion_tokens': 1689, 'total_tokens': 25771} 续写轮 0 截断 False 答案字数 3929 来源 15 quota {'free_remaining': 9, 'free_per_day': 10, 'reset_at': '2026-12-23T00:00:00Z', 'byok': False} 响应键 ['answer', 'continue_error', 'continue_rounds', 'dossier', 'model_used', 'pdf_pages', 'pdf_trigger', 'quota', 'routed_corpus', 'sources', 'truncated', 'usage']
+@@ASK_pub_new_q03 → tp_data/pubask__ASK_pub_new_q03.json
+ASK new h2_01: 200 model_used claude-haiku-5-5 usage {'prompt_tokens': 22593, 'completion_tokens': 414, 'total_tokens': 23007} 续写轮 0 截断 False 答案字数 514 来源 15 quota {'free_remaining': 9, 'free_per_day': 10, 'reset_at': '2026-12-23T00:00:00Z', 'byok': False} 响应键 ['answer', 'continue_error', 'continue_rounds', 'dossier', 'model_used', 'pdf_pages', 'pdf_trigger', 'quota', 'routed_corpus', 'sources', 'truncated', 'usage']
+@@ASK_pub_new_h2_01 → tp_data/pubask__ASK_pub_new_h2_01.json
+ASK new B03: 200 model_used claude-haiku-5-5 usage {'prompt_tokens': 26072, 'completion_tokens': 1175, 'total_tokens': 27247} 续写轮 0 截断 False 答案字数 977 来源 15 quota {'free_remaining': 9, 'free_per_day': 10, 'reset_at': '2026-12-23T00:00:00Z', 'byok': False} 响应键 ['answer', 'continue_error', 'continue_rounds', 'dossier', 'model_used', 'pdf_pages', 'pdf_trigger', 'quota', 'routed_corpus', 'sources', 'truncated', 'usage']
+@@ASK_pub_new_B03 → tp_data/pubask__ASK_pub_new_B03.json
+ASK old q03: 200 model_used claude-haiku-5-5 usage {'prompt_tokens': 24082, 'completion_tokens': 1956, 'total_tokens': 26038} 续写轮 0 截断 False 答案字数 4064 来源 15 quota {'free_remaining': 9, 'free_per_day': 10, 'reset_at': '2026-12-23T00:00:00Z', 'byok': False} 响应键 ['answer', 'continue_error', 'continue_rounds', 'dossier', 'model_used', 'pdf_pages', 'pdf_trigger', 'quota', 'routed_corpus', 'sources', 'truncated', 'usage']
+@@ASK_pub_old_q03 → tp_data/pubask__ASK_pub_old_q03.json
+new 测试容器日志: structured_count_violation 0 条, llm_failed 0 条
+old 测试容器日志: structured_count_violation 0 条, llm_failed 0 条
+线上之前: [/sdtm-rag-public-api sdtm-rag:b31d27af7599e5986e2b70c83058fd0c5a1f0fdd running 2026-12-22T09:41:03.752263142Z r0 /sdtm-rag-api sdtm-rag:b31d27af7599e5986e2b70c83058fd0c5a1f0fdd running 2026-12-18T03:45:29.07160468Z r0 /sdtm-rag-public-cloudflared cloudflare/cloudflared:2026.11.2 running 2026-12-14T00:47:29.558866083Z r0 ]
+线上之后: [/sdtm-rag-public-api sdtm-rag:b31d27af7599e5986e2b70c83058fd0c5a1f0fdd running 2026-12-22T09:41:03.752263142Z r0 /sdtm-rag-api sdtm-rag:b31d27af7599e5986e2b70c83058fd0c5a1f0fdd running 2026-12-18T03:45:29.07160468Z r0 /sdtm-rag-public-cloudflared cloudflare/cloudflared:2026.11.2 running 2026-12-14T00:47:29.558866083Z r0 ]
+公开线上数据之前: [chroma listing=8514b18978b41b51 meta=b484d49ef76cc8d5 quota 文件数=3] 之后: [chroma listing=8514b18978b41b51 meta=b484d49ef76cc8d5 quota 文件数=3]
+health: 公开 200 私有 200; 公开网络成员数 2
+残留检查: 容器 [] 副本 []
+TPDONE

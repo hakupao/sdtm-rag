@@ -1,0 +1,90 @@
+{
+ "id": "h2_11",
+ "answer": "SV 域（Subject Visits）中 Core = Req 的变量共 4 个：\n\n| Variable | Label | Type | Controlled Terms | Role | Core |\n|----------|-------|------|------------------|------|------|\n| STUDYID | Study Identifier | Char | — | Identifier | Req |\n| DOMAIN | Domain Abbreviation | Char | SV | Identifier | Req |\n| USUBJID | Unique Subject Identifier | Char | — | Identifier | Req |\n| VISITNUM | （上下文中未显示其完整定义） | — | — | — | Req |\n\n**[Source: Structured Facts — SV variables grouped by Core (domains/SV/spec.md)]**\n\n说明：\n- STUDYID、DOMAIN、USUBJID 的 Label、Type、Role、Core 和 CDISC Notes 均来自各自的 spec 条目。[Source: domains/SV/spec.md -- STUDYID]、[Source: domains/SV/spec.md -- DOMAIN]、[Source: domains/SV/spec.md -- USUBJID]\n  - STUDYID：Unique identifier for a study.\n  - DOMAIN：Two-character abbreviation for the domain most relevant to the observation. The domain abbreviation is also used as a prefix for variables to ensure uniqueness when datasets are merged.\n  - USUBJID：Identifier used to uniquely identify a subject across all studies for all applications or submissions involving the product.\n- VISITNUM 在结构化事实中被列为 Core = Req，但检索到的上下文里没有它的 spec 条目，所以 Label、Type、Role 和 Controlled Terms 无法在此给出。如需这些信息，请查阅 domains/SV/spec.md 中的 VISITNUM 条目。\n- Required 的含义：Required 变量是识别数据记录所必需的变量（即关键变量和 topic 变量），或使记录有意义所必需的变量；必须始终包含在数据集中，且任何记录都不能为空。[Source: chapters/ch04_general_assumptions.md -- 4.1.5 SDTM Core Designations]\n\n作为对照，SV 的其余 12 个变量中，Expected（4 个）是 SVPRESP、SVOCCUR、SVSTDTC、SVENDTC；Permissible（8 个）是 VISIT、SVREASOC、SVCNTMOD、SVEPCHGI、VISITDY、SVSTDY、SVENDY、SVUPDES。[Source: Structured Facts — domains/SV/spec.md]",
+ "model_used": "claude-sonnet-5-5",
+ "usage": {
+  "prompt_tokens": 23271,
+  "completion_tokens": 874,
+  "total_tokens": 24145
+ },
+ "continue_rounds": 0,
+ "truncated": false,
+ "routed_corpus": "cdisc",
+ "sources": [
+  {
+   "chunk_id": "domains/SV/assumptions.md#1",
+   "source": "domains/SV/assumptions.md",
+   "section": "item_1"
+  },
+  {
+   "chunk_id": "domains/SV/spec.md#0",
+   "source": "domains/SV/spec.md",
+   "section": "STUDYID"
+  },
+  {
+   "chunk_id": "domains/SV/spec.md#1",
+   "source": "domains/SV/spec.md",
+   "section": "DOMAIN"
+  },
+  {
+   "chunk_id": "domains/SV/spec.md#2",
+   "source": "domains/SV/spec.md",
+   "section": "USUBJID"
+  },
+  {
+   "chunk_id": "domains/SV/assumptions.md#0",
+   "source": "domains/SV/assumptions.md",
+   "section": "overview"
+  },
+  {
+   "chunk_id": "domains/SV/assumptions.md#6",
+   "source": "domains/SV/assumptions.md",
+   "section": "item_6"
+  },
+  {
+   "chunk_id": "VARIABLE_INDEX.md#75",
+   "source": "VARIABLE_INDEX.md",
+   "section": "SV — Subject Visits (Special-Purpose)"
+  },
+  {
+   "chunk_id": "model/03_special_purpose_domains.md#3",
+   "source": "model/03_special_purpose_domains.md",
+   "section": "3.2.3 Subject Summary Domains"
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#29",
+   "source": "chapters/ch04_general_assumptions.md",
+   "section": "4.4.5 Clinical Encounters and Visits"
+  },
+  {
+   "chunk_id": "domains/SV/assumptions.md#4",
+   "source": "domains/SV/assumptions.md",
+   "section": "item_4"
+  },
+  {
+   "chunk_id": "domains/TV/assumptions.md#6",
+   "source": "domains/TV/assumptions.md",
+   "section": "item_6"
+  },
+  {
+   "chunk_id": "domains/SV/examples.md#0",
+   "source": "domains/SV/examples.md",
+   "section": "Example 1"
+  },
+  {
+   "chunk_id": "VARIABLE_INDEX.md#6",
+   "source": "VARIABLE_INDEX.md",
+   "section": "§一 通用变量: VISITDY"
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#43",
+   "source": "chapters/ch04_general_assumptions.md",
+   "section": "4.5.8 Accounting for Long-term Follow-up"
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#4",
+   "source": "chapters/ch04_general_assumptions.md",
+   "section": "4.1.5 SDTM Core Designations"
+  }
+ ]
+}

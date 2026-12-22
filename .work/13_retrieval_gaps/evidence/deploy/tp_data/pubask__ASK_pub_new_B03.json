@@ -1,0 +1,95 @@
+{
+ "id": "B03",
+ "answer": "**结论：不应把两个症状原样保留在同一条记录的 --TERM 中，通常应拆分为多条记录，或先向研究中心查询澄清。** 提交时数据集需符合 SDTMIG 规定的记录结构。\n\n依据 SDTMIG v3.4 §4.2.8.1（Multiple Values for an Intervention or Event Topic Variable）：\n\n- 当干预或事件的主题变量（如 Events 类的 --TERM）报告了多个值时，预期发起方（sponsor）会按其数据管理标准操作规程（SOP）将这些值拆分为多条记录，或以其他方式解决多值问题，也可以向研究中心发出质疑（query）。\n- 文中给出的示例是：不良事件术语 \"Headache and nausea\"（头痛和恶心）应被拆分，与本题情形一致。\n- 到提交时，数据集应符合 SDTMIG 规定的记录结构。\n\n**需要注意的几点：**\n\n1. **DS 是例外。** Disposition（DS）域允许每个处置或方案里程碑只有 1 条记录，多个终止原因按 §6.2.4 Disposition 假设 5 处理，不适用上述拆分规则。\n2. **上下文未说明的内容。** 检索到的内容没有规定拆分后 AESEQ 如何分配、两条记录的其他变量如何填写，也没有说明拆分与 AEMODIFY 的具体关系。这些应按发起方的 SOP 和 AE 域的 assumptions 进一步确认。\n3. **适用于 AE 以外的事件类域。** 同一原则适用于其他以 --TERM 为主题变量的 Events 域，例如 CE、MH 等。\n\n**参考来源：**\n[Source: chapters/ch04_general_assumptions.md — 4.2.8.1 Multiple Values for an Intervention or Event Topic Variable]\n[Source: chapters/ch04_general_assumptions.md — 4.2.8 Multiple Values for a Variable]\n[Source: model/02_observation_classes.md — 3.1.2 The Events Observation Class]",
+ "model_used": "claude-haiku-5-5",
+ "usage": {
+  "prompt_tokens": 26072,
+  "completion_tokens": 1175,
+  "total_tokens": 27247
+ },
+ "continue_rounds": 0,
+ "truncated": false,
+ "quota": {
+  "free_remaining": 9,
+  "free_per_day": 10,
+  "reset_at": "2026-12-23T00:00:00Z",
+  "byok": false
+ },
+ "sources": [
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#43",
+   "source": "chapters/ch04_general_assumptions.md",
+   "section": "4.5.8 Accounting for Long-term Follow-up"
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#22",
+   "source": "chapters/ch04_general_assumptions.md",
+   "section": "4.3.5 Storing Controlled Terminology for Synonym Qualifier Variables"
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#16",
+   "source": "chapters/ch04_general_assumptions.md",
+   "section": "4.2.8 Multiple Values for a Variable"
+  },
+  {
+   "chunk_id": "model/02_observation_classes.md#3",
+   "source": "model/02_observation_classes.md",
+   "section": "3.1.2 The Events Observation Class"
+  },
+  {
+   "chunk_id": "domains/MH/spec.md#7",
+   "source": "domains/MH/spec.md",
+   "section": "MHTERM"
+  },
+  {
+   "chunk_id": "domains/MH/assumptions.md#2",
+   "source": "domains/MH/assumptions.md",
+   "section": "item_2"
+  },
+  {
+   "chunk_id": "domains/DS/assumptions.md#5",
+   "source": "domains/DS/assumptions.md",
+   "section": "item_5"
+  },
+  {
+   "chunk_id": "VARIABLE_INDEX.md#24",
+   "source": "VARIABLE_INDEX.md",
+   "section": "AE — Adverse Events (Events)"
+  },
+  {
+   "chunk_id": "domains/AE/examples.md#0",
+   "source": "domains/AE/examples.md",
+   "section": "Example 1"
+  },
+  {
+   "chunk_id": "domains/RELSUB/assumptions.md#6",
+   "source": "domains/RELSUB/assumptions.md",
+   "section": "item_6"
+  },
+  {
+   "chunk_id": "domains/AE/examples.md#1",
+   "source": "domains/AE/examples.md",
+   "section": "Example 2"
+  },
+  {
+   "chunk_id": "domains/CE/examples.md#1",
+   "source": "domains/CE/examples.md",
+   "section": "Example 2"
+  },
+  {
+   "chunk_id": "domains/AE/examples.md#2",
+   "source": "domains/AE/examples.md",
+   "section": "Example 3"
+  },
+  {
+   "chunk_id": "domains/AE/assumptions.md#2",
+   "source": "domains/AE/assumptions.md",
+   "section": "item_2"
+  },
+  {
+   "chunk_id": "domains/SU/assumptions.md#2",
+   "source": "domains/SU/assumptions.md",
+   "section": "item_2"
+  }
+ ]
+}

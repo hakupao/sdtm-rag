@@ -1,0 +1,15 @@
+NEW=aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 OLD=b31d27af7599e5986e2b70c83058fd0c5a1f0fdd
+new health ok
+old health ok
+new: ask status 200
+old: ask status 200
+第 13 项探测 (真答题) status new/old: 200 200 | 头名相同: True | 头值相同: True | cookie: [] [] | 头名: ['connection', 'content-length', 'content-security-policy', 'content-type', 'date', 'referrer-policy', 'server', 'x-content-type-options', 'x-frame-options']
+ASK new: 200 model_used claude-sonnet-5-5 usage {'prompt_tokens': 23271, 'completion_tokens': 874, 'total_tokens': 24145} 续写轮 0 截断 False routed cdisc 答案字数 1586 来源 15 响应键 ['answer', 'continue_error', 'continue_rounds', 'dossier', 'model_used', 'pdf_pages', 'pdf_trigger', 'routed_corpus', 'sources', 'truncated', 'usage']
+@@ASK_prv_new → tp_data/prvask__ASK_prv_new.json
+ASK old: 200 model_used claude-sonnet-5-5 usage {'prompt_tokens': 23244, 'completion_tokens': 1257, 'total_tokens': 24501} 续写轮 0 截断 False routed cdisc 答案字数 1592 来源 15 响应键 ['answer', 'continue_error', 'continue_rounds', 'dossier', 'model_used', 'pdf_pages', 'pdf_trigger', 'routed_corpus', 'sources', 'truncated', 'usage']
+@@ASK_prv_old → tp_data/prvask__ASK_prv_old.json
+new 测试容器日志: structured_count_violation 0 条, llm_failed 0 条, 发往模型的请求 (ask 日志行) 0
+old 测试容器日志: structured_count_violation 0 条, llm_failed 0 条, 发往模型的请求 (ask 日志行) 0
+线上未受影响: 之前 [sdtm-rag:b31d27af7599e5986e2b70c83058fd0c5a1f0fdd running 2026-12-18T03:45:29.07160468Z] 之后 [sdtm-rag:b31d27af7599e5986e2b70c83058fd0c5a1f0fdd running 2026-12-18T03:45:29.07160468Z] health 200
+残留检查: 容器 [] 副本 []
+TPDONE

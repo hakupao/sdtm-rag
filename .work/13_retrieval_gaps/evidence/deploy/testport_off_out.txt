@@ -1,0 +1,54 @@
+2026-12-22T13:43:11Z
+off 启动: health 200 (起容器后 7 秒内); 镜像 aa2cc88eaf6a7b9e57fde159d22d0bd55f434386; 重启计数 0
+off health http 200
+off 三个开关的生效值 (Settings()): {'domain_attribute_facts_enabled': False, 'spec_seat_by_ask_enabled': False, 'generic_var_usage_inject_enabled': False}
+off 服务进程 (PID 1) 环境里的三个键: {'SDTM_RAG_DOMAIN_ATTRIBUTE_FACTS_ENABLED': 'false', 'SDTM_RAG_SPEC_SEAT_BY_ASK_ENABLED': 'false', 'SDTM_RAG_GENERIC_VAR_USAGE_INJECT_ENABLED': 'false'}
+off freshness: [index] OK — in sync with knowledge_base (477bac3ce565…), source 路径格式 OK 
+GREEN h1_01  [f1      zh] 期望 chapters/ch04_general_assumptions.md §4.4.4 位次=[1]
+GREEN h1_02  [f1      en] 期望 chapters/ch04_general_assumptions.md §4.4.4 位次=[1]
+GREEN h1_03  [f1      zh] 期望 chapters/ch04_general_assumptions.md §4.5.1 位次=[5]
+GREEN h1_04  [f1      en] 期望 chapters/ch04_general_assumptions.md §4.5.1 位次=[7]
+GREEN h1_05  [f1      zh] 期望 chapters/ch04_general_assumptions.md §4.4.10 位次=[1]
+GREEN h1_06  [f1      en] 期望 chapters/ch04_general_assumptions.md §4.4.10 位次=[1]
+GREEN h1_07  [f1      zh] 期望 chapters/ch04_general_assumptions.md §4.2.6 位次=[1]
+GREEN h1_08  [f1      en] 期望 chapters/ch04_general_assumptions.md §4.2.6 位次=[1]
+GREEN h1_09  [f1      zh] 期望 chapters/ch04_general_assumptions.md §4.5.7 位次=[1]
+GREEN h1_10  [f1      en] 期望 chapters/ch04_general_assumptions.md §4.5.7 位次=[1]
+GREEN h1_11  [f1      zh] 期望 chapters/ch04_general_assumptions.md §4.5.9 位次=[1]
+GREEN h1_12  [f1      en] 期望 chapters/ch04_general_assumptions.md §4.5.9 位次=[1]
+RED   h1_13  [f1      zh] 期望 chapters/ch04_general_assumptions.md §4.5.3 位次=不在 top15
+GREEN h1_14  [f1      en] 期望 chapters/ch04_general_assumptions.md §4.5.3 位次=[3]
+GREEN h1_15  [f1      zh] 期望 chapters/ch04_general_assumptions.md §4.4.8 位次=[1]
+GREEN h1_16  [f1      en] 期望 chapters/ch04_general_assumptions.md §4.4.8 位次=[1]
+GREEN h1_17  [f1      zh] 期望 chapters/ch04_general_assumptions.md §4.4.5 位次=[1]
+GREEN h1_18  [f1      en] 期望 chapters/ch04_general_assumptions.md §4.4.5 位次=[1]
+GREEN h1_19  [f1      zh] 期望 chapters/ch04_general_assumptions.md §4.2.3 位次=[1]
+GREEN h1_20  [f1      en] 期望 chapters/ch04_general_assumptions.md §4.2.3 位次=[1]
+GREEN h2_01  [f2      en] PR.Core=Exp: 期望 1 个, 上下文里关联到 1 个 (来源 ['VI域表']), 误关联 0 个 []; 缺 []
+GREEN h2_02  [f2      zh] PR.Core=Exp: 期望 1 个, 上下文里关联到 1 个 (来源 ['VI域表']), 误关联 0 个 []; 缺 []
+RED   h2_03  [f2      zh] SC.Core=Perm: 期望 16 个, 上下文里关联到 11 个 (来源 ['VI域表', 'spec块']), 误关联 0 个 []; 缺 ['VISITNUM', 'VISIT', 'VISITDY', 'TAETORD', 'EPOCH']
+RED   h2_04  [f2      en] SC.Core=Perm: 期望 16 个, 上下文里关联到 11 个 (来源 ['VI域表', 'spec块']), 误关联 0 个 []; 缺 ['VISITNUM', 'VISIT', 'VISITDY', 'TAETORD', 'EPOCH']
+RED   h2_05  [f2      zh] RELREC.Core=Req: 期望 4 个, 上下文里关联到 1 个 (来源 ['VI域表', 'spec块']), 误关联 0 个 []; 缺 ['STUDYID', 'RDOMAIN', 'IDVAR']
+RED   h2_06  [f2      en] LB.Core=Req: 期望 6 个, 上下文里关联到 3 个 (来源 ['VI域表', 'spec块']), 误关联 0 个 []; 缺 ['STUDYID', 'DOMAIN', 'USUBJID']
+RED   h2_07  [f2      zh] EX.Role=Timing: 期望 12 个, 上下文里关联到 11 个 (来源 ['VI域表', 'spec块']), 误关联 0 个 []; 缺 ['TAETORD']
+RED   h2_08  [f2      en] EX.Role=Timing: 期望 12 个, 上下文里关联到 2 个 (来源 ['spec块']), 误关联 0 个 []; 缺 ['TAETORD', 'EPOCH', 'EXENDTC', 'EXSTDY', 'EXENDY', 'EXDUR', 'EXTPT', 'EXTPTNUM']
+RED   h2_09  [f2      en] VS.Type=Num: 期望 7 个, 上下文里关联到 4 个 (来源 ['VI域表', 'spec块']), 误关联 0 个 []; 缺 ['VISITNUM', 'VISITDY', 'TAETORD']
+GREEN h2_10  [f2      zh] AE.Core=Exp: 期望 16 个, 上下文里关联到 16 个 (来源 ['VI域表']), 误关联 0 个 []; 缺 []
+RED   h2_11  [f2      en] SV.Core=Req: 期望 4 个, 上下文里关联到 0 个 (来源 []), 误关联 0 个 []; 缺 ['STUDYID', 'DOMAIN', 'USUBJID', 'VISITNUM']
+RED   h2_12  [f2      zh] TA.Role=Topic: 期望 1 个, 上下文里关联到 0 个 (来源 []), 误关联 0 个 []; 缺 ['ARMCD']
+RED   h2_13  [f2      en] SM.Core=Req: 期望 6 个, 上下文里关联到 2 个 (来源 ['VI域表', 'spec块']), 误关联 0 个 []; 缺 ['STUDYID', 'DOMAIN', 'USUBJID', 'MIDS']
+GREEN c_01   [control zh] 2 块都在
+RED   c_02   [control zh] --DTC 族不同域块数=0 (要求 >= 3)
+GREEN c_03   [control en] 2 块都在
+GREEN c_04   [control en] 1 块都在
+GREEN c_05   [control en] 事实段含全部 10 个
+RED   c_06   [control zh] 缺 ['domains/LB/spec.md#VISITNUM']
+SUMMARY {"control": {"green": 4, "red": 2}, "f1": {"green": 19, "red": 1}, "f2": {"green": 3, "red": 10}} sim = None set = heldout_v1.yml
+@@HELDOUT_off_v1 → tp_data/off__HELDOUT_off_v1.json
+off cdisc n 140 avg 0.9917 notperfect ['q126', 'q38']
+@@CDISC_off → tp_data/off__CDISC_off.json
+线上未受影响: 之前 [sdtm-rag:b31d27af7599e5986e2b70c83058fd0c5a1f0fdd running 2026-12-18T03:45:29.07160468Z] 之后 [sdtm-rag:b31d27af7599e5986e2b70c83058fd0c5a1f0fdd running 2026-12-18T03:45:29.07160468Z] health 200
+残留检查: 容器 [] 副本 [] []
+TPDONE
+rc=0
+2026-12-22T13:44:27Z

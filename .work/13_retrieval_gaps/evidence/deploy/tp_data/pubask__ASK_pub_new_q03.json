@@ -1,0 +1,95 @@
+{
+ "id": "q03",
+ "answer": "The AE domain assumptions in the knowledge base cover event definition, verbatim term and coding variables, prespecified versus free-text collection, seriousness, severity versus toxicity grade, and timing.\n\n**1. Scope and definition of an event**\n- The AE dataset includes data on \"any untoward medical occurrence\" in a subject given a pharmaceutical product, per ICH E2A, which does not require a causal relationship to treatment. Sponsors may extend or limit the scope in consultation with regulators, consistent with the protocol. Events may be captured as free text or from a prespecified list. [Source: domains/AE/assumptions.md -- item_1]\n- The structure is one record per adverse event per subject, and defining the event is the sponsor's responsibility. The submitted structure may differ from the collection structure, for example by collapsing multiple reports to the highest severity, causality, and seriousness. Changes over time may instead be submitted as separate events or in a Findings About dataset. [Source: domains/AE/assumptions.md -- item_7]\n\n**2. Verbatim term and coding**\n- AETERM is the topic variable and is required. It holds the verbatim term and must have a value. [Source: domains/AE/assumptions.md -- item_2]\n- AEMODIFY is permissible. It holds the modified term when the sponsor's procedures allow modification of the verbatim term before coding. [Source: domains/AE/assumptions.md -- item_2]\n- AEDECOD is the required preferred term derived from the coding dictionary, expected to be MedDRA. The dictionary name and version go in the Define-XML external codelist element. [Source: domains/AE/assumptions.md -- item_2]\n- AEBODSYS is the system organ class from the coding dictionary. It may differ from the dictionary's primary SOC and is expected to be populated. [Source: domains/AE/assumptions.md -- item_2]\n\n**3. Prespecified terms and absence of events**\n- AEPRESP = \"Y\" flags an event in AETERM that was prespecified on the CRF. If a study collects both types, AEPRESP is \"Y\" for prespecified events and null for free-text events. It may be omitted if everything was free text. [Source: domains/AE/assumptions.md -- item_4]\n- If the non-occurrence of prespecified terms matters, record each prespecified term in a Findings About dataset. Events that occurred still appear in AE with AEPRESP = \"Y\". [Source: domains/AE/assumptions.md -- item_4]\n- With free-text collection, do not create AE records to indicate \"no adverse events.\" Include only events that actually occurred. [Source: domains/AE/assumptions.md -- item_4]\n\n**4. Seriousness and severity**\n- If seriousness categories are asked only after a \"Serious?\" yes/no question, the category variables (e.g., AESCAN, AESCONG) may be null when the answer is \"No.\" If \"Yes,\" at least one should be \"Y.\" [Source: domains/AE/assumptions.md -- item_7]\n- AESCAN (involves cancer) and AESOD (occurred with overdose) are not part of the ICH serious definition but are available for studies under pre-ICH guidelines. [Source: domains/AE/assumptions.md -- item_7]\n- Free-text \"Other Medically Important SAE\" descriptions go in SUPPAE using AESOSP. [Source: domains/AE/assumptions.md -- item_7; domains/SUPPQUAL/examples.md -- Example 1]\n- When toxicity grading follows a standard scale such as CTCAE, AETOXGR is used instead of AESEV. Usually only one is populated, though both may be needed in some cases. [Source: domains/AE/assumptions.md -- item_7]\n\n**5. Timing**\n- If EPOCH is included, it reflects the epoch of the AE start (AESTDTC), not AEENDTC. If TAETORD is included, it reflects the start of the event. Define-XML should document how same-day starts are handled. [Source: domains/AE/assumptions.md -- item_8]\n\n**6. Related domains**\n- The CE assumptions warn that write-in events collected on a CE CRF need careful handling, and sponsors must ensure all adverse events are recorded in AE. [Source: domains/CE/assumptions.md -- item_3]",
+ "model_used": "claude-haiku-5-5",
+ "usage": {
+  "prompt_tokens": 24082,
+  "completion_tokens": 1689,
+  "total_tokens": 25771
+ },
+ "continue_rounds": 0,
+ "truncated": false,
+ "quota": {
+  "free_remaining": 9,
+  "free_per_day": 10,
+  "reset_at": "2026-12-23T00:00:00Z",
+  "byok": false
+ },
+ "sources": [
+  {
+   "chunk_id": "domains/AE/assumptions.md#0",
+   "source": "domains/AE/assumptions.md",
+   "section": "overview"
+  },
+  {
+   "chunk_id": "domains/AE/assumptions.md#1",
+   "source": "domains/AE/assumptions.md",
+   "section": "item_1"
+  },
+  {
+   "chunk_id": "domains/FA/examples.md#5",
+   "source": "domains/FA/examples.md",
+   "section": "Example 6"
+  },
+  {
+   "chunk_id": "domains/AE/assumptions.md#2",
+   "source": "domains/AE/assumptions.md",
+   "section": "item_2"
+  },
+  {
+   "chunk_id": "domains/AE/assumptions.md#7",
+   "source": "domains/AE/assumptions.md",
+   "section": "item_7"
+  },
+  {
+   "chunk_id": "domains/AE/assumptions.md#4",
+   "source": "domains/AE/assumptions.md",
+   "section": "item_4"
+  },
+  {
+   "chunk_id": "chapters/ch08_relationships.md#10",
+   "source": "chapters/ch08_relationships.md",
+   "section": "8.6.3 Guidelines for Differentiating Between Interventions, Events, Findings, and Findings About Events or Interventions"
+  },
+  {
+   "chunk_id": "domains/DS/examples.md#3",
+   "source": "domains/DS/examples.md",
+   "section": "Example 4"
+  },
+  {
+   "chunk_id": "domains/AE/assumptions.md#8",
+   "source": "domains/AE/assumptions.md",
+   "section": "item_8"
+  },
+  {
+   "chunk_id": "domains/MH/assumptions.md#2",
+   "source": "domains/MH/assumptions.md",
+   "section": "item_2"
+  },
+  {
+   "chunk_id": "domains/CE/assumptions.md#0",
+   "source": "domains/CE/assumptions.md",
+   "section": "overview"
+  },
+  {
+   "chunk_id": "domains/FA/examples.md#3",
+   "source": "domains/FA/examples.md",
+   "section": "Example 4"
+  },
+  {
+   "chunk_id": "domains/RELREC/assumptions.md#0",
+   "source": "domains/RELREC/assumptions.md",
+   "section": "overview"
+  },
+  {
+   "chunk_id": "domains/SUPPQUAL/examples.md#0",
+   "source": "domains/SUPPQUAL/examples.md",
+   "section": "Example 1"
+  },
+  {
+   "chunk_id": "domains/CE/assumptions.md#3",
+   "source": "domains/CE/assumptions.md",
+   "section": "item_3"
+  }
+ ]
+}
