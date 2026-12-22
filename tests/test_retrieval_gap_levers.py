@@ -381,7 +381,7 @@ def boot(monkeypatch):
     def _run(**overrides):
         app = FastAPI()
         app.state.settings = settings.model_copy(update={
-            "federation_enabled": False, "study_lookup_enabled": False, **overrides})
+            "federation_enabled": False, "study_lookup_enabled": False, "dossier_enabled": False, **overrides})
 
         async def _enter():
             async with main_mod.lifespan(app):
