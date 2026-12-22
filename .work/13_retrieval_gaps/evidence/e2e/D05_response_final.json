@@ -1,0 +1,131 @@
+{
+ "id": "D05",
+ "kind": "no_attr_table",
+ "question": "What data type is LBSTRESN in the LB domain, and should character results ever go in it?",
+ "code_commit": "35e2917",
+ "head": "4af004c",
+ "rounds": 1,
+ "finish_reason": "stop",
+ "tokens_in_out": [
+  [
+   20092,
+   798
+  ]
+ ],
+ "has_facts": true,
+ "facts_has_attr_table": false,
+ "checkable_counts": [
+  [
+   "LBSTRESN",
+   "domains",
+   1,
+   []
+  ],
+  [
+   "LB",
+   "variables",
+   62,
+   []
+  ]
+ ],
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "gate_numbers": [],
+ "n_citations": 4,
+ "citations_file_unmatched": [],
+ "n_var_section_citations": 2,
+ "citations_block_unmatched": [],
+ "sources": [
+  "chapters/ch04_general_assumptions.md",
+  "chapters/ch08_relationships.md",
+  "domains/IS/assumptions.md",
+  "domains/LB/assumptions.md",
+  "domains/LB/spec.md",
+  "domains/MB/spec.md",
+  "domains/MI/assumptions.md",
+  "domains/RS/assumptions.md",
+  "terminology/core/lb_part4.md"
+ ],
+ "top15": [
+  {
+   "chunk_id": "domains/LB/spec.md#23",
+   "section": "LBSTRESN",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/LB/spec.md#22",
+   "section": "LBSTRESC",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/LB/spec.md#62",
+   "section": "Controlled Terminology",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/LB/spec.md#8",
+   "section": "LBTEST",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/LB/assumptions.md#0",
+   "section": "overview",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/LB/spec.md#25",
+   "section": "LBSTNRLO",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/IS/assumptions.md#6",
+   "section": "item_6",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/MI/assumptions.md#1",
+   "section": "item_1",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/MB/spec.md#17",
+   "section": "MBSTRESC",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#36",
+   "section": "4.5.1 Original and Standardized Results of Findings and Tests Not Done",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/RS/assumptions.md#4",
+   "section": "item_4",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/LB/assumptions.md#2",
+   "section": "item_2",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "terminology/core/lb_part4.md#0",
+   "section": "Laboratory Test Standard Character Result",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#32",
+   "section": "4.4.8 Date and Time Reported in a Domain Based on Findings",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "chapters/ch08_relationships.md#9",
+   "section": "8.6.2 Guidelines for Forming New Domains",
+   "via_lookup": false
+  }
+ ],
+ "heldout_green": true,
+ "heldout_detail": "事实段里被关联到属性取值的 LB 变量 1 个 (要求 <= 3); 答案块位次(仅观察)=[1]",
+ "answer": "**LBSTRESN is a numeric variable (Type: Num).** Its definition in the LB spec:\n\n- **Label:** Numeric Result/Finding in Standard Units\n- **Type:** Num\n- **Role:** Result Qualifier\n- **Core:** Exp\n- **Controlled Terms:** none\n\n[Source: domains/LB/spec.md, LBSTRESN]\n\n**Character results should not go in LBSTRESN.** It is populated only with numeric values, copied from LBSTRESC. The CDISC note says it \"should store all numeric test results or findings,\" and LBSTRESC \"should store all results or findings in character format; if results are numeric, they should also be stored in numeric format in LBSTRESN.\" [Source: domains/LB/spec.md, LBSTRESN and LBSTRESC]\n\nBecause LBSTRESC may hold a mix of numeric and character values, LBSTRESN can be null on some records. [Source: chapters/ch04_general_assumptions.md, §4.5.1.1]\n\nA specific case is a numeric value with a qualifier attached, such as \">10,000\" or \"<1\". The value with the sign is moved to LBSTRESC, and LBSTRESN is left null. The sign is kept even when the units differ. Any numeric imputation belongs in ADaM, not SDTM. [Source: chapters/ch04_general_assumptions.md, §4.5.1.1]",
+ "raw_answer": "**LBSTRESN is a numeric variable (Type: Num).** Its definition in the LB spec:\n\n- **Label:** Numeric Result/Finding in Standard Units\n- **Type:** Num\n- **Role:** Result Qualifier\n- **Core:** Exp\n- **Controlled Terms:** none\n\n[Source: domains/LB/spec.md, LBSTRESN]\n\n**Character results should not go in LBSTRESN.** It is populated only with numeric values, copied from LBSTRESC. The CDISC note says it \"should store all numeric test results or findings,\" and LBSTRESC \"should store all results or findings in character format; if results are numeric, they should also be stored in numeric format in LBSTRESN.\" [Source: domains/LB/spec.md, LBSTRESN and LBSTRESC]\n\nBecause LBSTRESC may hold a mix of numeric and character values, LBSTRESN can be null on some records. [Source: chapters/ch04_general_assumptions.md, §4.5.1.1]\n\nA specific case is a numeric value with a qualifier attached, such as \">10,000\" or \"<1\". The value with the sign is moved to LBSTRESC, and LBSTRESN is left null. The sign is kept even when the units differ. Any numeric imputation belongs in ADaM, not SDTM. [Source: chapters/ch04_general_assumptions.md, §4.5.1.1]",
+ "facts_text": "- **LBSTRESN** in domain LB — Numeric Result/Finding in Standard Units (Role: Result Qualifier; Type: Num; Core: Exp) [from domains/LB/spec.md].\n  Appears in exactly **1** SDTM domains: LB.\n- Domain **LB** — Laboratory Test Results (Class: Findings; Structure: One record per lab test per time point per visit per subject). Contains exactly **62** variables."
+}

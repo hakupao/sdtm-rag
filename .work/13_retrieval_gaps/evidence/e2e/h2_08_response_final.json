@@ -1,0 +1,148 @@
+{
+ "id": "h2_08",
+ "kind": "attr_filter",
+ "question": "Which variables in the EX domain have the Role Timing?",
+ "code_commit": "35e2917",
+ "head": "4af004c",
+ "rounds": 1,
+ "finish_reason": "stop",
+ "tokens_in_out": [
+  [
+   20822,
+   820
+  ]
+ ],
+ "has_facts": true,
+ "facts_has_attr_table": true,
+ "checkable_counts": [
+  [
+   "EX",
+   "variables",
+   37,
+   [
+    1,
+    2,
+    5,
+    8,
+    9,
+    12,
+    25,
+    28,
+    29,
+    32,
+    35,
+    36
+   ]
+  ]
+ ],
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "gate_numbers": [
+  {
+   "subject": "EX",
+   "n": 12,
+   "class": "允许的其他计数",
+   "sentence": "The EX domain has **12 variables with Role = Timing**, per the structured metadata and the EX variable specification [Source: domains/EX/spec.md]:"
+  }
+ ],
+ "n_citations": 4,
+ "citations_file_unmatched": [],
+ "n_var_section_citations": 3,
+ "citations_block_unmatched": [],
+ "sources": [
+  "chapters/ch04_general_assumptions.md",
+  "domains/CM/spec.md",
+  "domains/EC/assumptions.md",
+  "domains/EC/spec.md",
+  "domains/EX/assumptions.md",
+  "domains/EX/examples.md",
+  "domains/EX/spec.md",
+  "model/02_observation_classes.md"
+ ],
+ "top15": [
+  {
+   "chunk_id": "domains/EX/assumptions.md#1",
+   "section": "item_1",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/EX/spec.md#25",
+   "section": "TAETORD",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/EX/spec.md#26",
+   "section": "EPOCH",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/EX/spec.md#27",
+   "section": "EXSTDTC",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/EX/assumptions.md#4",
+   "section": "item_4",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/EX/assumptions.md#0",
+   "section": "overview",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/EX/assumptions.md#6",
+   "section": "item_6",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/EX/assumptions.md#5",
+   "section": "item_5",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/EC/spec.md#46",
+   "section": "Related Domains",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#24",
+   "section": "4.3.7 Use of \"Yes\" and \"No\" Values",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/EC/assumptions.md#1",
+   "section": "item_1",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/EX/examples.md#0",
+   "section": "§6.1.3.3 Exposure/Exposure as Collected Examples",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "model/02_observation_classes.md#6",
+   "section": "3.1.5 Timing Variables for All Classes",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/CM/spec.md#42",
+   "section": "Related Domains",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/EX/examples.md#2",
+   "section": "Example 2",
+   "via_lookup": false
+  }
+ ],
+ "expect_n": 12,
+ "missing": [],
+ "extra": [
+  "EXDOSE",
+  "EXTRT"
+ ],
+ "answer": "The EX domain has **12 variables with Role = Timing**, per the structured metadata and the EX variable specification [Source: domains/EX/spec.md]:\n\n1. TAETORD (Planned Order of Element within Arm)\n2. EPOCH (Epoch)\n3. EXSTDTC (Start Date/Time of Treatment)\n4. EXENDTC\n5. EXSTDY\n6. EXENDY\n7. EXDUR\n8. EXTPT\n9. EXTPTNUM\n10. EXELTM\n11. EXTPTREF\n12. EXRFTDTC\n\nThe retrieved context includes full specification details for only three of these:\n\n- **TAETORD**: Type Num, Core Perm. Number giving the planned order of the element within the arm [Source: domains/EX/spec.md, TAETORD].\n- **EPOCH**: Type Char, Core Perm, Controlled Terms (EPOCH) C99079. Trial epoch of the exposure record, e.g., \"RUN-IN\", \"TREATMENT\" [Source: domains/EX/spec.md, EPOCH].\n- **EXSTDTC**: Type Char, Core Exp, Controlled Terms: ISO 8601 datetime or interval. Date/time when administration of the treatment indicated by EXTRT and EXDOSE began [Source: domains/EX/spec.md, EXSTDTC].\n\nFor the other nine, the context gives only the Role assignment, so their Label, Type, and Core are not shown here.",
+ "raw_answer": "The EX domain has **12 variables with Role = Timing**, per the structured metadata and the EX variable specification [Source: domains/EX/spec.md]:\n\n1. TAETORD (Planned Order of Element within Arm)\n2. EPOCH (Epoch)\n3. EXSTDTC (Start Date/Time of Treatment)\n4. EXENDTC\n5. EXSTDY\n6. EXENDY\n7. EXDUR\n8. EXTPT\n9. EXTPTNUM\n10. EXELTM\n11. EXTPTREF\n12. EXRFTDTC\n\nThe retrieved context includes full specification details for only three of these:\n\n- **TAETORD**: Type Num, Core Perm. Number giving the planned order of the element within the arm [Source: domains/EX/spec.md, TAETORD].\n- **EPOCH**: Type Char, Core Perm, Controlled Terms (EPOCH) C99079. Trial epoch of the exposure record, e.g., \"RUN-IN\", \"TREATMENT\" [Source: domains/EX/spec.md, EPOCH].\n- **EXSTDTC**: Type Char, Core Exp, Controlled Terms: ISO 8601 datetime or interval. Date/time when administration of the treatment indicated by EXTRT and EXDOSE began [Source: domains/EX/spec.md, EXSTDTC].\n\nFor the other nine, the context gives only the Role assignment, so their Label, Type, and Core are not shown here.",
+ "facts_text": "- Domain **EX** — Exposure (Class: Interventions; Structure: One record per protocol-specified study treatment, constant-dosing interval, per subject). Contains exactly **37** variables.\n  Variables: STUDYID, DOMAIN, USUBJID, EXSEQ, EXGRPID, EXREFID, EXSPID, EXLNKID, EXLNKGRP, EXTRT, EXCAT, EXSCAT, EXDOSE, EXDOSTXT, EXDOSU, EXDOSFRM, EXDOSFRQ, EXDOSRGM, EXROUTE, EXLOT, EXLOC, EXLAT, EXDIR, EXFAST, EXADJ, TAETORD, EPOCH, EXSTDTC, EXENDTC, EXSTDY, EXENDY, EXDUR, EXTPT, EXTPTNUM, EXELTM, EXTPTREF, EXRFTDTC.\n- Domain **EX** — variables grouped by Role (from domains/EX/spec.md; all 37 variables, each listed once):\n  - EX — Role = Identifier (9): STUDYID, DOMAIN, USUBJID, EXSEQ, EXGRPID, EXREFID, EXSPID, EXLNKID, EXLNKGRP\n  - EX — Role = Topic (1): EXTRT\n  - EX — Role = Grouping Qualifier (2): EXCAT, EXSCAT\n  - EX — Role = Record Qualifier (8): EXDOSE, EXDOSTXT, EXDOSFRQ, EXDOSRGM, EXLOT, EXLOC, EXFAST, EXADJ\n  - EX — Role = Variable Qualifier (5): EXDOSU, EXDOSFRM, EXROUTE, EXLAT, EXDIR\n  - EX — Role = Timing (12): TAETORD, EPOCH, EXSTDTC, EXENDTC, EXSTDY, EXENDY, EXDUR, EXTPT, EXTPTNUM, EXELTM, EXTPTREF, EXRFTDTC"
+}

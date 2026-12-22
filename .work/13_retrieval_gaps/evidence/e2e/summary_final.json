@@ -1,0 +1,1047 @@
+{
+ "model": "anthropic/claude-haiku-5-5",
+ "code_commit": "35e2917",
+ "head": "4af004c",
+ "calls": 8,
+ "cost_usd": 0.0213,
+ "rows": [
+  {
+   "id": "h2_08",
+   "kind": "attr_filter",
+   "question": "Which variables in the EX domain have the Role Timing?",
+   "code_commit": "35e2917",
+   "head": "4af004c",
+   "rounds": 1,
+   "finish_reason": "stop",
+   "tokens_in_out": [
+    [
+     20822,
+     820
+    ]
+   ],
+   "has_facts": true,
+   "facts_has_attr_table": true,
+   "checkable_counts": [
+    [
+     "EX",
+     "variables",
+     37,
+     [
+      1,
+      2,
+      5,
+      8,
+      9,
+      12,
+      25,
+      28,
+      29,
+      32,
+      35,
+      36
+     ]
+    ]
+   ],
+   "gate_violations": [],
+   "gate_changed_answer": false,
+   "gate_numbers": [
+    {
+     "subject": "EX",
+     "n": 12,
+     "class": "允许的其他计数",
+     "sentence": "The EX domain has **12 variables with Role = Timing**, per the structured metadata and the EX variable specification [Source: domains/EX/spec.md]:"
+    }
+   ],
+   "n_citations": 4,
+   "citations_file_unmatched": [],
+   "n_var_section_citations": 3,
+   "citations_block_unmatched": [],
+   "sources": [
+    "chapters/ch04_general_assumptions.md",
+    "domains/CM/spec.md",
+    "domains/EC/assumptions.md",
+    "domains/EC/spec.md",
+    "domains/EX/assumptions.md",
+    "domains/EX/examples.md",
+    "domains/EX/spec.md",
+    "model/02_observation_classes.md"
+   ],
+   "top15": [
+    {
+     "chunk_id": "domains/EX/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/EX/spec.md#25",
+     "section": "TAETORD",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/EX/spec.md#26",
+     "section": "EPOCH",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/EX/spec.md#27",
+     "section": "EXSTDTC",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#5",
+     "section": "item_5",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EC/spec.md#46",
+     "section": "Related Domains",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#24",
+     "section": "4.3.7 Use of \"Yes\" and \"No\" Values",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EC/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/examples.md#0",
+     "section": "§6.1.3.3 Exposure/Exposure as Collected Examples",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/02_observation_classes.md#6",
+     "section": "3.1.5 Timing Variables for All Classes",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CM/spec.md#42",
+     "section": "Related Domains",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/examples.md#2",
+     "section": "Example 2",
+     "via_lookup": false
+    }
+   ],
+   "expect_n": 12,
+   "missing": [],
+   "extra": [
+    "EXDOSE",
+    "EXTRT"
+   ]
+  },
+  {
+   "id": "h2_03",
+   "kind": "attr_filter",
+   "question": "SC 域里哪些变量的 Core 是 Perm?",
+   "code_commit": "35e2917",
+   "head": "4af004c",
+   "rounds": 1,
+   "finish_reason": "stop",
+   "tokens_in_out": [
+    [
+     18365,
+     1514
+    ]
+   ],
+   "has_facts": true,
+   "facts_has_attr_table": true,
+   "checkable_counts": [],
+   "gate_violations": [],
+   "gate_changed_answer": false,
+   "gate_numbers": [],
+   "n_citations": 4,
+   "citations_file_unmatched": [],
+   "n_var_section_citations": 0,
+   "citations_block_unmatched": [],
+   "sources": [
+    "VARIABLE_INDEX.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/CP/spec.md",
+    "domains/SC/assumptions.md",
+    "domains/SC/examples.md",
+    "domains/SC/spec.md"
+   ],
+   "top15": [
+    {
+     "chunk_id": "domains/SC/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#4",
+     "section": "SCGRPID",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#5",
+     "section": "SCSPID",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#8",
+     "section": "SCCAT",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#68",
+     "section": "SC — Subject Characteristics (Findings)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#4",
+     "section": "4.1.5 SDTM Core Designations",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#9",
+     "section": "SCSCAT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/examples.md#1",
+     "section": "Example 2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#24",
+     "section": "Controlled Terminology",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#12",
+     "section": "§一 通用变量: ELEMENT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/examples.md#2",
+     "section": "Example 3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CP/spec.md#26",
+     "section": "CPORRESU",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CP/spec.md#22",
+     "section": "CPCAT",
+     "via_lookup": false
+    }
+   ],
+   "expect_n": 16,
+   "missing": [],
+   "extra": [
+    "DOMAIN",
+    "SCORRES",
+    "SCSEQ",
+    "SCSTRESC",
+    "SCTEST",
+    "SCTESTCD",
+    "STUDYID",
+    "USUBJID"
+   ]
+  },
+  {
+   "id": "C09",
+   "kind": "attr_filter",
+   "question": "Protocol Deviations（治験実施計画書からの逸脱）のドメインで、任意で入れればよい変数はどれですか？",
+   "code_commit": "35e2917",
+   "head": "4af004c",
+   "rounds": 1,
+   "finish_reason": "stop",
+   "tokens_in_out": [
+    [
+     18390,
+     1280
+    ]
+   ],
+   "has_facts": true,
+   "facts_has_attr_table": true,
+   "checkable_counts": [],
+   "gate_violations": [],
+   "gate_changed_answer": false,
+   "gate_numbers": [],
+   "n_citations": 8,
+   "citations_file_unmatched": [],
+   "n_var_section_citations": 5,
+   "citations_block_unmatched": [],
+   "sources": [
+    "VARIABLE_INDEX.md",
+    "domains/AE/assumptions.md",
+    "domains/DV/assumptions.md",
+    "domains/DV/examples.md",
+    "domains/DV/spec.md",
+    "domains/IE/assumptions.md",
+    "terminology/core/disposition.md",
+    "terminology/supplementary/supplementary_part2.md"
+   ],
+   "top15": [
+    {
+     "chunk_id": "domains/DV/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/DV/spec.md#4",
+     "section": "DVREFID",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/DV/spec.md#5",
+     "section": "DVSPID",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/DV/spec.md#7",
+     "section": "DVDECOD",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#37",
+     "section": "DV — Protocol Deviations (Events)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DV/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/IE/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DV/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DV/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DV/spec.md#6",
+     "section": "DVTERM",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DV/spec.md#9",
+     "section": "DVSCAT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DV/spec.md#8",
+     "section": "DVCAT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/core/disposition.md#1",
+     "section": "Completion/Reason for Non-Completion",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/supplementary/supplementary_part2.md#4",
+     "section": "Category of Device Events",
+     "via_lookup": false
+    }
+   ],
+   "expect_n": 11,
+   "missing": [],
+   "extra": [
+    "DOMAIN",
+    "DVSEQ",
+    "DVTERM",
+    "STUDYID",
+    "USUBJID"
+   ]
+  },
+  {
+   "id": "D05",
+   "kind": "no_attr_table",
+   "question": "What data type is LBSTRESN in the LB domain, and should character results ever go in it?",
+   "code_commit": "35e2917",
+   "head": "4af004c",
+   "rounds": 1,
+   "finish_reason": "stop",
+   "tokens_in_out": [
+    [
+     20092,
+     798
+    ]
+   ],
+   "has_facts": true,
+   "facts_has_attr_table": false,
+   "checkable_counts": [
+    [
+     "LBSTRESN",
+     "domains",
+     1,
+     []
+    ],
+    [
+     "LB",
+     "variables",
+     62,
+     []
+    ]
+   ],
+   "gate_violations": [],
+   "gate_changed_answer": false,
+   "gate_numbers": [],
+   "n_citations": 4,
+   "citations_file_unmatched": [],
+   "n_var_section_citations": 2,
+   "citations_block_unmatched": [],
+   "sources": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch08_relationships.md",
+    "domains/IS/assumptions.md",
+    "domains/LB/assumptions.md",
+    "domains/LB/spec.md",
+    "domains/MB/spec.md",
+    "domains/MI/assumptions.md",
+    "domains/RS/assumptions.md",
+    "terminology/core/lb_part4.md"
+   ],
+   "top15": [
+    {
+     "chunk_id": "domains/LB/spec.md#23",
+     "section": "LBSTRESN",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#22",
+     "section": "LBSTRESC",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#62",
+     "section": "Controlled Terminology",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#8",
+     "section": "LBTEST",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/LB/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#25",
+     "section": "LBSTNRLO",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/IS/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MI/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MB/spec.md#17",
+     "section": "MBSTRESC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#36",
+     "section": "4.5.1 Original and Standardized Results of Findings and Tests Not Done",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RS/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/core/lb_part4.md#0",
+     "section": "Laboratory Test Standard Character Result",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#32",
+     "section": "4.4.8 Date and Time Reported in a Domain Based on Findings",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch08_relationships.md#9",
+     "section": "8.6.2 Guidelines for Forming New Domains",
+     "via_lookup": false
+    }
+   ],
+   "heldout_green": true,
+   "heldout_detail": "事实段里被关联到属性取值的 LB 变量 1 个 (要求 <= 3); 答案块位次(仅观察)=[1]"
+  },
+  {
+   "id": "B03",
+   "kind": "chunk_id_any",
+   "question": "研究者在一条不良事件里写了“头痛伴恶心”两个症状，--TERM 应该原样保留还是拆成多条记录？",
+   "code_commit": "35e2917",
+   "head": "4af004c",
+   "rounds": 1,
+   "finish_reason": "stop",
+   "tokens_in_out": [
+    [
+     26072,
+     1182
+    ]
+   ],
+   "has_facts": false,
+   "facts_has_attr_table": false,
+   "checkable_counts": [],
+   "gate_violations": [],
+   "gate_changed_answer": false,
+   "gate_numbers": [],
+   "n_citations": 3,
+   "citations_file_unmatched": [],
+   "n_var_section_citations": 0,
+   "citations_block_unmatched": [],
+   "sources": [
+    "VARIABLE_INDEX.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/AE/assumptions.md",
+    "domains/AE/examples.md",
+    "domains/CE/examples.md",
+    "domains/DS/assumptions.md",
+    "domains/MH/assumptions.md",
+    "domains/MH/spec.md",
+    "domains/RELSUB/assumptions.md",
+    "domains/SU/assumptions.md",
+    "model/02_observation_classes.md"
+   ],
+   "top15": [
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#43",
+     "section": "4.5.8 Accounting for Long-term Follow-up",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#22",
+     "section": "4.3.5 Storing Controlled Terminology for Synonym Qualifier Variables",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#16",
+     "section": "4.2.8 Multiple Values for a Variable",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "model/02_observation_classes.md#3",
+     "section": "3.1.2 The Events Observation Class",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MH/spec.md#7",
+     "section": "MHTERM",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MH/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DS/assumptions.md#5",
+     "section": "item_5",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#24",
+     "section": "AE — Adverse Events (Events)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RELSUB/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/examples.md#1",
+     "section": "Example 2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CE/examples.md#1",
+     "section": "Example 2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/examples.md#2",
+     "section": "Example 3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SU/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    }
+   ],
+   "heldout_green": true,
+   "heldout_detail": "期望 ['chapters/ch04_general_assumptions.md#16'] 任一, 位次=[3]"
+  },
+  {
+   "id": "h2_11",
+   "kind": "attr_filter",
+   "question": "List the Required variables of the SV domain.",
+   "code_commit": "35e2917",
+   "head": "4af004c",
+   "rounds": 1,
+   "finish_reason": "stop",
+   "tokens_in_out": [
+    [
+     22424,
+     736
+    ]
+   ],
+   "has_facts": true,
+   "facts_has_attr_table": true,
+   "checkable_counts": [
+    [
+     "SV",
+     "variables",
+     16,
+     [
+      4,
+      8,
+      12
+     ]
+    ]
+   ],
+   "gate_violations": [],
+   "gate_changed_answer": false,
+   "gate_numbers": [],
+   "n_citations": 4,
+   "citations_file_unmatched": [],
+   "n_var_section_citations": 0,
+   "citations_block_unmatched": [],
+   "sources": [
+    "VARIABLE_INDEX.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/SV/assumptions.md",
+    "domains/SV/examples.md",
+    "domains/SV/spec.md",
+    "domains/TV/assumptions.md",
+    "model/03_special_purpose_domains.md"
+   ],
+   "top15": [
+    {
+     "chunk_id": "domains/SV/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SV/spec.md#0",
+     "section": "STUDYID",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SV/spec.md#1",
+     "section": "DOMAIN",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SV/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#75",
+     "section": "SV — Subject Visits (Special-Purpose)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/03_special_purpose_domains.md#3",
+     "section": "3.2.3 Subject Summary Domains",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#29",
+     "section": "4.4.5 Clinical Encounters and Visits",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TV/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#6",
+     "section": "§一 通用变量: VISITDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#43",
+     "section": "4.5.8 Accounting for Long-term Follow-up",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#4",
+     "section": "4.1.5 SDTM Core Designations",
+     "via_lookup": false
+    }
+   ],
+   "expect_n": 4,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "id": "h2_04",
+   "kind": "attr_filter",
+   "question": "Which variables have Core = Perm in the SC domain?",
+   "code_commit": "35e2917",
+   "head": "4af004c",
+   "rounds": 1,
+   "finish_reason": "stop",
+   "tokens_in_out": [
+    [
+     21528,
+     1432
+    ]
+   ],
+   "has_facts": true,
+   "facts_has_attr_table": true,
+   "checkable_counts": [
+    [
+     "SC",
+     "variables",
+     24,
+     [
+      2,
+      6,
+      8,
+      16,
+      18,
+      22
+     ]
+    ]
+   ],
+   "gate_violations": [],
+   "gate_changed_answer": false,
+   "gate_numbers": [
+    {
+     "subject": "SC",
+     "n": 16,
+     "class": "允许的其他计数",
+     "sentence": "The SC domain has **16 variables with Core = Perm**:"
+    }
+   ],
+   "n_citations": 3,
+   "citations_file_unmatched": [],
+   "n_var_section_citations": 0,
+   "citations_block_unmatched": [],
+   "sources": [
+    "VARIABLE_INDEX.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch08_relationships.md",
+    "domains/SC/assumptions.md",
+    "domains/SC/examples.md",
+    "domains/SC/spec.md",
+    "terminology/core/general_part4.md",
+    "terminology/supplementary/supplementary_part4.md"
+   ],
+   "top15": [
+    {
+     "chunk_id": "domains/SC/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#4",
+     "section": "SCGRPID",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#5",
+     "section": "SCSPID",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#8",
+     "section": "SCCAT",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#68",
+     "section": "SC — Subject Characteristics (Findings)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/assumptions.md#3",
+     "section": "item_3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#9",
+     "section": "SCSCAT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch08_relationships.md#7",
+     "section": "8.4.4 When Not to Use Supplemental Qualifiers",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#4",
+     "section": "4.1.5 SDTM Core Designations",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/examples.md#1",
+     "section": "Example 2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/supplementary/supplementary_part4.md#15",
+     "section": "Observational Study Model",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/core/general_part4.md#8",
+     "section": "SDTM Domain Abbreviation",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#35",
+     "section": "4.4.11 Disease Milestones and Disease Milestone Timing Variables",
+     "via_lookup": false
+    }
+   ],
+   "expect_n": 16,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "id": "h2_01",
+   "kind": "attr_filter",
+   "question": "Which variables are Expected (Core = Exp) in the PR domain?",
+   "code_commit": "35e2917",
+   "head": "4af004c",
+   "rounds": 1,
+   "finish_reason": "stop",
+   "tokens_in_out": [
+    [
+     23386,
+     512
+    ]
+   ],
+   "has_facts": true,
+   "facts_has_attr_table": true,
+   "checkable_counts": [
+    [
+     "PR",
+     "variables",
+     45,
+     [
+      1,
+      5,
+      6,
+      39,
+      40,
+      44
+     ]
+    ]
+   ],
+   "gate_violations": [],
+   "gate_changed_answer": false,
+   "gate_numbers": [
+    {
+     "subject": "PR",
+     "n": 44,
+     "class": "允许的其他计数",
+     "sentence": "The other 44 PR variables are Req (STUDYID, DOMAIN, USUBJID, PRSEQ, PRTRT) or Perm (the remaining 39)."
+    }
+   ],
+   "n_citations": 3,
+   "citations_file_unmatched": [],
+   "n_var_section_citations": 1,
+   "citations_block_unmatched": [],
+   "sources": [
+    "VARIABLE_INDEX.md",
+    "chapters/ch02_fundamentals.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/AG/assumptions.md",
+    "domains/CE/examples.md",
+    "domains/DD/assumptions.md",
+    "domains/OE/examples.md",
+    "domains/PR/assumptions.md",
+    "domains/PR/examples.md",
+    "domains/PR/spec.md"
+   ],
+   "top15": [
+    {
+     "chunk_id": "domains/PR/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/PR/spec.md#31",
+     "section": "PRSTDTC",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/PR/spec.md#12",
+     "section": "PRPRESP",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/PR/spec.md#9",
+     "section": "PRDECOD",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/PR/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PR/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#4",
+     "section": "4.1.5 SDTM Core Designations",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AG/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PR/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/OE/examples.md#2",
+     "section": "Example 3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PR/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#60",
+     "section": "PR — Procedures (Interventions)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CE/examples.md#2",
+     "section": "Example 3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch02_fundamentals.md#3",
+     "section": "2.3 The General Observation Classes",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DD/assumptions.md#3",
+     "section": "item_3",
+     "via_lookup": false
+    }
+   ],
+   "expect_n": 1,
+   "missing": [],
+   "extra": [
+    "DOMAIN",
+    "PRSEQ",
+    "PRTRT",
+    "STUDYID",
+    "USUBJID"
+   ]
+  }
+ ]
+}

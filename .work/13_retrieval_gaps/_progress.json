@@ -4,7 +4,7 @@
   "branch": "fix/retrieval-gaps-f1-f2",
   "base": "main f93144d",
   "started": "2026-12-22",
-  "status": "第二段完成 (实现到过闸), 上线前停下, 等主人决定",
+  "status": "第二段完成并经协调方采纳; 最终代码上的端到端补跑完成; 上线前停下, 等主人决定 (不合并 / 不 rebase / 不 push)",
   "current_step": "2.12 复盘与汇报",
   "next_step": "等协调方 / 主人: 是否合并与上线 (只构建 → 测试端口两条闸 → 正式部署); 是否接受 stage2_report.md §11 的偏差; 上线后按同一预登记重抽 Haiku 5.5",
   "steps": {
@@ -23,9 +23,10 @@
     "2.5 变异验证": "done — 62 个变异全部被抓住, evidence/checkpoints/mutation_output.md",
     "2.6 两条检索闸 + 成对比较": "done — recall 0 降; CDISC top5 变 15 题 / 全 15 块变 37 题; study 成对 0 / 0",
     "2.7 全量测试": "done — pytest 3992 passed 3 skipped (Playwright 本机未装); node 166 (提交 c6b57f5)",
-    "2.8 端到端 (D8)": "done — Haiku 5.5, 38 次调用, 0.101 美元; F-2 23/23 列全",
+    "2.8 端到端 (D8)": "done — Haiku 5.5, 四批共 46 次调用 0.122 美元; 第四批 8 次在最终产品代码 35e2917 上 (stage2_report.md §8.1): 8 道全过, 0 违例",
     "2.9 独立代码审查 (规则 D)": "done — code-reviewer 四轮, 最终 PASS; 逐条处理见 evidence/checkpoints/code_review.md",
-    "2.10 复盘与汇报": "done — docs/retrospectives/RETROSPECTIVE_retrieval_gaps.md; evidence/checkpoints/stage2_report.md"
+    "2.10 复盘与汇报": "done — docs/retrospectives/RETROSPECTIVE_retrieval_gaps.md; evidence/checkpoints/stage2_report.md",
+    "2.11 协调方对第二段的裁定": "done — 2026-12-22 (bot 受托代裁): Ex(3) 三个开关上线时都开; §11 的 1 2 3 8 接受为已知限制, 5 6 7 照旧, 4 有条件接受 (补跑通过), 9 补跑 (已做)"
   },
   "pending_rulings": "无 (D1 ~ D12 已裁定, PLAN §4.1)",
   "evidence": [

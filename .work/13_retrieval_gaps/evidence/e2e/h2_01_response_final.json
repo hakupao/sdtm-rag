@@ -1,0 +1,147 @@
+{
+ "id": "h2_01",
+ "kind": "attr_filter",
+ "question": "Which variables are Expected (Core = Exp) in the PR domain?",
+ "code_commit": "35e2917",
+ "head": "4af004c",
+ "rounds": 1,
+ "finish_reason": "stop",
+ "tokens_in_out": [
+  [
+   23386,
+   512
+  ]
+ ],
+ "has_facts": true,
+ "facts_has_attr_table": true,
+ "checkable_counts": [
+  [
+   "PR",
+   "variables",
+   45,
+   [
+    1,
+    5,
+    6,
+    39,
+    40,
+    44
+   ]
+  ]
+ ],
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "gate_numbers": [
+  {
+   "subject": "PR",
+   "n": 44,
+   "class": "允许的其他计数",
+   "sentence": "The other 44 PR variables are Req (STUDYID, DOMAIN, USUBJID, PRSEQ, PRTRT) or Perm (the remaining 39)."
+  }
+ ],
+ "n_citations": 3,
+ "citations_file_unmatched": [],
+ "n_var_section_citations": 1,
+ "citations_block_unmatched": [],
+ "sources": [
+  "VARIABLE_INDEX.md",
+  "chapters/ch02_fundamentals.md",
+  "chapters/ch04_general_assumptions.md",
+  "domains/AG/assumptions.md",
+  "domains/CE/examples.md",
+  "domains/DD/assumptions.md",
+  "domains/OE/examples.md",
+  "domains/PR/assumptions.md",
+  "domains/PR/examples.md",
+  "domains/PR/spec.md"
+ ],
+ "top15": [
+  {
+   "chunk_id": "domains/PR/assumptions.md#1",
+   "section": "item_1",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/PR/spec.md#31",
+   "section": "PRSTDTC",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/PR/spec.md#12",
+   "section": "PRPRESP",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/PR/spec.md#9",
+   "section": "PRDECOD",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/PR/assumptions.md#0",
+   "section": "overview",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/PR/examples.md#0",
+   "section": "Example 1",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#4",
+   "section": "4.1.5 SDTM Core Designations",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/AG/assumptions.md#1",
+   "section": "item_1",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/PR/assumptions.md#2",
+   "section": "item_2",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/OE/examples.md#2",
+   "section": "Example 3",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/PR/assumptions.md#4",
+   "section": "item_4",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "VARIABLE_INDEX.md#60",
+   "section": "PR — Procedures (Interventions)",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/CE/examples.md#2",
+   "section": "Example 3",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "chapters/ch02_fundamentals.md#3",
+   "section": "2.3 The General Observation Classes",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/DD/assumptions.md#3",
+   "section": "item_3",
+   "via_lookup": false
+  }
+ ],
+ "expect_n": 1,
+ "missing": [],
+ "extra": [
+  "DOMAIN",
+  "PRSEQ",
+  "PRTRT",
+  "STUDYID",
+  "USUBJID"
+ ],
+ "answer": "Only one variable in the PR domain has Core = Exp: **PRSTDTC** (Start Date/Time of Procedure).\n\n- **Label:** Start Date/Time of Procedure\n- **Type:** Char\n- **Role:** Timing\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **CDISC Notes:** Start date/time of the procedure in ISO 8601 character format.\n\n[Source: domains/PR/spec.md -- PRSTDTC]\n\nThe other 44 PR variables are Req (STUDYID, DOMAIN, USUBJID, PRSEQ, PRTRT) or Perm (the remaining 39). [Source: domains/PR/spec.md] An Expected variable may contain some null values, but the column must still be included in the dataset. If the study does not collect the data item, a comment must state this in the Define-XML document. [Source: chapters/ch04_general_assumptions.md -- 4.1.5 SDTM Core Designations]",
+ "raw_answer": "Only one variable in the PR domain has Core = Exp: **PRSTDTC** (Start Date/Time of Procedure).\n\n- **Label:** Start Date/Time of Procedure\n- **Type:** Char\n- **Role:** Timing\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **CDISC Notes:** Start date/time of the procedure in ISO 8601 character format.\n\n[Source: domains/PR/spec.md -- PRSTDTC]\n\nThe other 44 PR variables are Req (STUDYID, DOMAIN, USUBJID, PRSEQ, PRTRT) or Perm (the remaining 39). [Source: domains/PR/spec.md] An Expected variable may contain some null values, but the column must still be included in the dataset. If the study does not collect the data item, a comment must state this in the Define-XML document. [Source: chapters/ch04_general_assumptions.md -- 4.1.5 SDTM Core Designations]",
+ "facts_text": "- Domain **PR** — Procedures (Class: Interventions; Structure: One record per recorded procedure per occurrence per subject). Contains exactly **45** variables.\n  Variables: STUDYID, DOMAIN, USUBJID, PRSEQ, PRGRPID, PRSPID, PRLNKID, PRLNKGRP, PRTRT, PRDECOD, PRCAT, PRSCAT, PRPRESP, PROCCUR, PRINDC, PRDOSE, PRDOSTXT, PRDOSU, PRDOSFRM, PRDOSFRQ, PRDOSRGM, PRROUTE, PRLOC, PRLAT, PRDIR, PRPORTOT, VISITNUM, VISIT, VISITDY, TAETORD, EPOCH, PRSTDTC, PRENDTC, PRSTDY, PRENDY, PRDUR, PRTPT, PRTPTNUM, PRELTM, PRTPTREF, PRRFTDTC, PRSTRTPT, PRSTTPT, PRENRTPT, PRENTPT.\n- Domain **PR** — variables grouped by Core (from domains/PR/spec.md; all 45 variables, each listed once):\n  - PR — Core = Req (5): STUDYID, DOMAIN, USUBJID, PRSEQ, PRTRT\n  - PR — Core = Exp (1): PRSTDTC\n  - PR — Core = Perm (39): PRGRPID, PRSPID, PRLNKID, PRLNKGRP, PRDECOD, PRCAT, PRSCAT, PRPRESP, PROCCUR, PRINDC, PRDOSE, PRDOSTXT, PRDOSU, PRDOSFRM, PRDOSFRQ, PRDOSRGM, PRROUTE, PRLOC, PRLAT, PRDIR, PRPORTOT, VISITNUM, VISIT, VISITDY, TAETORD, EPOCH, PRENDTC, PRSTDY, PRENDY, PRDUR, PRTPT, PRTPTNUM, PRELTM, PRTPTREF, PRRFTDTC, PRSTRTPT, PRSTTPT, PRENRTPT, PRENTPT"
+}

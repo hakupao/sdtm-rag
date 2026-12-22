@@ -1,0 +1,120 @@
+{
+ "id": "B03",
+ "kind": "chunk_id_any",
+ "question": "研究者在一条不良事件里写了“头痛伴恶心”两个症状，--TERM 应该原样保留还是拆成多条记录？",
+ "code_commit": "35e2917",
+ "head": "4af004c",
+ "rounds": 1,
+ "finish_reason": "stop",
+ "tokens_in_out": [
+  [
+   26072,
+   1182
+  ]
+ ],
+ "has_facts": false,
+ "facts_has_attr_table": false,
+ "checkable_counts": [],
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "gate_numbers": [],
+ "n_citations": 3,
+ "citations_file_unmatched": [],
+ "n_var_section_citations": 0,
+ "citations_block_unmatched": [],
+ "sources": [
+  "VARIABLE_INDEX.md",
+  "chapters/ch04_general_assumptions.md",
+  "domains/AE/assumptions.md",
+  "domains/AE/examples.md",
+  "domains/CE/examples.md",
+  "domains/DS/assumptions.md",
+  "domains/MH/assumptions.md",
+  "domains/MH/spec.md",
+  "domains/RELSUB/assumptions.md",
+  "domains/SU/assumptions.md",
+  "model/02_observation_classes.md"
+ ],
+ "top15": [
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#43",
+   "section": "4.5.8 Accounting for Long-term Follow-up",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#22",
+   "section": "4.3.5 Storing Controlled Terminology for Synonym Qualifier Variables",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#16",
+   "section": "4.2.8 Multiple Values for a Variable",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "model/02_observation_classes.md#3",
+   "section": "3.1.2 The Events Observation Class",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/MH/spec.md#7",
+   "section": "MHTERM",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/MH/assumptions.md#2",
+   "section": "item_2",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/DS/assumptions.md#5",
+   "section": "item_5",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "VARIABLE_INDEX.md#24",
+   "section": "AE — Adverse Events (Events)",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/AE/examples.md#0",
+   "section": "Example 1",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/RELSUB/assumptions.md#6",
+   "section": "item_6",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/AE/examples.md#1",
+   "section": "Example 2",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/CE/examples.md#1",
+   "section": "Example 2",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/AE/examples.md#2",
+   "section": "Example 3",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/AE/assumptions.md#2",
+   "section": "item_2",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/SU/assumptions.md#2",
+   "section": "item_2",
+   "via_lookup": false
+  }
+ ],
+ "heldout_green": true,
+ "heldout_detail": "期望 ['chapters/ch04_general_assumptions.md#16'] 任一, 位次=[3]",
+ "answer": "**结论：应拆分为多条 AE 记录，不宜把两个症状合并保留在同一条 `AETERM` 中。** 但拆分方式和是否先向研究中心发出质疑（query），由申办方的数据管理 SOP 决定。\n\n依据 SDTMIG v3.4 的规定：对于 Events 类的主题变量（如 `--TERM`），若报告了多个值，申办方应按其数据管理 SOP 将这些值拆分为多条记录，或以其他方式解决多值问题。文中给出的例子正是 \"Headache and nausea\"：申办方通常会把原始报告拆成独立记录，并/或向研究中心质疑以澄清。提交时，数据集必须符合 SDTMIG 规定的记录结构 [Source: chapters/ch04_general_assumptions.md, 4.2.8.1]。\n\n对应到 AE 域，即\"头痛伴恶心\"通常会形成两条记录，各自有独立的 `AESEQ`（Identifier，Req）、`AETERM` 和后续编码结果，例如一条为 HEADACHE，另一条为 NAUSEA [Source: VARIABLE_INDEX.md, AE 域变量表]。\n\n需要注意两点：\n- 知识库中的规则只说明要拆分，并未规定拆分后每条 `AETERM` 的具体写法（例如是否保留原始整句作为溯源）。如需确定，应查阅申办方的数据管理 SOP 或研究的 aCRF/注释。\n- 如果需要保留\"最初由研究者如何表述\"的信息，可参考 `AEMODIFY` 的用法：它用于记录为编码目的修改后的术语，是否使用取决于申办方程序 [Source: domains/AE/assumptions.md, item_2]。",
+ "raw_answer": "**结论：应拆分为多条 AE 记录，不宜把两个症状合并保留在同一条 `AETERM` 中。** 但拆分方式和是否先向研究中心发出质疑（query），由申办方的数据管理 SOP 决定。\n\n依据 SDTMIG v3.4 的规定：对于 Events 类的主题变量（如 `--TERM`），若报告了多个值，申办方应按其数据管理 SOP 将这些值拆分为多条记录，或以其他方式解决多值问题。文中给出的例子正是 \"Headache and nausea\"：申办方通常会把原始报告拆成独立记录，并/或向研究中心质疑以澄清。提交时，数据集必须符合 SDTMIG 规定的记录结构 [Source: chapters/ch04_general_assumptions.md, 4.2.8.1]。\n\n对应到 AE 域，即\"头痛伴恶心\"通常会形成两条记录，各自有独立的 `AESEQ`（Identifier，Req）、`AETERM` 和后续编码结果，例如一条为 HEADACHE，另一条为 NAUSEA [Source: VARIABLE_INDEX.md, AE 域变量表]。\n\n需要注意两点：\n- 知识库中的规则只说明要拆分，并未规定拆分后每条 `AETERM` 的具体写法（例如是否保留原始整句作为溯源）。如需确定，应查阅申办方的数据管理 SOP 或研究的 aCRF/注释。\n- 如果需要保留\"最初由研究者如何表述\"的信息，可参考 `AEMODIFY` 的用法：它用于记录为编码目的修改后的术语，是否使用取决于申办方程序 [Source: domains/AE/assumptions.md, item_2]。",
+ "facts_text": ""
+}

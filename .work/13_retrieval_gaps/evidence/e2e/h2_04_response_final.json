@@ -1,0 +1,139 @@
+{
+ "id": "h2_04",
+ "kind": "attr_filter",
+ "question": "Which variables have Core = Perm in the SC domain?",
+ "code_commit": "35e2917",
+ "head": "4af004c",
+ "rounds": 1,
+ "finish_reason": "stop",
+ "tokens_in_out": [
+  [
+   21528,
+   1432
+  ]
+ ],
+ "has_facts": true,
+ "facts_has_attr_table": true,
+ "checkable_counts": [
+  [
+   "SC",
+   "variables",
+   24,
+   [
+    2,
+    6,
+    8,
+    16,
+    18,
+    22
+   ]
+  ]
+ ],
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "gate_numbers": [
+  {
+   "subject": "SC",
+   "n": 16,
+   "class": "允许的其他计数",
+   "sentence": "The SC domain has **16 variables with Core = Perm**:"
+  }
+ ],
+ "n_citations": 3,
+ "citations_file_unmatched": [],
+ "n_var_section_citations": 0,
+ "citations_block_unmatched": [],
+ "sources": [
+  "VARIABLE_INDEX.md",
+  "chapters/ch04_general_assumptions.md",
+  "chapters/ch08_relationships.md",
+  "domains/SC/assumptions.md",
+  "domains/SC/examples.md",
+  "domains/SC/spec.md",
+  "terminology/core/general_part4.md",
+  "terminology/supplementary/supplementary_part4.md"
+ ],
+ "top15": [
+  {
+   "chunk_id": "domains/SC/assumptions.md#1",
+   "section": "item_1",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/SC/spec.md#4",
+   "section": "SCGRPID",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/SC/spec.md#5",
+   "section": "SCSPID",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/SC/spec.md#8",
+   "section": "SCCAT",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "VARIABLE_INDEX.md#68",
+   "section": "SC — Subject Characteristics (Findings)",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/SC/assumptions.md#0",
+   "section": "overview",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/SC/assumptions.md#3",
+   "section": "item_3",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/SC/spec.md#9",
+   "section": "SCSCAT",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "chapters/ch08_relationships.md#7",
+   "section": "8.4.4 When Not to Use Supplemental Qualifiers",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#4",
+   "section": "4.1.5 SDTM Core Designations",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/SC/examples.md#1",
+   "section": "Example 2",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "terminology/supplementary/supplementary_part4.md#15",
+   "section": "Observational Study Model",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "terminology/core/general_part4.md#8",
+   "section": "SDTM Domain Abbreviation",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/SC/assumptions.md#2",
+   "section": "item_2",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#35",
+   "section": "4.4.11 Disease Milestones and Disease Milestone Timing Variables",
+   "via_lookup": false
+  }
+ ],
+ "expect_n": 16,
+ "missing": [],
+ "extra": [],
+ "answer": "The SC domain has **16 variables with Core = Perm**:\n\n1. SCGRPID (Group ID)\n2. SCSPID (Sponsor-Defined Identifier)\n3. SCCAT (Category for Subject Characteristic)\n4. SCSCAT (Subcategory for Subject Characteristic)\n5. SCORRESU (Original Units)\n6. SCSTRESN (Numeric Result/Finding in Standard Units)\n7. SCSTRESU (Standard Units)\n8. SCSTAT (Completion Status)\n9. SCREASND (Reason Not Performed)\n10. VISITNUM\n11. VISIT\n12. VISITDY\n13. TAETORD\n14. EPOCH\n15. SCDTC (Date/Time of Collection)\n16. SCDY (Study Day of Examination)\n\n[Source: domains/SC/spec.md; Structured Facts]\n\nFor the variables where the retrieved context gives a role, these are:\n\n| Variable | Role | CT |\n|---|---|---|\n| SCGRPID | Identifier | — |\n| SCSPID | Identifier | — |\n| SCCAT | Grouping Qualifier | * (per spec) |\n| SCSCAT | Grouping Qualifier | * (per spec) |\n| SCORRESU | Variable Qualifier | C71620 |\n| SCSTRESN | Result Qualifier | — |\n| SCSTRESU | Variable Qualifier | C71620 |\n| SCSTAT | Record Qualifier | C66789 |\n| SCREASND | Record Qualifier | — |\n| SCDTC | Timing | ISO 8601 datetime or interval |\n| SCDY | Timing | — |\n\n[Source: VARIABLE_INDEX.md, SC — Subject Characteristics (Findings); domains/SC/spec.md]\n\nThe retrieved context does not include the Label, Role, or CT for VISITNUM, VISIT, VISITDY, TAETORD, or EPOCH, so I can't give their definitions from these sources. Per the SDTMIG §4.1.5, a Permissible variable must be included, even if null, when the study collects the corresponding data item. It should be omitted, and not declared in Define-XML, when the study does not collect it. [Source: chapters/ch04_general_assumptions.md §4.1.5]",
+ "raw_answer": "The SC domain has **16 variables with Core = Perm**:\n\n1. SCGRPID (Group ID)\n2. SCSPID (Sponsor-Defined Identifier)\n3. SCCAT (Category for Subject Characteristic)\n4. SCSCAT (Subcategory for Subject Characteristic)\n5. SCORRESU (Original Units)\n6. SCSTRESN (Numeric Result/Finding in Standard Units)\n7. SCSTRESU (Standard Units)\n8. SCSTAT (Completion Status)\n9. SCREASND (Reason Not Performed)\n10. VISITNUM\n11. VISIT\n12. VISITDY\n13. TAETORD\n14. EPOCH\n15. SCDTC (Date/Time of Collection)\n16. SCDY (Study Day of Examination)\n\n[Source: domains/SC/spec.md; Structured Facts]\n\nFor the variables where the retrieved context gives a role, these are:\n\n| Variable | Role | CT |\n|---|---|---|\n| SCGRPID | Identifier | — |\n| SCSPID | Identifier | — |\n| SCCAT | Grouping Qualifier | * (per spec) |\n| SCSCAT | Grouping Qualifier | * (per spec) |\n| SCORRESU | Variable Qualifier | C71620 |\n| SCSTRESN | Result Qualifier | — |\n| SCSTRESU | Variable Qualifier | C71620 |\n| SCSTAT | Record Qualifier | C66789 |\n| SCREASND | Record Qualifier | — |\n| SCDTC | Timing | ISO 8601 datetime or interval |\n| SCDY | Timing | — |\n\n[Source: VARIABLE_INDEX.md, SC — Subject Characteristics (Findings); domains/SC/spec.md]\n\nThe retrieved context does not include the Label, Role, or CT for VISITNUM, VISIT, VISITDY, TAETORD, or EPOCH, so I can't give their definitions from these sources. Per the SDTMIG §4.1.5, a Permissible variable must be included, even if null, when the study collects the corresponding data item. It should be omitted, and not declared in Define-XML, when the study does not collect it. [Source: chapters/ch04_general_assumptions.md §4.1.5]",
+ "facts_text": "- Domain **SC** — Subject Characteristics (Class: Findings; Structure: One record per characteristic per visit per subject.). Contains exactly **24** variables.\n  Variables: STUDYID, DOMAIN, USUBJID, SCSEQ, SCGRPID, SCSPID, SCTESTCD, SCTEST, SCCAT, SCSCAT, SCORRES, SCORRESU, SCSTRESC, SCSTRESN, SCSTRESU, SCSTAT, SCREASND, VISITNUM, VISIT, VISITDY, TAETORD, EPOCH, SCDTC, SCDY.\n- Domain **SC** — variables grouped by Core (from domains/SC/spec.md; all 24 variables, each listed once):\n  - SC — Core = Req (6): STUDYID, DOMAIN, USUBJID, SCSEQ, SCTESTCD, SCTEST\n  - SC — Core = Exp (2): SCORRES, SCSTRESC\n  - SC — Core = Perm (16): SCGRPID, SCSPID, SCCAT, SCSCAT, SCORRESU, SCSTRESN, SCSTRESU, SCSTAT, SCREASND, VISITNUM, VISIT, VISITDY, TAETORD, EPOCH, SCDTC, SCDY"
+}

@@ -1,0 +1,1 @@
+{"answers": 38, "with_variable_count_check": 8, "violations": 0, "answer_changed": 0, "n_total": 0, "n_group_size": 5, "n_new_class_only": 0, "n_other": 0}
