@@ -1700,7 +1700,17 @@
      "via_lookup": false
     },
     {
+     "chunk_id": "domains/EX/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
      "chunk_id": "domains/PR/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/BE/spec.md#2",
      "section": "USUBJID",
      "via_lookup": false
     },
@@ -1715,23 +1725,13 @@
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/IS/spec.md#2",
-     "section": "USUBJID",
-     "via_lookup": false
-    },
-    {
-     "chunk_id": "domains/RE/spec.md#2",
-     "section": "USUBJID",
-     "via_lookup": false
-    },
-    {
-     "chunk_id": "domains/GF/spec.md#2",
-     "section": "USUBJID",
-     "via_lookup": false
-    },
-    {
      "chunk_id": "domains/MB/spec.md#2",
      "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch08_relationships.md#12",
+     "section": "RELSUB — Specification",
      "via_lookup": false
     }
    ]

@@ -65,16 +65,13 @@ _CT_TOKEN_RE = re.compile(r"\bC\d{4,6}\b")
 
 def _statable_counts(group_sizes: dict[str, int], asked: set[str], total: int) -> set[int]:
     """Counts a correct answer may state about one attribute's grouping of a domain:
-    every group's size and its complement ("54 variables are not Required"); with at
-    most three groups (Core, Type) every sum of groups ("24 are Required or Expected");
-    with more (Role) only the sum of the groups the question named, and its complement
-    ("38 variables with a Qualifier role") — all subset sums of nine Role groups would
+    every group's size and its complement ("54 variables are not Required" — with the
+    three Core groups a complement is also every two-group sum: "24 are Required or
+    Expected"), plus the sum of the groups the question named and its complement ("38
+    variables with a Qualifier role"). Not every subset sum: nine Role groups would
     allow almost any number and blind the gate."""
     sizes = list(group_sizes.values())
     out = set(sizes) | {total - n for n in sizes}
-    if len(sizes) <= 3:
-        for mask in range(1, 2 ** len(sizes)):
-            out.add(sum(n for i, n in enumerate(sizes) if mask >> i & 1))
     named = sum(n for val, n in group_sizes.items() if val in asked)
     if named:
         out |= {named, total - named}
@@ -143,6 +140,14 @@ class StructuredAnswerer:
                 sizes.update(_statable_counts(
                     {val: len(names) for val, names in groups.items()},
                     {v for a, v in ask.values if a == attr}, len(recs)))
+            # a question filtering on several attributes at once ("Char AND Permissible")
+            # is answered with the size of the intersection
+            named = {a: {v for a2, v in ask.values if a2 == a} for a in ask.attrs}
+            if sum(1 for vals in named.values() if vals) >= 2:
+                both = sum(1 for r in recs
+                           if all(r[META_KEY[a]] in vals for a, vals in named.items() if vals))
+                if 0 < both < len(recs):
+                    sizes.add(both)
         return "\n".join(lines), covered
 
     def _anchored_variables(self, query: str) -> list[str]:

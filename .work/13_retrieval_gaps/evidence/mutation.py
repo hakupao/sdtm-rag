@@ -78,11 +78,13 @@ M = [  # (编号, 文件, old, new, 说明)
  ("M52", "eval/prod_wirein/check_code_grounding.py", "        \"spec_seat_by_ask\": levers.get(\"spec_seat_by_ask\", False),", "        \"spec_seat_by_ask\": False,", "CT 码闸重建引擎时不读席位开关"),
  ("M53", "eval/prod_wirein/check_code_grounding.py", "        \"generic_var_usage_inject\": levers.get(\"generic_var_usage_inject\", False),", "        \"generic_var_usage_inject\": levers.get(\"generic_var_usage_inject\", True),", "CT 码闸重建老报告时把注入开关当成开"),
  ("M54", "server/structured_answer.py", "    if named:\n        out |= {named, total - named}", "    if False:\n        out |= {named, total - named}", "允许的计数不含题面点名各组之和"),
- ("M55", "server/structured_answer.py", "    if len(sizes) <= 3:", "    if len(sizes) <= 99:", "Role 也放行所有子集和 (计数闸变瞎)"),
+ ("M55", "server/structured_answer.py", "                if 0 < both < len(recs):\n                    sizes.add(both)", "                if False:\n                    sizes.add(both)", "允许的计数不含多属性的交集"),
  ("M56", "server/structured_answer.py", "    out = set(sizes) | {total - n for n in sizes}", "    out = set(sizes)", "允许的计数不含补数"),
  ("M57", "server/structured_lookup.py", "        if self._query_longname_domains(query):\n            return True\n        # ... unless", "        if self._query_longname_domains(query):\n            return True\n        return False\n        # ... unless", "裸域码处在 SDTM 位置也不算有语境 (正常问法被误杀)"),
  ("M58", "server/structured_lookup.py", "        if not self.has_domain_context(query):\n            return []  # same guard", "        if False:\n            return []  # same guard", "按属性选席不要求域的语境"),
  ("M59", "server/attribute_filter.py", "(\"必需\", \"必填\", \"必須\", \"必须的\", \"必要的\", \"必要な\")", "(\"必需\", \"必填\", \"必須\", \"必须\", \"必要\")", "「必须 / 必要」不限形态 (日常的 must 也算 Req)"),
+ ("M60", "server/structured_lookup.py", "    r\"need|needs|and|or|with|that|where|which|whose)(?![A-Za-z])\"", "    r\"need|needs)(?![A-Za-z])\"", "介词后的域码不认并列 / with / that 收尾"),
+ ("M61", "server/structured_lookup.py", "                rf\"(?:{_ATTR_VALUE_WORD}\\s+)?(?i:variables?|vars?)(?![A-Za-z])\"", "                rf\"(?i:variables?|vars?)(?![A-Za-z])\"", "域码与 variables 之间不允许夹属性取值词"),
 ]
 
 

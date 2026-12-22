@@ -76,6 +76,10 @@ def test_attribute_seats_need_domain_context_too(lookup):
     ("Which DM variables are Required?", True),
     ("AE 有哪些必填变量?", True),
     ("PCドメインの変数", True),
+    ("Which variables in LB and VS are Required?", True),
+    ("Which variables in AE that are Required?", True),
+    ("Which AE Timing variables are there?", True),
+    ("Which PR pipeline variables are required?", False),           # 夹在中间的不是属性取值词
     ("In the Vital Signs dataset, which variables are Required?", True),
     ("Which env vars are required for the PR pipeline?", False),
     ("What variables are required in the IS department, and what is my role?", False),

@@ -63,6 +63,16 @@ _QUERY_CT_RE = re.compile(r"\bC\d{4,6}\b")
 # `\b` is useless before CJK (`DS域`: S and 域 are both \w), hence the lookarounds.
 _DOMAIN_WORD = r"(?:域|ドメイン|データセット|domains?|datasets?)"
 _DOMAIN_WORD_RE = re.compile(_DOMAIN_WORD, re.IGNORECASE)
+# has_domain_context(): what may follow a bare domain code after a preposition, and the
+# one word allowed between a bare code and "variables".
+_PHRASE_CLOSER = (
+    r"(?i:are|is|have|has|carry|carries|contain|contains|include|includes|must|should|"
+    r"need|needs|and|or|with|that|where|which|whose)(?![A-Za-z])"
+)
+_ATTR_VALUE_WORD = (
+    r"(?i:required|expected|permissible|mandatory|optional|timing|topic|identifier|"
+    r"qualifier|numeric|character|num|char|req|exp|perm)"
+)
 _DOMAIN_CONTEXT_RE = re.compile(
     rf"{_DOMAIN_WORD}|数据集|(?<![A-Za-z])(?:sdtm|sdtmig|cdisc)(?![A-Za-z])", re.IGNORECASE)
 _ANCHORED_CODE_RE = re.compile(
@@ -462,18 +472,22 @@ class StructuredLookup:
         if self._query_longname_domains(query):
             return True
         # ... unless the bare code sits where only a domain can: right before the
-        # variable noun ("DM variables", "AE の変数"), after a preposition and at the end
-        # of its phrase ("variables in LB are Required"), or before a CJK particle
-        # ("AE 有哪些…", "LB 里"). "the PR pipeline" / "the IS department" fit none of
-        # these (review re-check N3: dropping "domain" is the normal way to ask here).
+        # variable noun, optionally with one attribute-value word between ("DM
+        # variables", "AE Timing variables", "AE の変数"); after a preposition and
+        # closing its phrase — before punctuation, a verb, a conjunction or a relative
+        # ("variables in LB are Required", "in LB and VS", "in AE that are …", "in LB
+        # with Core = Req"); or before a CJK particle ("AE 有哪些…", "LB 里"). "the PR
+        # pipeline" / "the IS department" fit none of these. Dropping the word "domain"
+        # is the normal way to ask in an SDTM service (review re-checks N3 / R1).
         for code in self._query_domains(query):
             c = re.escape(code)
             if re.search(
-                rf"(?<![A-Za-z0-9]){c}(?![A-Za-z0-9])\s*(?:[的の]\s*)?(?i:variables?|vars?)(?![A-Za-z])"
+                rf"(?<![A-Za-z0-9]){c}(?![A-Za-z0-9])\s*(?:[的の]\s*)?"
+                rf"(?:{_ATTR_VALUE_WORD}\s+)?(?i:variables?|vars?)(?![A-Za-z])"
                 rf"|(?<![A-Za-z0-9]){c}\s*(?:[的の]\s*)?(?:变量|変数)"
                 rf"|(?i:(?<![A-Za-z])(?:in|of|for|within|from)\s+(?:the\s+)?){c}"
-                rf"(?=\s*(?:$|[?？.,;:!]|(?i:are|is|have|has|carry|carries|contain|contains|include|includes|must|should|need|needs)(?![A-Za-z])))"
-                rf"|(?<![A-Za-z0-9]){c}\s*(?:里|中|内|有|的|で|では|に|には|の)",
+                rf"(?=\s*(?:$|[?？.,;:!]|{_PHRASE_CLOSER}))"
+                rf"|(?<![A-Za-z0-9]){c}\s*(?:里|中|内|有|和|与|的|で|では|に|には|の|と)",
                 query,
             ):
                 return True

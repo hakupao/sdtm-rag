@@ -123,6 +123,11 @@ def test_second_domains_identical_group_survives_the_facts_merge():
     ("DMドメインで必要な変数はどれですか?", "DM"),
     ("列出 DM 域所有变量的 Core", "DM"),                            # Core 收尾
     ("List all DM domain variables with their Core.", "DM"),
+    ("Which variables in LB and VS are Required?", "VS"),          # 并列域码 (第二个域也要出表)
+    ("What are the Required variables in AE and CM?", "CM"),
+    ("Which variables in LB with Core = Req are there?", "LB"),    # with 收尾
+    ("Which variables in AE that are Required?", "AE"),            # that 收尾
+    ("LB 和 VS 有哪些必填变量?", "LB"),                              # 中文的并列
 ])
 def test_normal_sdtm_phrasings_without_the_word_domain_still_fire(on, query, domain):
     """这是一个专门的 SDTM 服务, 省略「domain」是常态 (独立审查复核 N3)。"""
@@ -208,11 +213,27 @@ def test_correct_sums_of_groups_are_not_corrected(on, query, answer):
     assert violations == [] and out == answer
 
 
+def test_intersection_count_is_not_corrected(on):
+    """题面同时按两个属性筛 (Char 且 Permissible), 正确回答说的是交集的大小。"""
+    facts = on.resolve("Which variables in the LB domain are Char and Permissible?")
+    recs = on.store.domain_variable_records("LB")
+    both = sum(1 for r in recs if r["type"] == "Char" and r["core"] == "Perm")
+    answer = f"There are {both} variables in LB that are both Char and Permissible."
+    out, violations = apply_counting_gate(answer, facts)
+    assert 0 < both < len(recs) and violations == [] and out == answer
+
+
+def test_attribute_role_word_between_code_and_variables_fires(on):
+    facts = on.resolve("Which AE Timing variables are there?")
+    assert facts is not None and "- Domain **AE** — variables grouped by Role" in facts.text_block
+
+
 def test_role_sums_are_limited_to_what_the_question_named(on):
     """Role 有九组: 把所有子集和都放行, 几乎任何数字都算对, 闸就瞎了。只放题面点名的那几组之和。"""
     facts = on.resolve("Which variables in the EX domain have the Role Timing?")
     ex = next(c for c in facts.checkable_counts if (c.subject, c.kind) == ("EX", "variables"))
     assert 12 in ex.also_ok and 25 in ex.also_ok          # Timing 组与它的补数
+    assert 36 in ex.also_ok                               # 没被点名的组的补数也放行 (37 − Topic 的 1)
     assert 13 not in ex.also_ok                           # Timing (12) + Topic (1): 没人问, 不放行
     _out, violations = apply_counting_gate("The EX domain has 13 variables.", facts)
     assert violations == [{"subject": "EX", "kind": "variables", "expected": 37, "stated": 13}]
