@@ -234,5 +234,5 @@ VMS < .work/10_split_and_public/evidence/checkpoints/p3_stageC_snapshot.sh; VMS 
 
 ## 未推送提交的推送前扫描 (给第三段的收尾推送用; 本段没有推送它们)
 
-对 `origin/main..HEAD` (连接器升级的记录提交) 预先跑了三项, 输出存 `connector/prepush_scan_seg3_preview.txt`、`prepush_extra_scan_seg3_preview.txt`、`oidscan_full_seg3_preview.txt`; 结果见这两行之后由脚本追加的一行。有拦截项只报告, 没有处理。
+对 `origin/main..HEAD` (连接器升级的记录提交) 预先跑了三项, 输出存 `connector/prepush_scan_seg3_preview.txt`、`prepush_extra_scan_seg3_preview.txt`、`oidscan_full_seg3_preview.txt`; 三项的拦截项都是 **0**: 主扫描 (3 个提交, 2335 行, 29 个文本文件, PNG 0 张) 各口径 0、密钥 / JWT / 口令形状 0; 题面 4 个 study 题集 0 / 0 / 0 / 0、内部域名 0、ssh 主机词 0; 全仓 oidscan CLEAN (2061 个文件)。(扫描之后又加了存这三份输出的这一个提交, 收尾推送前对最终范围再跑一遍。)
 - 本文件 (`CONNECTOR.md`) **没有做独立核对** (规则 D 的缺口; 第一段的 `DEPLOY.md` 核过三轮)。原始输出都在 `connector/`, 可以机械复核。
