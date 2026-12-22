@@ -139,8 +139,10 @@ def main() -> int:
         collect_error = any(ln.startswith("ERROR ") for ln in failed) or "error" in summary and "failed" not in summary
         if rc == 0:
             survived.append(mid)
+        # 失败信息里的本机绝对路径 (带用户名、临时目录) 不进留档
+        tidy = [re.sub(r"/(?:private/)?var/folders/\S+", "<临时目录>", ln.replace(str(ROOT), "<仓库根>")) for ln in failed]
         shown = [re.sub(r"\s+", " ", ln).replace("|", "\\|").replace("tests/test_boot_isolation_probe.py::", "")
-                 .replace("tests/test_workflow_conditions.py::", "wf::")[:330] for ln in failed[:4]]
+                 .replace("tests/test_workflow_conditions.py::", "wf::")[:330] for ln in tidy[:4]]
         if len(failed) > 4:
             shown.append(f"…… 共 {len(failed)} 条")
         cell = "<br>".join(shown) or "**（没有测试变红）**"
