@@ -6,7 +6,7 @@ from sim_policies import POLICIES, Policy, family
 
 rag, ans = build_engine(), build_answerer()
 pol = Policy(rag, ans)
-DEFAULT = dict(f1_cap=None, f1_where="pre", sandwich=False, f2_facts=False, f2_seats=0, dash_ch04=0, dist_exempt=False)
+DEFAULT = dict(f1_cap=None, f1_where="pre", sandwich=False, f2_facts=False, f2_seats=0, dash_ch04=0, dist_exempt=False, dash_keep_dist_silent=False)
 Q2 = "--DTC 变量的 ISO 8601 部分日期 (只知道年月) 怎么写?"
 Q5 = "Which variables are Required (Core = Req) in the DM domain according to SDTMIG v3.4?"
 for arm in ("off", "f1_dash1", "f1_dash2", "f1_post3", "f1_pre3", "f1_dash2_post3", "f1_dash2_post3x"):

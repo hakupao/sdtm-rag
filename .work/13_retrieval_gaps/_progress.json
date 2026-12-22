@@ -6,18 +6,18 @@
   "started": "2026-12-22",
   "status": "第一段 (诊断与方案) 完成, 等协调方裁定",
   "current_step": "1.8 停下汇报",
-  "next_step": "等协调方对 PLAN §4 的 D1 ~ D10 答复; 答复后按 PLAN §6 进第二段 (2.1 起)。未答复前不改产品代码",
+  "next_step": "等协调方对 PLAN §4 的 D1 ~ D12 答复; 答复后按 PLAN §6 进第二段 (2.1 起)。未答复前不改产品代码",
   "steps": {
     "1.1 分档与 PLAN": "done — Tier 2, PLAN.md",
     "1.2 基线 (两条闸各 5 趟)": "done — CDISC 0.9917 / study 0.875; 波动机制 = Chroma HNSW 近似检索 (跨进程)",
     "1.3 复现与根因实验": "done — F-2 根因成立; F-1 根因部分成立 (dense 通道, 中文 + -- 记号)",
     "1.4 属性取数来源": "done — spec.md → SpecLoader → meta.yaml; 不读 VARIABLE_INDEX",
     "1.5 留出题与红单": "done (F-1 形只有 1/20 红, 见 failures/step_1.5_heldout_attempt_1.md) — heldout_v1 39 题, 冻结于 f5877e1",
-    "1.6 方案与影响面模拟": "done — 推荐 F-2 = A + B', F-1 = E (+ F' 待裁定)",
+    "1.6 方案与影响面模拟": "done — 推荐 F-2 = A + B', F-1 = Ex (须裁定是否推翻 3b 通道的用法题边界), 同族限额这次不做",
     "1.7 预登记判据写入 PLAN": "done — PLAN §5",
-    "1.8 停下汇报": "done — evidence/checkpoints/stage1_report.md"
+    "1.8 停下汇报": "done — evidence/checkpoints/stage1_report.md (§11 = 协调方追加的 VARIABLE_INDEX Type / CT 列问题)"
   },
-  "pending_rulings": "PLAN §4 D1 ~ D10",
+  "pending_rulings": "PLAN §4 D1 ~ D12",
   "evidence": [
     "evidence/checkpoints/stage1_report.md",
     "evidence/baseline/ (CDISC 5 趟 + 固定向量 2 趟); study 原始输出在 gitignored 的 data/study/st01/eval/runs/rg13_baseline/",

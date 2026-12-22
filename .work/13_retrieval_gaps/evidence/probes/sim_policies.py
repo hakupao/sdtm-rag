@@ -41,11 +41,12 @@ def family(c) -> str | None:
 
 class Policy:
     def __init__(self, rag, answerer, *, f1_cap=None, f1_where="pre", sandwich=False, f2_facts=False, f2_seats=0,
-                 dash_ch04=0, dist_exempt=False):
+                 dash_ch04=0, dist_exempt=False, dash_keep_dist_silent=False):
         self.rag, self.answerer = rag, answerer
         self.f1_cap, self.f1_where, self.sandwich = f1_cap, f1_where, sandwich
         self.dash_ch04 = dash_ch04
         self.dist_exempt = dist_exempt
+        self.dash_keep_dist_silent = dash_keep_dist_silent
         self._dist = False
         self.f2_facts, self.f2_seats = f2_facts, f2_seats
         self.on = True
@@ -109,6 +110,8 @@ class Policy:
         sl = self.rag._structured_lookup
         if sl is None or not sl.general_assumptions_file or not _DASHVAR_RE.findall(query):
             return chunks
+        if self.dash_keep_dist_silent and self._dist:
+            return chunks   # 保留 3b 通道现有的「分布题不触发」边界
         rel = sl.general_assumptions_file
         q_ret = self.rag.domain_expander.expand(query) if self.rag.domain_expander else query
         dense = self._o_search(q_ret, 10, self.rag._source_where(rel), query_embedding=self.rag._embed_query(q_ret))
@@ -190,7 +193,7 @@ class Policy:
             if hits and dom in self._store._domain_by_code:
                 key = {"Core": "core", "Role": "role", "Type": "type"}
                 names = [v["name"] for v in self._domain_vars(dom)
-                         if any(v[key[a]] == val for a, val in hits)][: self.f2_seats]
+                         if any(v[key[a]] == val for a, val in hits)][: (n if self.f2_seats < 0 else self.f2_seats)]
                 if names:
                     got = self.rag.collection.get(
                         where={"$and": [self.rag._source_where(rel_path), {"section": {"$in": names}}]},
@@ -216,6 +219,10 @@ POLICIES = {
     "f1_dash2_post3": dict(dash_ch04=2, f1_cap=3, f1_where="post"),
     "f2_facts": dict(f2_facts=True),
     "f2_seats8": dict(f2_seats=8),
+    "f2_seats_same": dict(f2_seats=-1),
+    "f2_facts_seats_same": dict(f2_facts=True, f2_seats=-1),
+    "f1_dash2x": dict(dash_ch04=2, dash_keep_dist_silent=True),
+    "f1_dash1x": dict(dash_ch04=1, dash_keep_dist_silent=True),
     "f2_facts_seats8": dict(f2_facts=True, f2_seats=8),
     "combo": dict(dash_ch04=2, f2_facts=True, f2_seats=8),
     "combo_post3": dict(dash_ch04=2, f1_cap=3, f1_where="post", f2_facts=True, f2_seats=8),
