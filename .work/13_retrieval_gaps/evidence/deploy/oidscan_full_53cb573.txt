@@ -1,0 +1,10 @@
+catalog     : /Volumes/DevSSD/Project/sdtm-rag/data/study/st01/catalog.json (OID 1001 个 + label 645 个 → 去重合并后 1635 个 needle; 已剔除纯数字/过短取值 + 10 个公开 CDISC 词汇 [domain 0 / 变量名 1 / 零散撞车 9])
+
+allowlist 命中 (5 条, 已知非泄漏, 不计入 LEAK):
+    scripts/oidscan_evidence.py:194: <OID len=4> — 本闸把上面那条 allowlist 的 needle 字面量写进了自己的源码 (字典键必须是真实字符串才能匹配) —— 闸源码现已纳入默认扫描面自扫, 这条自引用因此需要走正规 allowlist, 不能靠「不在扫描面内」侥幸清白
+    scripts/oidscan_evidence.py:199: <OID len=4> — 本闸把上面那条 allowlist 的 needle 字面量写进了自己的源码 (字典键必须是真实字符串才能匹配) —— 闸源码现已纳入默认扫描面自扫, 这条自引用因此需要走正规 allowlist, 不能靠「不在扫描面内」侥幸清白
+    tests/test_build_field_cards.py:204: <OID len=4> — 真实 item OID, 但用作直肠癌 MRI 通用临床判读用语 (test_flat_preserves_bare_less_than_in_real_criteria), 早于本任务已存在于仓库, 非本次改动引入
+    scripts/oidscan_evidence.py:194: <OID len=4> — 本闸把上面那条 allowlist 的 needle 字面量写进了自己的源码 (字典键必须是真实字符串才能匹配) —— 闸源码现已纳入默认扫描面自扫, 这条自引用因此需要走正规 allowlist, 不能靠「不在扫描面内」侥幸清白
+    scripts/oidscan_evidence.py:199: <OID len=4> — 本闸把上面那条 allowlist 的 needle 字面量写进了自己的源码 (字典键必须是真实字符串才能匹配) —— 闸源码现已纳入默认扫描面自扫, 这条自引用因此需要走正规 allowlist, 不能靠「不在扫描面内」侥幸清白
+
+CLEAN: 0 处未在 allowlist 的 OID/label 命中 (1959 个文件)
