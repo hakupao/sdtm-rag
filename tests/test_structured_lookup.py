@@ -318,6 +318,10 @@ class TestGenericVarDefinitionChannel:
             ["chapters/ch04_general_assumptions.md"]
 
     def test_silent_on_distribution_usage_and_non_dash(self, lookup):
+        # 2026-12-22 (.work/13_retrieval_gaps, 协调方裁定 D2): 断言没有改 —— 本通道 (resolve() 的目标)
+        # 对用法题照旧不触发。用法题现在由另一条通道接 (StructuredLookup.generic_var_usage_file →
+        # RAGEngine._generic_var_usage_chunks, 只补第 4 章里尚未取到的块), 见
+        # tests/test_retrieval_gap_levers.py。所以「用法题拿不到第 4 章的块」不再成立, 尽管这里仍是 []。
         for q in (
             "Which domains use the --STAT variable?",                  # distribution -> VARIABLE_INDEX
             "Is it acceptable to use --SEQ as the join key in RELREC?",  # usage -> ch08

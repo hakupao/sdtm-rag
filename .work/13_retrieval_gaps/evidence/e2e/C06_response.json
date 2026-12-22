@@ -1,0 +1,46 @@
+{
+ "id": "C06",
+ "kind": "attr_filter",
+ "question": "BEドメインで、原則として列を用意することが期待されている変数（値は空でもよいもの）はどれですか？",
+ "finish_reason": "stop",
+ "prompt_tokens": 17253,
+ "completion_tokens": 950,
+ "cost_usd": 0.0022,
+ "has_facts": true,
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "n_citations": 4,
+ "citations_unmatched": [],
+ "sources": [
+  "VARIABLE_INDEX.md",
+  "domains/BE/assumptions.md",
+  "domains/BE/spec.md",
+  "domains/MB/assumptions.md",
+  "domains/MS/assumptions.md"
+ ],
+ "top15": [
+  "domains/BE/assumptions.md#1",
+  "domains/BE/spec.md#6",
+  "domains/BE/spec.md#16",
+  "domains/BE/spec.md#19",
+  "VARIABLE_INDEX.md#26",
+  "domains/BE/assumptions.md#0",
+  "domains/BE/spec.md#25",
+  "domains/BE/spec.md#26",
+  "domains/MB/assumptions.md#3",
+  "domains/MS/assumptions.md#3",
+  "domains/BE/spec.md#8",
+  "domains/BE/spec.md#11",
+  "domains/BE/spec.md#24",
+  "domains/BE/spec.md#12",
+  "VARIABLE_INDEX.md#27"
+ ],
+ "expect_n": 5,
+ "said_expected": 5,
+ "missing": [],
+ "extra": [
+  "VISIT"
+ ],
+ "answer": "BE ドメインで Core が **Exp (Expected)** に分類される変数は、次の 5 つです。\n\n| Variable | Label | Type | Role | Core |\n|---|---|---|---|---|\n| BEREFID | Reference ID | Char | Identifier | Exp |\n| VISITNUM | Visit Number | Num | Timing | Exp |\n| BEDTC | Date/Time of Specimen Collection | Char | Timing | Exp |\n| BESTDTC | Start Date/Time of Biospecimen Event | Char | Timing | Exp |\n| BEENDTC | End Date/Time of Biospecimen Event | Char | Timing | Exp |\n\n[Source: domains/BE/spec.md (Core 別一覧); VARIABLE_INDEX.md — BE — Biospecimen Events (Events)]\n\n補足:\n- BEREFID は、イベントの影響を受ける、または生成される標本の内部／外部識別子です。[Source: domains/BE/spec.md — BEREFID]\n- VISITNUM は臨床上のエンカウンター番号で、VISIT の数値版であり、並べ替えに使われます。[Source: domains/BE/spec.md — VISITNUM]\n- BEDTC は標本採取の日時です。[Source: domains/BE/spec.md — BEDTC]\n\n提供されたコンテキストには Core=Exp の定義文そのものは含まれていません。一般的な SDTMIG の定義では、Exp 変数はデータセットに列として含め、値は空（null）であってもよいとされています。この点は ch04_general_assumptions.md の Core 定義で確認してください。",
+ "raw_answer": "BE ドメインで Core が **Exp (Expected)** に分類される変数は、次の 5 つです。\n\n| Variable | Label | Type | Role | Core |\n|---|---|---|---|---|\n| BEREFID | Reference ID | Char | Identifier | Exp |\n| VISITNUM | Visit Number | Num | Timing | Exp |\n| BEDTC | Date/Time of Specimen Collection | Char | Timing | Exp |\n| BESTDTC | Start Date/Time of Biospecimen Event | Char | Timing | Exp |\n| BEENDTC | End Date/Time of Biospecimen Event | Char | Timing | Exp |\n\n[Source: domains/BE/spec.md (Core 別一覧); VARIABLE_INDEX.md — BE — Biospecimen Events (Events)]\n\n補足:\n- BEREFID は、イベントの影響を受ける、または生成される標本の内部／外部識別子です。[Source: domains/BE/spec.md — BEREFID]\n- VISITNUM は臨床上のエンカウンター番号で、VISIT の数値版であり、並べ替えに使われます。[Source: domains/BE/spec.md — VISITNUM]\n- BEDTC は標本採取の日時です。[Source: domains/BE/spec.md — BEDTC]\n\n提供されたコンテキストには Core=Exp の定義文そのものは含まれていません。一般的な SDTMIG の定義では、Exp 変数はデータセットに列として含め、値は空（null）であってもよいとされています。この点は ch04_general_assumptions.md の Core 定義で確認してください。"
+}

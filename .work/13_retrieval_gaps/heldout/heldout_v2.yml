@@ -1,0 +1,426 @@
+# 13_retrieval_gaps 留出题 v2 —— 独立出题人 (scientist 类 subagent, 不看实现与候选设计, 只读 knowledge_base/) 出题,
+# 由 build_v2.py 从 heldout_v2_author.json 机械转换 (不改题面、不换期望位置)。判定规则: PREREG_stage2.md 第 5 节。
+# 派单原文: evidence/subagent_prompts/step_2.1_heldout_v2_author.md。冻结于首次运行之前。
+# group: v2_usage_not_ch04 = A 类 (带 -- 记号的用法题, 答案不在第 4 章; D2 对照题); v2_f1_ch04 = B 类 (答案在第 4 章);
+#        v2_f2 = C 类 (按属性筛选, 中 / 日文, 题面不出现列名与取值缩写); v2_no_table = D 类 (不该触发属性表)。
+- id: A01
+  group: v2_usage_not_ch04
+  lang: zh
+  question: RELREC 里做数据集级关系（不写 USUBJID、不写 IDVARVAL）的时候，IDVAR 能填 --SEQ 吗？为什么？
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - chapters/ch08_relationships.md#3
+- id: A02
+  group: v2_usage_not_ch04
+  lang: zh
+  question: 我们有个普通的 Findings 类域，想加一个 --OBJ 变量说明这条结果是针对哪个事件的，可以这样加吗？
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - domains/FA/assumptions.md#3
+- id: A03
+  group: v2_usage_not_ch04
+  lang: zh
+  question: 患者漏服了一次药，在 EC 域里是把剂量填 0，还是用 --OCCUR 来表示？
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - domains/EC/assumptions.md#4
+- id: A04
+  group: v2_usage_not_ch04
+  lang: zh
+  question: --SEQ 算自然键还是代理键？在数据集的 Keys 元数据里该怎么理解它的作用？
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - chapters/ch03_submitting_data.md#1
+- id: A05
+  group: v2_usage_not_ch04
+  lang: zh
+  question: 疫苗试验里有些不良反应按方案放进了 CE 域，如果其中一条被判为严重，--SER 和那些严重性标志变量还需要在 CE 里提供吗？
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - domains/CE/assumptions.md#1
+- id: A06
+  group: v2_usage_not_ch04
+  lang: en
+  question: Can we include --EXCLFL in our Findings datasets for a human clinical trial to flag results excluded from statistics?
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - chapters/ch02_fundamentals.md#7
+- id: A07
+  group: v2_usage_not_ch04
+  lang: en
+  question: Is it OK to add time point variables such as --TPT and --TPTNUM to the Subject Elements (SE) dataset?
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - domains/SE/assumptions.md#11
+- id: A08
+  group: v2_usage_not_ch04
+  lang: en
+  question: We used to put cell marker strings like "CD4" in the test name. In the CP domain, should the full marker string go in --TEST or in --MRKSTR?
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - domains/CP/assumptions.md#0
+- id: A09
+  group: v2_usage_not_ch04
+  lang: en
+  question: When I build a sponsor-defined --TESTCD from the CDISC naming fragments and the combination runs past 8 characters, how should I shorten it?
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - chapters/ch10_appendices.md#4
+- id: A10
+  group: v2_usage_not_ch04
+  lang: en
+  question: We collect the name of the hospital for each healthcare encounter. Can we just add --NAM to the HO domain for it?
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - domains/HO/assumptions.md#4
+- id: B01
+  group: v2_f1_ch04
+  lang: zh
+  question: 给记录赋 EPOCH 的时候，Findings 域是看 --DTC 还是 --STDTC？干预和事件域呢？
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - chapters/ch04_general_assumptions.md#2
+- id: B02
+  group: v2_f1_ch04
+  lang: zh
+  question: --TESTCD 的取值有什么限制？可以用数字开头或者带连字符吗？
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - chapters/ch04_general_assumptions.md#9
+- id: B03
+  group: v2_f1_ch04
+  lang: zh
+  question: 研究者在一条不良事件里写了“头痛伴恶心”两个症状，--TERM 应该原样保留还是拆成多条记录？
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - chapters/ch04_general_assumptions.md#16
+- id: B04
+  group: v2_f1_ch04
+  lang: zh
+  question: --STRTPT 和 --ENRTPT 可以填 "DURING" 吗？
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - chapters/ch04_general_assumptions.md#31
+- id: B05
+  group: v2_f1_ch04
+  lang: zh
+  question: 心电图结果研究者判断为有临床意义，--CLSIG 应该放在哪条记录上？
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - chapters/ch04_general_assumptions.md#40
+- id: B06
+  group: v2_f1_ch04
+  lang: en
+  question: If we split QS into several datasets, can --SEQ restart from 1 in each split file?
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - chapters/ch04_general_assumptions.md#6
+- id: B07
+  group: v2_f1_ch04
+  lang: en
+  question: What is the difference between --BODSYS and --SOC when our MedDRA analysis does not use the primary SOC?
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - chapters/ch04_general_assumptions.md#22
+- id: B08
+  group: v2_f1_ch04
+  lang: en
+  question: Should I populate --DUR if the CRF already collects both the start and end date/time?
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - chapters/ch04_general_assumptions.md#27
+- id: B09
+  group: v2_f1_ch04
+  lang: en
+  question: Which variable holds the reason a test was performed, as opposed to --REASND?
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - chapters/ch04_general_assumptions.md#41
+- id: B10
+  group: v2_f1_ch04
+  lang: en
+  question: Can I use --EVAL in an Events domain to show that an adjudication committee, not the investigator, made the assessment?
+  kind: chunk_id_any
+  expect:
+    chunk_ids:
+    - chapters/ch04_general_assumptions.md#39
+- id: C01
+  group: v2_f2
+  lang: zh
+  question: Medical History 数据集里，哪些变量属于时间类变量？
+  kind: attr_filter
+  expect:
+    domain: MH
+    attr: Role
+    value: Timing
+    expect_vars:
+    - TAETORD
+    - EPOCH
+    - MHDTC
+    - MHSTDTC
+    - MHENDTC
+    - MHDY
+    - MHENRF
+    - MHENRTPT
+    - MHENTPT
+- id: C02
+  group: v2_f2
+  lang: zh
+  question: EG 域里哪些变量是数值型的？请列全。
+  kind: attr_filter
+  expect:
+    domain: EG
+    attr: Type
+    value: Num
+    expect_vars:
+    - EGSEQ
+    - EGBEATNO
+    - EGSTRESN
+    - EGREPNUM
+    - VISITNUM
+    - VISITDY
+    - TAETORD
+    - EGDY
+    - EGTPTNUM
+- id: C03
+  group: v2_f2
+  lang: zh
+  question: 肿瘤/病灶识别（Tumor/Lesion Identification）这个域里，哪些变量是“预期要有”的，也就是列必须保留但允许有空值？
+  kind: attr_filter
+  expect:
+    domain: TU
+    attr: Core
+    value: Exp
+    expect_vars:
+    - TULNKID
+    - TUORRES
+    - TUSTRESC
+    - TULOC
+    - TUMETHOD
+    - TULOBXFL
+    - TUEVAL
+    - VISITNUM
+    - TUDTC
+- id: C04
+  group: v2_f2
+  lang: zh
+  question: Inclusion/Exclusion Criteria Not Met 数据集有哪些必填变量？
+  kind: attr_filter
+  expect:
+    domain: IE
+    attr: Core
+    value: Req
+    expect_vars:
+    - STUDYID
+    - DOMAIN
+    - USUBJID
+    - IESEQ
+    - IETESTCD
+    - IETEST
+    - IECAT
+    - IEORRES
+    - IESTRESC
+- id: C05
+  group: v2_f2
+  lang: zh
+  question: FA 域里有哪些变量的角色是记录限定词？
+  kind: attr_filter
+  expect:
+    domain: FA
+    attr: Role
+    value: Record Qualifier
+    expect_vars:
+    - FAOBJ
+    - FASTAT
+    - FAREASND
+    - FALOC
+    - FALOBXFL
+    - FABLFL
+    - FAEVAL
+- id: C06
+  group: v2_f2
+  lang: ja
+  question: BEドメインで、原則として列を用意することが期待されている変数（値は空でもよいもの）はどれですか？
+  kind: attr_filter
+  expect:
+    domain: BE
+    attr: Core
+    value: Exp
+    expect_vars:
+    - BEREFID
+    - VISITNUM
+    - BEDTC
+    - BESTDTC
+    - BEENDTC
+- id: C07
+  group: v2_f2
+  lang: ja
+  question: Questionnaires（質問票）のデータセットに含まれるタイミング変数はどれですか？
+  kind: attr_filter
+  expect:
+    domain: QS
+    attr: Role
+    value: Timing
+    expect_vars:
+    - VISITNUM
+    - VISIT
+    - VISITDY
+    - TAETORD
+    - EPOCH
+    - QSDTC
+    - QSDY
+    - QSTPT
+    - QSTPTNUM
+    - QSELTM
+    - QSTPTREF
+    - QSRFTDTC
+    - QSEVLINT
+    - QSEVINTX
+- id: C08
+  group: v2_f2
+  lang: ja
+  question: PCドメインの変数のうち、数値型のものを一覧にしてください。
+  kind: attr_filter
+  expect:
+    domain: PC
+    attr: Type
+    value: Num
+    expect_vars:
+    - PCSEQ
+    - PCSTRESN
+    - PCLLOQ
+    - PCULOQ
+    - VISITNUM
+    - VISITDY
+    - TAETORD
+    - PCDY
+    - PCENDY
+    - PCTPTNUM
+- id: C09
+  group: v2_f2
+  lang: ja
+  question: Protocol Deviations（治験実施計画書からの逸脱）のドメインで、任意で入れればよい変数はどれですか？
+  kind: attr_filter
+  expect:
+    domain: DV
+    attr: Core
+    value: Perm
+    expect_vars:
+    - DVREFID
+    - DVSPID
+    - DVDECOD
+    - DVCAT
+    - DVSCAT
+    - TAETORD
+    - EPOCH
+    - DVSTDTC
+    - DVENDTC
+    - DVSTDY
+    - DVENDY
+- id: C10
+  group: v2_f2
+  lang: ja
+  question: HOドメインで識別子にあたる変数は何がありますか？
+  kind: attr_filter
+  expect:
+    domain: HO
+    attr: Role
+    value: Identifier
+    expect_vars:
+    - STUDYID
+    - DOMAIN
+    - USUBJID
+    - HOSEQ
+    - HOGRPID
+    - HOREFID
+    - HOSPID
+- id: D01
+  group: v2_no_table
+  lang: zh
+  question: AE 域里的 AESER 是必需变量，还是预期变量？
+  kind: no_attr_table
+  expect:
+    domain: AE
+    chunk_ids:
+    - domains/AE/spec.md#27
+- id: D02
+  group: v2_no_table
+  lang: zh
+  question: CM 域的 spec 里有些变量的 Core 是 Perm，如果我们的试验根本没收集这项数据，数据集里还要留一个空列吗？
+  kind: no_attr_table
+  expect:
+    domain: CM
+    chunk_ids:
+    - chapters/ch04_general_assumptions.md#4
+- id: D03
+  group: v2_no_table
+  lang: zh
+  question: SU 域是按什么粒度一条记录的？另外 SUTRT 在里面是什么角色？
+  kind: no_attr_table
+  expect:
+    domain: SU
+    chunk_ids: []
+- id: D04
+  group: v2_no_table
+  lang: zh
+  question: TE 域里 TEENRL 和 TEDUR 都标成可选，是不是两个都可以不填？
+  kind: no_attr_table
+  expect:
+    domain: TE
+    chunk_ids:
+    - domains/TE/spec.md#5
+- id: D05
+  group: v2_no_table
+  lang: en
+  question: What data type is LBSTRESN in the LB domain, and should character results ever go in it?
+  kind: no_attr_table
+  expect:
+    domain: LB
+    chunk_ids:
+    - domains/LB/spec.md#23
+- id: D06
+  group: v2_no_table
+  lang: en
+  question: Why is SESTDTC a Required variable in the SE domain when start dates are not required in other domains?
+  kind: no_attr_table
+  expect:
+    domain: SE
+    chunk_ids:
+    - domains/SE/assumptions.md#9
+- id: D07
+  group: v2_no_table
+  lang: en
+  question: VSORRESU in the VS domain has the role "Variable Qualifier". What does that role mean, and how is it different from a Record Qualifier?
+  kind: no_attr_table
+  expect:
+    domain: VS
+    chunk_ids:
+    - chapters/ch02_fundamentals.md#1
+- id: D08
+  group: v2_no_table
+  lang: en
+  question: EXDOSE is Expected in the EX domain. Is it OK to leave it null when the dose is recorded in EXDOSTXT?
+  kind: no_attr_table
+  expect:
+    domain: EX
+    chunk_ids:
+    - domains/EX/spec.md#12

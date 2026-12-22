@@ -1,0 +1,4 @@
+原始: dense 105 bm25 28 fused(30+30) 42
+融合前限额 3: dense_pool None bm25_pool 12 fused 23 | fused 前 15 的族: ['assumptions.md#3', 'assumptions.md#9', 'assumptions.md#7', 'assumptions.md#21', '--TEST', '--TEST', '--TEST', '--TEST', '--TESTCD', '--TEST', '--TESTCD', 'examples.md#0', '--TESTCD', '--TEST', 'assumptions.md#4']
+融合前 + 融合后都限额 3: fused 20
+只融合后限额 3: 15

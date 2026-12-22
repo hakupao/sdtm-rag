@@ -1,0 +1,7 @@
+n=140 top5 非空题数 old/new=140/140 recall_avg old/new=0.9917/0.9917 满分题数 old/new=138/138
+recall 下降: []
+recall 上升: []
+非满分 old: ['q126', 'q38']
+非满分 new: ['q126', 'q38']
+top5_sources 有变化的题: 1 -> ['q78']
+  q78: 变化位次 [4] (集合不同) recall 1.0 -> 1.0

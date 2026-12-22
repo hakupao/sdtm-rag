@@ -1,0 +1,11 @@
+Q2 [off             ] 4.4.2 位次=不在 | --DTC 族块数=9 | ch04 块=['25', '27']
+Q2 [f1_dash1        ] 4.4.2 位次=不在 | --DTC 族块数=9 | ch04 块=['25', '27']
+Q2 [f1_dash2        ] 4.4.2 位次=[2] | --DTC 族块数=8 | ch04 块=['25', '26', '27']
+Q2 [f1_post3        ] 4.4.2 位次=不在 | --DTC 族块数=3 | ch04 块=['25', '27']
+Q2 [f1_pre3         ] 4.4.2 位次=[2] | --DTC 族块数=3 | ch04 块=['25', '26', '27']
+Q2 [f1_dash2_post3  ] 4.4.2 位次=[2] | --DTC 族块数=3 | ch04 块=['25', '26', '27']
+Q2 [f1_dash2_post3x ] 4.4.2 位次=[2] | --DTC 族块数=3 | ch04 块=['25', '26', '27']
+Q5 [off             ] DM spec 块=['DMDY', 'Controlled Terminology', 'DMDTC'] | 事实段里 Core: Req 的行数=0 变量=[] | 事实段字符数=397
+Q5 [f2_facts        ] DM spec 块=['DMDY', 'Controlled Terminology', 'DMDTC'] | 事实段里 Core: Req 的行数=7 变量=['STUDYID', 'DOMAIN', 'USUBJID', 'SUBJID', 'SITEID', 'SEX', 'COUNTRY'] | 事实段字符数=2330
+Q5 [f2_seats8       ] DM spec 块=['STUDYID', 'DOMAIN', 'USUBJID', 'SUBJID', 'SITEID', 'SEX', 'COUNTRY'] | 事实段里 Core: Req 的行数=0 变量=[] | 事实段字符数=397
+Q5 [f2_facts_seats8 ] DM spec 块=['STUDYID', 'DOMAIN', 'USUBJID', 'SUBJID', 'SITEID', 'SEX', 'COUNTRY'] | 事实段里 Core: Req 的行数=7 变量=['STUDYID', 'DOMAIN', 'USUBJID', 'SUBJID', 'SITEID', 'SEX', 'COUNTRY'] | 事实段字符数=2330

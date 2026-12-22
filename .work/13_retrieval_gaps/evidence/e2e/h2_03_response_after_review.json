@@ -1,0 +1,27 @@
+{
+ "id": "h2_03",
+ "finish_reason": "stop",
+ "expect_n": 16,
+ "missing": [],
+ "extra": [
+  "DOMAIN",
+  "SCORRES",
+  "SCSEQ",
+  "SCSTRESC",
+  "SCTEST",
+  "SCTESTCD",
+  "STUDYID",
+  "USUBJID"
+ ],
+ "n_citations": 4,
+ "citations_unmatched": [],
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "checkable_counts": [],
+ "dm_spec_seats": [
+  "SCGRPID",
+  "SCSPID",
+  "SCCAT"
+ ],
+ "answer": "SC 域中 Core 为 **Perm** 的变量共 16 个：\n\n1. SCGRPID（Group ID）\n2. SCSPID（Sponsor-Defined Identifier）\n3. SCCAT（Category for Subject Characteristic）\n4. SCSCAT（Subcategory for Subject Characteristic）\n5. SCORRESU（Original Units）\n6. SCSTRESN（Numeric Result/Finding in Standard Units）\n7. SCSTRESU（Standard Units）\n8. SCSTAT（Completion Status）\n9. SCREASND（Reason Not Performed）\n10. VISITNUM\n11. VISIT\n12. VISITDY\n13. TAETORD\n14. EPOCH\n15. SCDTC（Date/Time of Collection）\n16. SCDY（Study Day of Examination）\n\n按 Core 分组的完整结果为：Req 6 个（STUDYID, DOMAIN, USUBJID, SCSEQ, SCTESTCD, SCTEST），Exp 2 个（SCORRES, SCSTRESC），Perm 16 个（如上）。[Source: domains/SC/spec.md]\n\n其中 SCGRPID、SCSPID、SCCAT、SCSCAT、SCSTRESU 等变量的定义和受控术语信息见 [Source: domains/SC/spec.md]。SCORRESU、SCSTRESU 的 CT 为 C71620（Unit），SCSTAT 的 CT 为 C66789（Not Done），EPOCH 的 CT 为 C99079（Epoch）。[Source: domains/SC/spec.md, Controlled Terminology 段]\n\n按 SDTMIG §4.1.5 的规则，Perm 变量应在适用时使用；如果研究收集了对应的数据项，则必须包含该变量（即使为空）并在 Define-XML 中声明；如果研究未收集，则不应包含该变量，也不应在 Define-XML 中声明。[Source: chapters/ch04_general_assumptions.md, 4.1.5 SDTM Core Designations]"
+}

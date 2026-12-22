@@ -1,0 +1,14 @@
+{
+ "id": "h2_08",
+ "what": "修后整题重跑",
+ "finish_reason": "stop",
+ "expect_n": 12,
+ "missing": [],
+ "extra": [],
+ "n_citations": 1,
+ "citations_unmatched": [],
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "checkable_counts": [],
+ "answer": "The EX domain has **12 variables with Role = Timing**:\n\n1. TAETORD (Planned Order of Element within Arm)\n2. EPOCH (Epoch)\n3. EXSTDTC (Start Date/Time of Treatment)\n4. EXENDTC\n5. EXSTDY\n6. EXENDY\n7. EXDUR\n8. EXTPT\n9. EXTPTNUM\n10. EXELTM\n11. EXTPTREF\n12. EXRFTDTC\n\n[Source: domains/EX/spec.md]\n\nThe context confirms the placement of TAETORD, EPOCH, and EXSTDTC in the spec, but it does not show the spec rows for the other nine variables. Their Role assignments come from the structured facts grouping, which is drawn from domains/EX/spec.md."
+}

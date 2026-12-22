@@ -1,0 +1,49 @@
+{
+ "id": "h2_07",
+ "kind": "attr_filter",
+ "question": "EX 域中 Role 为 Timing 的变量有哪些?",
+ "finish_reason": "length",
+ "prompt_tokens": 19401,
+ "completion_tokens": 1600,
+ "cost_usd": 0.00274,
+ "has_facts": true,
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "n_citations": 8,
+ "citations_unmatched": [],
+ "sources": [
+  "VARIABLE_INDEX.md",
+  "domains/EC/spec.md",
+  "domains/EX/assumptions.md",
+  "domains/EX/examples.md",
+  "domains/EX/spec.md",
+  "domains/TA/assumptions.md"
+ ],
+ "top15": [
+  "domains/EX/assumptions.md#1",
+  "domains/EX/spec.md#25",
+  "domains/EX/spec.md#26",
+  "domains/EX/spec.md#27",
+  "domains/EX/assumptions.md#4",
+  "domains/EX/assumptions.md#5",
+  "domains/TA/assumptions.md#12",
+  "domains/EX/assumptions.md#0",
+  "VARIABLE_INDEX.md#40",
+  "domains/EC/spec.md#34",
+  "domains/EX/examples.md#0",
+  "domains/EX/examples.md#2",
+  "domains/EX/assumptions.md#6",
+  "VARIABLE_INDEX.md#3",
+  "domains/EX/spec.md#34"
+ ],
+ "expect_n": 12,
+ "said_expected": 9,
+ "missing": [
+  "EXELTM",
+  "EXRFTDTC",
+  "EXTPTREF"
+ ],
+ "extra": [],
+ "answer": "EX 域中 Role 为 **Timing** 的变量共 **12 个**：\n\n| 序号 | 变量 | Label | Type | Core | Controlled Terms | 来源 |\n|---|---|---|---|---|---|---|\n| 1 | TAETORD | Planned Order of Element within Arm | Num | Perm | — | [Source: domains/EX/spec.md] |\n| 2 | EPOCH | Epoch | Char | Perm | (EPOCH) C99079 | [Source: domains/EX/spec.md] |\n| 3 | EXSTDTC | Start Date/Time of Treatment | Char | Exp | ISO 8601 datetime or interval | [Source: domains/EX/spec.md] |\n| 4 | EXENDTC | End Date/Time of Treatment | Char | Exp | ISO 8601 datetime or interval | [Source: VARIABLE_INDEX.md §二 EX] |\n| 5 | EXSTDY | Study Day of Start of Treatment | Num | Perm | — | [Source: VARIABLE_INDEX.md §二 EX] |\n| 6 | EXENDY | Study Day of End of Treatment | Num | Perm | — | [Source: VARIABLE_INDEX.md §二 EX] |\n| 7 | EXDUR | Duration of Treatment | Char | Perm | ISO 8601 duration | [Source: VARIABLE_INDEX.md §二 EX] |\n| 8 | EXTPT | Planned Time Point Name | Char | Perm | — | [Source: VARIABLE_INDEX.md §二 EX] |\n| 9 | EXTPTNUM | Planned Time Point Number | Num | Perm | — | [Source: VARIABLE_INDEX.md",
+ "raw_answer": "EX 域中 Role 为 **Timing** 的变量共 **12 个**：\n\n| 序号 | 变量 | Label | Type | Core | Controlled Terms | 来源 |\n|---|---|---|---|---|---|---|\n| 1 | TAETORD | Planned Order of Element within Arm | Num | Perm | — | [Source: domains/EX/spec.md] |\n| 2 | EPOCH | Epoch | Char | Perm | (EPOCH) C99079 | [Source: domains/EX/spec.md] |\n| 3 | EXSTDTC | Start Date/Time of Treatment | Char | Exp | ISO 8601 datetime or interval | [Source: domains/EX/spec.md] |\n| 4 | EXENDTC | End Date/Time of Treatment | Char | Exp | ISO 8601 datetime or interval | [Source: VARIABLE_INDEX.md §二 EX] |\n| 5 | EXSTDY | Study Day of Start of Treatment | Num | Perm | — | [Source: VARIABLE_INDEX.md §二 EX] |\n| 6 | EXENDY | Study Day of End of Treatment | Num | Perm | — | [Source: VARIABLE_INDEX.md §二 EX] |\n| 7 | EXDUR | Duration of Treatment | Char | Perm | ISO 8601 duration | [Source: VARIABLE_INDEX.md §二 EX] |\n| 8 | EXTPT | Planned Time Point Name | Char | Perm | — | [Source: VARIABLE_INDEX.md §二 EX] |\n| 9 | EXTPTNUM | Planned Time Point Number | Num | Perm | — | [Source: VARIABLE_INDEX.md"
+}

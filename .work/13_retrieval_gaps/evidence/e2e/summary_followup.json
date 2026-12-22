@@ -1,0 +1,81 @@
+{
+ "calls_total": 33,
+ "cost_usd_total": 0.089,
+ "rows": [
+  {
+   "id": "h2_07",
+   "what": "续写一轮",
+   "finish_reason_round2": "stop",
+   "expect_n": 12,
+   "missing": [],
+   "extra": [],
+   "n_citations": 11,
+   "citations_unmatched": [],
+   "gate_violations": [],
+   "round2_tokens_in_out": [
+    20096,
+    319
+   ]
+  },
+  {
+   "id": "h2_10",
+   "what": "续写一轮",
+   "finish_reason_round2": "stop",
+   "expect_n": 16,
+   "missing": [],
+   "extra": [],
+   "n_citations": 4,
+   "citations_unmatched": [],
+   "gate_violations": [],
+   "round2_tokens_in_out": [
+    23966,
+    429
+   ]
+  },
+  {
+   "id": "C03",
+   "what": "续写一轮",
+   "finish_reason_round2": "stop",
+   "expect_n": 9,
+   "missing": [],
+   "extra": [],
+   "n_citations": 6,
+   "citations_unmatched": [
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "gate_violations": [],
+   "round2_tokens_in_out": [
+    22983,
+    446
+   ]
+  },
+  {
+   "id": "C08",
+   "what": "续写一轮",
+   "finish_reason_round2": "stop",
+   "expect_n": 10,
+   "missing": [],
+   "extra": [],
+   "n_citations": 11,
+   "citations_unmatched": [],
+   "gate_violations": [],
+   "round2_tokens_in_out": [
+    24574,
+    210
+   ]
+  },
+  {
+   "id": "h2_08",
+   "what": "修后整题重跑",
+   "finish_reason": "stop",
+   "expect_n": 12,
+   "missing": [],
+   "extra": [],
+   "n_citations": 1,
+   "citations_unmatched": [],
+   "gate_violations": [],
+   "gate_changed_answer": false,
+   "checkable_counts": []
+  }
+ ]
+}

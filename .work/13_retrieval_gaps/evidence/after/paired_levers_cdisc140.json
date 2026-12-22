@@ -1,0 +1,2268 @@
+{
+ "both": {
+  "recall_down": [],
+  "recall_up": [],
+  "top5_src_changed": [
+   "q22",
+   "q36",
+   "q44",
+   "s03",
+   "s05",
+   "q58",
+   "q59",
+   "q62",
+   "q78",
+   "q88",
+   "q89",
+   "q94",
+   "q95",
+   "q97",
+   "q101"
+  ],
+  "top15_changed": [
+   "q02",
+   "q22",
+   "q24",
+   "q26",
+   "q10",
+   "q28",
+   "q30",
+   "q32",
+   "q36",
+   "q20",
+   "q42",
+   "q44",
+   "q48",
+   "s03",
+   "s05",
+   "q56",
+   "q58",
+   "q59",
+   "q62",
+   "q78",
+   "q83",
+   "q88",
+   "q89",
+   "q94",
+   "q95",
+   "q97",
+   "q99",
+   "q100",
+   "q101",
+   "q114",
+   "q116",
+   "q119",
+   "q128",
+   "q132",
+   "q133",
+   "q134",
+   "q135"
+  ],
+  "detail": {
+   "q02": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "question": "What are the required (Core=Req) variables in the DM domain?",
+    "out": [
+     "domains/DM/spec.md#31 [DMDY]",
+     "domains/DM/spec.md#32 [Controlled Terminology]"
+    ],
+    "in": [
+     "domains/DM/spec.md#0 [STUDYID]",
+     "domains/DM/spec.md#2 [USUBJID]"
+    ],
+    "top5_before": [
+     "domains/DM/assumptions.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/DM/assumptions.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/assumptions.md"
+    ]
+   },
+   "q22": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "What is the VS (Vital Signs) domain and what are some examples of VSTESTCD values? Include the codelist code.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/VS/spec.md",
+     "terminology/core/vs.md",
+     "VARIABLE_INDEX.md",
+     "domains/VS/spec.md",
+     "domains/VS/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/VS/spec.md",
+     "terminology/core/vs.md",
+     "domains/VS/spec.md",
+     "VARIABLE_INDEX.md",
+     "domains/VS/assumptions.md"
+    ]
+   },
+   "q24": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "What is the EX (Exposure) domain used for and what is the Topic variable EXTRT?",
+    "out": [
+     "domains/EX/spec.md#28 [EXENDTC]"
+    ],
+    "in": [
+     "domains/EX/spec.md#9 [EXTRT]"
+    ],
+    "top5_before": [
+     "domains/EX/spec.md",
+     "domains/EX/spec.md",
+     "domains/EX/spec.md",
+     "domains/EX/spec.md",
+     "domains/EX/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/EX/spec.md",
+     "domains/EX/spec.md",
+     "domains/EX/spec.md",
+     "domains/EX/spec.md",
+     "domains/EX/assumptions.md"
+    ]
+   },
+   "q26": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "Describe the EG (ECG Test Results) domain structure and the EGTESTCD variable, including its controlled terminology codelist codes.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/EG/spec.md",
+     "terminology/core/eg_part3.md",
+     "terminology/core/eg_part2.md",
+     "domains/EG/spec.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/EG/spec.md",
+     "terminology/core/eg_part3.md",
+     "terminology/core/eg_part2.md",
+     "domains/EG/spec.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "q10": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "question": "In oncology studies, how are the TR (Tumor/Lesion Results) domain and RS (Disease Response) domain linked together, and which specific identifier variables are used for each linkage direction?",
+    "out": [
+     "domains/TR/spec.md#32 [Controlled Terminology]",
+     "domains/RS/spec.md#46 [Controlled Terminology]"
+    ],
+    "in": [
+     "domains/TR/spec.md#0 [STUDYID]",
+     "domains/RS/spec.md#0 [STUDYID]"
+    ],
+    "top5_before": [
+     "domains/TR/assumptions.md",
+     "domains/RS/assumptions.md",
+     "domains/TR/spec.md",
+     "domains/RS/spec.md",
+     "domains/RS/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/TR/assumptions.md",
+     "domains/RS/assumptions.md",
+     "domains/TR/spec.md",
+     "domains/RS/spec.md",
+     "domains/RS/assumptions.md"
+    ]
+   },
+   "q28": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "What is the FA (Findings About Events or Interventions) domain and how does it link to parent domains like AE or CM using FAOBJ?",
+    "out": [
+     "domains/AE/examples.md#1 [Example 2]"
+    ],
+    "in": [
+     "domains/FA/spec.md#8 [FAOBJ]"
+    ],
+    "top5_before": [
+     "VARIABLE_INDEX.md",
+     "domains/FA/spec.md",
+     "domains/AE/spec.md",
+     "domains/CM/spec.md",
+     "domains/FA/assumptions.md"
+    ],
+    "top5_after": [
+     "VARIABLE_INDEX.md",
+     "domains/FA/spec.md",
+     "domains/AE/spec.md",
+     "domains/CM/spec.md",
+     "domains/FA/assumptions.md"
+    ]
+   },
+   "q30": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "What is the CO (Comments) domain and how does it reference records in other SDTM domains? Describe the RDOMAIN and IDVAR mechanism.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md",
+     "domains/CO/spec.md",
+     "domains/CO/assumptions.md",
+     "chapters/ch08_relationships.md"
+    ],
+    "top5_after": [
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md",
+     "domains/CO/spec.md",
+     "domains/CO/assumptions.md",
+     "chapters/ch08_relationships.md"
+    ]
+   },
+   "q32": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "How is VISIT and VISITNUM used consistently across observation-class domains, and what role does the SV (Subject Visits) domain play in tracking actual visit dates?",
+    "out": [
+     "domains/SV/spec.md#3 [VISITNUM]"
+    ],
+    "in": [
+     "domains/SV/spec.md#4 [VISIT]"
+    ],
+    "top5_before": [
+     "domains/SV/assumptions.md",
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md",
+     "domains/SV/spec.md",
+     "domains/SV/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/SV/assumptions.md",
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md",
+     "domains/SV/spec.md",
+     "domains/SV/assumptions.md"
+    ]
+   },
+   "q36": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "What are the timing variables in SDTM (such as --DTC, --STDTC, --ENDTC) and how are they structured across domains?",
+    "out": [
+     "domains/DS/assumptions.md#4 [item_4]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#34 [4.4.10 Representing Time Points]"
+    ],
+    "top5_before": [
+     "chapters/ch04_general_assumptions.md",
+     "model/02_observation_classes.md",
+     "chapters/ch04_general_assumptions.md",
+     "model/01_concepts_and_terms.md",
+     "domains/BE/assumptions.md"
+    ],
+    "top5_after": [
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "model/02_observation_classes.md"
+    ]
+   },
+   "q20": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the DM domain, what is the difference between the RFSTDTC/RFENDTC reference period pair and the RFXSTDTC/RFXENDTC pair, and under what circumstances will RFSTDTC be null?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/assumptions.md"
+    ]
+   },
+   "q42": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the LB domain, how are normal ranges represented using LBORNRLO and LBORNRHI, and what is the LBNRIND variable used for?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/LB/spec.md",
+     "domains/LB/spec.md",
+     "domains/LB/spec.md",
+     "domains/LB/spec.md",
+     "domains/LB/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/LB/spec.md",
+     "domains/LB/spec.md",
+     "domains/LB/spec.md",
+     "domains/LB/spec.md",
+     "domains/LB/assumptions.md"
+    ]
+   },
+   "q44": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the VS domain, what is the controlled terminology codelist code for VSTESTCD, and give examples of standard vital signs test codes like systolic and diastolic blood pressure.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/VS/spec.md",
+     "terminology/core/vs.md",
+     "domains/VS/spec.md",
+     "VARIABLE_INDEX.md",
+     "domains/VS/spec.md"
+    ],
+    "top5_after": [
+     "domains/VS/spec.md",
+     "terminology/core/vs.md",
+     "domains/VS/spec.md",
+     "domains/VS/spec.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "q48": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "What is the FATESTCD variable's controlled terminology codelist code in the FA domain, and give examples of standard FA test codes?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/FA/spec.md",
+     "terminology/core/findings_about.md",
+     "domains/FA/assumptions.md",
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/FA/spec.md",
+     "terminology/core/findings_about.md",
+     "domains/FA/assumptions.md",
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "s03": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "The DM variable RFXSTDTC is defined as equal to the earliest value of which variable in the EX domain? Similarly, RFXENDTC is equal to the latest value of which EX variable (or which fallback variable if that is not collected)?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/DM/spec.md",
+     "domains/EX/spec.md",
+     "domains/DM/assumptions.md",
+     "domains/DM/spec.md",
+     "model/03_special_purpose_domains.md"
+    ],
+    "top5_after": [
+     "domains/DM/spec.md",
+     "domains/EX/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/assumptions.md",
+     "model/03_special_purpose_domains.md"
+    ]
+   },
+   "s05": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the VS domain, what is the controlled terminology codelist code for the VSTESTCD variable? Name the codelist, state whether it is extensible, and give three example TESTCD values listed for blood pressure and heart rate.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/VS/spec.md",
+     "terminology/core/vs.md",
+     "VARIABLE_INDEX.md",
+     "domains/VS/spec.md",
+     "domains/VS/spec.md"
+    ],
+    "top5_after": [
+     "domains/VS/spec.md",
+     "terminology/core/vs.md",
+     "domains/VS/spec.md",
+     "VARIABLE_INDEX.md",
+     "domains/VS/spec.md"
+    ]
+   },
+   "q56": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the SU (Substance Use) domain, what observation class is it and what is the SUTRT variable?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/SU/spec.md",
+     "domains/SU/spec.md",
+     "domains/SU/spec.md",
+     "domains/SU/spec.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/SU/spec.md",
+     "domains/SU/spec.md",
+     "domains/SU/spec.md",
+     "domains/SU/spec.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "q58": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "Describe the TS (Trial Summary) domain structure and the TSPARMCD variable, including its controlled terminology codelist code and length limit.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/TS/spec.md",
+     "terminology/core/trial_design.md",
+     "VARIABLE_INDEX.md",
+     "domains/TS/assumptions.md",
+     "domains/TS/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/TS/spec.md",
+     "terminology/core/trial_design.md",
+     "domains/TS/spec.md",
+     "VARIABLE_INDEX.md",
+     "domains/TS/assumptions.md"
+    ]
+   },
+   "q59": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the DD (Death Details) domain, what is the DDTESTCD variable and its controlled terminology codelist code?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/DD/spec.md",
+     "terminology/core/other_part4.md",
+     "domains/DD/spec.md",
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/DD/spec.md",
+     "terminology/core/other_part4.md",
+     "domains/DD/spec.md",
+     "VARIABLE_INDEX.md",
+     "domains/DD/spec.md"
+    ]
+   },
+   "q62": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "What is the SS (Subject Status) domain, what is the SSTESTCD variable, and what controlled terminology codelist does it use?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/SS/spec.md",
+     "terminology/core/other_part5.md",
+     "terminology/core/other_part5.md",
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/SS/spec.md",
+     "terminology/core/other_part5.md",
+     "domains/SS/spec.md",
+     "terminology/core/other_part5.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "q78": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "question": "What are the rules for values of --TESTCD variables in SDTM? Describe the maximum length and which characters are allowed.",
+    "out": [
+     "domains/DD/spec.md#4 [DDTESTCD]",
+     "domains/RS/assumptions.md#21 [item_7]",
+     "domains/QS/spec.md#6 [QSTESTCD]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#8 [4.1.9 Assigning Natural Keys in the Metadata]",
+     "chapters/ch04_general_assumptions.md#10 [4.2.2 Two-character Domain Identifier]",
+     "chapters/ch04_general_assumptions.md#4 [4.1.5 SDTM Core Designations]"
+    ],
+    "top5_before": [
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "domains/QS/assumptions.md",
+     "model/01_concepts_and_terms.md"
+    ],
+    "top5_after": [
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md"
+    ]
+   },
+   "q83": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "What is RELREC and how is it used to relate records or datasets to one another in SDTM? What does the RDOMAIN variable do in RELREC?",
+    "out": [
+     "domains/RELREC/spec.md#7 [Controlled Terminology]"
+    ],
+    "in": [
+     "domains/RELREC/spec.md#1 [RDOMAIN]"
+    ],
+    "top5_before": [
+     "VARIABLE_INDEX.md",
+     "domains/RELREC/spec.md",
+     "model/06_relationship_datasets.md",
+     "domains/RELREC/assumptions.md",
+     "chapters/ch08_relationships.md"
+    ],
+    "top5_after": [
+     "VARIABLE_INDEX.md",
+     "domains/RELREC/spec.md",
+     "model/06_relationship_datasets.md",
+     "domains/RELREC/assumptions.md",
+     "chapters/ch08_relationships.md"
+    ]
+   },
+   "q88": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "question": "What distinguishes ETCD, TSPARMCD, and ARMCD from --TESTCD with respect to character restrictions and maximum lengths in SDTM?",
+    "out": [
+     "VARIABLE_INDEX.md#11 [§一 通用变量: ARMCD]",
+     "domains/SC/spec.md#6 [SCTESTCD]",
+     "domains/DD/spec.md#4 [DDTESTCD]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#16 [4.2.8 Multiple Values for a Variable]",
+     "chapters/ch04_general_assumptions.md#38 [4.5.3 Text Strings that Exceed the Maximum Length for General Observation-class Domain Variables]",
+     "chapters/ch04_general_assumptions.md#31 [4.4.7 Use of Relative Timing Variables]"
+    ],
+    "top5_before": [
+     "domains/DM/spec.md",
+     "domains/TA/spec.md",
+     "domains/TS/spec.md",
+     "chapters/ch04_general_assumptions.md",
+     "domains/DM/spec.md"
+    ],
+    "top5_after": [
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "domains/DM/spec.md",
+     "domains/TA/spec.md"
+    ]
+   },
+   "q89": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "question": "What are the timing variables grouped under Relative Timing in SDTM (such as --STRF, --ENRF, --STRTPT, --ENRTPT) and what kinds of values do they take?",
+    "out": [
+     "domains/CE/spec.md#27 [CEENRF]",
+     "domains/CE/spec.md#30 [CEENRTPT]",
+     "domains/CE/assumptions.md#5 [item_5]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#24 [4.3.7 Use of \"Yes\" and \"No\" Values]",
+     "chapters/ch04_general_assumptions.md#35 [4.4.11 Disease Milestones and Disease Milestone Timing Variables]",
+     "chapters/ch04_general_assumptions.md#34 [4.4.10 Representing Time Points]"
+    ],
+    "top5_before": [
+     "chapters/ch04_general_assumptions.md",
+     "model/02_observation_classes.md",
+     "domains/SV/assumptions.md",
+     "domains/SU/spec.md",
+     "domains/RS/spec.md"
+    ],
+    "top5_after": [
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "model/02_observation_classes.md"
+    ]
+   },
+   "q94": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "How does the LB domain distinguish the original result LBORRES from the standardized result LBSTRESC, what codelist does LBSTRESC reference, and what are some of the standard result values in that codelist (for example for positive/negative findings)?",
+    "out": [
+     "domains/LB/assumptions.md#8 [item_8]"
+    ],
+    "in": [
+     "domains/LB/spec.md#14 [LBORRES]"
+    ],
+    "top5_before": [
+     "domains/LB/spec.md",
+     "terminology/core/lb_part4.md",
+     "domains/LB/spec.md",
+     "domains/LB/examples.md",
+     "domains/LB/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/LB/spec.md",
+     "terminology/core/lb_part4.md",
+     "domains/LB/spec.md",
+     "domains/LB/spec.md",
+     "domains/LB/examples.md"
+    ]
+   },
+   "q95": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the DD (Death Details) domain, what is the DDTEST variable and its controlled terminology codelist code, and what are some of the test names defined in that codelist (for example relating to cause of death or age at death)?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/DD/spec.md",
+     "terminology/core/other_part4.md",
+     "terminology/core/other_part4.md",
+     "domains/DD/spec.md",
+     "domains/DD/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/DD/spec.md",
+     "terminology/core/other_part4.md",
+     "domains/DD/spec.md",
+     "terminology/core/other_part4.md",
+     "domains/DD/assumptions.md"
+    ]
+   },
+   "q97": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the SS (Subject Status) domain, what is the SSSTRESC variable, what controlled terminology codelist does it use, and what are the standard subject-status result values in that codelist (such as for a living versus deceased subject)?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/SS/spec.md",
+     "terminology/core/other_part5.md",
+     "terminology/core/other_part5.md",
+     "terminology/core/other_part5.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/SS/spec.md",
+     "terminology/core/other_part5.md",
+     "domains/SS/spec.md",
+     "terminology/core/other_part5.md",
+     "terminology/core/other_part5.md"
+    ]
+   },
+   "q99": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the QS (Questionnaires) domain, what is the QSCAT variable used for, what controlled terminology codelist does it reference, and give some example questionnaire short names from that codelist.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/QS/spec.md",
+     "terminology/core/qs_part1.md",
+     "VARIABLE_INDEX.md",
+     "domains/SUPPQUAL/examples.md",
+     "domains/RS/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/QS/spec.md",
+     "terminology/core/qs_part1.md",
+     "VARIABLE_INDEX.md",
+     "domains/SUPPQUAL/examples.md",
+     "domains/RS/assumptions.md"
+    ]
+   },
+   "q100": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "In the TA (Trial Arms) domain, what is the ARMCD variable's role and Core designation, and what is the ETCD variable used for?",
+    "out": [
+     "domains/TA/spec.md#4 [TAETORD]"
+    ],
+    "in": [
+     "domains/TA/spec.md#5 [ETCD]"
+    ],
+    "top5_before": [
+     "domains/TA/spec.md",
+     "domains/TA/spec.md",
+     "domains/TA/spec.md",
+     "domains/TA/spec.md",
+     "domains/DM/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/TA/spec.md",
+     "domains/TA/spec.md",
+     "domains/TA/spec.md",
+     "domains/TA/spec.md",
+     "domains/DM/assumptions.md"
+    ]
+   },
+   "q101": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "What is the TSPARM variable in the TS domain, what is its controlled terminology codelist code, and give some example trial summary parameter names defined in that codelist.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/TS/spec.md",
+     "terminology/core/trial_design.md",
+     "VARIABLE_INDEX.md",
+     "domains/TS/spec.md",
+     "domains/TS/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/TS/spec.md",
+     "terminology/core/trial_design.md",
+     "domains/TS/spec.md",
+     "VARIABLE_INDEX.md",
+     "domains/TS/assumptions.md"
+    ]
+   },
+   "q114": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "If I use RELREC to relate two entire datasets rather than individual records, how should I populate RELTYPE, what happens to USUBJID and IDVARVAL, and is it acceptable to use --SEQ as the join key?",
+    "out": [
+     "domains/RELREC/spec.md#6 [RELID]"
+    ],
+    "in": [
+     "domains/RELREC/spec.md#5 [RELTYPE]"
+    ],
+    "top5_before": [
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md",
+     "domains/RELREC/spec.md",
+     "domains/RELREC/assumptions.md",
+     "domains/RELREC/examples.md"
+    ],
+    "top5_after": [
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md",
+     "domains/RELREC/spec.md",
+     "domains/RELREC/assumptions.md",
+     "domains/RELREC/examples.md"
+    ]
+   },
+   "q116": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the Related Specimens dataset, how can I tell which row is the originally collected specimen versus a derived aliquot using the PARENT and LEVEL fields, and what does the LEVEL number actually represent?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/RELSPEC/spec.md",
+     "domains/RELSPEC/spec.md",
+     "domains/RELSPEC/spec.md",
+     "domains/RELSPEC/spec.md",
+     "model/06_relationship_datasets.md"
+    ],
+    "top5_after": [
+     "domains/RELSPEC/spec.md",
+     "domains/RELSPEC/spec.md",
+     "domains/RELSPEC/spec.md",
+     "domains/RELSPEC/spec.md",
+     "model/06_relationship_datasets.md"
+    ]
+   },
+   "q119": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "question": "We need a dataset-to-dataset link between our tumor identification records and tumor results records. What exactly is the difference between the --LNKID and --LNKGRP variables, and how do they typically come into play in RELREC?",
+    "out": [
+     "domains/TU/assumptions.md#6 [item_6]",
+     "chapters/ch01_introduction.md#4 [1.5 Known Issues]",
+     "domains/RELREC/examples.md#1 [Dataset Relationship Example]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#36 [4.5.1 Original and Standardized Results of Findings and Tests Not Done]",
+     "chapters/ch04_general_assumptions.md#44 [4.5.9 Baseline Values]",
+     "chapters/ch04_general_assumptions.md#35 [4.4.11 Disease Milestones and Disease Milestone Timing Variables]"
+    ],
+    "top5_before": [
+     "domains/RELREC/assumptions.md",
+     "domains/TU/assumptions.md",
+     "domains/TR/assumptions.md",
+     "domains/RELREC/spec.md",
+     "domains/TU/spec.md"
+    ],
+    "top5_after": [
+     "domains/RELREC/assumptions.md",
+     "domains/TU/assumptions.md",
+     "domains/TR/assumptions.md",
+     "domains/RELREC/spec.md",
+     "domains/TU/spec.md"
+    ]
+   },
+   "q128": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "question": "We're standing up the Vital Signs dataset for a new study. What does a single record in this dataset represent, and which of the result-related variables carry an Expected core designation rather than Required?",
+    "out": [
+     "domains/VS/spec.md#16 [VSSTAT]",
+     "domains/RELREC/assumptions.md#0 [overview]",
+     "domains/VS/spec.md#10 [VSPOS]"
+    ],
+    "in": [
+     "domains/VS/spec.md#0 [STUDYID]",
+     "domains/VS/spec.md#1 [DOMAIN]",
+     "domains/VS/spec.md#2 [USUBJID]"
+    ],
+    "top5_before": [
+     "domains/VS/assumptions.md",
+     "domains/VS/spec.md",
+     "domains/VS/spec.md",
+     "domains/VS/spec.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/VS/assumptions.md",
+     "domains/VS/spec.md",
+     "domains/VS/spec.md",
+     "domains/VS/spec.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "q132": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "For the Healthcare Encounters dataset: what does each record represent, what kind of content goes into its topic variable, and which date variable is the only one in the dataset designated Expected?",
+    "out": [
+     "domains/HO/spec.md#28 [Controlled Terminology]"
+    ],
+    "in": [
+     "domains/HO/spec.md#7 [HOTERM]"
+    ],
+    "top5_before": [
+     "domains/HO/assumptions.md",
+     "domains/HO/spec.md",
+     "domains/HO/spec.md",
+     "domains/HO/spec.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/HO/assumptions.md",
+     "domains/HO/spec.md",
+     "domains/HO/spec.md",
+     "domains/HO/spec.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "q133": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "Our oncology study uses the Tumor/Lesion Identification dataset. How granular is each record in it, which variable serves as the topic, and what example value does the spec give for that variable?",
+    "out": [
+     "domains/TU/spec.md#7 [TULNKID]"
+    ],
+    "in": [
+     "domains/TU/spec.md#9 [TUTESTCD]"
+    ],
+    "top5_before": [
+     "domains/TU/assumptions.md",
+     "domains/TU/spec.md",
+     "domains/TU/spec.md",
+     "domains/TU/spec.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/TU/assumptions.md",
+     "domains/TU/spec.md",
+     "domains/TU/spec.md",
+     "domains/TU/spec.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "q134": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "question": "In the Concomitant Medications dataset, does each row correspond to one medication overall, or to something finer-grained? And aside from the study, domain, and subject identifiers, which other identifier variable is Required, and what is it for?",
+    "out": [
+     "domains/CM/spec.md#41 [Controlled Terminology]",
+     "domains/CM/spec.md#9 [CMCAT]",
+     "domains/CM/spec.md#11 [CMPRESP]"
+    ],
+    "in": [
+     "domains/CM/spec.md#0 [STUDYID]",
+     "domains/CM/spec.md#1 [DOMAIN]",
+     "domains/CM/spec.md#2 [USUBJID]"
+    ],
+    "top5_before": [
+     "domains/CM/assumptions.md",
+     "domains/CM/spec.md",
+     "domains/CM/spec.md",
+     "domains/CM/spec.md",
+     "domains/CM/examples.md"
+    ],
+    "top5_after": [
+     "domains/CM/assumptions.md",
+     "domains/CM/spec.md",
+     "domains/CM/spec.md",
+     "domains/CM/spec.md",
+     "domains/CM/examples.md"
+    ]
+   },
+   "q135": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "How is the Demographics dataset structured, which class does it belong to, and which variable carries the Topic role in it?",
+    "out": [
+     "domains/DM/spec.md#32 [Controlled Terminology]"
+    ],
+    "in": [
+     "domains/DM/spec.md#3 [SUBJID]"
+    ],
+    "top5_before": [
+     "domains/DM/assumptions.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "model/01_concepts_and_terms.md"
+    ],
+    "top5_after": [
+     "domains/DM/assumptions.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "model/01_concepts_and_terms.md"
+    ]
+   }
+  }
+ },
+ "spec_seat_only": {
+  "recall_down": [],
+  "recall_up": [],
+  "top5_src_changed": [
+   "q22",
+   "q44",
+   "s03",
+   "s05",
+   "q58",
+   "q59",
+   "q62",
+   "q94",
+   "q95",
+   "q97",
+   "q101"
+  ],
+  "top15_changed": [
+   "q02",
+   "q22",
+   "q24",
+   "q26",
+   "q10",
+   "q28",
+   "q30",
+   "q32",
+   "q20",
+   "q42",
+   "q44",
+   "q48",
+   "s03",
+   "s05",
+   "q56",
+   "q58",
+   "q59",
+   "q62",
+   "q83",
+   "q94",
+   "q95",
+   "q97",
+   "q99",
+   "q100",
+   "q101",
+   "q114",
+   "q116",
+   "q128",
+   "q132",
+   "q133",
+   "q134",
+   "q135"
+  ],
+  "detail": {
+   "q02": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "question": "What are the required (Core=Req) variables in the DM domain?",
+    "out": [
+     "domains/DM/spec.md#31 [DMDY]",
+     "domains/DM/spec.md#32 [Controlled Terminology]"
+    ],
+    "in": [
+     "domains/DM/spec.md#0 [STUDYID]",
+     "domains/DM/spec.md#2 [USUBJID]"
+    ],
+    "top5_before": [
+     "domains/DM/assumptions.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/DM/assumptions.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/assumptions.md"
+    ]
+   },
+   "q22": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "What is the VS (Vital Signs) domain and what are some examples of VSTESTCD values? Include the codelist code.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/VS/spec.md",
+     "terminology/core/vs.md",
+     "VARIABLE_INDEX.md",
+     "domains/VS/spec.md",
+     "domains/VS/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/VS/spec.md",
+     "terminology/core/vs.md",
+     "domains/VS/spec.md",
+     "VARIABLE_INDEX.md",
+     "domains/VS/assumptions.md"
+    ]
+   },
+   "q24": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "What is the EX (Exposure) domain used for and what is the Topic variable EXTRT?",
+    "out": [
+     "domains/EX/spec.md#28 [EXENDTC]"
+    ],
+    "in": [
+     "domains/EX/spec.md#9 [EXTRT]"
+    ],
+    "top5_before": [
+     "domains/EX/spec.md",
+     "domains/EX/spec.md",
+     "domains/EX/spec.md",
+     "domains/EX/spec.md",
+     "domains/EX/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/EX/spec.md",
+     "domains/EX/spec.md",
+     "domains/EX/spec.md",
+     "domains/EX/spec.md",
+     "domains/EX/assumptions.md"
+    ]
+   },
+   "q26": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "Describe the EG (ECG Test Results) domain structure and the EGTESTCD variable, including its controlled terminology codelist codes.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/EG/spec.md",
+     "terminology/core/eg_part3.md",
+     "terminology/core/eg_part2.md",
+     "domains/EG/spec.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/EG/spec.md",
+     "terminology/core/eg_part3.md",
+     "terminology/core/eg_part2.md",
+     "domains/EG/spec.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "q10": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "question": "In oncology studies, how are the TR (Tumor/Lesion Results) domain and RS (Disease Response) domain linked together, and which specific identifier variables are used for each linkage direction?",
+    "out": [
+     "domains/TR/spec.md#32 [Controlled Terminology]",
+     "domains/RS/spec.md#46 [Controlled Terminology]"
+    ],
+    "in": [
+     "domains/TR/spec.md#0 [STUDYID]",
+     "domains/RS/spec.md#0 [STUDYID]"
+    ],
+    "top5_before": [
+     "domains/TR/assumptions.md",
+     "domains/RS/assumptions.md",
+     "domains/TR/spec.md",
+     "domains/RS/spec.md",
+     "domains/RS/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/TR/assumptions.md",
+     "domains/RS/assumptions.md",
+     "domains/TR/spec.md",
+     "domains/RS/spec.md",
+     "domains/RS/assumptions.md"
+    ]
+   },
+   "q28": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "What is the FA (Findings About Events or Interventions) domain and how does it link to parent domains like AE or CM using FAOBJ?",
+    "out": [
+     "domains/AE/examples.md#1 [Example 2]"
+    ],
+    "in": [
+     "domains/FA/spec.md#8 [FAOBJ]"
+    ],
+    "top5_before": [
+     "VARIABLE_INDEX.md",
+     "domains/FA/spec.md",
+     "domains/AE/spec.md",
+     "domains/CM/spec.md",
+     "domains/FA/assumptions.md"
+    ],
+    "top5_after": [
+     "VARIABLE_INDEX.md",
+     "domains/FA/spec.md",
+     "domains/AE/spec.md",
+     "domains/CM/spec.md",
+     "domains/FA/assumptions.md"
+    ]
+   },
+   "q30": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "What is the CO (Comments) domain and how does it reference records in other SDTM domains? Describe the RDOMAIN and IDVAR mechanism.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md",
+     "domains/CO/spec.md",
+     "domains/CO/assumptions.md",
+     "chapters/ch08_relationships.md"
+    ],
+    "top5_after": [
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md",
+     "domains/CO/spec.md",
+     "domains/CO/assumptions.md",
+     "chapters/ch08_relationships.md"
+    ]
+   },
+   "q32": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "How is VISIT and VISITNUM used consistently across observation-class domains, and what role does the SV (Subject Visits) domain play in tracking actual visit dates?",
+    "out": [
+     "domains/SV/spec.md#3 [VISITNUM]"
+    ],
+    "in": [
+     "domains/SV/spec.md#4 [VISIT]"
+    ],
+    "top5_before": [
+     "domains/SV/assumptions.md",
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md",
+     "domains/SV/spec.md",
+     "domains/SV/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/SV/assumptions.md",
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md",
+     "domains/SV/spec.md",
+     "domains/SV/assumptions.md"
+    ]
+   },
+   "q20": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the DM domain, what is the difference between the RFSTDTC/RFENDTC reference period pair and the RFXSTDTC/RFXENDTC pair, and under what circumstances will RFSTDTC be null?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/assumptions.md"
+    ]
+   },
+   "q42": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the LB domain, how are normal ranges represented using LBORNRLO and LBORNRHI, and what is the LBNRIND variable used for?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/LB/spec.md",
+     "domains/LB/spec.md",
+     "domains/LB/spec.md",
+     "domains/LB/spec.md",
+     "domains/LB/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/LB/spec.md",
+     "domains/LB/spec.md",
+     "domains/LB/spec.md",
+     "domains/LB/spec.md",
+     "domains/LB/assumptions.md"
+    ]
+   },
+   "q44": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the VS domain, what is the controlled terminology codelist code for VSTESTCD, and give examples of standard vital signs test codes like systolic and diastolic blood pressure.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/VS/spec.md",
+     "terminology/core/vs.md",
+     "domains/VS/spec.md",
+     "VARIABLE_INDEX.md",
+     "domains/VS/spec.md"
+    ],
+    "top5_after": [
+     "domains/VS/spec.md",
+     "terminology/core/vs.md",
+     "domains/VS/spec.md",
+     "domains/VS/spec.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "q48": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "What is the FATESTCD variable's controlled terminology codelist code in the FA domain, and give examples of standard FA test codes?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/FA/spec.md",
+     "terminology/core/findings_about.md",
+     "domains/FA/assumptions.md",
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/FA/spec.md",
+     "terminology/core/findings_about.md",
+     "domains/FA/assumptions.md",
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "s03": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "The DM variable RFXSTDTC is defined as equal to the earliest value of which variable in the EX domain? Similarly, RFXENDTC is equal to the latest value of which EX variable (or which fallback variable if that is not collected)?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/DM/spec.md",
+     "domains/EX/spec.md",
+     "domains/DM/assumptions.md",
+     "domains/DM/spec.md",
+     "model/03_special_purpose_domains.md"
+    ],
+    "top5_after": [
+     "domains/DM/spec.md",
+     "domains/EX/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/assumptions.md",
+     "model/03_special_purpose_domains.md"
+    ]
+   },
+   "s05": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the VS domain, what is the controlled terminology codelist code for the VSTESTCD variable? Name the codelist, state whether it is extensible, and give three example TESTCD values listed for blood pressure and heart rate.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/VS/spec.md",
+     "terminology/core/vs.md",
+     "VARIABLE_INDEX.md",
+     "domains/VS/spec.md",
+     "domains/VS/spec.md"
+    ],
+    "top5_after": [
+     "domains/VS/spec.md",
+     "terminology/core/vs.md",
+     "domains/VS/spec.md",
+     "VARIABLE_INDEX.md",
+     "domains/VS/spec.md"
+    ]
+   },
+   "q56": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the SU (Substance Use) domain, what observation class is it and what is the SUTRT variable?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/SU/spec.md",
+     "domains/SU/spec.md",
+     "domains/SU/spec.md",
+     "domains/SU/spec.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/SU/spec.md",
+     "domains/SU/spec.md",
+     "domains/SU/spec.md",
+     "domains/SU/spec.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "q58": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "Describe the TS (Trial Summary) domain structure and the TSPARMCD variable, including its controlled terminology codelist code and length limit.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/TS/spec.md",
+     "terminology/core/trial_design.md",
+     "VARIABLE_INDEX.md",
+     "domains/TS/assumptions.md",
+     "domains/TS/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/TS/spec.md",
+     "terminology/core/trial_design.md",
+     "domains/TS/spec.md",
+     "VARIABLE_INDEX.md",
+     "domains/TS/assumptions.md"
+    ]
+   },
+   "q59": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the DD (Death Details) domain, what is the DDTESTCD variable and its controlled terminology codelist code?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/DD/spec.md",
+     "terminology/core/other_part4.md",
+     "domains/DD/spec.md",
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/DD/spec.md",
+     "terminology/core/other_part4.md",
+     "domains/DD/spec.md",
+     "VARIABLE_INDEX.md",
+     "domains/DD/spec.md"
+    ]
+   },
+   "q62": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "What is the SS (Subject Status) domain, what is the SSTESTCD variable, and what controlled terminology codelist does it use?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/SS/spec.md",
+     "terminology/core/other_part5.md",
+     "terminology/core/other_part5.md",
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/SS/spec.md",
+     "terminology/core/other_part5.md",
+     "domains/SS/spec.md",
+     "terminology/core/other_part5.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "q83": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "What is RELREC and how is it used to relate records or datasets to one another in SDTM? What does the RDOMAIN variable do in RELREC?",
+    "out": [
+     "domains/RELREC/spec.md#7 [Controlled Terminology]"
+    ],
+    "in": [
+     "domains/RELREC/spec.md#1 [RDOMAIN]"
+    ],
+    "top5_before": [
+     "VARIABLE_INDEX.md",
+     "domains/RELREC/spec.md",
+     "model/06_relationship_datasets.md",
+     "domains/RELREC/assumptions.md",
+     "chapters/ch08_relationships.md"
+    ],
+    "top5_after": [
+     "VARIABLE_INDEX.md",
+     "domains/RELREC/spec.md",
+     "model/06_relationship_datasets.md",
+     "domains/RELREC/assumptions.md",
+     "chapters/ch08_relationships.md"
+    ]
+   },
+   "q94": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "How does the LB domain distinguish the original result LBORRES from the standardized result LBSTRESC, what codelist does LBSTRESC reference, and what are some of the standard result values in that codelist (for example for positive/negative findings)?",
+    "out": [
+     "domains/LB/assumptions.md#8 [item_8]"
+    ],
+    "in": [
+     "domains/LB/spec.md#14 [LBORRES]"
+    ],
+    "top5_before": [
+     "domains/LB/spec.md",
+     "terminology/core/lb_part4.md",
+     "domains/LB/spec.md",
+     "domains/LB/examples.md",
+     "domains/LB/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/LB/spec.md",
+     "terminology/core/lb_part4.md",
+     "domains/LB/spec.md",
+     "domains/LB/spec.md",
+     "domains/LB/examples.md"
+    ]
+   },
+   "q95": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the DD (Death Details) domain, what is the DDTEST variable and its controlled terminology codelist code, and what are some of the test names defined in that codelist (for example relating to cause of death or age at death)?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/DD/spec.md",
+     "terminology/core/other_part4.md",
+     "terminology/core/other_part4.md",
+     "domains/DD/spec.md",
+     "domains/DD/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/DD/spec.md",
+     "terminology/core/other_part4.md",
+     "domains/DD/spec.md",
+     "terminology/core/other_part4.md",
+     "domains/DD/assumptions.md"
+    ]
+   },
+   "q97": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the SS (Subject Status) domain, what is the SSSTRESC variable, what controlled terminology codelist does it use, and what are the standard subject-status result values in that codelist (such as for a living versus deceased subject)?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/SS/spec.md",
+     "terminology/core/other_part5.md",
+     "terminology/core/other_part5.md",
+     "terminology/core/other_part5.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/SS/spec.md",
+     "terminology/core/other_part5.md",
+     "domains/SS/spec.md",
+     "terminology/core/other_part5.md",
+     "terminology/core/other_part5.md"
+    ]
+   },
+   "q99": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the QS (Questionnaires) domain, what is the QSCAT variable used for, what controlled terminology codelist does it reference, and give some example questionnaire short names from that codelist.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/QS/spec.md",
+     "terminology/core/qs_part1.md",
+     "VARIABLE_INDEX.md",
+     "domains/SUPPQUAL/examples.md",
+     "domains/RS/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/QS/spec.md",
+     "terminology/core/qs_part1.md",
+     "VARIABLE_INDEX.md",
+     "domains/SUPPQUAL/examples.md",
+     "domains/RS/assumptions.md"
+    ]
+   },
+   "q100": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "In the TA (Trial Arms) domain, what is the ARMCD variable's role and Core designation, and what is the ETCD variable used for?",
+    "out": [
+     "domains/TA/spec.md#4 [TAETORD]"
+    ],
+    "in": [
+     "domains/TA/spec.md#5 [ETCD]"
+    ],
+    "top5_before": [
+     "domains/TA/spec.md",
+     "domains/TA/spec.md",
+     "domains/TA/spec.md",
+     "domains/TA/spec.md",
+     "domains/DM/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/TA/spec.md",
+     "domains/TA/spec.md",
+     "domains/TA/spec.md",
+     "domains/TA/spec.md",
+     "domains/DM/assumptions.md"
+    ]
+   },
+   "q101": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "What is the TSPARM variable in the TS domain, what is its controlled terminology codelist code, and give some example trial summary parameter names defined in that codelist.",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/TS/spec.md",
+     "terminology/core/trial_design.md",
+     "VARIABLE_INDEX.md",
+     "domains/TS/spec.md",
+     "domains/TS/assumptions.md"
+    ],
+    "top5_after": [
+     "domains/TS/spec.md",
+     "terminology/core/trial_design.md",
+     "domains/TS/spec.md",
+     "VARIABLE_INDEX.md",
+     "domains/TS/assumptions.md"
+    ]
+   },
+   "q114": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "If I use RELREC to relate two entire datasets rather than individual records, how should I populate RELTYPE, what happens to USUBJID and IDVARVAL, and is it acceptable to use --SEQ as the join key?",
+    "out": [
+     "domains/RELREC/spec.md#6 [RELID]"
+    ],
+    "in": [
+     "domains/RELREC/spec.md#5 [RELTYPE]"
+    ],
+    "top5_before": [
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md",
+     "domains/RELREC/spec.md",
+     "domains/RELREC/assumptions.md",
+     "domains/RELREC/examples.md"
+    ],
+    "top5_after": [
+     "VARIABLE_INDEX.md",
+     "VARIABLE_INDEX.md",
+     "domains/RELREC/spec.md",
+     "domains/RELREC/assumptions.md",
+     "domains/RELREC/examples.md"
+    ]
+   },
+   "q116": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "question": "In the Related Specimens dataset, how can I tell which row is the originally collected specimen versus a derived aliquot using the PARENT and LEVEL fields, and what does the LEVEL number actually represent?",
+    "out": [],
+    "in": [],
+    "top5_before": [
+     "domains/RELSPEC/spec.md",
+     "domains/RELSPEC/spec.md",
+     "domains/RELSPEC/spec.md",
+     "domains/RELSPEC/spec.md",
+     "model/06_relationship_datasets.md"
+    ],
+    "top5_after": [
+     "domains/RELSPEC/spec.md",
+     "domains/RELSPEC/spec.md",
+     "domains/RELSPEC/spec.md",
+     "domains/RELSPEC/spec.md",
+     "model/06_relationship_datasets.md"
+    ]
+   },
+   "q128": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "question": "We're standing up the Vital Signs dataset for a new study. What does a single record in this dataset represent, and which of the result-related variables carry an Expected core designation rather than Required?",
+    "out": [
+     "domains/VS/spec.md#16 [VSSTAT]",
+     "domains/RELREC/assumptions.md#0 [overview]",
+     "domains/VS/spec.md#10 [VSPOS]"
+    ],
+    "in": [
+     "domains/VS/spec.md#0 [STUDYID]",
+     "domains/VS/spec.md#1 [DOMAIN]",
+     "domains/VS/spec.md#2 [USUBJID]"
+    ],
+    "top5_before": [
+     "domains/VS/assumptions.md",
+     "domains/VS/spec.md",
+     "domains/VS/spec.md",
+     "domains/VS/spec.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/VS/assumptions.md",
+     "domains/VS/spec.md",
+     "domains/VS/spec.md",
+     "domains/VS/spec.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "q132": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "For the Healthcare Encounters dataset: what does each record represent, what kind of content goes into its topic variable, and which date variable is the only one in the dataset designated Expected?",
+    "out": [
+     "domains/HO/spec.md#28 [Controlled Terminology]"
+    ],
+    "in": [
+     "domains/HO/spec.md#7 [HOTERM]"
+    ],
+    "top5_before": [
+     "domains/HO/assumptions.md",
+     "domains/HO/spec.md",
+     "domains/HO/spec.md",
+     "domains/HO/spec.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/HO/assumptions.md",
+     "domains/HO/spec.md",
+     "domains/HO/spec.md",
+     "domains/HO/spec.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "q133": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "Our oncology study uses the Tumor/Lesion Identification dataset. How granular is each record in it, which variable serves as the topic, and what example value does the spec give for that variable?",
+    "out": [
+     "domains/TU/spec.md#7 [TULNKID]"
+    ],
+    "in": [
+     "domains/TU/spec.md#9 [TUTESTCD]"
+    ],
+    "top5_before": [
+     "domains/TU/assumptions.md",
+     "domains/TU/spec.md",
+     "domains/TU/spec.md",
+     "domains/TU/spec.md",
+     "VARIABLE_INDEX.md"
+    ],
+    "top5_after": [
+     "domains/TU/assumptions.md",
+     "domains/TU/spec.md",
+     "domains/TU/spec.md",
+     "domains/TU/spec.md",
+     "VARIABLE_INDEX.md"
+    ]
+   },
+   "q134": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "question": "In the Concomitant Medications dataset, does each row correspond to one medication overall, or to something finer-grained? And aside from the study, domain, and subject identifiers, which other identifier variable is Required, and what is it for?",
+    "out": [
+     "domains/CM/spec.md#41 [Controlled Terminology]",
+     "domains/CM/spec.md#9 [CMCAT]",
+     "domains/CM/spec.md#11 [CMPRESP]"
+    ],
+    "in": [
+     "domains/CM/spec.md#0 [STUDYID]",
+     "domains/CM/spec.md#1 [DOMAIN]",
+     "domains/CM/spec.md#2 [USUBJID]"
+    ],
+    "top5_before": [
+     "domains/CM/assumptions.md",
+     "domains/CM/spec.md",
+     "domains/CM/spec.md",
+     "domains/CM/spec.md",
+     "domains/CM/examples.md"
+    ],
+    "top5_after": [
+     "domains/CM/assumptions.md",
+     "domains/CM/spec.md",
+     "domains/CM/spec.md",
+     "domains/CM/spec.md",
+     "domains/CM/examples.md"
+    ]
+   },
+   "q135": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "How is the Demographics dataset structured, which class does it belong to, and which variable carries the Topic role in it?",
+    "out": [
+     "domains/DM/spec.md#32 [Controlled Terminology]"
+    ],
+    "in": [
+     "domains/DM/spec.md#3 [SUBJID]"
+    ],
+    "top5_before": [
+     "domains/DM/assumptions.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "model/01_concepts_and_terms.md"
+    ],
+    "top5_after": [
+     "domains/DM/assumptions.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "domains/DM/spec.md",
+     "model/01_concepts_and_terms.md"
+    ]
+   }
+  }
+ },
+ "generic_var_only": {
+  "recall_down": [],
+  "recall_up": [],
+  "top5_src_changed": [
+   "q36",
+   "q78",
+   "q88",
+   "q89"
+  ],
+  "top15_changed": [
+   "q36",
+   "q78",
+   "q88",
+   "q89",
+   "q119"
+  ],
+  "detail": {
+   "q36": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "question": "What are the timing variables in SDTM (such as --DTC, --STDTC, --ENDTC) and how are they structured across domains?",
+    "out": [
+     "domains/DS/assumptions.md#4 [item_4]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#34 [4.4.10 Representing Time Points]"
+    ],
+    "top5_before": [
+     "chapters/ch04_general_assumptions.md",
+     "model/02_observation_classes.md",
+     "chapters/ch04_general_assumptions.md",
+     "model/01_concepts_and_terms.md",
+     "domains/BE/assumptions.md"
+    ],
+    "top5_after": [
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "model/02_observation_classes.md"
+    ]
+   },
+   "q78": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "question": "What are the rules for values of --TESTCD variables in SDTM? Describe the maximum length and which characters are allowed.",
+    "out": [
+     "domains/DD/spec.md#4 [DDTESTCD]",
+     "domains/RS/assumptions.md#21 [item_7]",
+     "domains/QS/spec.md#6 [QSTESTCD]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#8 [4.1.9 Assigning Natural Keys in the Metadata]",
+     "chapters/ch04_general_assumptions.md#10 [4.2.2 Two-character Domain Identifier]",
+     "chapters/ch04_general_assumptions.md#4 [4.1.5 SDTM Core Designations]"
+    ],
+    "top5_before": [
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "domains/QS/assumptions.md",
+     "model/01_concepts_and_terms.md"
+    ],
+    "top5_after": [
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md"
+    ]
+   },
+   "q88": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "question": "What distinguishes ETCD, TSPARMCD, and ARMCD from --TESTCD with respect to character restrictions and maximum lengths in SDTM?",
+    "out": [
+     "VARIABLE_INDEX.md#11 [§一 通用变量: ARMCD]",
+     "domains/SC/spec.md#6 [SCTESTCD]",
+     "domains/DD/spec.md#4 [DDTESTCD]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#16 [4.2.8 Multiple Values for a Variable]",
+     "chapters/ch04_general_assumptions.md#38 [4.5.3 Text Strings that Exceed the Maximum Length for General Observation-class Domain Variables]",
+     "chapters/ch04_general_assumptions.md#31 [4.4.7 Use of Relative Timing Variables]"
+    ],
+    "top5_before": [
+     "domains/DM/spec.md",
+     "domains/TA/spec.md",
+     "domains/TS/spec.md",
+     "chapters/ch04_general_assumptions.md",
+     "domains/DM/spec.md"
+    ],
+    "top5_after": [
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "domains/DM/spec.md",
+     "domains/TA/spec.md"
+    ]
+   },
+   "q89": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "question": "What are the timing variables grouped under Relative Timing in SDTM (such as --STRF, --ENRF, --STRTPT, --ENRTPT) and what kinds of values do they take?",
+    "out": [
+     "domains/CE/spec.md#27 [CEENRF]",
+     "domains/CE/spec.md#30 [CEENRTPT]",
+     "domains/CE/assumptions.md#5 [item_5]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#24 [4.3.7 Use of \"Yes\" and \"No\" Values]",
+     "chapters/ch04_general_assumptions.md#35 [4.4.11 Disease Milestones and Disease Milestone Timing Variables]",
+     "chapters/ch04_general_assumptions.md#34 [4.4.10 Representing Time Points]"
+    ],
+    "top5_before": [
+     "chapters/ch04_general_assumptions.md",
+     "model/02_observation_classes.md",
+     "domains/SV/assumptions.md",
+     "domains/SU/spec.md",
+     "domains/RS/spec.md"
+    ],
+    "top5_after": [
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "chapters/ch04_general_assumptions.md",
+     "model/02_observation_classes.md"
+    ]
+   },
+   "q119": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "question": "We need a dataset-to-dataset link between our tumor identification records and tumor results records. What exactly is the difference between the --LNKID and --LNKGRP variables, and how do they typically come into play in RELREC?",
+    "out": [
+     "domains/TU/assumptions.md#6 [item_6]",
+     "chapters/ch01_introduction.md#4 [1.5 Known Issues]",
+     "domains/RELREC/examples.md#1 [Dataset Relationship Example]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#36 [4.5.1 Original and Standardized Results of Findings and Tests Not Done]",
+     "chapters/ch04_general_assumptions.md#44 [4.5.9 Baseline Values]",
+     "chapters/ch04_general_assumptions.md#35 [4.4.11 Disease Milestones and Disease Milestone Timing Variables]"
+    ],
+    "top5_before": [
+     "domains/RELREC/assumptions.md",
+     "domains/TU/assumptions.md",
+     "domains/TR/assumptions.md",
+     "domains/RELREC/spec.md",
+     "domains/TU/spec.md"
+    ],
+    "top5_after": [
+     "domains/RELREC/assumptions.md",
+     "domains/TU/assumptions.md",
+     "domains/TR/assumptions.md",
+     "domains/RELREC/spec.md",
+     "domains/TU/spec.md"
+    ]
+   }
+  }
+ }
+}

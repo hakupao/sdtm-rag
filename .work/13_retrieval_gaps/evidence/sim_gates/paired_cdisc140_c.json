@@ -1,0 +1,286 @@
+{
+ "f1_dash2x": {
+  "recall_down": [],
+  "recall_up": [],
+  "top5_src_changed": [
+   "q36",
+   "q88",
+   "q89",
+   "q119"
+  ],
+  "top15_changed": [
+   "q36",
+   "q88",
+   "q89",
+   "q119"
+  ],
+  "detail": {
+   "q36": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "out": [],
+    "in": [],
+    "miss_new": []
+   },
+   "q88": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "out": [],
+    "in": [],
+    "miss_new": []
+   },
+   "q89": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/CE/assumptions.md#5 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#24 [4.3.7 Use of \"Yes\" and \"No\" Values]"
+    ],
+    "miss_new": []
+   },
+   "q119": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/RELREC/examples.md#1 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#36 [4.5.1 Original and Standardized Results of Findings and Tests Not Done]"
+    ],
+    "miss_new": []
+   }
+  }
+ },
+ "f1_dash1x": {
+  "recall_down": [],
+  "recall_up": [],
+  "top5_src_changed": [
+   "q88",
+   "q119"
+  ],
+  "top15_changed": [
+   "q88",
+   "q119"
+  ],
+  "detail": {
+   "q88": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "out": [],
+    "in": [],
+    "miss_new": []
+   },
+   "q119": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "out": [],
+    "in": [],
+    "miss_new": []
+   }
+  }
+ },
+ "f2_seats_same": {
+  "recall_down": [],
+  "recall_up": [],
+  "top5_src_changed": [
+   "q24",
+   "q54",
+   "q132",
+   "q135"
+  ],
+  "top15_changed": [
+   "q02",
+   "q24",
+   "q54",
+   "q128",
+   "q129",
+   "q132",
+   "q134",
+   "q135"
+  ],
+  "detail": {
+   "q02": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/DM/spec.md#31 [--DY]",
+     "domains/DM/spec.md#32 [-]"
+    ],
+    "in": [
+     "domains/DM/spec.md#0 [STUDYID]",
+     "domains/DM/spec.md#2 [USUBJID]"
+    ],
+    "miss_new": []
+   },
+   "q24": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 4,
+    "n_in": 4,
+    "same_set_reorder": false,
+    "out": [
+     "domains/EX/spec.md#38 [-]",
+     "domains/EX/spec.md#13 [--DOSTXT]",
+     "domains/EX/spec.md#34 [--ELTM]",
+     "domains/EX/spec.md#28 [--ENDTC]"
+    ],
+    "in": [
+     "domains/EX/spec.md#9 [EXTRT]",
+     "domains/EX/examples.md#1 [Example 1]",
+     "domains/SR/examples.md#1 [Example 2]",
+     "terminology/questionnaires/questionnaires_part8.md#15 [Combat Exposure Scale Questionnaire Test Code]"
+    ],
+    "miss_new": []
+   },
+   "q54": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "out": [],
+    "in": [],
+    "miss_new": []
+   },
+   "q128": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/VS/spec.md#16 [--STAT]",
+     "domains/RELREC/assumptions.md#0 [-]",
+     "domains/VS/spec.md#10 [--POS]"
+    ],
+    "in": [
+     "domains/VS/spec.md#0 [STUDYID]",
+     "domains/VS/spec.md#1 [DOMAIN]",
+     "domains/VS/spec.md#2 [USUBJID]"
+    ],
+    "miss_new": []
+   },
+   "q129": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/MH/spec.md#3 [--SEQ]",
+     "domains/MH/spec.md#27 [-]",
+     "domains/AE/assumptions.md#0 [-]"
+    ],
+    "in": [
+     "domains/MH/spec.md#0 [STUDYID]",
+     "domains/MH/spec.md#1 [DOMAIN]",
+     "domains/MH/spec.md#2 [USUBJID]"
+    ],
+    "miss_new": []
+   },
+   "q132": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/HO/spec.md#19 [--ENDTC]",
+     "domains/HO/spec.md#28 [-]"
+    ],
+    "in": [
+     "VARIABLE_INDEX.md#28 [CE — Clinical Events (Events)]",
+     "domains/HO/examples.md#0 [Example 1]"
+    ],
+    "miss_new": []
+   },
+   "q134": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/CM/spec.md#41 [-]",
+     "domains/CM/spec.md#9 [--CAT]",
+     "domains/CM/spec.md#11 [--PRESP]"
+    ],
+    "in": [
+     "domains/CM/spec.md#0 [STUDYID]",
+     "domains/CM/spec.md#1 [DOMAIN]",
+     "domains/CM/spec.md#2 [USUBJID]"
+    ],
+    "miss_new": []
+   },
+   "q135": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/DM/spec.md#31 [--DY]",
+     "domains/DM/spec.md#22 [ETHNIC]",
+     "domains/DM/spec.md#32 [-]"
+    ],
+    "in": [
+     "domains/DM/spec.md#3 [SUBJID]",
+     "domains/SC/examples.md#0 [Example 1]",
+     "chapters/ch01_introduction.md#1 [1.2 Organization of this Document]"
+    ],
+    "miss_new": []
+   }
+  }
+ }
+}

@@ -1,0 +1,821 @@
+{
+ "f1_post3x": {
+  "recall_down": [],
+  "recall_up": [
+   "q38"
+  ],
+  "top5_src_changed": [
+   "q38"
+  ],
+  "top15_changed": [
+   "q38",
+   "q20",
+   "q78",
+   "q89",
+   "q93",
+   "q94",
+   "q102"
+  ],
+  "detail": {
+   "q38": {
+    "recall": [
+     0.3333,
+     0.6667
+    ],
+    "n_out": 10,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/IS/spec.md#1 [DOMAIN]",
+     "domains/TD/spec.md#1 [DOMAIN]",
+     "domains/TS/spec.md#1 [DOMAIN]",
+     "domains/SS/spec.md#1 [DOMAIN]",
+     "domains/VS/spec.md#1 [DOMAIN]",
+     "domains/TV/spec.md#1 [DOMAIN]",
+     "domains/TI/spec.md#1 [DOMAIN]",
+     "domains/CE/spec.md#1 [DOMAIN]",
+     "domains/ML/spec.md#1 [DOMAIN]",
+     "domains/MB/spec.md#1 [DOMAIN]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#5 [4.1.6 Additional Guidance on Dataset Naming]"
+    ],
+    "miss_new": [
+     "chapters/ch02"
+    ]
+   },
+   "q20": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/CM/spec.md#36 [--ENRF]"
+    ],
+    "in": [
+     "domains/MH/assumptions.md#5 [item_5]"
+    ],
+    "miss_new": []
+   },
+   "q78": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/FT/spec.md#7 [--TESTCD]",
+     "domains/DD/spec.md#4 [--TESTCD]",
+     "domains/QS/spec.md#6 [--TESTCD]"
+    ],
+    "in": [
+     "domains/FT/assumptions.md#9 [item_7]",
+     "domains/TA/spec.md#2 [ARMCD]",
+     "chapters/ch04_general_assumptions.md#8 [4.1.9 Assigning Natural Keys in the Metadata]"
+    ],
+    "miss_new": []
+   },
+   "q89": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/PR/spec.md#41 [--STRTPT]",
+     "domains/AG/spec.md#37 [--STRTPT]"
+    ],
+    "in": [
+     "domains/MH/assumptions.md#5 [item_5]",
+     "chapters/ch04_general_assumptions.md#35 [4.4.11 Disease Milestones and Disease Milestone Timing Variables]"
+    ],
+    "miss_new": []
+   },
+   "q93": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/PR/spec.md#18 [--DOSFRM]",
+     "domains/AG/spec.md#22 [--DOSFRM]",
+     "domains/SU/spec.md#20 [--DOSFRM]"
+    ],
+    "in": [
+     "domains/EX/spec.md#16 [EXDOSFRQ]",
+     "domains/EX/spec.md#12 [EXDOSE]",
+     "domains/EX/assumptions.md#1 [item_1]"
+    ],
+    "miss_new": []
+   },
+   "q94": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/PC/spec.md#13 [--STRESC]"
+    ],
+    "in": [
+     "domains/LB/assumptions.md#3 [item_3]"
+    ],
+    "miss_new": []
+   },
+   "q102": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/MK/spec.md#13 [--POS]",
+     "domains/RE/spec.md#14 [--POS]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#5 [4.1.6 Additional Guidance on Dataset Naming]",
+     "domains/VS/assumptions.md#1 [item_1]"
+    ],
+    "miss_new": []
+   }
+  }
+ },
+ "f1_dash2_post3x": {
+  "recall_down": [],
+  "recall_up": [
+   "q38"
+  ],
+  "top5_src_changed": [
+   "q36",
+   "q38",
+   "q68",
+   "q71",
+   "q88",
+   "q89",
+   "q114",
+   "q119"
+  ],
+  "top15_changed": [
+   "q36",
+   "q38",
+   "q20",
+   "q68",
+   "q71",
+   "q78",
+   "q88",
+   "q89",
+   "q93",
+   "q94",
+   "q102",
+   "q114",
+   "q119"
+  ],
+  "detail": {
+   "q36": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "out": [],
+    "in": [],
+    "miss_new": []
+   },
+   "q38": {
+    "recall": [
+     0.3333,
+     0.6667
+    ],
+    "n_out": 10,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/IS/spec.md#1 [DOMAIN]",
+     "domains/TD/spec.md#1 [DOMAIN]",
+     "domains/TS/spec.md#1 [DOMAIN]",
+     "domains/SS/spec.md#1 [DOMAIN]",
+     "domains/VS/spec.md#1 [DOMAIN]",
+     "domains/TV/spec.md#1 [DOMAIN]",
+     "domains/TI/spec.md#1 [DOMAIN]",
+     "domains/CE/spec.md#1 [DOMAIN]",
+     "domains/ML/spec.md#1 [DOMAIN]",
+     "domains/MB/spec.md#1 [DOMAIN]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#5 [4.1.6 Additional Guidance on Dataset Naming]"
+    ],
+    "miss_new": [
+     "chapters/ch02"
+    ]
+   },
+   "q20": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/CM/spec.md#36 [--ENRF]"
+    ],
+    "in": [
+     "domains/MH/assumptions.md#5 [item_5]"
+    ],
+    "miss_new": []
+   },
+   "q68": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/PP/spec.md#14 [--STAT]",
+     "domains/BS/spec.md#17 [--STAT]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#13 [4.2.5 Convention for Missing Values]",
+     "chapters/ch04_general_assumptions.md#36 [4.5.1 Original and Standardized Results of Findings and Tests Not Done]"
+    ],
+    "miss_new": []
+   },
+   "q71": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/CO/spec.md#10 [--EVALID]",
+     "domains/PE/spec.md#22 [--EVAL]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#39 [4.5.4 Evaluators in the Interventions and Events Observation Classes]",
+     "chapters/ch04_general_assumptions.md#20 [4.3.3 Controlled Terminology Values]"
+    ],
+    "miss_new": []
+   },
+   "q78": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/FT/spec.md#7 [--TESTCD]",
+     "domains/DD/spec.md#4 [--TESTCD]",
+     "domains/QS/spec.md#6 [--TESTCD]"
+    ],
+    "in": [
+     "domains/FT/assumptions.md#9 [item_7]",
+     "domains/TA/spec.md#2 [ARMCD]",
+     "chapters/ch04_general_assumptions.md#8 [4.1.9 Assigning Natural Keys in the Metadata]"
+    ],
+    "miss_new": []
+   },
+   "q88": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "out": [],
+    "in": [],
+    "miss_new": []
+   },
+   "q89": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/PR/spec.md#41 [--STRTPT]",
+     "domains/AG/spec.md#37 [--STRTPT]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#24 [4.3.7 Use of \"Yes\" and \"No\" Values]",
+     "domains/MH/assumptions.md#5 [item_5]"
+    ],
+    "miss_new": []
+   },
+   "q93": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/PR/spec.md#18 [--DOSFRM]",
+     "domains/AG/spec.md#22 [--DOSFRM]",
+     "domains/SU/spec.md#20 [--DOSFRM]"
+    ],
+    "in": [
+     "domains/EX/spec.md#16 [EXDOSFRQ]",
+     "domains/EX/spec.md#12 [EXDOSE]",
+     "domains/EX/assumptions.md#1 [item_1]"
+    ],
+    "miss_new": []
+   },
+   "q94": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/PC/spec.md#13 [--STRESC]"
+    ],
+    "in": [
+     "domains/LB/assumptions.md#3 [item_3]"
+    ],
+    "miss_new": []
+   },
+   "q102": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/MK/spec.md#13 [--POS]",
+     "domains/RE/spec.md#14 [--POS]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#5 [4.1.6 Additional Guidance on Dataset Naming]",
+     "domains/VS/assumptions.md#1 [item_1]"
+    ],
+    "miss_new": []
+   },
+   "q114": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/PC/examples.md#7 [-]",
+     "domains/PC/examples.md#6 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#14 [4.2.6 Grouping Variables and Categorization]",
+     "chapters/ch04_general_assumptions.md#6 [4.1.7 Splitting Domains]"
+    ],
+    "miss_new": []
+   },
+   "q119": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/RELREC/examples.md#1 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#36 [4.5.1 Original and Standardized Results of Findings and Tests Not Done]"
+    ],
+    "miss_new": []
+   }
+  }
+ },
+ "f1_dash2_post3": {
+  "recall_down": [],
+  "recall_up": [
+   "q38"
+  ],
+  "top5_src_changed": [
+   "q36",
+   "q38",
+   "q68",
+   "q71",
+   "q88",
+   "q89",
+   "q114",
+   "q119"
+  ],
+  "top15_changed": [
+   "q36",
+   "q38",
+   "q20",
+   "q68",
+   "q71",
+   "q78",
+   "q88",
+   "q89",
+   "q93",
+   "q94",
+   "q102",
+   "q108",
+   "q109",
+   "q110",
+   "q111",
+   "q112",
+   "q114",
+   "q119"
+  ],
+  "detail": {
+   "q36": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "out": [],
+    "in": [],
+    "miss_new": []
+   },
+   "q38": {
+    "recall": [
+     0.3333,
+     0.6667
+    ],
+    "n_out": 10,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/IS/spec.md#1 [DOMAIN]",
+     "domains/TD/spec.md#1 [DOMAIN]",
+     "domains/TS/spec.md#1 [DOMAIN]",
+     "domains/SS/spec.md#1 [DOMAIN]",
+     "domains/VS/spec.md#1 [DOMAIN]",
+     "domains/TV/spec.md#1 [DOMAIN]",
+     "domains/TI/spec.md#1 [DOMAIN]",
+     "domains/CE/spec.md#1 [DOMAIN]",
+     "domains/ML/spec.md#1 [DOMAIN]",
+     "domains/MB/spec.md#1 [DOMAIN]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#5 [4.1.6 Additional Guidance on Dataset Naming]"
+    ],
+    "miss_new": [
+     "chapters/ch02"
+    ]
+   },
+   "q20": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/CM/spec.md#36 [--ENRF]"
+    ],
+    "in": [
+     "domains/MH/assumptions.md#5 [item_5]"
+    ],
+    "miss_new": []
+   },
+   "q68": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 11,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/SC/spec.md#15 [--STAT]",
+     "domains/IS/spec.md#29 [--STAT]",
+     "domains/CM/spec.md#13 [--STAT]",
+     "domains/VS/spec.md#16 [--STAT]",
+     "domains/SR/spec.md#17 [--STAT]",
+     "domains/QS/spec.md#15 [--STAT]",
+     "domains/SU/spec.md#13 [--STAT]",
+     "domains/CP/spec.md#38 [--STAT]",
+     "domains/LB/spec.md#29 [--STAT]",
+     "domains/PP/spec.md#14 [--STAT]",
+     "domains/BS/spec.md#17 [--STAT]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#13 [4.2.5 Convention for Missing Values]",
+     "chapters/ch04_general_assumptions.md#36 [4.5.1 Original and Standardized Results of Findings and Tests Not Done]"
+    ],
+    "miss_new": []
+   },
+   "q71": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 7,
+    "n_in": 7,
+    "same_set_reorder": false,
+    "out": [
+     "domains/EG/spec.md#28 [--EVAL]",
+     "domains/CV/spec.md#28 [--EVAL]",
+     "domains/NV/spec.md#28 [--EVAL]",
+     "domains/RE/spec.md#32 [--EVAL]",
+     "domains/TU/spec.md#21 [--EVAL]",
+     "domains/MS/spec.md#40 [--EVAL]",
+     "domains/PE/spec.md#22 [--EVAL]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#39 [4.5.4 Evaluators in the Interventions and Events Observation Classes]",
+     "chapters/ch04_general_assumptions.md#20 [4.3.3 Controlled Terminology Values]",
+     "domains/TU/spec.md#22 [TUEVALID]",
+     "domains/EG/spec.md#29 [EGEVALID]",
+     "VARIABLE_INDEX.md#222 [§三 CT 交叉引用: C96777]",
+     "domains/SUPPQUAL/spec.md#10 [Controlled Terminology]",
+     "domains/FT/assumptions.md#10 [item_8]"
+    ],
+    "miss_new": []
+   },
+   "q78": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/FT/spec.md#7 [--TESTCD]",
+     "domains/DD/spec.md#4 [--TESTCD]",
+     "domains/QS/spec.md#6 [--TESTCD]"
+    ],
+    "in": [
+     "domains/FT/assumptions.md#9 [item_7]",
+     "domains/TA/spec.md#2 [ARMCD]",
+     "chapters/ch04_general_assumptions.md#8 [4.1.9 Assigning Natural Keys in the Metadata]"
+    ],
+    "miss_new": []
+   },
+   "q88": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 0,
+    "n_in": 0,
+    "same_set_reorder": true,
+    "out": [],
+    "in": [],
+    "miss_new": []
+   },
+   "q89": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/PR/spec.md#41 [--STRTPT]",
+     "domains/AG/spec.md#37 [--STRTPT]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#24 [4.3.7 Use of \"Yes\" and \"No\" Values]",
+     "domains/MH/assumptions.md#5 [item_5]"
+    ],
+    "miss_new": []
+   },
+   "q93": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/PR/spec.md#18 [--DOSFRM]",
+     "domains/AG/spec.md#22 [--DOSFRM]",
+     "domains/SU/spec.md#20 [--DOSFRM]"
+    ],
+    "in": [
+     "domains/EX/spec.md#16 [EXDOSFRQ]",
+     "domains/EX/spec.md#12 [EXDOSE]",
+     "domains/EX/assumptions.md#1 [item_1]"
+    ],
+    "miss_new": []
+   },
+   "q94": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/PC/spec.md#13 [--STRESC]"
+    ],
+    "in": [
+     "domains/LB/assumptions.md#3 [item_3]"
+    ],
+    "miss_new": []
+   },
+   "q102": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/MK/spec.md#13 [--POS]",
+     "domains/RE/spec.md#14 [--POS]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#5 [4.1.6 Additional Guidance on Dataset Naming]",
+     "domains/VS/assumptions.md#1 [item_1]"
+    ],
+    "miss_new": []
+   },
+   "q108": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/AG/spec.md#24 [--ROUTE]",
+     "domains/SU/spec.md#23 [--ROUTE]",
+     "domains/EC/spec.md#23 [--ROUTE]"
+    ],
+    "in": [
+     "model/02_observation_classes.md#2 [3.1.1 The Interventions Observation Class]",
+     "domains/CM/spec.md#32 [CMSTDY]",
+     "terminology/core/ae.md#0 [Action Taken with Study Treatment]"
+    ],
+    "miss_new": []
+   },
+   "q109": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 10,
+    "n_in": 10,
+    "same_set_reorder": false,
+    "out": [
+     "domains/PE/spec.md#18 [--LAT]",
+     "domains/SR/spec.md#22 [--LAT]",
+     "domains/NV/spec.md#22 [--LAT]",
+     "domains/MK/spec.md#22 [--LAT]",
+     "domains/TU/spec.md#15 [--LAT]",
+     "domains/RE/spec.md#26 [--LAT]",
+     "domains/FA/spec.md#19 [--LAT]",
+     "domains/MS/spec.md#32 [--LAT]",
+     "domains/MB/spec.md#28 [--LAT]",
+     "domains/CV/spec.md#22 [--LAT]"
+    ],
+    "in": [
+     "domains/EC/spec.md#27 [ECDIR]",
+     "domains/MK/examples.md#0 [Example 1]",
+     "domains/MS/spec.md#33 [MSDIR]",
+     "domains/AE/examples.md#4 [Example 5]",
+     "terminology/core/eg_part1.md#0 [ECG Lead]",
+     "domains/MK/spec.md#42 [Controlled Terminology]",
+     "domains/RE/spec.md#27 [REDIR]",
+     "chapters/ch04_general_assumptions.md#20 [4.3.3 Controlled Terminology Values]",
+     "terminology/core/general_part1.md#4 [general_part1]",
+     "VARIABLE_INDEX.md#181 [§三 CT 交叉引用: C66734]"
+    ],
+    "miss_new": []
+   },
+   "q110": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 5,
+    "n_in": 5,
+    "same_set_reorder": false,
+    "out": [
+     "domains/IS/spec.md#32 [--SPEC]",
+     "domains/PC/spec.md#19 [--SPEC]",
+     "domains/MB/spec.md#25 [--SPEC]",
+     "domains/MS/spec.md#29 [--SPEC]",
+     "domains/PP/spec.md#16 [--SPEC]"
+    ],
+    "in": [
+     "domains/LB/assumptions.md#0 [overview]",
+     "domains/BS/spec.md#35 [Controlled Terminology]",
+     "chapters/ch08_relationships.md#16 [RELSPEC — Specification]",
+     "domains/RELSPEC/spec.md#6 [Controlled Terminology]",
+     "domains/BE/assumptions.md#6 [item_6]"
+    ],
+    "miss_new": []
+   },
+   "q111": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/VS/spec.md#10 [--POS]",
+     "domains/MK/spec.md#13 [--POS]",
+     "domains/FT/spec.md#11 [--POS]"
+    ],
+    "in": [
+     "terminology/core/vs.md#2 [Vital Signs Test Name]",
+     "domains/RE/spec.md#26 [RELAT]",
+     "VARIABLE_INDEX.md#86 [VS — Vital Signs (Findings)]"
+    ],
+    "miss_new": []
+   },
+   "q112": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/MS/spec.md#22 [--NRIND]",
+     "domains/OE/spec.md#23 [--NRIND]"
+    ],
+    "in": [
+     "domains/OE/spec.md#21 [OESTNRHI]",
+     "chapters/ch04_general_assumptions.md#40 [4.5.5 Clinical Significance for Findings Observation Class Data]"
+    ],
+    "miss_new": []
+   },
+   "q114": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/PC/examples.md#7 [-]",
+     "domains/PC/examples.md#6 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#14 [4.2.6 Grouping Variables and Categorization]",
+     "chapters/ch04_general_assumptions.md#6 [4.1.7 Splitting Domains]"
+    ],
+    "miss_new": []
+   },
+   "q119": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/RELREC/examples.md#1 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#36 [4.5.1 Original and Standardized Results of Findings and Tests Not Done]"
+    ],
+    "miss_new": []
+   }
+  }
+ }
+}

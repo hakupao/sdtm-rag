@@ -1,0 +1,226 @@
+### F-2 原题
+  pool=30 fused_len=52
+  domains/DM/spec.md#0                          dense=('>400', None) bm25=('>400', None) fused_rank=not in pool
+  domains/DM/spec.md#1                          dense=(152, 0.5037) bm25=(53, 4.7029) fused_rank=not in pool
+  domains/DM/spec.md#2                          dense=('>400', None) bm25=('>400', None) fused_rank=not in pool
+  domains/DM/spec.md#3                          dense=('>400', None) bm25=(118, 3.3486) fused_rank=not in pool
+  domains/DM/spec.md#14                         dense=('>400', None) bm25=('>400', None) fused_rank=not in pool
+  domains/DM/spec.md#20                         dense=(309, 0.4826) bm25=('>400', None) fused_rank=not in pool
+  domains/DM/spec.md#29                         dense=(243, 0.4891) bm25=(140, 3.1936) fused_rank=not in pool
+  VARIABLE_INDEX.md#35                          dense=(10, 0.6074) bm25=(52, 4.7033) fused_rank=17
+  -- DM/spec.md 文件内 cosine 排名 (S1 单域注入取文件内前 3):
+    1 domains/DM/spec.md#31        sim=0.556 sec='DMDY' 
+    2 domains/DM/spec.md#32        sim=0.525 sec='Controlled Terminology' 
+    3 domains/DM/spec.md#30        sim=0.505 sec='DMDTC' 
+    4 domains/DM/spec.md#1         sim=0.504 sec='DOMAIN' <-- Req
+    5 domains/DM/spec.md#18        sim=0.498 sec='AGE' 
+    6 domains/DM/spec.md#29        sim=0.489 sec='COUNTRY' <-- Req
+    7 domains/DM/spec.md#20        sim=0.483 sec='SEX' <-- Req
+    8 domains/DM/spec.md#34        sim=0.470 sec='General References' 
+    9 domains/DM/spec.md#22        sim=0.464 sec='ETHNIC' 
+   10 domains/DM/spec.md#0         sim=0.461 sec='STUDYID' <-- Req
+   11 domains/DM/spec.md#3         sim=0.457 sec='SUBJID' <-- Req
+   12 domains/DM/spec.md#10        sim=0.451 sec='RFICDTC' 
+   13 domains/DM/spec.md#19        sim=0.449 sec='AGEU' 
+   14 domains/DM/spec.md#21        sim=0.427 sec='RACE' 
+   15 domains/DM/spec.md#2         sim=0.418 sec='USUBJID' <-- Req
+   16 domains/DM/spec.md#14        sim=0.417 sec='SITEID' <-- Req
+   17 domains/DM/spec.md#23        sim=0.413 sec='ARMCD' 
+   18 domains/DM/spec.md#15        sim=0.412 sec='INVID' 
+   19 domains/DM/spec.md#4         sim=0.412 sec='RFSTDTC' 
+   20 domains/DM/spec.md#25        sim=0.407 sec='ACTARMCD' 
+   21 domains/DM/spec.md#6         sim=0.406 sec='RFXSTDTC' 
+   22 domains/DM/spec.md#12        sim=0.406 sec='DTHDTC' 
+   23 domains/DM/spec.md#17        sim=0.404 sec='BRTHDTC' 
+   24 domains/DM/spec.md#7         sim=0.399 sec='RFXENDTC' 
+   25 domains/DM/spec.md#5         sim=0.397 sec='RFENDTC' 
+   26 domains/DM/spec.md#24        sim=0.383 sec='ARM' 
+   27 domains/DM/spec.md#26        sim=0.380 sec='ACTARM' 
+   28 domains/DM/spec.md#11        sim=0.377 sec='RFPENDTC' 
+   29 domains/DM/spec.md#35        sim=0.377 sec='Model Definition' 
+   30 domains/DM/spec.md#28        sim=0.360 sec='ACTARMUD' 
+   31 domains/DM/spec.md#33        sim=0.358 sec='Related Domains' 
+   32 domains/DM/spec.md#9         sim=0.358 sec='RFCENDTC' 
+   33 domains/DM/spec.md#8         sim=0.356 sec='RFCSTDTC' 
+   34 domains/DM/spec.md#13        sim=0.355 sec='DTHFL' 
+   35 domains/DM/spec.md#16        sim=0.354 sec='INVNAM' 
+   36 domains/DM/spec.md#27        sim=0.353 sec='ARMNRS' 
+### F-1 原题
+  pool=30 fused_len=55
+  chapters/ch04_general_assumptions.md#25       dense=(1, 0.5698) bm25=(1, 7.8861) fused_rank=1
+  chapters/ch04_general_assumptions.md#26       dense=(49, 0.4987) bm25=(11, 4.5763) fused_rank=24
+  chapters/ch04_general_assumptions.md#27       dense=(126, 0.4345) bm25=(3, 5.9859) fused_rank=8
+  dense top30:
+    1 chapters/ch04_general_assumptions.md#25            0.570 '4.4.1 Formats for Date/Time Variables'
+    2 domains/DD/spec.md#10                              0.558 'DDDTC'
+    3 domains/CP/spec.md#55                              0.553 'CPDTC'
+    4 domains/DV/spec.md#12                              0.548 'DVSTDTC'
+    5 domains/DA/spec.md#25                              0.548 'DADTC'
+    6 domains/DM/spec.md#30                              0.546 'DMDTC'
+    7 domains/DS/spec.md#12                              0.543 'DSDTC'
+    8 domains/DS/spec.md#13                              0.542 'DSSTDTC'
+    9 domains/IS/spec.md#45                              0.541 'ISDTC'
+   10 domains/MS/spec.md#51                              0.534 'MSDTC'
+   11 domains/HO/spec.md#18                              0.532 'HOSTDTC'
+   12 domains/BS/spec.md#28                              0.532 'BSDTC'
+   13 domains/DV/spec.md#13                              0.532 'DVENDTC'
+   14 domains/VS/spec.md#31                              0.531 'VSDTC'
+   15 domains/SC/spec.md#22                              0.529 'SCDTC'
+   16 domains/SS/spec.md#20                              0.528 'SSDTC'
+   17 domains/MH/spec.md#20                              0.527 'MHDTC'
+   18 domains/CV/spec.md#35                              0.526 'CVDTC'
+   19 domains/BE/spec.md#20                              0.523 'BESTDTC'
+   20 domains/FT/spec.md#31                              0.522 'FTDTC'
+   21 domains/RS/spec.md#39                              0.521 'RSRFTDTC'
+   22 domains/FA/spec.md#28                              0.521 'FADTC'
+   23 domains/DM/spec.md#12                              0.520 'DTHDTC'
+   24 domains/BE/spec.md#19                              0.518 'BEDTC'
+   25 domains/GF/spec.md#50                              0.518 'GFDTC'
+   26 domains/ML/spec.md#22                              0.518 'MLDTC'
+   27 domains/CE/spec.md#20                              0.518 'CEDTC'
+   28 domains/SR/spec.md#32                              0.517 'SRDTC'
+   29 domains/LB/spec.md#51                              0.515 'LBDTC'
+   30 domains/TR/spec.md#30                              0.513 'TRDTC'
+  bm25 top30:
+    1 chapters/ch04_general_assumptions.md#25            7.886 '4.4.1 Formats for Date/Time Variables'
+    2 model/02_observation_classes.md#6                  6.010 '3.1.5 Timing Variables for All Classes'
+    3 chapters/ch04_general_assumptions.md#27            5.986 '4.4.3 Intervals of Time and Use of Duration for --DUR Variables'
+    4 VARIABLE_INDEX.md#35                               4.868 'DM — Demographics (Special-Purpose)'
+    5 VARIABLE_INDEX.md#77                               4.733 'TD — Trial Disease Assessments (Trial Design)'
+    6 domains/ML/spec.md#31                              4.672 'MLELTM'
+    7 VARIABLE_INDEX.md#52                               4.599 'ML — Meal Data (Interventions)'
+    8 domains/NV/spec.md#39                              4.579 'NVELTM'
+    9 domains/SR/spec.md#36                              4.579 'SRELTM'
+   10 domains/EG/spec.md#41                              4.579 'EGELTM'
+   11 chapters/ch04_general_assumptions.md#26            4.576 '4.4.2 Date/Time Precision'
+   12 domains/IS/spec.md#51                              4.557 'ISELTM'
+   13 domains/MB/spec.md#44                              4.557 'MBELTM'
+   14 domains/QS/spec.md#30                              4.557 'QSELTM'
+   15 domains/LB/spec.md#57                              4.557 'LBELTM'
+   16 domains/VS/spec.md#35                              4.557 'VSELTM'
+   17 chapters/ch04_general_assumptions.md#28            4.525 '4.4.4 Use of the Study Day Variables'
+   18 domains/PR/spec.md#38                              4.486 'PRELTM'
+   19 domains/SR/spec.md#32                              4.473 'SRDTC'
+   20 domains/MI/spec.md#35                              4.465 'MIDTC'
+   21 domains/TD/spec.md#5                               4.465 'TDTGTPAI'
+   22 domains/RS/spec.md#33                              4.457 'RSDTC'
+   23 domains/ML/spec.md#22                              4.457 'MLDTC'
+   24 domains/CP/spec.md#55                              4.457 'CPDTC'
+   25 domains/PE/spec.md#28                              4.457 'PEDTC'
+   26 domains/RS/spec.md#37                              4.452 'RSELTM'
+   27 domains/RP/spec.md#33                              4.452 'RPELTM'
+   28 domains/PR/spec.md#32                              4.449 'PRENDTC'
+   29 domains/SV/spec.md#12                              4.449 'SVENDTC'
+   30 domains/DV/spec.md#13                              4.449 'DVENDTC'
+  fused 16-40:
+   16 VARIABLE_INDEX.md#52
+   17 domains/DS/spec.md#13
+   18 domains/NV/spec.md#39
+   19 domains/IS/spec.md#45
+   20 domains/SR/spec.md#36
+   21 domains/MS/spec.md#51
+   22 domains/EG/spec.md#41
+   23 domains/HO/spec.md#18
+   24 chapters/ch04_general_assumptions.md#26
+   25 domains/BS/spec.md#28
+   26 domains/IS/spec.md#51
+   27 domains/MB/spec.md#44
+   28 domains/VS/spec.md#31
+   29 domains/QS/spec.md#30
+   30 domains/SC/spec.md#22
+   31 domains/LB/spec.md#57
+   32 domains/SS/spec.md#20
+   33 domains/VS/spec.md#35
+   34 domains/MH/spec.md#20
+   35 chapters/ch04_general_assumptions.md#28
+   36 domains/CV/spec.md#35
+   37 domains/PR/spec.md#38
+   38 domains/BE/spec.md#20
+   39 domains/FT/spec.md#31
+   40 domains/MI/spec.md#35
+  BM25 query tokens: ['8601', 'dtc', 'iso', '么写', '分日', '变量', '只知', '年月', '怎么', '日期', '知道', '道年', '部分', '量的']
+================================================================================
+chapters/ch04_general_assumptions.md#26 {'file_type': 'chapter', 'chunk_size_tokens': 1194, 'cdisc_section_id': '4.4.2', 'section': '4.4.2 Date/Time Precision', 'chunk_index': 26, 'kb_commit_sha': 'b2bd8376e51e4d9e751fc49834a87a103a722b2e', 'ingest_at': '2026-11-28', 'source': 'chapters/ch04_general_assumptions.md'}
+4629 chars
+### 4.4.2 Date/Time Precision
+
+The concept of representing date/time precision is handled through use of the ISO 8601 standard. According to ISO 8601, precision (also referred to by ISO 8601 as "completeness" or "representations with reduced accuracy") can be inferred from the presence or absence of components in the date and/or time values. Missing components are represented by right truncation or a hyphen (for intermediate components that are missing). If the date and time values are completely missing, the SDTM date field should be null. Every component except year is represented as 2 digits. Years are represented as 4 digits; for all other components, 1-digit numbers are always padded with a leading zero.
+
+The following table provides examples of ISO 8601 representations of complete and truncated date/time values using ISO 8601 "appropriate right truncations" of incomplete date/time representations. Note that if no time component is represented, the [T] time designator (in addition to the missing time) must be omitted in ISO 8601 representation.
+
+|   | Date and Time as Originally Recorded | Precision | ISO 8601 Date/Time |
+|---|--------------------------------------|-----------|-------------------|
+| 1 | December 15, 2003 13:14:17.123 | Date/time, including fractional seconds | 2003-12-15T13:14:17.123 |
+| 2 | December 15, 2003 13:14:17 | Date/time to the nearest second | 2003-12-15T13:14:17 |
+| 3 | December 15, 2003 13:14 | Unknown seconds | 2003-12-15T13:14 |
+| 4 | December 15, 2003 13 | Unknown minutes and seconds | 2003-12-15T13 |
+| 5 | December 15, 2003 | Unknown time | 2003-12-15 |
+| 6 | December, 2003 | Unknown day and time | 2003-12 |
+| 7 | 2003 | Unknown month, day, and time | 2003 |
+
+This date and date/time model also provides for imprecise or estimated dat
+================================================================================
+domains/CP/spec.md#55 {'kb_commit_sha': 'b2bd8376e51e4d9e751fc49834a87a103a722b2e', 'domain': 'CP', 'chunk_size_tokens': 74, 'section': 'CPDTC', 'chunk_index': 55, 'source': 'domains/CP/spec.md', 'file_type': 'spec', 'ingest_at': '2026-11-28'}
+264 chars
+### CPDTC
+- **Order:** 56
+- **Label:** Date/Time of Collection
+- **Type:** Char
+- **Controlled Terms:** ISO 8601 datetime or interval
+- **Role:** Timing
+- **Core:** Exp
+- **CDISC Notes:** Date/time of specimen collection represented in ISO 8601 character format.
+
+
+================================================================================
+domains/DS/spec.md#12 {'domain': 'DS', 'section': 'DSDTC', 'file_type': 'spec', 'ingest_at': '2026-11-28', 'chunk_size_tokens': 77, 'kb_commit_sha': 'b2bd8376e51e4d9e751fc49834a87a103a722b2e', 'source': 'domains/DS/spec.md', 'chunk_index': 12}
+288 chars
+### DSDTC
+- **Order:** 13
+- **Label:** Date/Time of Collection
+- **Type:** Char
+- **Controlled Terms:** ISO 8601 datetime or interval
+- **Role:** Timing
+- **Core:** Perm
+- **CDISC Notes:** Collection date and time of the disposition observation represented in ISO 8601 character format.
+
+
+================================================================================
+domains/DM/spec.md#0 {'chunk_index': 0, 'section': 'STUDYID', 'chunk_size_tokens': 56, 'source': 'domains/DM/spec.md', 'file_type': 'spec', 'kb_commit_sha': 'b2bd8376e51e4d9e751fc49834a87a103a722b2e', 'ingest_at': '2026-11-28', 'domain': 'DM'}
+189 chars
+### STUDYID
+- **Order:** 1
+- **Label:** Study Identifier
+- **Type:** Char
+- **Controlled Terms:** 
+- **Role:** Identifier
+- **Core:** Req
+- **CDISC Notes:** Unique identifier for a study.
+
+
+================================================================================
+VARIABLE_INDEX.md#35 {'ingest_at': '2026-11-28', 'class': 'Special-Purpose', 'domain': 'DM', 'kb_commit_sha': 'b2bd8376e51e4d9e751fc49834a87a103a722b2e', 'chunk_size_tokens': 659, 'chunk_index': 35, 'source': 'VARIABLE_INDEX.md', 'section': 'DM — Demographics (Special-Purpose)', 'file_type': 'variable_index'}
+2425 chars
+### DM — Demographics (Special-Purpose)
+
+| Variable | Label | Type | Role | Core | CT |
+|--------|-------|------|------|------|----|
+| SUBJID | Subject Identifier for the Study | Char | Topic | Req | — |
+| RFSTDTC | Subject Reference Start Date/Time | DateTime | Record Qualifier | Exp | ISO 8601 datetime or interval |
+| RFENDTC | Subject Reference End Date/Time | DateTime | Record Qualifier | Exp | ISO 8601 datetime or interval |
+| RFXSTDTC | Date/Time of First Study Treatment | Char | Record Qualifier | Exp | ISO 8601 datetime or interval |
+| RFXENDTC | Date/Time of Last Study Treatment | Char | Record Qualifier | Exp | ISO 8601 datetime or interval |
+| RFCSTDTC | Date/Time of First Challenge Agent Admin | Char | Record Qualifier | Perm | ISO 8601 datetime or interval |
+| RFCENDTC | Date/Time of Last Challenge Agent Admin | Char | Record Qualifier | Perm | ISO 8601 datetime or interval |
+| RFICDTC | Date/Time of Informed Consent | Char | Record Qualifier | Exp | ISO 8601 datetime or interval |
+| RFPENDTC | Date/Time of End of Participation | Char | Record Qualifier | Exp | ISO 8601 datetime or interval |
+| DTHDTC | Date/Time of Death | Char | Record Qualifier | Exp | ISO 8601 datetime or interval |
+| DTHFL | Subject Death Flag | Char | Record Qualifier | Exp | C66742 |
+| SITEID | Study Site Identifier | Char | Record Qualifier | Req | — |
+| INVID | Investigator Identifier | Char | Record Qualifier | Perm | — |
+| INVNAM | Investigator Name | Char | Synonym Qualifier | Perm | — |
+| BRTHDTC | Date/Time of Birth | Char | Record Qualifier | Perm | ISO 8601 datetime or interval |
+| AGE | Age | Num | Record Qualifier | Exp | — |
+| AGEU | Age Units | Char | Variable Qualifier | Exp | C66781 |
+| SEX | Sex | Char | Record Qualifier | Req | C66731 |
+| RACE | Race | Char | Record 

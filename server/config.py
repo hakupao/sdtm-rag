@@ -216,6 +216,23 @@ class Settings(BaseSettings):
     # 可默认开。关掉退回 bm25s 内置 english stopwords (T6 之前的行为)。
     bm25_query_stopwords_enabled: bool = True
 
+    # F-2 (retrieval gaps, 2026-12): for "which variables of domain X are Req / Timing /
+    # Num" asks the answer is a whole column, which no per-variable chunk can be ranked
+    # for. Three default-on kill switches (env SDTM_RAG_<NAME>=false rolls each back to
+    # the previous behaviour; none needs a re-ingest or a meta.yaml rebuild):
+    #   domain_attribute_facts — structured facts list the domain's variables grouped by
+    #     the asked attribute, and a named variable's line uses the asked domain's own
+    #     values instead of the first-seen domain's (server/structured_answer.py);
+    #   spec_seat_by_ask — S1's spec seats go to the variables the question names /
+    #     filters on instead of the file's top cosine rows (server/rag.py).
+    # F-1: generic_var_usage_inject — a non-distribution ask naming a '--' generic
+    #     variable adds up to 3 General-Assumptions (ch04) chunks that are not already
+    #     safely in the result (one per five seats: 3 at top_k 15, 1 at 8).
+    # Evidence: .work/13_retrieval_gaps/ (held-out sets + paired gates).
+    domain_attribute_facts_enabled: bool = True
+    spec_seat_by_ask_enabled: bool = True
+    generic_var_usage_inject_enabled: bool = True
+
     # ── Answer-side trust guardrail (system-prompt only; orthogonal to retrieval) ──
     # Two grounding rules appended to the system prompt that forbid the answering
     # model from emitting content the retrieved context does not contain:

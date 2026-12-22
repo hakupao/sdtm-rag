@@ -1,0 +1,18 @@
+{
+ "id": "C10",
+ "finish_reason": "stop",
+ "expect_n": 7,
+ "missing": [],
+ "extra": [],
+ "n_citations": 3,
+ "citations_unmatched": [],
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "checkable_counts": [],
+ "dm_spec_seats": [
+  "STUDYID",
+  "DOMAIN",
+  "USUBJID"
+ ],
+ "answer": "HOドメインでRole = Identifierとなっている変数は、以下の7つです。\n\n| 変数 | Label | Core |\n|---|---|---|\n| STUDYID | Study Identifier | Req |\n| DOMAIN | Domain Abbreviation | Req |\n| USUBJID | Unique Subject Identifier | Req |\n| HOSEQ | Sequence Number | Req |\n| HOGRPID | Group ID | Perm |\n| HOREFID | Reference ID | Perm |\n| HOSPID | Sponsor-Defined Identifier | Perm |\n\n[Source: domains/HO/spec.md]\n\nSTUDYID、DOMAIN、USUBJIDのCoreは spec.md で確認できます [Source: domains/HO/spec.md]。HOSEQ、HOGRPID、HOREFID、HOSPIDのCoreは VARIABLE_INDEX.md の HO の行から取得しています [Source: VARIABLE_INDEX.md — HO — Healthcare Encounters (Events)]。"
+}

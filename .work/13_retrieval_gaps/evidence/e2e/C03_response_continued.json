@@ -1,0 +1,18 @@
+{
+ "id": "C03",
+ "what": "续写一轮",
+ "finish_reason_round2": "stop",
+ "expect_n": 9,
+ "missing": [],
+ "extra": [],
+ "n_citations": 6,
+ "citations_unmatched": [
+  "chapters/ch04_general_assumptions.md"
+ ],
+ "gate_violations": [],
+ "round2_tokens_in_out": [
+  22983,
+  446
+ ],
+ "answer": "在 TU 域中，Core 为 **Exp（Expected）** 的变量共 9 个：**TULNKID、TUORRES、TUSTRESC、TULOC、TUMETHOD、TULOBXFL、TUEVAL、VISITNUM、TUDTC** [Source: domains/TU/spec.md]。\n\n| 变量 | Label | Type | Role | Core | Controlled Terms |\n|---|---|---|---|---|---|\n| TULNKID | Link ID | Char | Identifier | Exp | — |\n| TUORRES | Tumor/Lesion ID Result | Char | Result Qualifier | Exp | — |\n| TUSTRESC | Tumor/Lesion ID Result Std. Format | Char | Result Qualifier | Exp | C123650 |\n| TULOC | Location of the Tumor/Lesion | Char | Record Qualifier | Exp | C74456 |\n| TUMETHOD | Method of Identification | Char | Record Qualifier | Exp | C85492 |\n| TULOBXFL | Last Observation Before Exposure Flag | Char | Record Qualifier | Exp | C66742 |\n| TUEVAL | Evaluator | Char | Record Qualifier | Exp | C78735 |\n| VISITNUM | 上下文中未提供其 Label/Type/Role | — | — | Exp | — |\n| TUDTC | Date/Time of Tumor/Lesion Identification | Char | Timing | Exp | ISO 8601 datetime or interval |\n\n[Source: VARIABLE_INDEX.md, TU 分组表；Controlled Terms 参见 domains/TU/spec.md]\n\n补充说明：\n\n- **关于“允许空值”的含义**：检索到的上下文只给出了各变量的 Core 值，没有给出 Exp 的正式定义。“列必须保留、值可为空”是 SDTMIG 中对 Expected 补充说明的续写：\n\n- **关于\"允许空值\"的含义**：检索到的上下文只给出了各变量的 Core 值，没有给出 Exp 的正式定义。\"列必须保留、值可为空\"是 SDTMIG 中对 Expected 变量的通常理解，但本次检索内容未包含该定义原文，因此无法在此直接引用。若需要严格的定义依据，应查阅 SDTMIG v3.4 的 Core 定义章节（知识库中对应 [Source: chapters/ch04_general_assumptions.md] §4.1 的 Core 定义部分，但本次未检索到该段落）。\n\n- **关于 VISITNUM**：上表中 VISITNUM 的 Label、Type、Role 在本次检索上下文中未提供，我未予以补全。其 Core 值 Exp 来自 [Source: domains/TU/spec.md] 的结构化事实。\n\n- **关于 TUDTC 与 TULOC 的 CT**：TULOC 的受控术语为 Anatomical Location（C74456），TUDTC 的 Controlled Terms 字段在源文件中标注为 ISO 8601 格式，而非 codelist。两者均来自 [Source: VARIABLE_INDEX.md] 与 [Source: domains/TU/spec.md]。"
+}

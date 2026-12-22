@@ -1,0 +1,57 @@
+{
+ "id": "h2_08",
+ "kind": "attr_filter",
+ "question": "Which variables in the EX domain have the Role Timing?",
+ "finish_reason": "stop",
+ "prompt_tokens": 20804,
+ "completion_tokens": 861,
+ "cost_usd": 0.00251,
+ "has_facts": true,
+ "gate_violations": [
+  {
+   "subject": "EX",
+   "kind": "variables",
+   "expected": 37,
+   "stated": 12
+  }
+ ],
+ "gate_changed_answer": true,
+ "n_citations": 4,
+ "citations_unmatched": [],
+ "sources": [
+  "chapters/ch04_general_assumptions.md",
+  "domains/CM/spec.md",
+  "domains/EC/assumptions.md",
+  "domains/EC/spec.md",
+  "domains/EX/assumptions.md",
+  "domains/EX/examples.md",
+  "domains/EX/spec.md",
+  "model/02_observation_classes.md"
+ ],
+ "top15": [
+  "domains/EX/assumptions.md#1",
+  "domains/EX/spec.md#25",
+  "domains/EX/spec.md#26",
+  "domains/EX/spec.md#27",
+  "domains/EX/assumptions.md#4",
+  "domains/EX/assumptions.md#0",
+  "domains/EX/assumptions.md#6",
+  "domains/EX/assumptions.md#5",
+  "domains/EC/spec.md#46",
+  "chapters/ch04_general_assumptions.md#24",
+  "domains/EC/assumptions.md#1",
+  "domains/EX/examples.md#0",
+  "model/02_observation_classes.md#6",
+  "domains/CM/spec.md#42",
+  "domains/EX/examples.md#2"
+ ],
+ "expect_n": 12,
+ "said_expected": 12,
+ "missing": [],
+ "extra": [
+  "EXDOSE",
+  "EXTRT"
+ ],
+ "answer": "The EX domain has **12 variables with Role = Timing**, based on the structured metadata from `domains/EX/spec.md`:\n\n1. TAETORD\n2. EPOCH\n3. EXSTDTC\n4. EXENDTC\n5. EXSTDY\n6. EXENDY\n7. EXDUR\n8. EXTPT\n9. EXTPTNUM\n10. EXELTM\n11. EXTPTREF\n12. EXRFTDTC\n\n**[Source: domains/EX/spec.md]**\n\nThe retrieved context includes full definitions for only three of them:\n\n- **TAETORD**: Label \"Planned Order of Element within Arm\", Type Num, Role Timing, Core Perm. Number giving the planned order of the element within the arm. **[Source: domains/EX/spec.md]**\n- **EPOCH**: Label \"Epoch\", Type Char, Role Timing, Core Perm, Controlled Terms (EPOCH) C99079. Trial epoch of the exposure record, e.g., \"RUN-IN\", \"TREATMENT\". **[Source: domains/EX/spec.md]**\n- **EXSTDTC**: Label \"Start Date/Time of Treatment\", Type Char, Role Timing, Core Exp, ISO 8601 datetime or interval. The date/time when administration of the treatment indicated by EXTRT and EXDOSE began. **[Source: domains/EX/spec.md]**\n\nLabels, types, and core values for the other nine variables are not in the retrieved context, so I can't give them here. Consult `domains/EX/spec.md` for those definitions.\n\n---\n\n**Authoritative correction (SDTM metadata):**\n- EX contains exactly 37 variables.",
+ "raw_answer": "The EX domain has **12 variables with Role = Timing**, based on the structured metadata from `domains/EX/spec.md`:\n\n1. TAETORD\n2. EPOCH\n3. EXSTDTC\n4. EXENDTC\n5. EXSTDY\n6. EXENDY\n7. EXDUR\n8. EXTPT\n9. EXTPTNUM\n10. EXELTM\n11. EXTPTREF\n12. EXRFTDTC\n\n**[Source: domains/EX/spec.md]**\n\nThe retrieved context includes full definitions for only three of them:\n\n- **TAETORD**: Label \"Planned Order of Element within Arm\", Type Num, Role Timing, Core Perm. Number giving the planned order of the element within the arm. **[Source: domains/EX/spec.md]**\n- **EPOCH**: Label \"Epoch\", Type Char, Role Timing, Core Perm, Controlled Terms (EPOCH) C99079. Trial epoch of the exposure record, e.g., \"RUN-IN\", \"TREATMENT\". **[Source: domains/EX/spec.md]**\n- **EXSTDTC**: Label \"Start Date/Time of Treatment\", Type Char, Role Timing, Core Exp, ISO 8601 datetime or interval. The date/time when administration of the treatment indicated by EXTRT and EXDOSE began. **[Source: domains/EX/spec.md]**\n\nLabels, types, and core values for the other nine variables are not in the retrieved context, so I can't give them here. Consult `domains/EX/spec.md` for those definitions."
+}

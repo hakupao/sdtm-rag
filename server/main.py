@@ -63,8 +63,9 @@ def maybe_build_answerer(s):
             from server.graph_engine import GraphEngine
             engine = GraphEngine(store)
         if s.structured_answer_enabled:
-            from server.structured_answer import StructuredAnswerer
-            answerers.append(StructuredAnswerer(store))
+            from server.structured_answer import build_structured_answerer
+            answerers.append(build_structured_answerer(
+                store, s.kb_root, s.domain_attribute_facts_enabled))
         if s.aggregate_answer_enabled:
             from server.aggregate_answer import AggregateAnswerer
             answerers.append(AggregateAnswerer(engine))
@@ -208,6 +209,9 @@ async def lifespan(app: FastAPI):
         hybrid_alpha=s.hybrid_alpha,
         hybrid_pool=s.hybrid_pool,
         bm25_query_stopwords=s.bm25_query_stopwords_enabled,
+        # Retrieval-gap levers (F-2 spec seats / F-1 generic-variable usage; see config.py).
+        spec_seat_by_ask=s.spec_seat_by_ask_enabled,
+        generic_var_usage_inject=s.generic_var_usage_inject_enabled,
         # Answer-side trust guardrail (system-prompt grounding rules; default on).
         prompt_guardrail_enabled=s.prompt_guardrail_enabled,
         # 联网参考通道的 Rule 9 反捏造边界 (system prompt 侧; 默认开, 见 config.py)。

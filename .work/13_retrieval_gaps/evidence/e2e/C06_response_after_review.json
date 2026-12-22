@@ -1,0 +1,26 @@
+{
+ "id": "C06",
+ "finish_reason": "stop",
+ "expect_n": 5,
+ "missing": [],
+ "extra": [
+  "BESEQ",
+  "BETERM",
+  "DOMAIN",
+  "STUDYID",
+  "USUBJID"
+ ],
+ "n_citations": 3,
+ "citations_unmatched": [
+  "knowledge_base/VARIABLE_INDEX.md — BE — Biospecimen Events (Events)"
+ ],
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "checkable_counts": [],
+ "dm_spec_seats": [
+  "BEREFID",
+  "VISITNUM",
+  "BEDTC"
+ ],
+ "answer": "BE ドメインで列を用意することが期待される変数（Core = **Exp**）は、次の 5 つです。\n\n- **BEREFID**（Reference ID, Identifier）\n- **VISITNUM**（Visit Number, Timing）\n- **BEDTC**（Date/Time of Specimen Collection, Timing）\n- **BESTDTC**（Start Date/Time of Biospecimen Event, Timing）\n- **BEENDTC**（End Date/Time of Biospecimen Event, Timing）\n\n[Source: domains/BE/spec.md]（Core 別の一覧は Structured Facts および各変数の Core 項目）\n[Source: knowledge_base/VARIABLE_INDEX.md — BE — Biospecimen Events (Events)]\n\nなお、Core = Req（必須）は STUDYID, DOMAIN, USUBJID, BESEQ, BETERM の 5 変数で、値が必ず必要です。Core = Perm（任意）は残りの 15 変数です。[Source: domains/BE/spec.md]\n\nご注意: 取得したコンテキストには Core 値（Req/Exp/Perm）の定義文は含まれていません。「Exp は列として含める必要があるが、データが収集されていない場合は値が空でもよい」という一般的な解釈は SDTMIG の標準的な定義に基づくもので、今回の取得文脈からは直接確認できていません。正確な定義は SDTMIG v3.4 の Core 定義（一般仮定の章）でご確認ください。"
+}

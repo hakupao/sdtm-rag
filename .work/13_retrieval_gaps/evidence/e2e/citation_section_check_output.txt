@@ -1,0 +1,1 @@
+{"answers": 32, "cites": 181, "spec_cites": 101, "spec_with_var": 35, "var_block_missing": 0, "facts_with_path": 14, "facts_without_path": 0}

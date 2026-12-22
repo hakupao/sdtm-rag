@@ -1,0 +1,132 @@
+{
+ "calls_total": 38,
+ "cost_usd_total": 0.1011,
+ "rows": [
+  {
+   "id": "h2_08",
+   "finish_reason": "stop",
+   "expect_n": 12,
+   "missing": [],
+   "extra": [],
+   "n_citations": 5,
+   "citations_unmatched": [],
+   "gate_violations": [],
+   "gate_changed_answer": false,
+   "checkable_counts": [
+    [
+     "EX",
+     "variables",
+     37,
+     [
+      1,
+      2,
+      5,
+      8,
+      9,
+      12
+     ]
+    ]
+   ],
+   "dm_spec_seats": [
+    "TAETORD",
+    "EPOCH",
+    "EXSTDTC"
+   ]
+  },
+  {
+   "id": "h2_03",
+   "finish_reason": "stop",
+   "expect_n": 16,
+   "missing": [],
+   "extra": [
+    "DOMAIN",
+    "SCORRES",
+    "SCSEQ",
+    "SCSTRESC",
+    "SCTEST",
+    "SCTESTCD",
+    "STUDYID",
+    "USUBJID"
+   ],
+   "n_citations": 4,
+   "citations_unmatched": [],
+   "gate_violations": [],
+   "gate_changed_answer": false,
+   "checkable_counts": [],
+   "dm_spec_seats": [
+    "SCGRPID",
+    "SCSPID",
+    "SCCAT"
+   ]
+  },
+  {
+   "id": "h2_12",
+   "finish_reason": "stop",
+   "expect_n": 1,
+   "missing": [],
+   "extra": [
+    "ARM",
+    "DOMAIN",
+    "ELEMENT",
+    "EPOCH",
+    "ETCD",
+    "STUDYID",
+    "TABRANCH",
+    "TAETORD",
+    "TATRANS"
+   ],
+   "n_citations": 2,
+   "citations_unmatched": [],
+   "gate_violations": [],
+   "gate_changed_answer": false,
+   "checkable_counts": [],
+   "dm_spec_seats": [
+    "ARMCD",
+    "Related Domains",
+    "TABRANCH"
+   ]
+  },
+  {
+   "id": "C06",
+   "finish_reason": "stop",
+   "expect_n": 5,
+   "missing": [],
+   "extra": [
+    "BESEQ",
+    "BETERM",
+    "DOMAIN",
+    "STUDYID",
+    "USUBJID"
+   ],
+   "n_citations": 3,
+   "citations_unmatched": [
+    "knowledge_base/VARIABLE_INDEX.md — BE — Biospecimen Events (Events)"
+   ],
+   "gate_violations": [],
+   "gate_changed_answer": false,
+   "checkable_counts": [],
+   "dm_spec_seats": [
+    "BEREFID",
+    "VISITNUM",
+    "BEDTC"
+   ]
+  },
+  {
+   "id": "C10",
+   "finish_reason": "stop",
+   "expect_n": 7,
+   "missing": [],
+   "extra": [],
+   "n_citations": 3,
+   "citations_unmatched": [],
+   "gate_violations": [],
+   "gate_changed_answer": false,
+   "checkable_counts": [],
+   "dm_spec_seats": [
+    "STUDYID",
+    "DOMAIN",
+    "USUBJID"
+   ]
+  }
+ ]
+}

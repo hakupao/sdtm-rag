@@ -1,0 +1,49 @@
+{
+ "id": "h2_05",
+ "kind": "attr_filter",
+ "question": "RELREC 数据集里哪些变量是 Req (必需) 的?",
+ "finish_reason": "stop",
+ "prompt_tokens": 23162,
+ "completion_tokens": 827,
+ "cost_usd": 0.00273,
+ "has_facts": true,
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "n_citations": 6,
+ "citations_unmatched": [],
+ "sources": [
+  "VARIABLE_INDEX.md",
+  "chapters/ch08_relationships.md",
+  "domains/RELREC/assumptions.md",
+  "domains/RELREC/spec.md",
+  "domains/TR/assumptions.md",
+  "model/06_relationship_datasets.md"
+ ],
+ "top15": [
+  "domains/RELREC/assumptions.md#1",
+  "domains/RELREC/spec.md#0",
+  "domains/RELREC/spec.md#1",
+  "domains/RELREC/spec.md#3",
+  "VARIABLE_INDEX.md#63",
+  "chapters/ch08_relationships.md#1",
+  "domains/RELREC/assumptions.md#0",
+  "model/06_relationship_datasets.md#1",
+  "chapters/ch08_relationships.md#2",
+  "chapters/ch08_relationships.md#0",
+  "domains/RELREC/spec.md#6",
+  "domains/TR/assumptions.md#2",
+  "chapters/ch08_relationships.md#12",
+  "VARIABLE_INDEX.md#17",
+  "chapters/ch08_relationships.md#3"
+ ],
+ "expect_n": 4,
+ "said_expected": 4,
+ "missing": [],
+ "extra": [
+  "IDVARVAL",
+  "RELTYPE",
+  "USUBJID"
+ ],
+ "answer": "RELREC 中 Core 为 **Req** 的变量共 4 个：STUDYID、RDOMAIN、IDVAR、RELID。\n\n| Variable | Label | Type | Role | Core | Controlled Terms |\n|---|---|---|---|---|---|\n| STUDYID | Study Identifier | Char | Identifier | Req | — |\n| RDOMAIN | Related Domain Abbreviation | Char | Identifier | Req | (DOMAIN) C66734 |\n| IDVAR | Identifying Variable | Char | Identifier | Req | * (可能受 CT 约束) |\n| RELID | Relationship Identifier | Char | Record Qualifier | Req | — |\n\n各变量的说明：\n- **STUDYID**：研究的唯一标识符。 [Source: domains/RELREC/spec.md -- STUDYID]\n- **RDOMAIN**：父记录所属域的缩写。 [Source: domains/RELREC/spec.md -- RDOMAIN]\n- **IDVAR**：通用观察类数据集中用于识别相关记录的标识变量名称，例如 --SEQ、--GRPID。 [Source: domains/RELREC/spec.md -- IDVAR]\n- **RELID**：在 USUBJID 内唯一的关系标识符，同一 USUBJID 下具有相同 RELID 的记录被视为相关。 [Source: domains/RELREC/spec.md -- RELID]\n\n其余变量的 Core 为：USUBJID、IDVARVAL、RELTYPE 为 Exp（有条件的期望）。 [Source: domains/RELREC/spec.md（结构化事实）]\n\nSDTMIG 第 8.2.1 节的 RELREC 规格表中，这四个变量的 Core 同样标为 Req。 [Source: chapters/ch08_relationships.md -- 8.2.1 Related Records (RELREC)]",
+ "raw_answer": "RELREC 中 Core 为 **Req** 的变量共 4 个：STUDYID、RDOMAIN、IDVAR、RELID。\n\n| Variable | Label | Type | Role | Core | Controlled Terms |\n|---|---|---|---|---|---|\n| STUDYID | Study Identifier | Char | Identifier | Req | — |\n| RDOMAIN | Related Domain Abbreviation | Char | Identifier | Req | (DOMAIN) C66734 |\n| IDVAR | Identifying Variable | Char | Identifier | Req | * (可能受 CT 约束) |\n| RELID | Relationship Identifier | Char | Record Qualifier | Req | — |\n\n各变量的说明：\n- **STUDYID**：研究的唯一标识符。 [Source: domains/RELREC/spec.md -- STUDYID]\n- **RDOMAIN**：父记录所属域的缩写。 [Source: domains/RELREC/spec.md -- RDOMAIN]\n- **IDVAR**：通用观察类数据集中用于识别相关记录的标识变量名称，例如 --SEQ、--GRPID。 [Source: domains/RELREC/spec.md -- IDVAR]\n- **RELID**：在 USUBJID 内唯一的关系标识符，同一 USUBJID 下具有相同 RELID 的记录被视为相关。 [Source: domains/RELREC/spec.md -- RELID]\n\n其余变量的 Core 为：USUBJID、IDVARVAL、RELTYPE 为 Exp（有条件的期望）。 [Source: domains/RELREC/spec.md（结构化事实）]\n\nSDTMIG 第 8.2.1 节的 RELREC 规格表中，这四个变量的 Core 同样标为 Req。 [Source: chapters/ch08_relationships.md -- 8.2.1 Related Records (RELREC)]"
+}

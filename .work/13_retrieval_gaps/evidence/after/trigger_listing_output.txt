@@ -1,0 +1,33 @@
+== 140: 140 题, 属性表触发 7 题
+  q02    域=['DM'] 属性=['Core'] 取值=['Req'] 新增 438 字符 | What are the required (Core=Req) variables in the DM domain?
+  q10    域=['TR', 'RS'] 属性=['Role'] 取值=['Identifier'] 新增 1412 字符 | In oncology studies, how are the TR (Tumor/Lesion Results) domain and RS (Disease Response) domain linked together, and which specific identifier vari
+  q128   域=['VS'] 属性=['Core'] 取值=['Req', 'Exp'] 新增 503 字符 | We're standing up the Vital Signs dataset for a new study. What does a single record in this dataset represent, and which of the result-related variab
+  q132   域=['HO'] 属性=['Core', 'Role'] 取值=['Exp', 'Topic'] 新增 995 字符 | For the Healthcare Encounters dataset: what does each record represent, what kind of content goes into its topic variable, and which date variable is 
+  q133   域=['TU'] 属性=['Role'] 取值=['Topic'] 新增 605 字符 | Our oncology study uses the Tumor/Lesion Identification dataset. How granular is each record in it, which variable serves as the topic, and what examp
+  q134   域=['CM'] 属性=['Core', 'Role'] 取值=['Req', 'Identifier'] 新增 1214 字符 | In the Concomitant Medications dataset, does each row correspond to one medication overall, or to something finer-grained? And aside from the study, d
+  q135   域=['DM'] 属性=['Role'] 取值=['Topic'] 新增 563 字符 | How is the Demographics dataset structured, which class does it belong to, and which variable carries the Topic role in it?
+== heldout_v1: 39 题, 属性表触发 13 题
+  h2_01  域=['PR'] 属性=['Core'] 取值=['Exp'] 新增 568 字符 | Which variables are Expected (Core = Exp) in the PR domain?
+  h2_02  域=['PR'] 属性=['Core'] 取值=['Exp'] 新增 568 字符 | PR 域里 Core = Exp 的变量有哪些?
+  h2_03  域=['SC'] 属性=['Core'] 取值=['Perm'] 新增 385 字符 | SC 域里哪些变量的 Core 是 Perm?
+  h2_04  域=['SC'] 属性=['Core'] 取值=['Perm'] 新增 385 字符 | Which variables have Core = Perm in the SC domain?
+  h2_05  域=['RELREC'] 属性=['Core'] 取值=['Req'] 新增 229 字符 | RELREC 数据集里哪些变量是 Req (必需) 的?
+  h2_06  域=['LB'] 属性=['Core'] 取值=['Req'] 新增 733 字符 | In the Laboratory Test Results dataset, which variables are Required?
+  h2_07  域=['EX'] 属性=['Role'] 取值=['Timing'] 新增 616 字符 | EX 域中 Role 为 Timing 的变量有哪些?
+  h2_08  域=['EX'] 属性=['Role'] 取值=['Timing'] 新增 616 字符 | Which variables in the EX domain have the Role Timing?
+  h2_09  域=['VS'] 属性=['Type'] 取值=['Num'] 新增 479 字符 | Which variables in the VS domain have the data type Num?
+  h2_10  域=['AE'] 属性=['Core'] 取值=['Exp'] 新增 690 字符 | AE 域有哪些 Expected (Exp) 变量?
+  h2_11  域=['SV'] 属性=['Core'] 取值=['Req'] 新增 322 字符 | List the Required variables of the SV domain.
+  h2_12  域=['TA'] 属性=['Role'] 取值=['Topic'] 新增 369 字符 | TA 域里哪个变量是 Topic 变量?
+  h2_13  域=['SM'] 属性=['Core'] 取值=['Req'] 新增 237 字符 | Which SM domain variables have Core = Req?
+== heldout_v2: 38 题, 属性表触发 10 题
+  C01    域=['MH'] 属性=['Role'] 取值=['Timing'] 新增 574 字符 | Medical History 数据集里，哪些变量属于时间类变量？
+  C02    域=['EG'] 属性=['Type'] 取值=['Num'] 新增 537 字符 | EG 域里哪些变量是数值型的？请列全。
+  C03    域=['TU'] 属性=['Core'] 取值=['Exp'] 新增 444 字符 | 肿瘤/病灶识别（Tumor/Lesion Identification）这个域里，哪些变量是“预期要有”的，也就是列必须保留但允许有空值？
+  C04    域=['IE'] 属性=['Core'] 取值=['Req'] 新增 303 字符 | Inclusion/Exclusion Criteria Not Met 数据集有哪些必填变量？
+  C05    域=['FA'] 属性=['Role'] 取值=[] 新增 632 字符 | FA 域里有哪些变量的角色是记录限定词？
+  C06    域=['BE'] 属性=['Core'] 取值=['Exp'] 新增 390 字符 | BEドメインで、原則として列を用意することが期待されている変数（値は空でもよいもの）はどれですか？
+  C07    域=['QS'] 属性=['Role'] 取值=['Timing'] 新增 688 字符 | Questionnaires（質問票）のデータセットに含まれるタイミング変数はどれですか？
+  C08    域=['PC'] 属性=['Type'] 取值=['Num'] 新增 511 字符 | PCドメインの変数のうち、数値型のものを一覧にしてください。
+  C09    域=['DV'] 属性=['Core'] 取值=['Perm'] 新增 288 字符 | Protocol Deviations（治験実施計画書からの逸脱）のドメインで、任意で入れればよい変数はどれですか？
+  C10    域=['HO'] 属性=['Role'] 取值=['Identifier'] 新增 579 字符 | HOドメインで識別子にあたる変数は何がありますか？

@@ -1,0 +1,5 @@
+mode=cdisc scored=140 baseline_recall_avg=0.9917
+[J] recall 下降 [] 上升 [] | top5_sources 变 4 题 | top15 变 8 题: ['q36', 'q68', 'q71', 'q78', 'q88', 'q89', 'q114', 'q119']
+[Ex_new1] recall 下降 [] 上升 [] | top5_sources 变 5 题 | top15 变 5 题: ['q36', 'q78', 'q88', 'q89', 'q119']
+[Ex_new2] recall 下降 [] 上升 [] | top5_sources 变 5 题 | top15 变 5 题: ['q36', 'q78', 'q88', 'q89', 'q119']
+[Ex_new3] recall 下降 [] 上升 [] | top5_sources 变 5 题 | top15 变 5 题: ['q36', 'q78', 'q88', 'q89', 'q119']

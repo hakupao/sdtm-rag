@@ -11,7 +11,12 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+import structlog
+
+from server.attribute_filter import META_KEY, parse_attribute_ask
 from server.meta_store import MetaStore
+
+log = structlog.get_logger()
 
 # Generic language shapes — NOT tied to any q-id or variable. Each cue gates firing.
 _COUNT_CUES = ("how many", "number of", "count of", "how much")
@@ -41,6 +46,10 @@ class CheckableCount:
     subject: str   # e.g. "TAETORD"
     kind: str      # "domains" | "variables"
     value: int     # e.g. 43
+    # Other counts that are legitimately stated about the same subject and must not be
+    # read as a misstatement of `value` (e.g. the sizes of a domain's attribute groups
+    # next to its total variable count). Empty for every pre-existing count.
+    also_ok: tuple[int, ...] = ()
 
 
 @dataclass
@@ -54,9 +63,92 @@ _VAR_TOKEN_RE = re.compile(r"\b[A-Z][A-Z0-9]{1,7}\b")
 _CT_TOKEN_RE = re.compile(r"\bC\d{4,6}\b")
 
 
+def _statable_counts(group_sizes: dict[str, int], asked: set[str], total: int) -> set[int]:
+    """Counts a correct answer may state about one attribute's grouping of a domain:
+    every group's size and its complement ("54 variables are not Required" — with the
+    three Core groups a complement is also every two-group sum: "24 are Required or
+    Expected"), plus the sum of the groups the question named and its complement ("38
+    variables with a Qualifier role"). Not every subset sum: nine Role groups would
+    allow almost any number and blind the gate."""
+    sizes = list(group_sizes.values())
+    out = set(sizes) | {total - n for n in sizes}
+    named = sum(n for val, n in group_sizes.items() if val in asked)
+    if named:
+        out |= {named, total - named}
+    return {n for n in out if 0 < n < total}
+
+
+# Value order of the grouped attribute lines; attributes not listed keep first-seen order.
+_GROUP_ORDER = {"Core": ("Req", "Exp", "Perm")}
+# Cap on domains one question gets an attribute table for (same cap as the S1 spec seats).
+_MAX_TABLE_DOMAINS = 3
+
+
 class StructuredAnswerer:
-    def __init__(self, store: MetaStore):
+    def __init__(self, store: MetaStore, lookup=None):
+        """`lookup` (a server.structured_lookup.StructuredLookup, shared vocabulary with
+        S1) switches on the per-domain attribute facts (F-2): the grouped attribute
+        table and domain-own values on the named-variable line. None = legacy output,
+        byte-identical to before the lever existed."""
         self.store = store
+        self.lookup = lookup
+
+    def _asked_domains(self, query: str) -> list[str]:
+        return self.lookup.query_domains(query) if self.lookup is not None else []
+
+    def _attribute_table(self, query: str) -> tuple[str, list[str]]:
+        """Variables of the asked domain(s) grouped by the asked attribute, from each
+        domain's OWN records — the deterministic answer to "which variables of X are
+        Req / Timing / Num", which per-variable chunks cannot be ranked for. Names the
+        source file per domain so the answer can cite a file that S1 also seats.
+        Returns (text, {domain: counts an answer may legitimately state about that
+        domain's variables besides the total}); ("", {}) when it does not apply."""
+        if self.lookup is None:
+            return "", {}
+        ask = parse_attribute_ask(query)
+        if ask is None:
+            return "", {}
+        if not self.lookup.has_domain_context(query):
+            return "", {}  # "required vars for the PR pipeline": PR is not a domain here
+        domains = self._asked_domains(query)
+        if not 1 <= len(domains) <= _MAX_TABLE_DOMAINS:
+            return "", {}
+        if self.lookup.names_domain_specific_variable(query):
+            return "", {}  # a question about one named variable, not about the variable set
+        lines: list[str] = []
+        covered: dict[str, set[int]] = {}
+        for dom in domains:
+            recs = self.store.domain_variable_records(dom)
+            if not recs:
+                continue
+            sizes = covered.setdefault(dom, set())
+            for attr in ask.attrs:
+                groups: dict[str, list[str]] = {}
+                for rec in recs:
+                    groups.setdefault(rec[META_KEY[attr]], []).append(rec["name"])
+                order = [v for v in _GROUP_ORDER.get(attr, ()) if v in groups]
+                order += [v for v in groups if v not in order]
+                lines.append(
+                    f"- Domain **{dom}** — variables grouped by {attr} "
+                    f"(from domains/{dom}/spec.md; all {len(recs)} variables, each listed once):"
+                )
+                # Each group line carries its domain: merge_facts de-dupes whole lines,
+                # and two domains often share a group verbatim ("Role = Identifier (2):
+                # STUDYID, DOMAIN") — without the domain the second one would be dropped.
+                lines += [f"  - {dom} — {attr} = {val} ({len(groups[val])}): {', '.join(groups[val])}"
+                          for val in order]
+                sizes.update(_statable_counts(
+                    {val: len(names) for val, names in groups.items()},
+                    {v for a, v in ask.values if a == attr}, len(recs)))
+            # a question filtering on several attributes at once ("Char AND Permissible")
+            # is answered with the size of the intersection
+            named = {a: {v for a2, v in ask.values if a2 == a} for a in ask.attrs}
+            if sum(1 for vals in named.values() if vals) >= 2:
+                both = sum(1 for r in recs
+                           if all(r[META_KEY[a]] in vals for a, vals in named.items() if vals))
+                if 0 < both < len(recs):
+                    sizes.add(both)
+        return "\n".join(lines), covered
 
     def _anchored_variables(self, query: str) -> list[str]:
         # only uppercase tokens that are real meta.yaml variables (entity anchoring)
@@ -76,6 +168,37 @@ class StructuredAnswerer:
         return [t for t in _VAR_TOKEN_RE.findall(query) if t in self.store.known_domains]
 
     def resolve(self, query: str) -> StructuredFacts | None:
+        base = self._resolve_entities(query)
+        try:
+            table, group_sizes = self._attribute_table(query)
+        except Exception:  # noqa: BLE001
+            # The table is an addition. If it breaks, keep the facts and the counting
+            # gate that existed before it (the router would otherwise drop them all with
+            # the exception) — and say so in the log rather than fail silently.
+            log.warning("attribute_table_failed", exc_info=True)
+            return base
+        if not table:
+            return base
+        if base is None:
+            return StructuredFacts(text_block=table)
+        # An answer to "which variables of EX are Timing" states GROUP sizes ("12 Timing
+        # variables"). The counting gate knew only the domain total (37) and read "12
+        # variables" next to "EX" as a wrong total, appending a correction (seen
+        # end-to-end, .work/13_retrieval_gaps/evidence/e2e h2_08). The counts the table
+        # supports (group sizes and their sums, see _statable_counts) are therefore
+        # allowed alongside the total; any other number is still a violation ("EX has
+        # 30 variables").
+        counts = [
+            CheckableCount(c.subject, c.kind, c.value,
+                           also_ok=tuple(sorted(group_sizes[c.subject] - {c.value})))
+            if c.kind == "variables" and c.subject in group_sizes else c
+            for c in base.checkable_counts
+        ]
+        return StructuredFacts(text_block=f"{base.text_block}\n{table}",
+                               checkable_counts=counts,
+                               advisory_block=base.advisory_block)
+
+    def _resolve_entities(self, query: str) -> StructuredFacts | None:
         intents = detect_intents(query)
         if not intents:
             return None  # must-not-fire: entity without capability intent
@@ -105,6 +228,7 @@ class StructuredAnswerer:
 
         lines_: list[str] = []
         counts: list[CheckableCount] = []
+        asked_domains = self._asked_domains(query)
 
         for var in dict.fromkeys(variables):  # de-dupe, preserve order
             attr = self.store.variable_attributes(var)
@@ -112,14 +236,31 @@ class StructuredAnswerer:
                 continue
             domains_ = self.store.domains_for_variable(var)
             n = len(domains_)
-            lines_.append(
-                f"- **{var}** — {attr['label']} "
-                f"(Role: {attr['role']}; Type: {attr['type']}; Core: {attr['core']})."
-            )
-            lines_.append(f"  Appears in exactly **{n}** SDTM domains: {', '.join(domains_)}.")
-            if attr["ct_codes"]:
+            # F-2: Role/Core differ across domains for some variables; `attr` is the
+            # first-seen domain's record. When the question names a domain that carries
+            # the variable, state THAT domain's values (and say which) — otherwise the
+            # block would contradict the grouped attribute table for the same domain.
+            own = [(d, rec) for d in asked_domains
+                   if (rec := self.store.variable_attributes_in_domain(var, d)) is not None]
+            if own:
+                lines_ += [
+                    f"- **{var}** in domain {d} — {rec['label']} "
+                    f"(Role: {rec['role']}; Type: {rec['type']}; Core: {rec['core']}) "
+                    f"[from domains/{d}/spec.md]."
+                    for d, rec in own
+                ]
+                # CT codes can be domain-specific too (FOCID carries C119013 only in OE)
+                ct_codes = list(dict.fromkeys(c for _d, rec in own for c in rec["ct_codes"]))
+            else:
+                ct_codes = attr["ct_codes"]
                 lines_.append(
-                    f"  Controlled-terminology codes: {', '.join(attr['ct_codes'])}."
+                    f"- **{var}** — {attr['label']} "
+                    f"(Role: {attr['role']}; Type: {attr['type']}; Core: {attr['core']})."
+                )
+            lines_.append(f"  Appears in exactly **{n}** SDTM domains: {', '.join(domains_)}.")
+            if ct_codes:
+                lines_.append(
+                    f"  Controlled-terminology codes: {', '.join(ct_codes)}."
                 )
             counts.append(CheckableCount(var, "domains", n))
 
@@ -161,6 +302,18 @@ class StructuredAnswerer:
         if not lines_:
             return None
         return StructuredFacts(text_block="\n".join(lines_), checkable_counts=counts)
+
+
+def build_structured_answerer(store: MetaStore, kb_root, attribute_facts: bool) -> StructuredAnswerer:
+    """The one assembly point for StructuredAnswerer (server/main.py and
+    eval/run_eval.py both call it, so prod and eval cannot wire it differently).
+    `attribute_facts` is the domain_attribute_facts lever: on -> the answerer shares
+    S1's domain/variable recogniser; off -> legacy output."""
+    lookup = None
+    if attribute_facts:
+        from server.structured_lookup import StructuredLookup  # lazy: avoids an import cycle
+        lookup = StructuredLookup(kb_root, store)
+    return StructuredAnswerer(store, lookup=lookup)
 
 
 def merge_facts(*facts: StructuredFacts | None) -> StructuredFacts | None:

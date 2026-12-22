@@ -1,0 +1,42 @@
+{
+ "id": "A03",
+ "kind": "chunk_id_any",
+ "question": "患者漏服了一次药，在 EC 域里是把剂量填 0，还是用 --OCCUR 来表示？",
+ "finish_reason": "stop",
+ "prompt_tokens": 24906,
+ "completion_tokens": 1393,
+ "cost_usd": 0.00319,
+ "has_facts": false,
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "n_citations": 8,
+ "citations_unmatched": [],
+ "sources": [
+  "chapters/ch04_general_assumptions.md",
+  "domains/EC/assumptions.md",
+  "domains/EC/spec.md",
+  "domains/EX/assumptions.md",
+  "domains/EX/examples.md"
+ ],
+ "top15": [
+  "domains/EC/assumptions.md#1",
+  "domains/EC/spec.md#16",
+  "domains/EC/spec.md#15",
+  "domains/EC/spec.md#25",
+  "chapters/ch04_general_assumptions.md#42",
+  "chapters/ch04_general_assumptions.md#36",
+  "chapters/ch04_general_assumptions.md#35",
+  "domains/EC/assumptions.md#4",
+  "domains/EX/examples.md#1",
+  "domains/EX/assumptions.md#5",
+  "domains/EX/examples.md#8",
+  "domains/EC/assumptions.md#0",
+  "domains/EX/examples.md#3",
+  "domains/EX/examples.md#2",
+  "domains/EX/examples.md#0"
+ ],
+ "retrieval_green": true,
+ "retrieval_detail": "期望 ['domains/EC/assumptions.md#4'] 任一, 位次=[8]",
+ "answer": "**结论：用 `ECOCCUR = \"N\"` 表示漏服，不要把剂量填 0。**\n\n具体规则如下：\n\n1. **标记方式**：在 Interventions/Events 类域中，`--OCCUR` 为 \"N\" 是表示某次干预未发生（未服用、未给予或漏服）的标准方式。在 EC 域中，`ECOCCUR = \"N\"` 即表示该次剂量未被服用、未给予或漏服。例如，某次就诊未注入任何剂量，或某个时段服用了 0 片，都应使用 `ECOCCUR = \"N\"` 表示 [Source: domains/EC/assumptions.md -- item_4]。\n\n2. **禁止用 0 代替**：剂量变量（如 `ECDOSE`、`ECDOSTXT`）**不得**设为 0 来表示未服用、未给予或漏服 [Source: domains/EC/assumptions.md -- item_4]。\n\n3. **原因记录**：若收集了漏服原因，应记录在 `ECREASOC` 中，它是 `ECOCCUR = \"N\"` 的原因 [Source: domains/EC/assumptions.md -- item_4c]；[Source: domains/EC/spec.md -- ECREASOC]。\n\n4. **其他变量的处理**：与已服用记录相同粒度的限定变量（如分组、记录类变量）以及时间变量（采集日期、访视、时间点等）应照常填写 [Source: domains/EC/assumptions.md -- item_4b]。\n\n5. **例外情况**：若申办方认为有必要表示漏服的具体剂量，可以在 `ECDOSE` 等变量中填入非零值 [Source: domains/EC/assumptions.md -- item_4b]。这是例外，不是默认做法。\n\n**示例佐证**：在 EX 域示例 1 中，CRF 上记录为 0 片的那次服药被表示为 `ECOCCUR = \"N\"`，原因填在 `ECREASOC`（\"PATIENT MISTAKE\"），而 `ECDOSE` 留空，并没有填 0 [Source: domains/EX/examples.md -- Example 1]。示例 8 也采用了同样的做法，漏服当天 `ECOCCUR = \"N\"`，`ECDOSE` 为空 [Source: domains/EX/examples.md -- Example 8]。",
+ "raw_answer": "**结论：用 `ECOCCUR = \"N\"` 表示漏服，不要把剂量填 0。**\n\n具体规则如下：\n\n1. **标记方式**：在 Interventions/Events 类域中，`--OCCUR` 为 \"N\" 是表示某次干预未发生（未服用、未给予或漏服）的标准方式。在 EC 域中，`ECOCCUR = \"N\"` 即表示该次剂量未被服用、未给予或漏服。例如，某次就诊未注入任何剂量，或某个时段服用了 0 片，都应使用 `ECOCCUR = \"N\"` 表示 [Source: domains/EC/assumptions.md -- item_4]。\n\n2. **禁止用 0 代替**：剂量变量（如 `ECDOSE`、`ECDOSTXT`）**不得**设为 0 来表示未服用、未给予或漏服 [Source: domains/EC/assumptions.md -- item_4]。\n\n3. **原因记录**：若收集了漏服原因，应记录在 `ECREASOC` 中，它是 `ECOCCUR = \"N\"` 的原因 [Source: domains/EC/assumptions.md -- item_4c]；[Source: domains/EC/spec.md -- ECREASOC]。\n\n4. **其他变量的处理**：与已服用记录相同粒度的限定变量（如分组、记录类变量）以及时间变量（采集日期、访视、时间点等）应照常填写 [Source: domains/EC/assumptions.md -- item_4b]。\n\n5. **例外情况**：若申办方认为有必要表示漏服的具体剂量，可以在 `ECDOSE` 等变量中填入非零值 [Source: domains/EC/assumptions.md -- item_4b]。这是例外，不是默认做法。\n\n**示例佐证**：在 EX 域示例 1 中，CRF 上记录为 0 片的那次服药被表示为 `ECOCCUR = \"N\"`，原因填在 `ECREASOC`（\"PATIENT MISTAKE\"），而 `ECDOSE` 留空，并没有填 0 [Source: domains/EX/examples.md -- Example 1]。示例 8 也采用了同样的做法，漏服当天 `ECOCCUR = \"N\"`，`ECDOSE` 为空 [Source: domains/EX/examples.md -- Example 8]。"
+}

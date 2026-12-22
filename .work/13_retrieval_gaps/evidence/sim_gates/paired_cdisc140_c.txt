@@ -1,0 +1,4 @@
+mode=cdisc scored=140 baseline_recall_avg=0.9917
+[f1_dash2x] recall 下降 [] 上升 [] | top5_sources 变 4 题 | top15 变 4 题: ['q36', 'q88', 'q89', 'q119']
+[f1_dash1x] recall 下降 [] 上升 [] | top5_sources 变 2 题 | top15 变 2 题: ['q88', 'q119']
+[f2_seats_same] recall 下降 [] 上升 [] | top5_sources 变 4 题 | top15 变 8 题: ['q02', 'q24', 'q54', 'q128', 'q129', 'q132', 'q134', 'q135']

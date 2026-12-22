@@ -1,0 +1,128 @@
+{
+ "id": "h2_11",
+ "kind": "attr_filter",
+ "question": "List the Required variables of the SV domain.",
+ "code_commit": "35e2917",
+ "head": "4af004c",
+ "rounds": 1,
+ "finish_reason": "stop",
+ "tokens_in_out": [
+  [
+   22424,
+   736
+  ]
+ ],
+ "has_facts": true,
+ "facts_has_attr_table": true,
+ "checkable_counts": [
+  [
+   "SV",
+   "variables",
+   16,
+   [
+    4,
+    8,
+    12
+   ]
+  ]
+ ],
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "gate_numbers": [],
+ "n_citations": 4,
+ "citations_file_unmatched": [],
+ "n_var_section_citations": 0,
+ "citations_block_unmatched": [],
+ "sources": [
+  "VARIABLE_INDEX.md",
+  "chapters/ch04_general_assumptions.md",
+  "domains/SV/assumptions.md",
+  "domains/SV/examples.md",
+  "domains/SV/spec.md",
+  "domains/TV/assumptions.md",
+  "model/03_special_purpose_domains.md"
+ ],
+ "top15": [
+  {
+   "chunk_id": "domains/SV/assumptions.md#1",
+   "section": "item_1",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/SV/spec.md#0",
+   "section": "STUDYID",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/SV/spec.md#1",
+   "section": "DOMAIN",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/SV/spec.md#2",
+   "section": "USUBJID",
+   "via_lookup": true
+  },
+  {
+   "chunk_id": "domains/SV/assumptions.md#0",
+   "section": "overview",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/SV/assumptions.md#6",
+   "section": "item_6",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "VARIABLE_INDEX.md#75",
+   "section": "SV — Subject Visits (Special-Purpose)",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "model/03_special_purpose_domains.md#3",
+   "section": "3.2.3 Subject Summary Domains",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#29",
+   "section": "4.4.5 Clinical Encounters and Visits",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/SV/assumptions.md#4",
+   "section": "item_4",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/TV/assumptions.md#6",
+   "section": "item_6",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "domains/SV/examples.md#0",
+   "section": "Example 1",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "VARIABLE_INDEX.md#6",
+   "section": "§一 通用变量: VISITDY",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#43",
+   "section": "4.5.8 Accounting for Long-term Follow-up",
+   "via_lookup": false
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#4",
+   "section": "4.1.5 SDTM Core Designations",
+   "via_lookup": false
+  }
+ ],
+ "expect_n": 4,
+ "missing": [],
+ "extra": [],
+ "answer": "The SV domain has **4 Required (Core = Req) variables**: STUDYID, DOMAIN, USUBJID, and VISITNUM [Source: domains/SV/spec.md; Structured Facts].\n\n| Variable | Label | Type | Role | Core | Controlled Terms |\n|---|---|---|---|---|---|\n| STUDYID | Study Identifier | Char | Identifier | Req | (none) |\n| DOMAIN | Domain Abbreviation | Char | Identifier | Req | SV |\n| USUBJID | Unique Subject Identifier | Char | Identifier | Req | (none) |\n| VISITNUM | (Visit Number) | — | Timing | Req | — |\n\nSources: STUDYID, DOMAIN, and USUBJID are from [Source: domains/SV/spec.md]. The VISITNUM row is from the Structured Facts, which list it as Req per [Source: domains/SV/spec.md]. The retrieved context does not include VISITNUM's full spec row, so its Label and Type are not shown here.\n\nPer the SDTMIG Core rules, a Required variable must always be included in the dataset and cannot be null for any record [Source: chapters/ch04_general_assumptions.md §4.1.5].",
+ "raw_answer": "The SV domain has **4 Required (Core = Req) variables**: STUDYID, DOMAIN, USUBJID, and VISITNUM [Source: domains/SV/spec.md; Structured Facts].\n\n| Variable | Label | Type | Role | Core | Controlled Terms |\n|---|---|---|---|---|---|\n| STUDYID | Study Identifier | Char | Identifier | Req | (none) |\n| DOMAIN | Domain Abbreviation | Char | Identifier | Req | SV |\n| USUBJID | Unique Subject Identifier | Char | Identifier | Req | (none) |\n| VISITNUM | (Visit Number) | — | Timing | Req | — |\n\nSources: STUDYID, DOMAIN, and USUBJID are from [Source: domains/SV/spec.md]. The VISITNUM row is from the Structured Facts, which list it as Req per [Source: domains/SV/spec.md]. The retrieved context does not include VISITNUM's full spec row, so its Label and Type are not shown here.\n\nPer the SDTMIG Core rules, a Required variable must always be included in the dataset and cannot be null for any record [Source: chapters/ch04_general_assumptions.md §4.1.5].",
+ "facts_text": "- Domain **SV** — Subject Visits (Class: Special-Purpose; Structure: One record per actual or planned visit per subject). Contains exactly **16** variables.\n  Variables: STUDYID, DOMAIN, USUBJID, VISITNUM, VISIT, SVPRESP, SVOCCUR, SVREASOC, SVCNTMOD, SVEPCHGI, VISITDY, SVSTDTC, SVENDTC, SVSTDY, SVENDY, SVUPDES.\n- Domain **SV** — variables grouped by Core (from domains/SV/spec.md; all 16 variables, each listed once):\n  - SV — Core = Req (4): STUDYID, DOMAIN, USUBJID, VISITNUM\n  - SV — Core = Exp (4): SVPRESP, SVOCCUR, SVSTDTC, SVENDTC\n  - SV — Core = Perm (8): VISIT, SVREASOC, SVCNTMOD, SVEPCHGI, VISITDY, SVSTDY, SVENDY, SVUPDES"
+}

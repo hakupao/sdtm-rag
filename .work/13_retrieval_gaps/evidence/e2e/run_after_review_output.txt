@@ -1,0 +1,6 @@
+h2_08  finish=stop 期望 12 缺 [] 多 0 | 引用 5 对不上 0 | 计数闸违例 0 | 规格席位 ['TAETORD', 'EPOCH', 'EXSTDTC']
+h2_03  finish=stop 期望 16 缺 [] 多 8 | 引用 4 对不上 0 | 计数闸违例 0 | 规格席位 ['SCGRPID', 'SCSPID', 'SCCAT']
+h2_12  finish=stop 期望 1 缺 [] 多 9 | 引用 2 对不上 0 | 计数闸违例 0 | 规格席位 ['ARMCD', 'Related Domains', 'TABRANCH']
+C06    finish=stop 期望 5 缺 [] 多 5 | 引用 3 对不上 1 | 计数闸违例 0 | 规格席位 ['BEREFID', 'VISITNUM', 'BEDTC']
+C10    finish=stop 期望 7 缺 [] 多 0 | 引用 3 对不上 0 | 计数闸违例 0 | 规格席位 ['STUDYID', 'DOMAIN', 'USUBJID']
+累计调用 38 次, 累计 0.1011 美元
