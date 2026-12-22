@@ -12,6 +12,7 @@ import pytest
 
 from eval import run_eval
 from server.config import settings
+from server.grounding import apply_counting_gate
 from server.main import maybe_build_answerer
 from server.meta_store import MetaStore
 from server.structured_answer import StructuredAnswerer, build_structured_answerer
@@ -66,25 +67,72 @@ def test_table_groups_by_asked_attribute_with_own_domain_values(on):
     lines = _lines(facts)
     head = next(ln for ln in lines if ln.startswith("- Domain **PR** — variables grouped by Core"))
     assert "from domains/PR/spec.md" in head and "all 45 variables" in head
-    assert "  - Core = Exp (1): PRSTDTC" in lines
-    perm = next(ln for ln in lines if ln.startswith("  - Core = Perm "))
+    assert "  - PR — Core = Exp (1): PRSTDTC" in lines
+    perm = next(ln for ln in lines if ln.startswith("  - PR — Core = Perm "))
     assert "VISITNUM" in perm.split(": ", 1)[1].split(", ")     # 本域 Perm; 首见值 Exp 会把它放错组
     # 每个变量恰好出现在一组里, 三组加起来是全域
-    grouped = [v for ln in lines if ln.startswith("  - Core = ") for v in ln.split(": ", 1)[1].split(", ")]
+    grouped = [v for ln in lines if ln.startswith("  - PR — Core = ") for v in ln.split(": ", 1)[1].split(", ")]
     assert sorted(grouped) == sorted(on.store.variables_in_domain("PR"))
 
 
 def test_table_covers_role_and_type_and_cjk_asks(on):
     role = on.resolve("TA 域里哪个变量是 Topic 变量?")
-    assert "  - Role = Topic (1): ARMCD" in _lines(role)       # 首见值会给 ETCD
+    assert "  - TA — Role = Topic (1): ARMCD" in _lines(role)  # 首见值会给 ETCD
     typ = on.resolve("PCドメインの変数のうち、数値型のものを一覧にしてください。")
-    num = next(ln for ln in _lines(typ) if ln.startswith("  - Type = Num "))
+    num = next(ln for ln in _lines(typ) if ln.startswith("  - PC — Type = Num "))
     assert "PCSEQ" in num and "from domains/PC/spec.md" in typ.text_block
 
 
 def test_table_reaches_domain_by_long_name(on):
     facts = on.resolve("In the Laboratory Test Results dataset, which variables are Required?")
-    assert "  - Core = Req (6): STUDYID, DOMAIN, USUBJID, LBSEQ, LBTESTCD, LBTEST" in _lines(facts)
+    assert "  - LB — Core = Req (6): STUDYID, DOMAIN, USUBJID, LBSEQ, LBTESTCD, LBTEST" in _lines(facts)
+
+
+def test_table_fires_for_exactly_three_domains(on):
+    """上限是 3 个域 (含): 恰好 3 个要出表, 4 个不出 (见 test_table_does_not_fire)。"""
+    facts = on.resolve("Which variables are Required in the DM, AE and CM domains?")
+    heads = [ln for ln in _lines(facts) if "variables grouped by Core" in ln]
+    assert [h.split("**")[1] for h in heads] == ["DM", "AE", "CM"]
+
+
+def test_second_domains_identical_group_survives_the_facts_merge():
+    """两个域常有逐字相同的分组 (TA 与 TE 的 Identifier 都是 STUDYID, DOMAIN)。merge_facts 按整行
+    去重 —— 分组行不带域名的话, 另一个 answerer 也触发时第二个域的那一行会被删掉, 而表头还写着
+    「all 7 variables, each listed once」。走生产装配 (CompositeAnswerer) 才看得见。"""
+    comp = maybe_build_answerer(settings)
+    facts = comp.resolve("Which variables in the TA and TE domains are Identifiers, "
+                         "and which domains are affected if C66742 changes?")
+    lines = _lines(facts)
+    assert "  - TA — Role = Identifier (2): STUDYID, DOMAIN" in lines
+    assert "  - TE — Role = Identifier (2): STUDYID, DOMAIN" in lines
+    assert facts.advisory_block or "C66742" in facts.text_block     # 另一个 answerer 确实也触发了
+
+
+@pytest.mark.parametrize("query", [
+    "Which env vars are required for the PR pipeline?",                  # PR 不是域
+    "What variables are required in the IS department, and what is my role?",
+    "What is the core purpose of the DM domain and its variables?",      # core 不是当属性名用
+    "AE 域里所有变量的长度必须小于 200 吗?",                                  # 必须 = 日常的 must
+])
+def test_everyday_wording_does_not_fire_the_table(on, query):
+    facts = on.resolve(query)
+    assert facts is None or "variables grouped by" not in facts.text_block
+
+
+def test_table_failure_keeps_the_legacy_facts(on, off, monkeypatch):
+    """属性表是附加内容: 它炸了, 改动前就有的事实段与计数核对要留着 (router 的外层 except
+    否则会把整段事实一起丢掉)。"""
+    q = "List the Required variables of the SV domain."
+    legacy = off.resolve(q)
+    assert legacy is not None
+
+    def boom(_query):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(on, "_attribute_table", boom)
+    got = on.resolve(q)
+    assert got.text_block == legacy.text_block
+    assert got.checkable_counts == legacy.checkable_counts
 
 
 @pytest.mark.parametrize("query", [
@@ -103,20 +151,30 @@ def test_table_does_not_fire(on, query):
 def test_subset_count_is_not_corrected_as_a_wrong_domain_total(on, off):
     """端到端实测 (h2_08): 回答说「EX 域有 12 个 Timing 变量」, 计数闸只认得 EX 的总数 37,
     把 12 当成说错的总数, 在答案末尾追加一段「更正」。属性表覆盖的域撤掉这条总数核对。"""
-    from server.grounding import apply_counting_gate
     q = "Which variables in the EX domain have the Role Timing?"
     answer = "The EX domain has 12 variables with the Timing role: TAETORD, EPOCH, EXSTDTC."
     f_on, f_off = on.resolve(q), off.resolve(q)
-    assert ("EX", "variables") in {(c.subject, c.kind) for c in f_off.checkable_counts}     # 旧行为确有这条核对
-    assert ("EX", "variables") not in {(c.subject, c.kind) for c in f_on.checkable_counts}
-    assert apply_counting_gate(answer, f_off)[1] != []       # 关着: 误判为违例
+    assert apply_counting_gate(answer, f_off)[1] == [
+        {"subject": "EX", "kind": "variables", "expected": 37, "stated": 12}]   # 关着: 12 被判成说错的总数
     out, violations = apply_counting_gate(answer, f_on)
     assert violations == [] and out == answer
+    ex = next(c for c in f_on.checkable_counts if (c.subject, c.kind) == ("EX", "variables"))
+    assert ex.value == 37 and 12 in ex.also_ok and 37 not in ex.also_ok
 
 
-def test_total_count_check_stays_when_no_table_fires(on):
+def test_a_wrong_domain_total_is_still_corrected_when_the_table_fires(on):
+    """总数核对没有被整条撤掉: 不是任何一组大小的数字照旧是违例。"""
+    q = "How many variables are in the EX domain, and how many of them are Timing variables?"
+    facts = on.resolve(q)
+    assert "EX — Role = Timing (12)" in facts.text_block
+    _out, violations = apply_counting_gate("The EX domain has 30 variables.", facts)
+    assert violations == [{"subject": "EX", "kind": "variables", "expected": 37, "stated": 30}]
+
+
+def test_total_count_check_is_untouched_when_no_table_fires(on):
     facts = on.resolve("How many variables does the EX domain contain?")
-    assert ("EX", "variables", 37) in {(c.subject, c.kind, c.value) for c in facts.checkable_counts}
+    ex = next(c for c in facts.checkable_counts if (c.subject, c.kind) == ("EX", "variables"))
+    assert ex.value == 37 and ex.also_ok == ()
 
 
 # ── 条件 1: 事实段不自相矛盾 ──
@@ -128,6 +186,13 @@ def test_named_variable_line_uses_the_asked_domains_values(on, off):
            "[from domains/PR/spec.md]." in new
     assert "Core: Exp" not in new                       # 首见值不许再出现
     assert "Core: Exp" in old and "in domain PR" not in old   # 关着时是旧输出
+
+
+def test_named_variable_line_uses_the_asked_domains_ct_codes(on, off):
+    """CT 码也可以是域专属的: FOCID 只在 OE 里带 C119013, 首见域 (MB) 没有。"""
+    q = "What is the codelist and role of FOCID in the OE domain?"
+    assert "Controlled-terminology codes: C119013." in on.resolve(q).text_block
+    assert "C119013" not in off.resolve(q).text_block
 
 
 def test_named_variable_without_a_domain_keeps_legacy_line(on, off):
@@ -142,18 +207,29 @@ def test_named_variable_absent_from_the_asked_domain_keeps_legacy_line(on, off):
 
 # ── 开关: 关 = 旧输出 ──
 
-@pytest.mark.parametrize("query", [
-    "Which variables are Expected (Core = Exp) in the PR domain?",
-    "SC 域里哪些变量的 Core 是 Perm?",
-    "List the variables in the TA domain.",
-    "How many domains use EPOCH?",
-])
-def test_lever_off_is_the_legacy_output(store, off, query):
-    legacy = StructuredAnswerer(store)                 # 不传 lookup = 改动前的构造方式
-    a, b = off.resolve(query), legacy.resolve(query)
-    assert (a is None) == (b is None)
-    assert a is None or a.text_block == b.text_block
-    assert a is None or "variables grouped by" not in a.text_block
+# 字面量取自 main (`f93144d`) 的 server/structured_answer.py 对同一题的输出 —— 不与现在的代码
+# 自己比自己 (那样改掉旧格式的文字也是全绿)。
+_LEGACY = {
+    "What is the Core designation of VISITNUM in the PR domain?": (
+        "- **VISITNUM** — Visit Number (Role: Timing; Type: Num; Core: Exp).\n"
+        "  Appears in exactly **36** SDTM domains: AG, BE, BS, CP, CV, DA, EG, FA, FT, GF, IE, IS, LB, MB, MI, MK, "
+        "ML, MS, NV, OE, PC, PE, PR, QS, RE, RP, RS, SC, SR, SS, SV, TR, TU, TV, UR, VS.\n"
+        "- Domain **PR** — Procedures (Class: Interventions; Structure: One record per recorded procedure per "
+        "occurrence per subject). Contains exactly **45** variables."),
+    "List the variables in the TA domain.": (
+        "- Domain **TA** — Trial Arms (Class: Trial Design; Structure: One record per planned Element per Arm). "
+        "Contains exactly **10** variables.\n"
+        "  Variables: STUDYID, DOMAIN, ARMCD, ARM, TAETORD, ETCD, ELEMENT, TABRANCH, TATRANS, EPOCH."),
+    "PR 域里 Core = Exp 的变量有哪些?": None,
+    "Which env vars are required for the PR pipeline?": None,
+}
+
+
+@pytest.mark.parametrize("query", list(_LEGACY))
+def test_lever_off_is_the_legacy_output(off, query):
+    facts = off.resolve(query)
+    assert (None if facts is None else facts.text_block) == _LEGACY[query]
+    assert facts is None or all(c.also_ok == () for c in facts.checkable_counts)
 
 
 # ── 接线: 两个装配点, 两个方向 ──

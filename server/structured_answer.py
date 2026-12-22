@@ -11,8 +11,12 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+import structlog
+
 from server.attribute_filter import META_KEY, parse_attribute_ask
 from server.meta_store import MetaStore
+
+log = structlog.get_logger()
 
 # Generic language shapes — NOT tied to any q-id or variable. Each cue gates firing.
 _COUNT_CUES = ("how many", "number of", "count of", "how much")
@@ -42,6 +46,10 @@ class CheckableCount:
     subject: str   # e.g. "TAETORD"
     kind: str      # "domains" | "variables"
     value: int     # e.g. 43
+    # Other counts that are legitimately stated about the same subject and must not be
+    # read as a misstatement of `value` (e.g. the sizes of a domain's attribute groups
+    # next to its total variable count). Empty for every pre-existing count.
+    also_ok: tuple[int, ...] = ()
 
 
 @dataclass
@@ -78,24 +86,27 @@ class StructuredAnswerer:
         domain's OWN records — the deterministic answer to "which variables of X are
         Req / Timing / Num", which per-variable chunks cannot be ranked for. Names the
         source file per domain so the answer can cite a file that S1 also seats.
-        Returns (text, domains the table covers); ("", []) when it does not apply."""
+        Returns (text, {domain: sizes of its listed groups}); ("", {}) when it does
+        not apply."""
         if self.lookup is None:
-            return "", []
+            return "", {}
         ask = parse_attribute_ask(query)
         if ask is None:
-            return "", []
+            return "", {}
+        if not self.lookup.has_domain_context(query):
+            return "", {}  # "required vars for the PR pipeline": PR is not a domain here
         domains = self._asked_domains(query)
         if not 1 <= len(domains) <= _MAX_TABLE_DOMAINS:
-            return "", []
+            return "", {}
         if self.lookup.names_domain_specific_variable(query):
-            return "", []  # a question about one named variable, not about the variable set
+            return "", {}  # a question about one named variable, not about the variable set
         lines: list[str] = []
-        covered: list[str] = []
+        covered: dict[str, set[int]] = {}
         for dom in domains:
             recs = self.store.domain_variable_records(dom)
             if not recs:
                 continue
-            covered.append(dom)
+            sizes = covered.setdefault(dom, set())
             for attr in ask.attrs:
                 groups: dict[str, list[str]] = {}
                 for rec in recs:
@@ -106,8 +117,12 @@ class StructuredAnswerer:
                     f"- Domain **{dom}** — variables grouped by {attr} "
                     f"(from domains/{dom}/spec.md; all {len(recs)} variables, each listed once):"
                 )
-                lines += [f"  - {attr} = {val} ({len(groups[val])}): {', '.join(groups[val])}"
+                # Each group line carries its domain: merge_facts de-dupes whole lines,
+                # and two domains often share a group verbatim ("Role = Identifier (2):
+                # STUDYID, DOMAIN") — without the domain the second one would be dropped.
+                lines += [f"  - {dom} — {attr} = {val} ({len(groups[val])}): {', '.join(groups[val])}"
                           for val in order]
+                sizes.update(len(names) for names in groups.values())
         return "\n".join(lines), covered
 
     def _anchored_variables(self, query: str) -> list[str]:
@@ -129,19 +144,30 @@ class StructuredAnswerer:
 
     def resolve(self, query: str) -> StructuredFacts | None:
         base = self._resolve_entities(query)
-        table, table_domains = self._attribute_table(query)
+        try:
+            table, group_sizes = self._attribute_table(query)
+        except Exception:  # noqa: BLE001
+            # The table is an addition. If it breaks, keep the facts and the counting
+            # gate that existed before it (the router would otherwise drop them all with
+            # the exception) — and say so in the log rather than fail silently.
+            log.warning("attribute_table_failed", exc_info=True)
+            return base
         if not table:
             return base
         if base is None:
             return StructuredFacts(text_block=table)
-        # An answer to "which variables of EX are Timing" states SUBSET counts ("12
-        # Timing variables"). The counting gate knows only the domain total (37) and
-        # would read "12 variables" next to "EX" as a wrong total and append a
-        # correction (seen end-to-end, .work/13_retrieval_gaps/evidence/e2e h2_08). So
-        # the total-variables check is withdrawn for the domains the table covers; the
-        # table itself states each group's size and the domain total.
-        counts = [c for c in base.checkable_counts
-                  if not (c.kind == "variables" and c.subject in table_domains)]
+        # An answer to "which variables of EX are Timing" states GROUP sizes ("12 Timing
+        # variables"). The counting gate knew only the domain total (37) and read "12
+        # variables" next to "EX" as a wrong total, appending a correction (seen
+        # end-to-end, .work/13_retrieval_gaps/evidence/e2e h2_08). The group sizes the
+        # table states are therefore allowed alongside the total; any other number is
+        # still a violation ("EX has 30 variables").
+        counts = [
+            CheckableCount(c.subject, c.kind, c.value,
+                           also_ok=tuple(sorted(group_sizes[c.subject] - {c.value})))
+            if c.kind == "variables" and c.subject in group_sizes else c
+            for c in base.checkable_counts
+        ]
         return StructuredFacts(text_block=f"{base.text_block}\n{table}",
                                checkable_counts=counts,
                                advisory_block=base.advisory_block)
@@ -197,15 +223,18 @@ class StructuredAnswerer:
                     f"[from domains/{d}/spec.md]."
                     for d, rec in own
                 ]
+                # CT codes can be domain-specific too (FOCID carries C119013 only in OE)
+                ct_codes = list(dict.fromkeys(c for _d, rec in own for c in rec["ct_codes"]))
             else:
+                ct_codes = attr["ct_codes"]
                 lines_.append(
                     f"- **{var}** — {attr['label']} "
                     f"(Role: {attr['role']}; Type: {attr['type']}; Core: {attr['core']})."
                 )
             lines_.append(f"  Appears in exactly **{n}** SDTM domains: {', '.join(domains_)}.")
-            if attr["ct_codes"]:
+            if ct_codes:
                 lines_.append(
-                    f"  Controlled-terminology codes: {', '.join(attr['ct_codes'])}."
+                    f"  Controlled-terminology codes: {', '.join(ct_codes)}."
                 )
             counts.append(CheckableCount(var, "domains", n))
 

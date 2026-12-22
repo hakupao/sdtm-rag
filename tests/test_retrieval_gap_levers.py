@@ -65,6 +65,25 @@ def test_attribute_selection_uses_the_domains_own_values(lookup):
     assert "VISITNUM" in perm and len(perm) == 16             # 首见值 Exp 会漏掉 VISITNUM
 
 
+def test_negated_filter_gets_no_opinion(lookup):
+    """「哪些不是 Req」不能靠给 Req 变量的块来回答 —— 方向正好相反。"""
+    assert lookup.spec_seat_variables("Which variables in the AE domain are not required?", "AE") == []
+    assert lookup.spec_seat_variables("AE 域里 Perm 以外的变量有哪些?", "AE") == []
+    # 域的全名里带否定词 (… Criteria Not Met) 不算题面的否定
+    ie = lookup.spec_seat_variables("Inclusion/Exclusion Criteria Not Met 数据集有哪些必填变量？", "IE")
+    assert ie[:3] == ["STUDYID", "DOMAIN", "USUBJID"]
+
+
+def test_several_attributes_are_combined_with_and_then_or(lookup):
+    both = lookup.spec_seat_variables("Which Char variables in the LB domain are Permissible?", "LB")
+    recs = {r["name"]: r for r in lookup.store.domain_variable_records("LB")}
+    assert both and all(recs[v]["type"] == "Char" and recs[v]["core"] == "Perm" for v in both)
+    assert "STUDYID" not in both                       # Req: 「或」的话它会排在最前
+    # 没有变量同时满足时退回「或」: TA 里没有既是 Topic 又是 Exp 的变量 (复合问法各问一件事)
+    either = lookup.spec_seat_variables("In the TA domain, which variable is the Topic and which variables are Expected?", "TA")
+    assert either == ["ARMCD", "TABRANCH", "TATRANS"]          # Topic 的 ARMCD + Exp 的两个
+
+
 def test_no_opinion_without_named_variable_or_value(lookup):
     assert lookup.spec_seat_variables("What is the DM domain?", "DM") == []
     # 属性题但没解析出取值 (只说了「角色」): 不强行选块
@@ -215,22 +234,50 @@ BASE = [_chunk("domains/DM/assumptions.md#1", via=True), _chunk(f"{CH04}#25"), _
         _chunk("domains/DS/spec.md#12"), _chunk("domains/SC/spec.md#22")]
 
 
-def test_only_chunks_not_already_retrieved_are_added(lookup):
-    eng = _inject_engine(lookup, dense=[f"{CH04}#25", f"{CH04}#26", f"{CH04}#27"], bm25=[f"{CH04}#25", f"{CH04}#26"])
-    out = eng._add_generic_var_usage(Q_DASH, BASE, None, 5, "searched text", [0.1])
+def _base15():
+    """15 席: 1 个直查席 + 第 4 章 #25 排第 2 + 13 个别的块。"""
+    return ([_chunk("domains/DM/assumptions.md#1", via=True), _chunk(f"{CH04}#25")]
+            + [_chunk(f"domains/X{i}/spec.md#0") for i in range(13)])
+
+
+def test_only_chunks_not_safely_retrieved_are_added(lookup):
+    eng = _inject_engine(lookup, dense=[f"{CH04}#25", f"{CH04}#26", f"{CH04}#27", f"{CH04}#28", f"{CH04}#29"],
+                         bm25=[f"{CH04}#25", f"{CH04}#26"])
+    out = eng._add_generic_var_usage(Q_DASH, _base15(), None, 15, "searched text", [0.1])
     ids = [c.chunk_id for c in out]
-    assert ids.count(f"{CH04}#25") == 1                       # 已取到的不重复占席
-    # 补进来的排在直查席之后、cosine 尾巴之前, 且标成 via_lookup; 总数仍是 k
-    assert ids == ["domains/DM/assumptions.md#1", f"{CH04}#26", f"{CH04}#27", f"{CH04}#25", "domains/CP/spec.md#55"]
-    assert [c.via_lookup for c in out] == [True, True, True, False, False]
+    assert len(ids) == 15 and ids.count(f"{CH04}#25") == 1    # 稳在前面的 #25 不重复占席
+    # 补进来的 3 块排在直查席之后、cosine 尾巴之前, 且标成 via_lookup
+    assert ids[:5] == ["domains/DM/assumptions.md#1", f"{CH04}#26", f"{CH04}#27", f"{CH04}#28", f"{CH04}#25"]
+    assert [c.via_lookup for c in out[:5]] == [True, True, True, True, False]
 
 
-def test_at_most_three_chunks_and_in_file_search_uses_the_searched_text(lookup):
+def test_a_better_chapter_chunk_in_the_tail_is_not_pushed_out(lookup):
+    """文件内排名最高的块如果已经在结果里、但排在会被挤掉的末尾 3 席, 它要参与竞争并上移 ——
+    否则会出现「排第 1 的块被排第 2 ~ 4 的块挤掉」(独立审查 M1)。"""
+    base = [_chunk(f"domains/X{i}/spec.md#0") for i in range(13)] + [_chunk(f"{CH04}#25"), _chunk("domains/Y/spec.md#0")]
+    eng = _inject_engine(lookup, dense=[f"{CH04}#25", f"{CH04}#26", f"{CH04}#27", f"{CH04}#28"], bm25=[])
+    out = eng._add_generic_var_usage(Q_DASH, base, None, 15, "t", [0.1])
+    ids = [c.chunk_id for c in out]
+    assert ids[:3] == [f"{CH04}#25", f"{CH04}#26", f"{CH04}#27"]      # #25 留下并上移, #28 没有名额
+    assert f"{CH04}#28" not in ids and len(ids) == 15 and len(set(ids)) == 15
+
+
+@pytest.mark.parametrize("k, expected", [(15, 3), (10, 2), (8, 1), (5, 1), (4, 0), (3, 0)])
+def test_added_chunks_scale_with_the_seat_count(lookup, k, expected):
+    """名额少的调用方 (联邦 both 路由给 CDISC 侧 8 席) 按比例少补, 不到 5 席不补 —— 补的块不能反客为主。"""
     cands = [f"{CH04}#{i}" for i in range(30, 38)]
     eng = _inject_engine(lookup, dense=cands, bm25=[])
-    out = eng._add_generic_var_usage(Q_DASH, BASE, None, 15, "searched text", [0.1])
-    added = [c.chunk_id for c in out if c.chunk_id in cands]
-    assert added == cands[:3] and RAGEngine._GENERIC_VAR_USAGE_CHUNKS == 3
+    base = [_chunk(f"domains/X{i}/spec.md#0") for i in range(k)]
+    out = eng._add_generic_var_usage(Q_DASH, base, None, k, "t", [0.1])
+    assert len(out) == k
+    assert [c.chunk_id for c in out if c.chunk_id in cands] == cands[:expected]
+
+
+def test_in_file_search_uses_the_searched_text_and_one_file(lookup):
+    cands = [f"{CH04}#{i}" for i in range(30, 38)]
+    eng = _inject_engine(lookup, dense=cands, bm25=[])
+    eng._add_generic_var_usage(Q_DASH, _base15(), None, 15, "searched text", [0.1])
+    assert RAGEngine._GENERIC_VAR_USAGE_CHUNKS == 3 and RAGEngine._GENERIC_VAR_SEATS_PER_CHUNK == 5
     text, n, where, emb = eng.seen["dense"]
     assert text == "searched text" and emb == [0.1] and n == RAGEngine._GENERIC_VAR_INFILE_DEPTH
     assert CH04 in where["source"]["$in"]                     # 检索范围限定在第 4 章这一个文件
@@ -248,6 +295,9 @@ def test_distribution_ask_and_scoped_search_add_nothing(lookup):
     dist = "Which domains use the Completion Status codelist (C66789) for their --STAT variable?"
     assert eng._add_generic_var_usage(dist, BASE, None, 5, "t", [0.1]) is BASE
     assert eng._add_generic_var_usage(Q_DASH, BASE, {"file_type": "spec"}, 5, "t", [0.1]) is BASE
+    assert eng._add_generic_var_usage(Q_DASH, BASE, {"domain": "DM"}, 5, "t", [0.1]) is BASE
+    scoped = {"$and": [{"domain": "DM"}, {"file_type": "chapter"}]}      # 限定了域: 第 4 章不属于任何域
+    assert eng._add_generic_var_usage(Q_DASH, BASE, scoped, 5, "t", [0.1]) is BASE
     assert eng._add_generic_var_usage(Q_DASH, BASE, {"file_type": "chapter"}, 5, "t", [0.1]) is not BASE
 
 
@@ -257,13 +307,16 @@ def test_dense_only_when_hybrid_is_off(lookup):
     assert f"{CH04}#26" in [c.chunk_id for c in out] and "bm25" not in eng.seen
 
 
-def test_class_level_default_is_off_for_engines_built_without_init():
-    """用 __new__ 拼出来的引擎 (既有测试的替身) 必须走旧路径; 生产引擎由 __init__ 的默认参数打开。"""
+def test_engine_defaults_are_off_and_settings_defaults_are_on():
+    """直接造引擎 (旧评测脚本、探针、测试替身) 默认不带新行为, 历史数字才可比; 生产与 run_eval 经
+    settings (默认 True) 打开。"""
     assert RAGEngine.spec_seat_by_ask is False and RAGEngine.generic_var_usage_inject is False
     import inspect
     params = inspect.signature(RAGEngine.__init__).parameters
-    assert params["spec_seat_by_ask"].default is True
-    assert params["generic_var_usage_inject"].default is True
+    assert params["spec_seat_by_ask"].default is False
+    assert params["generic_var_usage_inject"].default is False
+    assert settings.model_fields["spec_seat_by_ask_enabled"].default is True
+    assert settings.model_fields["generic_var_usage_inject_enabled"].default is True
 
 
 def test_bm25_post_filter_understands_in_and_eq():
@@ -327,3 +380,113 @@ def test_prod_engine_receives_each_lever_off_independently(boot):
 def test_prod_engine_receives_the_other_lever_off_independently(boot):
     kw = boot(spec_seat_by_ask_enabled=True, generic_var_usage_inject_enabled=False)
     assert kw["spec_seat_by_ask"] is True and kw["generic_var_usage_inject"] is False
+
+
+# ───────────────────────── 真实引擎走一遍 retrieve() (独立审查 H1) ─────────────────────────
+# 上面的用例都直接调内部函数、用 __new__ 拼引擎。这里用真实的 __init__ + 临时 Chroma + 假查询向量走
+# retrieve(): 新功能从 retrieve / S1 循环里被拆掉、开关在 __init__ 里被写死、或文件内检索用错了文本,
+# 都要在这里变红。
+
+DIM = 8
+
+
+def _unit(i: int, w: float = 1.0, j: int | None = None, wj: float = 0.0) -> list[float]:
+    v = [0.0] * DIM
+    v[i] = w
+    if j is not None:
+        v[j] = wj
+    return v
+
+
+@pytest.fixture(scope="module")
+def real_engine_factory(tmp_path_factory):
+    import chromadb
+
+    root = tmp_path_factory.mktemp("gaps_kb")
+    (root / "chapters").mkdir()
+    (root / "chapters" / "ch04_general_assumptions.md").write_text("# ch04 stub\n", encoding="utf-8")
+    (root / "ROUTING.md").write_text("routing stub", encoding="utf-8")
+    (root / "INDEX.md").write_text("index stub", encoding="utf-8")
+    chroma = tmp_path_factory.mktemp("gaps_chroma")
+    col = chromadb.PersistentClient(path=str(chroma)).create_collection("gaps_t", metadata={"hnsw:space": "cosine"})
+    ids, docs, metas, embs = [], [], [], []
+
+    def add(cid, text, emb, **meta):
+        ids.append(cid)
+        docs.append(text)
+        metas.append(meta)
+        embs.append(emb)
+
+    # 查询向量 = e0。20 个填充块离查询最近, 把下面的块都挤出全库 top15。
+    for i in range(20):
+        add(f"domains/AE/assumptions.md#{i}", f"filler {i}", _unit(0, 1.0, 1, 0.01 * i),
+            source="domains/AE/assumptions.md", file_type="assumptions", domain="AE", section=f"item_{i}", chunk_index=i)
+    # 第 4 章 3 块: 离查询远 (进不了 top15), 文件内次序 #0 > #1 > #2
+    for i in range(3):
+        add(f"{CH04}#{i}", f"### 4.9.{i} rule {i}", _unit(0, 0.5, 2, 0.5 + 0.1 * i),
+            source=CH04, file_type="chapter", section=f"4.9.{i} Rule", chunk_index=i)
+    # DM 规格块: 文件内 cosine 次序 DMDY > DMDTC > AGE > STUDYID > DOMAIN > USUBJID
+    for i, var in enumerate(["DMDY", "DMDTC", "AGE", "STUDYID", "DOMAIN", "USUBJID"]):
+        add(f"{SPEC}#{i}", f"### {var}", _unit(0, 0.4, 3, 0.4 + 0.1 * i),
+            source=SPEC, file_type="spec", domain="DM", section=var, chunk_index=i)
+    col.add(ids=ids, documents=docs, metadatas=metas, embeddings=embs)
+
+    class _Expander:
+        def expand(self, q):
+            return q + " EXPANDED"
+
+    def make(monkeypatch, **levers):
+        monkeypatch.setattr(RAGEngine, "_embed_query", lambda self, text: _unit(0))
+        eng = RAGEngine(chroma_dir=chroma, kb_root=root, collection_name="gaps_t", embedding_model="fake",
+                        top_k=15, structured_lookup_enabled=True, domain_expander=_Expander(), **levers)
+        eng.seen = []
+        orig = eng._search
+
+        def spy(text, n, where, query_embedding=None):
+            eng.seen.append((text, where))
+            return orig(text, n, where, query_embedding=query_embedding)
+
+        eng._search = spy
+        return eng
+
+    return make
+
+
+Q_USAGE = "How should I populate --DTC for partial dates?"
+
+
+def test_retrieve_adds_chapter_chunks_only_with_the_lever_on(real_engine_factory, monkeypatch):
+    on = real_engine_factory(monkeypatch, generic_var_usage_inject=True)
+    got = [c.chunk_id for c in on.retrieve(Q_USAGE)]
+    assert got[:3] == [f"{CH04}#0", f"{CH04}#1", f"{CH04}#2"] and len(got) == 15
+    # 文件内检索收到的是扩写后的检索文本, 不是原句
+    in_file = [text for text, where in on.seen if where and "source" in where]
+    assert in_file == [Q_USAGE + " EXPANDED"]
+
+    off = real_engine_factory(monkeypatch, generic_var_usage_inject=False)
+    got_off = [c.chunk_id for c in off.retrieve(Q_USAGE)]
+    assert not any(c.startswith(CH04) for c in got_off) and len(got_off) == 15
+
+
+def test_retrieve_seats_the_asked_variables_only_with_the_lever_on(real_engine_factory, monkeypatch):
+    def dm_seats(eng):
+        return [c.section for c in eng.retrieve(Q_REQ) if c.via_lookup and c.source == SPEC]
+
+    # 开: Req 变量 (库里有 STUDYID / DOMAIN / USUBJID 三块), 第 4 席由文件内 cosine 补 (DMDY)
+    assert dm_seats(real_engine_factory(monkeypatch, spec_seat_by_ask=True)) == ["STUDYID", "DOMAIN", "USUBJID", "DMDY"]
+    # 关: 纯文件内 cosine —— 改动前的结果
+    assert dm_seats(real_engine_factory(monkeypatch, spec_seat_by_ask=False)) == ["DMDY", "DMDTC", "AGE", "STUDYID"]
+
+
+def test_engine_built_without_the_levers_runs_the_legacy_path(real_engine_factory, monkeypatch):
+    eng = real_engine_factory(monkeypatch)                    # 两个开关都不传
+    assert eng.spec_seat_by_ask is False and eng.generic_var_usage_inject is False
+    assert not any(c.chunk_id.startswith(CH04) for c in eng.retrieve(Q_USAGE))
+    assert [c.section for c in eng.retrieve(Q_REQ) if c.via_lookup and c.source == SPEC][:2] == ["DMDY", "DMDTC"]
+
+
+def test_each_lever_reaches_the_engine_independently(real_engine_factory, monkeypatch):
+    a = real_engine_factory(monkeypatch, spec_seat_by_ask=True, generic_var_usage_inject=False)
+    assert (a.spec_seat_by_ask, a.generic_var_usage_inject) == (True, False)
+    b = real_engine_factory(monkeypatch, spec_seat_by_ask=False, generic_var_usage_inject=True)
+    assert (b.spec_seat_by_ask, b.generic_var_usage_inject) == (False, True)

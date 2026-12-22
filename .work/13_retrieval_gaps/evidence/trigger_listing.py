@@ -18,7 +18,7 @@ for name in ("heldout_v1", "heldout_v2"):
 for name, qs in sets:
     fired = []
     for qid, q in qs:
-        table = ans._attribute_table(q)
+        table, _domains = ans._attribute_table(q)
         if table:
             ask = parse_attribute_ask(q)
             fired.append((qid, lk.query_domains(q), ask.attrs, [v for _a, v in ask.values], len(table), q))

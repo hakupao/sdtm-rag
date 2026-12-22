@@ -103,15 +103,23 @@ class RAGEngine:
 
     _VARIABLE_INDEX_REL = "VARIABLE_INDEX.md"
 
-    # F-2 (B' + D4) and F-1 (generic-variable usage) levers. Class-level OFF so an engine
-    # assembled without __init__ (test stubs) keeps the legacy path; __init__ sets both
-    # from its default-on parameters. Both only act on an engine that carries S1.
+    # F-2 (B' + D4) and F-1 (generic-variable usage) levers. OFF at class level and by
+    # constructor default, like structured_lookup_enabled: an engine built directly
+    # (older eval scripts, probes, test stubs) keeps the behaviour its past numbers were
+    # measured with. Production turns them on through settings (default True) in
+    # server/main.py; eval/run_eval.py follows the same settings. Both only act on an
+    # engine that carries S1.
     spec_seat_by_ask: bool = False
     generic_var_usage_inject: bool = False
-    # F-1: ch04 chunks added for a '--' generic-variable ask, counted AFTER dropping the
-    # ones retrieval already returned. 3 is the smallest count the blind held-out set
-    # supports (.work/13_retrieval_gaps/evidence/checkpoints/f1_selection.md).
+    # F-1: ch04 chunks added for a '--' generic-variable ask at the default top_k = 15,
+    # counted AFTER dropping the ones that are certain to stay in the result. 3 is the
+    # smallest count the blind held-out set supports
+    # (.work/13_retrieval_gaps/evidence/checkpoints/f1_selection.md).
     _GENERIC_VAR_USAGE_CHUNKS = 3
+    # ... and never more than one seat in five: a caller asking for fewer chunks (the
+    # federated "both" route gives the CDISC side 8) gets proportionally fewer — 15 -> 3,
+    # 10 -> 2, 8 -> 1, under 5 -> none — so the addition cannot take over a short list.
+    _GENERIC_VAR_SEATS_PER_CHUNK = 5
     # In-file candidate depth per signal for that ranking (dense: the file's top-N by
     # cosine; BM25: the file's chunks inside the global BM25 window that
     # `_bm25_search` fetches for N, i.e. BM25 only votes for a chapter chunk that is
@@ -155,8 +163,8 @@ class RAGEngine:
         prompt_guardrail_enabled: bool = False,
         web_search_enabled: bool = False,
         study_lookup: StudyLookup | None = None,
-        spec_seat_by_ask: bool = True,
-        generic_var_usage_inject: bool = True,
+        spec_seat_by_ask: bool = False,
+        generic_var_usage_inject: bool = False,
     ):
         # 互斥闸放在最前: 配置错误必须在建 Chroma 连接前就响亮失败。
         if structured_lookup_enabled and study_lookup is not None:
@@ -207,7 +215,7 @@ class RAGEngine:
         self._structured_lookup = None
         # F-2 B' + D4: S1's spec seats go to the variables the question names / filters on
         # (see _spec_seat_chunks). F-1: '--' generic-variable asks pull unseen ch04 chunks
-        # (see _generic_var_usage_chunks). Kill switches; inert without S1.
+        # (see _generic_var_usage_chunks). Off unless the caller wires them; inert without S1.
         self.spec_seat_by_ask = spec_seat_by_ask
         self.generic_var_usage_inject = generic_var_usage_inject
         # 锚点 -> VARIABLE_INDEX section 全名; 首次用时从索引反建 (见 _vi_section_map)
@@ -506,35 +514,51 @@ class RAGEngine:
     ) -> list[RetrievedChunk]:
         """F-1: slot the generic-variable usage chunks into an S1 result — after the
         deterministic lookup seats, ahead of the cosine tail — and re-cut to k.
-        `search_text` is the text `retrieve` actually searched (DM1 D3 expanded query)."""
-        extra = self._generic_var_usage_chunks(
-            query, merged, where, search_text, query_embedding=query_embedding)
-        if not extra:
+        `search_text` is the text `retrieve` actually searched (DM1 D3 expanded query).
+
+        Failure policy: like every other S1 lookup, an error in the in-file searches
+        propagates (the /ask handler answers 502). A retrieval path that quietly returns
+        less than it claims is worse here than a visible failure; the kill switch is
+        the way to turn the channel off."""
+        picks = self._generic_var_usage_chunks(
+            query, merged, where, k, search_text, query_embedding=query_embedding)
+        if not picks:
             return merged
-        n_lookup = next((i for i, c in enumerate(merged) if not c.via_lookup), len(merged))
-        return (merged[:n_lookup] + extra + merged[n_lookup:])[:k]
+        moved = {c.chunk_id for c in picks}
+        rest = [c for c in merged if c.chunk_id not in moved]   # a pick from the tail moves up
+        n_lookup = next((i for i, c in enumerate(rest) if not c.via_lookup), len(rest))
+        return (rest[:n_lookup] + picks + rest[n_lookup:])[:k]
 
     def _generic_var_usage_chunks(
         self,
         query: str,
         retrieved: list[RetrievedChunk],
         where: dict | None,
+        k: int,
         search_text: str,
         query_embedding: list[float] | None = None,
     ) -> list[RetrievedChunk]:
         """F-1: for a non-distribution ask naming a generic '--' variable, the best
-        General-Assumptions (ch04) chunks that retrieval has NOT already returned.
+        General-Assumptions (ch04) chunks that are not already safely in the result.
 
         Why: the '--XXX' token pulls the dense channel onto the per-domain same-name
         variable blocks (28 of the top 30 for a Chinese "--DTC partial date" ask), so
         the chapter section holding the rule never enters the 30-deep fusion pool.
-        Ranking inside the one file sidesteps that crowd. Only unseen chunks are added:
-        the file's best chunk is usually what retrieval already found, and re-adding it
-        would spend the seats on nothing."""
+        Ranking inside the one file sidesteps that crowd.
+
+        "Safely in the result" = in the first k - m positions, which survive the m
+        additions. A ch04 chunk sitting in the last m positions is NOT safe — the
+        additions would push it out — so it competes with the unseen ones by in-file
+        rank (and moves up if it wins). Chunks that are safe are skipped: the file's
+        best chunk is usually what retrieval already found near the top, and re-adding
+        it would spend seats on nothing."""
         if not self.generic_var_usage_inject or self._structured_lookup is None:
             return []
-        if where is not None and self._where_file_type(where) != "chapter":
-            return []  # caller scoped the search to something that excludes chapters
+        if where is not None and where != {"file_type": "chapter"}:
+            return []  # the caller scoped the search (a domain, another file type)
+        m = min(self._GENERIC_VAR_USAGE_CHUNKS, k // self._GENERIC_VAR_SEATS_PER_CHUNK)
+        if m <= 0:
+            return []
         rel = self._structured_lookup.generic_var_usage_file(query)
         if rel is None:
             return []
@@ -542,9 +566,9 @@ class RAGEngine:
         src = self._source_where(rel)
         dense = self._search(search_text, depth, src, query_embedding=query_embedding)
         bm25 = self._bm25_search(search_text, depth, src) if self._bm25 is not None else []
-        have = {c.chunk_id for c in retrieved}
+        safe = {c.chunk_id for c in retrieved[: max(k - m, 0)]}
         picks = [c for c in self._hybrid_fuse(dense, bm25, len(dense) + len(bm25))
-                 if c.chunk_id not in have][: self._GENERIC_VAR_USAGE_CHUNKS]
+                 if c.chunk_id not in safe][:m]
         for c in picks:
             c.via_lookup = True
         return picks

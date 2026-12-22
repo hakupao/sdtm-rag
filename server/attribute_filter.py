@@ -11,8 +11,13 @@ module only *recognises* that question shape; the two consumers act on it:
     instead of the file's top cosine chunks.
 
 Pattern-level and lexicon-based (English / Chinese / Japanese). The lexicon was fixed
-before the blind held-out set was read (.work/13_retrieval_gaps/PREREG_stage2.md §3).
-A miss only means the legacy behaviour; a misfire adds true facts, never wrong ones.
+before the blind held-out set was read (.work/13_retrieval_gaps/PREREG_stage2.md §3);
+later edits are marked where they happen (review / gate-set driven, none taken from the
+held-out sets).
+
+A miss only means the legacy behaviour. A misfire states nothing false, but it is not
+free: it adds a table of true facts to the prompt, and it makes S1 seat the matching
+variable blocks instead of the file's top cosine rows.
 """
 from __future__ import annotations
 
@@ -33,7 +38,14 @@ def _any(latin: tuple[str, ...], cjk: tuple[str, ...]) -> re.Pattern[str]:
 
 # attribute -> pattern naming the attribute itself (no value implied)
 _ATTR_NAME: dict[str, re.Pattern[str]] = {
-    "Core": _any(("core",), ()),
+    # "core" alone is an everyday word ("the core purpose of the DM domain"); as an
+    # attribute NAME it must be used like one: "Core = Req", "Core designation",
+    # "Core 是 Perm", "Core が…" (review M5, 2026-12-22).
+    "Core": re.compile(
+        r"(?i:(?<![A-Za-z])core(?![A-Za-z]))\s*"
+        r"(?:=|:|：|(?i:designations?|status|values?|attributes?|columns?)(?![A-Za-z])"
+        r"|是|为|值|属性|列|が|は|の)"
+    ),
     "Role": _any(("role",), ("角色", "役割", "ロール")),
     "Type": _any((r"data\s+type", "datatype"), ("数据类型", "データ型")),
 }
@@ -42,7 +54,9 @@ _ATTR_NAME: dict[str, re.Pattern[str]] = {
 _QUAL = ("Record Qualifier", "Variable Qualifier", "Result Qualifier",
          "Grouping Qualifier", "Synonym Qualifier")
 _VALUE: tuple[tuple[str, str, re.Pattern[str]], ...] = (
-    ("Core", "Req", _any(("req", "required", "mandatory"), ("必需", "必须", "必填", "必要", "必須"))),
+    # 必须 / 必要 were in the pre-registered lexicon and are dropped (review M5): they
+    # are the everyday "must / necessary" ("所有变量的长度必须小于 200 吗"), not the Req value.
+    ("Core", "Req", _any(("req", "required", "mandatory"), ("必需", "必填", "必須"))),
     ("Core", "Exp", _any(("exp", "expected"), ("期望", "预期", "期待"))),
     ("Core", "Perm", _any(("perm", "permissible", "optional"),
                           ("可选", "许可", "任意", "許容", "省略可"))),
@@ -73,6 +87,18 @@ _SET_CUE = _any(
     ("哪些", "哪个", "哪几个", "有哪些", "列出", "列举", "所有", "全部", "多少", "几个",
      "どの", "どれ", "何", "一覧", "すべて", "全て", "挙げ", "列挙", "教えて"),
 )
+
+# A negated filter ("which variables are NOT required", "Perm 以外") cannot be answered
+# by seating the variables that DO carry the named value — the caller gives no opinion.
+_NEGATION = _any(
+    ("not", "non", "no", r"isn't", r"aren't", "except", r"other\s+than", "excluding", "without"),
+    ("不是", "不属于", "非", "以外", "除了", "除外", "ではない", "でない", "じゃない", "を除"),
+)
+
+
+def is_negated(query: str) -> bool:
+    return _NEGATION.search(query) is not None
+
 
 ATTRIBUTES = ("Core", "Role", "Type")
 META_KEY = {"Core": "core", "Role": "role", "Type": "type"}

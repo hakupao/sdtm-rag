@@ -52,7 +52,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from server.attribute_filter import META_KEY, parse_attribute_ask
+from server.attribute_filter import META_KEY, is_negated, parse_attribute_ask
 from server.meta_store import MetaStore
 
 # uppercase token candidates in a query (>=2 chars so "AE"/"VS" qualify)
@@ -63,6 +63,8 @@ _QUERY_CT_RE = re.compile(r"\bC\d{4,6}\b")
 # `\b` is useless before CJK (`DS域`: S and 域 are both \w), hence the lookarounds.
 _DOMAIN_WORD = r"(?:域|ドメイン|データセット|domains?|datasets?)"
 _DOMAIN_WORD_RE = re.compile(_DOMAIN_WORD, re.IGNORECASE)
+_DOMAIN_CONTEXT_RE = re.compile(
+    rf"{_DOMAIN_WORD}|数据集|(?<![A-Za-z])(?:sdtm|sdtmig|cdisc)(?![A-Za-z])", re.IGNORECASE)
 _ANCHORED_CODE_RE = re.compile(
     rf"(?<![A-Za-z0-9])([A-Za-z]{{2,8}})(?![A-Za-z0-9])\s*{_DOMAIN_WORD}",
     re.IGNORECASE,
@@ -450,6 +452,15 @@ class StructuredLookup:
             return [self.general_assumptions_file]
         return []
 
+    def has_domain_context(self, query: str) -> bool:
+        """True when the query talks about SDTM domains in so many words: a domain
+        anchor word (domain / dataset / 域 / ドメイン / データセット / 数据集), "sdtm" /
+        "cdisc", or a domain's long name. A bare uppercase token that happens to equal
+        a domain code ("the PR pipeline", "the IS department") is not enough."""
+        if _DOMAIN_CONTEXT_RE.search(query):
+            return True
+        return bool(self._query_longname_domains(query))
+
     def query_domains(self, query: str) -> list[str]:
         """Public form of the S1 domain recogniser (uppercase codes, anchored codes in
         any case, long names) for the structured-answer channel, so both channels agree
@@ -461,10 +472,6 @@ class StructuredLookup:
         i.e. the ask is about that variable, not about the domain's variable set."""
         return any(v not in self.generic_variables for v in self._query_variables(query))
 
-    def query_variables(self, query: str) -> list[str]:
-        """Known variable names the query spells out (uppercase tokens), in order."""
-        return self._query_variables(query)
-
     def spec_seat_variables(self, query: str, domain: str) -> list[str]:
         """Variables of `domain` whose spec blocks S1 should seat for this query, in
         seat order; [] = no opinion (seats fall back to in-file cosine).
@@ -473,8 +480,12 @@ class StructuredLookup:
              itself a domain anchor word ("the DS DOMAIN") is the English word, not the
              DOMAIN variable, and is skipped;
           2. else, for a variable-set question filtering on attribute values ("which
-             variables of X are Req"), the domain's variables carrying one of the named
-             values, in spec order (B'). Values come from the domain's OWN records."""
+             variables of X are Req"), the domain's variables carrying the named
+             values, in spec order (B'). Values come from the domain's OWN records.
+             Several attributes ("which Char variables are Permissible") are combined
+             with AND; only when no variable satisfies all of them does it fall back to
+             OR (a compound question asking about two things at once). A negated filter
+             ("not required") gets no opinion: seating the Req blocks would be backwards."""
         in_domain = set(self.store.variables_in_domain(domain))
         named: list[str] = []
         for tok in self._query_variables(query):
@@ -485,9 +496,22 @@ class StructuredLookup:
         ask = parse_attribute_ask(query)
         if ask is None or not ask.values or self.names_domain_specific_variable(query):
             return []
-        wanted = set(ask.values)
-        return [rec["name"] for rec in self.store.domain_variable_records(domain)
-                if any((attr, rec[META_KEY[attr]]) in wanted for attr in ask.attrs)]
+        # a domain's own long name may carry a negation word ("... Criteria Not Met")
+        bare = query
+        for pattern, _code in self._longname_matchers:
+            bare = pattern.sub(" ", bare)
+        if is_negated(bare):
+            return []
+        by_attr: dict[str, set[str]] = defaultdict(set)
+        for attr, val in ask.values:
+            by_attr[attr].add(val)
+        recs = self.store.domain_variable_records(domain)
+        every = [r["name"] for r in recs
+                 if all(r[META_KEY[a]] in vals for a, vals in by_attr.items())]
+        if every:
+            return every
+        return [r["name"] for r in recs
+                if any(r[META_KEY[a]] in vals for a, vals in by_attr.items())]
 
     def generic_var_usage_file(self, query: str) -> str | None:
         """ch04 (General Assumptions) for ANY non-distribution ask that names a generic

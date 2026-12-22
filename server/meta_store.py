@@ -38,8 +38,9 @@ class MetaStore:
         # NOTE: role and core can legitimately differ across domains (~9 and ~13
         # variables respectively; e.g. USUBJID is Req in some domains and Exp in
         # others; TAETORD is Perm in most but Req in a few).  label diverges for ~2.
-        # This dict stores the FIRST-SEEN value; domain-specific attributes are out
-        # of scope for Phase 1 and deferred to SP3.
+        # This dict stores the FIRST-SEEN value. For a variable's values in a
+        # particular domain use domain_variable_records() /
+        # variable_attributes_in_domain() (added for the F-2 attribute facts).
         self._var_attrs: dict[str, dict] = {}
         # domain code -> ordered list of variable names
         self._domain_to_vars: dict[str, list[str]] = {}
@@ -90,13 +91,15 @@ class MetaStore:
 
     def domain_variable_records(self, dom: str) -> list[dict]:
         """Per-variable records of ONE domain, in spec order: {name, label, role, type,
-        core}. These are the domain's OWN values — unlike variable_attributes(), which
-        keeps the first-seen domain's values (Core differs across domains for ~24
-        (domain, variable) pairs, Role for ~14). Unknown domain -> []."""
+        core, ct_codes}. These are the domain's OWN values — unlike
+        variable_attributes(), which keeps the first-seen domain's values (Core differs
+        across domains for ~24 (domain, variable) pairs, Role for ~14, CT codes for
+        FOCID). Unknown domain -> []."""
         d = self._domain_by_code.get(dom.upper())
         if d is None:
             return []
-        return [{k: v[k] for k in ("name", "label", "role", "type", "core")}
+        return [{**{k: v[k] for k in ("name", "label", "role", "type", "core")},
+                 "ct_codes": list(v["ct_codes"])}
                 for v in d["variables"]]
 
     def variable_attributes_in_domain(self, var: str, dom: str) -> dict | None:

@@ -4,7 +4,7 @@
 变量名词 + 集合提问词 + 属性词三者缺一不可, 英 / 中 / 日都认。"""
 import pytest
 
-from server.attribute_filter import parse_attribute_ask
+from server.attribute_filter import is_negated, parse_attribute_ask
 
 
 @pytest.mark.parametrize("query, attrs, values", [
@@ -51,6 +51,35 @@ def test_bare_qualifier_means_every_qualifier_role():
 ])
 def test_stays_silent_on_other_shapes(query):
     assert parse_attribute_ask(query) is None, query
+
+
+@pytest.mark.parametrize("query, expected", [
+    ("SC 域里哪些变量的 Core 是 Perm?", ("Core",)),
+    ("Which variables carry a Core designation in the AE domain?", ("Core",)),
+    ("AE ドメインで Core が設定されている変数はどれですか？", ("Core",)),
+])
+def test_core_counts_as_the_attribute_name_only_when_used_as_one(query, expected):
+    assert parse_attribute_ask(query).attrs == expected
+
+
+@pytest.mark.parametrize("query", [
+    "What is the core purpose of the DM domain and its variables?",      # core 修饰别的名词
+    "AE 域里所有变量的长度必须小于 200 吗?",                                  # 必须 = must, 不是 Req
+    "哪些变量有必要保留?",                                                  # 必要 同理
+])
+def test_everyday_words_are_not_attribute_words(query):
+    assert parse_attribute_ask(query) is None, query
+
+
+@pytest.mark.parametrize("query, negated", [
+    ("Which variables in the AE domain are not required?", True),
+    ("AE 域里 Perm 以外的变量有哪些?", True),
+    ("DMドメインで必須ではない変数はどれですか？", True),
+    ("Which variables in the AE domain are required?", False),
+    ("AE 域里哪些变量是必需的?", False),
+])
+def test_negation_is_detected(query, negated):
+    assert is_negated(query) is negated
 
 
 def test_latin_terms_are_whole_words_only():

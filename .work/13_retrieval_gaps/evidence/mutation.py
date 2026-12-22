@@ -14,7 +14,8 @@ import sys
 from pathlib import Path
 
 TESTS = ["tests/test_attribute_filter.py", "tests/test_domain_attribute_facts.py", "tests/test_retrieval_gap_levers.py",
-         "tests/test_heldout_retrieval_gaps.py", "tests/test_structured_lookup.py", "tests/test_structured_answer.py"]
+         "tests/test_heldout_retrieval_gaps.py", "tests/test_structured_lookup.py", "tests/test_structured_answer.py",
+         "tests/test_grounding.py"]
 sha = lambda b: hashlib.sha256(b).hexdigest()[:12]
 
 M = [  # (编号, 文件, old, new, 说明)
@@ -37,21 +38,42 @@ M = [  # (编号, 文件, old, new, 说明)
   "                    groups.setdefault(self.store.variable_attributes(rec[\"name\"])[META_KEY[attr]], []).append(rec[\"name\"])", "属性表改用首见域的取值"),
  ("M17", "server/structured_answer.py", "                   if (rec := self.store.variable_attributes_in_domain(var, d)) is not None]", "                   if False and (rec := self.store.variable_attributes_in_domain(var, d)) is not None]", "点名变量那一行不再用本域取值 (条件 1)"),
  ("M18", "server/structured_answer.py", "                    f\"(from domains/{dom}/spec.md; all {len(recs)} variables, each listed once):\"", "                    f\"(all {len(recs)} variables, each listed once):\"", "属性表不写出处文件 (条件 2)"),
- ("M19", "server/structured_answer.py", "        if self.lookup.names_domain_specific_variable(query):\n            return \"\"", "        if False:\n            return \"\"", "点了具体变量的题也出属性表"),
+ ("M19", "server/structured_answer.py", "        if self.lookup.names_domain_specific_variable(query):\n            return \"\", {}", "        if False:\n            return \"\", {}", "点了具体变量的题也出属性表"),
  ("M20", "server/structured_answer.py", "        if not 1 <= len(domains) <= _MAX_TABLE_DOMAINS:", "        if not 1 <= len(domains):", "去掉最多 3 个域的上限"),
- ("M21", "server/rag.py", "                 if c.chunk_id not in have][: self._GENERIC_VAR_USAGE_CHUNKS]", "                 ][: self._GENERIC_VAR_USAGE_CHUNKS]", "注入不再排除已取到的块"),
+ ("M21", "server/rag.py", "                 if c.chunk_id not in safe][:m]", "                 ][:m]", "注入不再排除已稳在结果里的块"),
  ("M22", "server/rag.py", "    _GENERIC_VAR_USAGE_CHUNKS = 3", "    _GENERIC_VAR_USAGE_CHUNKS = 2", "注入块数 3 改 2"),
  ("M23", "server/rag.py", "        if not self.generic_var_usage_inject or self._structured_lookup is None:\n            return []", "        if self._structured_lookup is None:\n            return []", "注入不看开关"),
  ("M24", "server/rag.py", "        if self.spec_seat_by_ask and self._is_domain_spec(rel_path):", "        if self._is_domain_spec(rel_path):", "席位选择不看开关"),
- ("M25", "server/rag.py", "        if where is not None and self._where_file_type(where) != \"chapter\":\n            return []  # caller scoped", "        if False:\n            return []  # caller scoped", "注入无视调用方限定的检索范围"),
+ ("M25", "server/rag.py", "        if where is not None and where != {\"file_type\": \"chapter\"}:\n            return []  # the caller scoped", "        if False:\n            return []  # the caller scoped", "注入无视调用方限定的检索范围"),
  ("M26", "server/structured_lookup.py", "        if self._is_distribution_intent(query, query.lower()):\n            return None\n        return self.general_assumptions_file", "        return self.general_assumptions_file", "注入通道对分布题也触发"),
  ("M27", "server/structured_lookup.py", "            if tok in in_domain and tok not in named and not _DOMAIN_WORD_RE.fullmatch(tok):", "            if tok in in_domain and tok not in named:", "把英文词 DOMAIN 当成点名 DOMAIN 变量"),
- ("M28", "server/structured_lookup.py", "        return [rec[\"name\"] for rec in self.store.domain_variable_records(domain)\n                if any((attr, rec[META_KEY[attr]]) in wanted for attr in ask.attrs)]",
-  "        return [rec[\"name\"] for rec in self.store.domain_variable_records(domain)\n                if any((attr, self.store.variable_attributes(rec[\"name\"])[META_KEY[attr]]) in wanted for attr in ask.attrs)]", "按属性选席改用首见域的取值"),
+ ("M28", "server/structured_lookup.py", "        recs = self.store.domain_variable_records(domain)\n        every",
+  "        recs = [{**r, **{k: self.store.variable_attributes(r[\"name\"])[k] for k in (\"core\", \"role\", \"type\")}} for r in self.store.domain_variable_records(domain)]\n        every", "按属性选席改用首见域的取值"),
  ("M29", "server/attribute_filter.py", "    if not (_VARIABLE_NOUN.search(query) and _SET_CUE.search(query)):\n        return None", "    if not _VARIABLE_NOUN.search(query):\n        return None", "去掉「集合提问词」这一条"),
  ("M30", "tests/test_heldout_retrieval_gaps.py", "         for it in hc.load_items(SETS / name) if it[\"kind\"] in hc.OFFLINE_KINDS]", "         for it in hc.load_items(SETS / name) if it[\"kind\"] in ()]", "常设闸的题目抽取端变空"),
  ("M31", "server/structured_answer.py", "    lookup = None\n    if attribute_facts:", "    lookup = None\n    if not attribute_facts:", "工厂把开关方向接反"),
- ("M32", "server/structured_answer.py", "                  if not (c.kind == \"variables\" and c.subject in table_domains)]", "                  ]", "属性表触发时不撤掉域变量总数的计数核对"),
+ ("M32", "server/structured_answer.py", "                           also_ok=tuple(sorted(group_sizes[c.subject] - {c.value})))", "                           also_ok=())", "属性表触发时不把各组大小交给计数闸 (子集计数又会被当成说错的总数)"),
+ ("M33", "server/grounding.py", "            if n in also_ok:", "            if False:", "计数闸不看允许的子集计数"),
+ ("M34", "server/structured_answer.py", "        counts = [\n            CheckableCount(c.subject, c.kind, c.value,", "        counts = [c for c in base.checkable_counts if not (c.kind == \"variables\" and c.subject in group_sizes)] or [\n            CheckableCount(c.subject, c.kind, c.value,", "属性表触发时整条撤掉总数核对 (审查 M4 指出的旧做法)"),
+ # ── 独立审查 H1: 新功能进引擎之后的接线 ──
+ ("M35", "server/rag.py", "            return self._add_generic_var_usage(query, merged, where, k, q_ret, q_emb)", "            return merged", "retrieve() 不再调用 F-1 通道"),
+ ("M36", "server/rag.py", "                chunks = self._spec_seat_chunks(\n                    query, rel_path, n, query_embedding=query_embedding\n                )", "                chunks = self._lookup_chunks_for_file(\n                    query, rel_path, n, query_embedding=query_embedding\n                )", "S1 循环绕过按题面选席"),
+ ("M37", "server/rag.py", "        self.spec_seat_by_ask = spec_seat_by_ask\n", "        self.spec_seat_by_ask = True\n", "__init__ 把席位开关写死 True"),
+ ("M38", "server/rag.py", "        self.generic_var_usage_inject = generic_var_usage_inject\n", "        self.generic_var_usage_inject = False\n", "__init__ 把注入开关写死 False"),
+ ("M39", "server/rag.py", "            return self._add_generic_var_usage(query, merged, where, k, q_ret, q_emb)", "            return self._add_generic_var_usage(query, merged, where, k, query, q_emb)", "F-1 的文件内检索用原句而不是扩写后的文本"),
+ ("M40", "server/rag.py", "        self.spec_seat_by_ask = spec_seat_by_ask\n", "        self.spec_seat_by_ask = False\n", "__init__ 把席位开关写死 False"),
+ ("M41", "server/rag.py", "        self.generic_var_usage_inject = generic_var_usage_inject\n", "        self.generic_var_usage_inject = True\n", "__init__ 把注入开关写死 True"),
+ # ── 独立审查 M1 / M2 / M3 / M5 / M6 / L5 / L7 ──
+ ("M42", "server/rag.py", "        safe = {c.chunk_id for c in retrieved[: max(k - m, 0)]}", "        safe = {c.chunk_id for c in retrieved}", "「已取到」按整份结果算 (末尾更相关的第 4 章块会被挤掉)"),
+ ("M43", "server/rag.py", "        m = min(self._GENERIC_VAR_USAGE_CHUNKS, k // self._GENERIC_VAR_SEATS_PER_CHUNK)", "        m = self._GENERIC_VAR_USAGE_CHUNKS", "注入块数不随席位数缩减"),
+ ("M44", "server/structured_answer.py", "                lines += [f\"  - {dom} — {attr} = {val} ({len(groups[val])}): {', '.join(groups[val])}\"", "                lines += [f\"  - {attr} = {val} ({len(groups[val])}): {', '.join(groups[val])}\"", "分组行不带域名 (第二个域的相同行会被合并去重删掉)"),
+ ("M45", "server/structured_answer.py", "                ct_codes = list(dict.fromkeys(c for _d, rec in own for c in rec[\"ct_codes\"]))", "                ct_codes = attr[\"ct_codes\"]", "点名变量的 CT 码仍用首见域的"),
+ ("M46", "server/structured_answer.py", "        if not self.lookup.has_domain_context(query):\n            return \"\", {}", "        if False:\n            return \"\", {}", "去掉「题面要有域的语境」这条守卫"),
+ ("M47", "server/structured_lookup.py", "        if is_negated(bare):\n            return []", "        if False:\n            return []", "否定的筛选也照样选席"),
+ ("M48", "server/structured_lookup.py", "                 if all(r[META_KEY[a]] in vals for a, vals in by_attr.items())]\n        if every:", "                 if any(r[META_KEY[a]] in vals for a, vals in by_attr.items())]\n        if every:", "多属性按「或」选"),
+ ("M49", "server/structured_answer.py", "_MAX_TABLE_DOMAINS = 3", "_MAX_TABLE_DOMAINS = 2", "属性表的域上限 3 改 2"),
+ ("M50", "server/structured_answer.py", "            log.warning(\"attribute_table_failed\", exc_info=True)\n            return base", "            raise", "属性表出错时连旧事实段一起丢"),
+ ("M51", "server/structured_answer.py", "                    f\"(Role: {attr['role']}; Type: {attr['type']}; Core: {attr['core']}).\"", "                    f\"(role: {attr['role']}; Type: {attr['type']}; Core: {attr['core']}).\"", "改掉旧格式行的文字 (「关 = 旧输出」是否真的在比)"),
 ]
 
 

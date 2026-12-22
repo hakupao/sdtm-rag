@@ -132,7 +132,9 @@ def _kind_adjacent(sentence: str, pos: int, kind: str) -> bool:
     return bool(kw_re.search(window))
 
 
-def _wrong_count_in_answer(answer: str, subject: str, kind: str, value: int) -> int | None:
+def _wrong_count_in_answer(
+    answer: str, subject: str, kind: str, value: int, also_ok: tuple[int, ...] = ()
+) -> int | None:
     """Look for a plausible, kind-adjacent, wrong count near *subject* in *answer*.
 
     Returns the first wrong number found, or None if no genuine contradiction exists.
@@ -150,6 +152,11 @@ def _wrong_count_in_answer(answer: str, subject: str, kind: str, value: int) -> 
             n = int(m.group())
             if n == value:
                 # Shouldn't happen (we checked absence globally), but be safe.
+                continue
+            if n in also_ok:
+                # A legitimate OTHER count about the same subject (e.g. the size of an
+                # attribute group of a domain: "EX has 12 Timing variables") — not a
+                # misstatement of the total. See CheckableCount.also_ok.
                 continue
             if not (plausible[0] <= n <= plausible[1]):
                 continue  # implausible count for this kind
@@ -227,7 +234,8 @@ def apply_counting_gate(
             continue
 
         # --- Step 2: wrong-count detection ----------------------------------
-        stated = _wrong_count_in_answer(answer, cc.subject, cc.kind, cc.value)
+        stated = _wrong_count_in_answer(
+            answer, cc.subject, cc.kind, cc.value, getattr(cc, "also_ok", ()))
         if stated is not None:
             violations.append(
                 {
