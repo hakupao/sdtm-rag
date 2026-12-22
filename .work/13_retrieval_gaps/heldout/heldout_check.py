@@ -5,7 +5,8 @@
 不调答题模型; 查询嵌入调 OpenAI embedding (key 由 server.config 读 .env, 不打印)。
 
 用法 (仓根):
-  .venv/bin/python .work/13_retrieval_gaps/heldout/heldout_check.py <输出.json> [--sim <模块路径>:<工厂函数>]
+  .venv/bin/python .work/13_retrieval_gaps/heldout/heldout_check.py <输出.json> [--set <题集.yml>] [--sim <模块路径>:<工厂函数>]
+--set 缺省 = heldout_v1.yml (v1 的判定语义没有变; 2026-12-22 为新题 v2 加了 chunk_id_any / no_attr_table 两种 kind 与本选项)。
 --sim 只给方案阶段的候选做法模拟用 (工厂函数收默认引擎返回替身引擎与 answerer); 不带时测的就是仓里的产品代码。
 退出码: 0 = 跑完 (红绿看输出); 2 = 题集与知识库原文不一致等脚本自身问题。
 """
@@ -71,6 +72,17 @@ def check(item: dict, chunks: list, facts_text: str) -> tuple[bool, str]:
         hit = [i + 1 for i, c in enumerate(chunks)
                if c.source == ex["source"] and (c.section or "").startswith(ex["section_prefix"])]
         return bool(hit), f"期望 {ex['source']} §{ex['section_prefix'].strip()} 位次={hit or '不在 top15'}"
+    if kind == "chunk_id_any":
+        hit = [i + 1 for i, c in enumerate(chunks) if c.chunk_id in ex["chunk_ids"]]
+        return bool(hit), f"期望 {ex['chunk_ids']} 任一, 位次={hit or '不在 top15'}"
+    if kind == "no_attr_table":
+        truth = spec_truth(ex["domain"])
+        tied = set()
+        for line in facts_text.splitlines():
+            if any(len(_line_values(line, a)) == 1 for a in VOCAB):
+                tied |= {v for v in truth if _has_token(line, v)}
+        hit = [i + 1 for i, c in enumerate(chunks) if c.chunk_id in ex.get("chunk_ids", [])]
+        return len(tied) <= 3, f"事实段里被关联到属性取值的 {ex['domain']} 变量 {len(tied)} 个 (要求 <= 3); 答案块位次(仅观察)={hit or '不在'}"
     if kind == "chunks_all":
         have = {(c.source, c.section) for c in chunks}
         miss = [f"{e['source']}#{e['section']}" for e in ex if (e["source"], e["section"]) not in have]
@@ -128,7 +140,8 @@ def main() -> int:
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         rag, answerer = getattr(mod, fn)(rag, answerer)
-    items = yaml.safe_load((HERE / "heldout_v1.yml").read_text(encoding="utf-8"))
+    set_path = Path(sys.argv[sys.argv.index("--set") + 1]) if "--set" in sys.argv else HERE / "heldout_v1.yml"
+    items = yaml.safe_load(set_path.read_text(encoding="utf-8"))
     ids = [i["id"] for i in items]
     if len(ids) != len(set(ids)):
         sys.exit("ERR 题号重复")
@@ -144,8 +157,8 @@ def main() -> int:
                         "question": it["question"], "has_facts": facts is not None,
                         "top15": [{"chunk_id": c.chunk_id, "section": c.section, "via_lookup": c.via_lookup} for c in chunks]})
     summary = {g: {"green": v[0], "red": v[1]} for g, v in sorted(tally.items())}
-    print("SUMMARY", json.dumps(summary, ensure_ascii=False), "sim =", sim)
-    out_path.write_text(json.dumps({"sim": sim, "summary": summary, "results": results}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("SUMMARY", json.dumps(summary, ensure_ascii=False), "sim =", sim, "set =", set_path.name)
+    out_path.write_text(json.dumps({"sim": sim, "set": set_path.name, "summary": summary, "results": results}, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 
 
