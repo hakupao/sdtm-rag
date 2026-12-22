@@ -3,7 +3,7 @@
 一份短的留档: 清理之后本机还留着什么、为什么不能推、旧命令怎么改。
 
 - **素材**: ① 当天清理 worker 的汇报 (协调方派的单; 汇报放在仓库之外, 没有入库 —— 它写于建存档引用之前, 当时那 6 条还是分支, 只做了比对与建议); ② 写这份留档时 (2026-12-22 15:0xZ) 在主仓检出里现查的结果, 命令见文末。
-- **谁做的**: 删本地分支、把 6 条分支改存成存档引用、删远端的 `p2`、移走闲置工作区, 都不是写这份留档的会话做的 (由协调方安排, 当天完成); 这里只登记现查到的结果和汇报里的事实。主人的同意是**经协调方转达**的。
+- **谁做的**: 删本地分支 (第 2 节末尾 `fix/retrieval-gaps-f1-f2` 那一条除外)、把 6 条分支改存成存档引用、删远端的 `p2`、移走闲置工作区, 都不是写这份留档的会话做的 (由协调方安排, 当天完成); 这里只登记现查到的结果和汇报里的事实。主人的同意是**经协调方转达**的。
 - 约定本身写在 `CLAUDE.md`「本机存档引用」一节。
 
 ## 1. 6 条本机存档引用
@@ -27,9 +27,12 @@
 - **留着的理由**: main 上的留档引用了这些分支名和旧提交号 (例如 `p3_ui_byok_merge.md` 里「旧号只在备份分支上」的对照表, 以及用分支名写的核对命令)。删掉之后这些旧提交只剩 reflog 可达, 过期被回收后那些命令就复跑不了了。`4cd7cb9`、`559efe4`、`0f5c609` 三个旧号现在只被 `backup/pre-rewrite-0f5c609` 这一条包含。
 - **不许推的理由** (清理汇报里的粗筛计数, 只数新增行; 不是项目的推送前检查脚本):
   - `hakupao/public-productize`、`backup/pre-rewrite-0f5c609` 的历史里各有 7 行完整形状的测试假 key (留档记为没有推送过; main 上对应的落地提交已经是拼接写法)。
+  - `hakupao/public-kb-leg` 的历史里也有 7 行 (分支头上净剩 7 行, 都是测试用的假值); 同样的内容已随落地提交 `781521d` 进了两个远端的公开历史, 不是这条分支独有的。
   - `hakupao/public-kb-leg`、`hakupao/public-tunnel`、`hakupao/byok-key-retention`、`hakupao/public-productize` 的历史里有带系统用户名的本机绝对路径。
   - `hakupao/model-verified-badge-audit` 没有这两类, 但也没有任何 main 上没有的内容, 推它没有意义。
-- **为什么放在 `refs/archive/` 下**: 它们不在 `refs/heads/` 下, 所以 `git push origin <分支名>`、`git push --all` 都带不上它们, `git branch` 也不列出。会把它们带出去的只有 `--mirror` 或显式写 `refs/archive/*` 的 refspec —— 两样都不许用。本仓 `origin` 的 fetch refspec 只有 `+refs/heads/*:refs/remotes/origin/*`, 没有配置 push refspec (现查)。
+- **为什么放在 `refs/archive/` 下**: 它们不在 `refs/heads/` 下, 所以 `git push origin <原来的分支名>`、`git push --all` 都带不上它们, `git branch` 也不列出。
+  **但这不等于推不出去**: `git push origin archive/<原分支名>` (加了前缀的名字能解析, 就能推)、直接推它的提交号、`--mirror`、显式写 `refs/archive/*` 的 refspec, 都会把它推上远端 —— 这几样都不许用。下面「旧命令怎么改」里的 `archive/` 前缀**只用于 `log` / `diff` / `show` 这类只读命令, 不要用在 `push` 上**。
+  (独立审查者在一次性的本地仓库里试过: 原分支名报错, `--all` 不带, `git push origin archive/<名>` 会新建远端的 `refs/archive/<名>`。另外本机还有 `refs/orca/checkpoints/*` 一批引用, `--mirror` 会把它们也带出去。)本仓 `origin` 的 fetch refspec 只有 `+refs/heads/*:refs/remotes/origin/*`, 没有配置 push refspec (现查)。
 - 这 6 条引用只在这一个本机克隆里。别的克隆、CI 的检出、两个远端上都没有, 也不该有。
 
 ### 留档里的旧命令怎么改
