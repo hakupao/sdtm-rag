@@ -88,6 +88,25 @@ class MetaStore:
     def variables_in_domain(self, dom: str) -> list[str]:
         return list(self._domain_to_vars.get(dom.upper(), []))
 
+    def domain_variable_records(self, dom: str) -> list[dict]:
+        """Per-variable records of ONE domain, in spec order: {name, label, role, type,
+        core}. These are the domain's OWN values — unlike variable_attributes(), which
+        keeps the first-seen domain's values (Core differs across domains for ~24
+        (domain, variable) pairs, Role for ~14). Unknown domain -> []."""
+        d = self._domain_by_code.get(dom.upper())
+        if d is None:
+            return []
+        return [{k: v[k] for k in ("name", "label", "role", "type", "core")}
+                for v in d["variables"]]
+
+    def variable_attributes_in_domain(self, var: str, dom: str) -> dict | None:
+        """`var`'s record in domain `dom` (its own values there), or None when the
+        domain is unknown or does not carry the variable."""
+        for rec in self.domain_variable_records(dom):
+            if rec["name"] == var.upper():
+                return rec
+        return None
+
     def codelist(self, ct_code: str) -> dict | None:
         c = self._codelist_by_code.get(ct_code.upper())
         return dict(c) if c is not None else None

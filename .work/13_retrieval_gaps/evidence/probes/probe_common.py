@@ -19,6 +19,12 @@ def build_engine(**over):
         hybrid_alpha=s.hybrid_alpha, hybrid_pool=s.hybrid_pool,
         bm25_query_stopwords=s.bm25_query_stopwords_enabled,
     )
+    # 2026-12-22 第二段: 产品代码有了新开关之后照 main.py 一并传 (旧提交的 RAGEngine 没有这两个参数)
+    import inspect
+    params = inspect.signature(RAGEngine.__init__).parameters
+    if "spec_seat_by_ask" in params:
+        kw.update(spec_seat_by_ask=s.spec_seat_by_ask_enabled,
+                  generic_var_usage_inject=s.generic_var_usage_inject_enabled)
     kw.update(over)
     return RAGEngine(**kw)
 

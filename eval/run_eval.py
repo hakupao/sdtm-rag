@@ -735,6 +735,25 @@ def main(argv: list[str] | None = None) -> int:
              "settings.bm25_query_stopwords_enabled, 给本 flag 才强制关 —— 用于 A/B。",
     )
     parser.add_argument(
+        "--no-spec-seat-by-ask",
+        action="store_true",
+        help="F-2 kill switch: S1 的域规格席位退回按文件内 cosine 选 (不按题面点名的变量 / "
+             "筛选的属性值选)。默认跟随 settings.spec_seat_by_ask_enabled —— 用于 A/B。",
+    )
+    parser.add_argument(
+        "--no-generic-var-usage-inject",
+        action="store_true",
+        help="F-1 kill switch: 题面带 '--' 通用变量的非分布题不再补第 4 章里尚未取到的块。"
+             "默认跟随 settings.generic_var_usage_inject_enabled —— 用于 A/B。",
+    )
+    parser.add_argument(
+        "--no-domain-attribute-facts",
+        action="store_true",
+        help="F-2 kill switch (答题侧, 需配合 --structured-answer): 事实段不带按属性分组的"
+             "域变量表, 点名变量仍用首见域的取值。默认跟随 "
+             "settings.domain_attribute_facts_enabled —— 用于 A/B。",
+    )
+    parser.add_argument(
         "--temperature",
         type=float,
         default=None,
@@ -926,6 +945,12 @@ def main(argv: list[str] | None = None) -> int:
             args.hybrid_pool if args.hybrid_pool is not None else settings.hybrid_pool
         ),
         bm25_query_stopwords=bm25_query_stopwords,
+        # Retrieval-gap levers: follow settings unless the kill-switch flag is given.
+        spec_seat_by_ask=(
+            False if args.no_spec_seat_by_ask else settings.spec_seat_by_ask_enabled),
+        generic_var_usage_inject=(
+            False if args.no_generic_var_usage_inject
+            else settings.generic_var_usage_inject_enabled),
         prompt_guardrail_enabled=args.guardrail,
         # Rule 9 是否进 system prompt。生产恒 on 且与请求级 web 真假无关 ⇒ 不给
         # --web-search 跑出来的数字描述的是一个生产不跑的构型 (spec §10.1 B3')。
@@ -1081,8 +1106,11 @@ def main(argv: list[str] | None = None) -> int:
             engine = GraphEngine(store)
         parts = []
         if args.structured_answer:
-            from server.structured_answer import StructuredAnswerer
-            parts.append(StructuredAnswerer(store))
+            from server.structured_answer import build_structured_answerer
+            parts.append(build_structured_answerer(
+                store, settings.kb_root,
+                False if args.no_domain_attribute_facts
+                else settings.domain_attribute_facts_enabled))
         if args.aggregate_answer:
             from server.aggregate_answer import AggregateAnswerer
             parts.append(AggregateAnswerer(engine))
@@ -1153,6 +1181,10 @@ def main(argv: list[str] | None = None) -> int:
     summary["prompt_guardrail"] = rag.prompt_guardrail_enabled
     summary["web_search"] = rag.web_search_enabled
     summary["structured_answer"] = args.structured_answer
+    # Engine-received value, not args: the lever is "the StructuredAnswerer got a lookup".
+    summary["domain_attribute_facts"] = any(
+        getattr(a, "lookup", None) is not None
+        for a in (getattr(answerer, "_answerers", None) or [answerer]))
     summary["graph_answer"] = args.graph_answer
     summary["aggregate_answer"] = args.aggregate_answer
     # V-1: 检索实参必须落盘, 否则事后重建上下文只能猜 —— 2026-09-02 那轮
@@ -1166,6 +1198,14 @@ def main(argv: list[str] | None = None) -> int:
         "domain_expand": rag.domain_expander is not None,
         "hybrid": rag.hybrid_enabled,
         "bm25_query_stopwords": rag.bm25_query_stopwords,
+        # Both act only through S1, so "on" without S1 would be a label on nothing.
+        # getattr: 既有测试的引擎替身没有这两个属性; 缺失记 False (保守方向, 不会把
+        # 没接上的开关记成 ON)。
+        "spec_seat_by_ask": (
+            getattr(rag, "spec_seat_by_ask", False) and rag.structured_lookup_enabled),
+        "generic_var_usage_inject": (
+            getattr(rag, "generic_var_usage_inject", False)
+            and rag.structured_lookup_enabled),
         "rerank": rag.rerank_enabled,
         "query_expansion": rag.query_expansion,
         "dossier": False,  # DM2: run_eval 直连 RAGEngine, 研读包只在 router 层, 恒 OFF

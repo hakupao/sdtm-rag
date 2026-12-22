@@ -1,0 +1,157 @@
+# 13_retrieval_gaps 留出题 v1 —— 冻结于首次在 main 上跑之前 (提交先于红单, 见 git log)。
+#
+# 用途: 验证 F-1 / F-2 两种缺口**形状**的修法, 不是让抽检 5 题通过。抽检题
+# (.work/10_split_and_public/evidence/audit_input_haiku_20261129.md) 的原题与改写都不在这里:
+# 不问「部分日期 / 年月」(4.4.2), 不问「DM 域 Core = Req」。
+#
+# 局限 (如实): 出题人读过检索实现和两道抽检原题的诊断输出, 不是盲写。期望位置只按知识库原文定
+# (grep 原文 + 独立解析 spec.md), 没有先看这些题的检索结果; 跑出来不红的题照实报告, 不改写到红为止。
+#
+# 判定规则 (机械, 由 heldout_check.py 执行, 无人工裁量):
+#   kind: chunk      —— top15 里有一块 source == expect.source 且 section 以 expect.section_prefix 开头。
+#   kind: chunks_all —— expect 列表里每个 (source, section 精确相等) 都在 top15。
+#   kind: family_min —— top15 里 spec 块中, 「同名通用变量族」== family 且来自不同域的块数 >= n。
+#   kind: facts_tokens —— 结构化事实段里 tokens 逐个出现 (整词)。
+#   kind: attr_filter —— 对送给模型的完整上下文 (top15 块 + 结构化事实段) 判「变量 -> 属性值」关联:
+#       关联来源 (a) domains/<D>/spec.md 里 section == 变量名 的块 (取块内 `- **<属性>:**` 行的值);
+#                (b) 结构化事实段里的一行: 含该变量名整词, 且该行出现的本属性取值恰好一种;
+#                (c) 检索到的 VARIABLE_INDEX 域表块 (块元数据 domain == D) 里以 `|` 开头的行, 同 (b) 的规则。
+#       GREEN 当且仅当: 期望集里每个变量都关联到目标值, 且本域期望集之外没有变量被关联到目标值。
+#       期望集 = 独立解析 vendor/sdtm-pedia/knowledge_base/domains/<D>/spec.md 得到 (不经 SpecLoader / meta.yaml);
+#       下面写死的 expect_vars 与运行时解析结果不一致 -> 检查脚本报错退出 (不静默)。
+#
+# group: f1 = 「题面点了通用变量名, 规定在章节小节, 各域同名变量块占名额」;
+#        f2 = 「按属性筛选一个域的变量」; control = 修法不许弄坏的对照 (改前改后都应 GREEN)。
+
+- {id: h1_01, group: f1, lang: zh, kind: chunk,
+   question: "--DY 研究日变量是怎么算出来的? 有没有第 0 天?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.4.4 "}}
+- {id: h1_02, group: f1, lang: en, kind: chunk,
+   question: "How is a --DY study day value derived, and is there a study day 0?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.4.4 "}}
+- {id: h1_03, group: f1, lang: zh, kind: chunk,
+   question: "--ORRES 采集到的是数值时, --STRESC 和 --STRESN 应该怎么填?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.5.1 "}}
+- {id: h1_04, group: f1, lang: en, kind: chunk,
+   question: "When --ORRES holds a numeric result, how should --STRESC and --STRESN be populated?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.5.1 "}}
+- {id: h1_05, group: f1, lang: zh, kind: chunk,
+   question: "--TPT、--TPTNUM、--ELTM 和 --TPTREF 这几个时间点变量要怎么配合使用?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.4.10 "}}
+- {id: h1_06, group: f1, lang: en, kind: chunk,
+   question: "How do --TPT, --TPTNUM, --ELTM and --TPTREF work together to represent a time point?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.4.10 "}}
+- {id: h1_07, group: f1, lang: zh, kind: chunk,
+   question: "--CAT 和 --SCAT 的取值由谁来定? 和 --GRPID 有什么不同?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.2.6 "}}
+- {id: h1_08, group: f1, lang: en, kind: chunk,
+   question: "Who defines --CAT and --SCAT values, and how do they differ from --GRPID?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.2.6 "}}
+- {id: h1_09, group: f1, lang: zh, kind: chunk,
+   question: "--PRESP 和 --OCCUR 怎么配合, 表示预先列出的事件没有发生?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.5.7 "}}
+- {id: h1_10, group: f1, lang: en, kind: chunk,
+   question: "How are --PRESP and --OCCUR used together to show that a prespecified event did not occur?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.5.7 "}}
+- {id: h1_11, group: f1, lang: zh, kind: chunk,
+   question: "--LOBXFL 和 --BLFL 有什么区别? 基线标志该用哪个?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.5.9 "}}
+- {id: h1_12, group: f1, lang: en, kind: chunk,
+   question: "What is the difference between --LOBXFL and --BLFL for flagging baseline?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.5.9 "}}
+- {id: h1_13, group: f1, lang: zh, kind: chunk,
+   question: "--TEST 的检查名称超过 40 个字符怎么办?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.5.3 "}}
+- {id: h1_14, group: f1, lang: en, kind: chunk,
+   question: "What should be done when a --TEST name is longer than 40 characters?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.5.3 "}}
+- {id: h1_15, group: f1, lang: zh, kind: chunk,
+   question: "Findings 域里样本是在一段时间内采集的 (比如 24 小时尿), 起止时间分别放在 --DTC 还是别的变量?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.4.8 "}}
+- {id: h1_16, group: f1, lang: en, kind: chunk,
+   question: "For a specimen collected over an interval in a Findings domain (e.g. 24-hour urine), which variables hold the start and end: --DTC or others?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.4.8 "}}
+# 同名但不带域前缀的通用变量 (各域 spec 里 section 名逐字相同)
+- {id: h1_17, group: f1, lang: zh, kind: chunk,
+   question: "计划外访视的 VISITNUM 应该怎么赋值? VISITDY 要填吗?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.4.5 "}}
+- {id: h1_18, group: f1, lang: en, kind: chunk,
+   question: "How should VISITNUM be assigned for unplanned visits, and should VISITDY be populated?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.4.5 "}}
+- {id: h1_19, group: f1, lang: zh, kind: chunk,
+   question: "USUBJID 在同一产品的多个研究之间要怎么保证唯一?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.2.3 "}}
+- {id: h1_20, group: f1, lang: en, kind: chunk,
+   question: "How must USUBJID be kept unique across multiple studies of the same product?",
+   expect: {source: chapters/ch04_general_assumptions.md, section_prefix: "4.2.3 "}}
+
+# ── F-2: 按属性筛选一个域的变量 ──
+# 域的挑法: 尽量含「MetaStore 首见值 != 本域值」的变量 (PR/SC 的 VISITNUM, RELREC 的 RDOMAIN/IDVAR,
+# SM 的 MIDS, TA 的 ARMCD/ETCD), 让「拿首见值当本域值」的错误实现变红 (规则 6 成因 D)。
+- {id: h2_01, group: f2, lang: en, kind: attr_filter,
+   question: "Which variables are Expected (Core = Exp) in the PR domain?",
+   expect: {domain: PR, attr: Core, value: Exp, expect_vars: [PRSTDTC]}}
+- {id: h2_02, group: f2, lang: zh, kind: attr_filter,
+   question: "PR 域里 Core = Exp 的变量有哪些?",
+   expect: {domain: PR, attr: Core, value: Exp, expect_vars: [PRSTDTC]}}
+- {id: h2_03, group: f2, lang: zh, kind: attr_filter,
+   question: "SC 域里哪些变量的 Core 是 Perm?",
+   expect: {domain: SC, attr: Core, value: Perm,
+            expect_vars: [SCGRPID, SCSPID, SCCAT, SCSCAT, SCORRESU, SCSTRESN, SCSTRESU, SCSTAT, SCREASND,
+                          VISITNUM, VISIT, VISITDY, TAETORD, EPOCH, SCDTC, SCDY]}}
+- {id: h2_04, group: f2, lang: en, kind: attr_filter,
+   question: "Which variables have Core = Perm in the SC domain?",
+   expect: {domain: SC, attr: Core, value: Perm,
+            expect_vars: [SCGRPID, SCSPID, SCCAT, SCSCAT, SCORRESU, SCSTRESN, SCSTRESU, SCSTAT, SCREASND,
+                          VISITNUM, VISIT, VISITDY, TAETORD, EPOCH, SCDTC, SCDY]}}
+- {id: h2_05, group: f2, lang: zh, kind: attr_filter,
+   question: "RELREC 数据集里哪些变量是 Req (必需) 的?",
+   expect: {domain: RELREC, attr: Core, value: Req, expect_vars: [STUDYID, RDOMAIN, IDVAR, RELID]}}
+- {id: h2_06, group: f2, lang: en, kind: attr_filter,
+   question: "In the Laboratory Test Results dataset, which variables are Required?",
+   expect: {domain: LB, attr: Core, value: Req, expect_vars: [STUDYID, DOMAIN, USUBJID, LBSEQ, LBTESTCD, LBTEST]}}
+- {id: h2_07, group: f2, lang: zh, kind: attr_filter,
+   question: "EX 域中 Role 为 Timing 的变量有哪些?",
+   expect: {domain: EX, attr: Role, value: Timing,
+            expect_vars: [TAETORD, EPOCH, EXSTDTC, EXENDTC, EXSTDY, EXENDY, EXDUR, EXTPT, EXTPTNUM, EXELTM, EXTPTREF, EXRFTDTC]}}
+- {id: h2_08, group: f2, lang: en, kind: attr_filter,
+   question: "Which variables in the EX domain have the Role Timing?",
+   expect: {domain: EX, attr: Role, value: Timing,
+            expect_vars: [TAETORD, EPOCH, EXSTDTC, EXENDTC, EXSTDY, EXENDY, EXDUR, EXTPT, EXTPTNUM, EXELTM, EXTPTREF, EXRFTDTC]}}
+- {id: h2_09, group: f2, lang: en, kind: attr_filter,
+   question: "Which variables in the VS domain have the data type Num?",
+   expect: {domain: VS, attr: Type, value: Num, expect_vars: [VSSEQ, VSSTRESN, VISITNUM, VISITDY, TAETORD, VSDY, VSTPTNUM]}}
+- {id: h2_10, group: f2, lang: zh, kind: attr_filter,
+   question: "AE 域有哪些 Expected (Exp) 变量?",
+   expect: {domain: AE, attr: Core, value: Exp,
+            expect_vars: [AELLT, AELLTCD, AEPTCD, AEHLT, AEHLTCD, AEHLGT, AEHLGTCD, AEBODSYS, AEBDSYCD, AESOC, AESOCCD,
+                          AESER, AEACN, AEREL, AESTDTC, AEENDTC]}}
+- {id: h2_11, group: f2, lang: en, kind: attr_filter,
+   question: "List the Required variables of the SV domain.",
+   expect: {domain: SV, attr: Core, value: Req, expect_vars: [STUDYID, DOMAIN, USUBJID, VISITNUM]}}
+- {id: h2_12, group: f2, lang: zh, kind: attr_filter,
+   question: "TA 域里哪个变量是 Topic 变量?",
+   expect: {domain: TA, attr: Role, value: Topic, expect_vars: [ARMCD]}}
+- {id: h2_13, group: f2, lang: en, kind: attr_filter,
+   question: "Which SM domain variables have Core = Req?",
+   expect: {domain: SM, attr: Core, value: Req, expect_vars: [STUDYID, DOMAIN, USUBJID, SMSEQ, MIDS, MIDSTYPE]}}
+
+# ── 对照: 各域同名块 / 单个变量块本身就是答案, 修法不许弄坏 ──
+- {id: c_01, group: control, lang: zh, kind: chunks_all,
+   question: "LBDTC 和 VSDTC 各自的 Label 和 Core 是什么?",
+   expect: [{source: domains/LB/spec.md, section: LBDTC}, {source: domains/VS/spec.md, section: VSDTC}]}
+- {id: c_02, group: control, lang: zh, kind: family_min,
+   question: "举三个域的例子, 说明各域 --DTC 变量的 Label 分别是什么",
+   expect: {family: "--DTC", n: 3}}
+- {id: c_03, group: control, lang: en, kind: chunks_all,
+   question: "What are the Label and Core of EXSTDTC and EXENDTC in the EX domain?",
+   expect: [{source: domains/EX/spec.md, section: EXSTDTC}, {source: domains/EX/spec.md, section: EXENDTC}]}
+- {id: c_04, group: control, lang: en, kind: chunks_all,
+   question: "What is the Core designation of AESEV in the AE domain?",
+   expect: [{source: domains/AE/spec.md, section: AESEV}]}
+- {id: c_05, group: control, lang: en, kind: facts_tokens,
+   question: "List the variables in the TA domain.",
+   expect: {tokens: [STUDYID, DOMAIN, ARMCD, ARM, TAETORD, ETCD, ELEMENT, TABRANCH, TATRANS, EPOCH]}}
+- {id: c_06, group: control, lang: zh, kind: chunks_all,
+   question: "VISITNUM 在 SV 域和 LB 域里的 Core 分别是什么?",
+   expect: [{source: domains/SV/spec.md, section: VISITNUM}, {source: domains/LB/spec.md, section: VISITNUM}]}

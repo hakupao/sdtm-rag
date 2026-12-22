@@ -103,6 +103,21 @@ class RAGEngine:
 
     _VARIABLE_INDEX_REL = "VARIABLE_INDEX.md"
 
+    # F-2 (B' + D4) and F-1 (generic-variable usage) levers. Class-level OFF so an engine
+    # assembled without __init__ (test stubs) keeps the legacy path; __init__ sets both
+    # from its default-on parameters. Both only act on an engine that carries S1.
+    spec_seat_by_ask: bool = False
+    generic_var_usage_inject: bool = False
+    # F-1: ch04 chunks added for a '--' generic-variable ask, counted AFTER dropping the
+    # ones retrieval already returned. 3 is the smallest count the blind held-out set
+    # supports (.work/13_retrieval_gaps/evidence/checkpoints/f1_selection.md).
+    _GENERIC_VAR_USAGE_CHUNKS = 3
+    # In-file candidate depth per signal for that ranking (dense: the file's top-N by
+    # cosine; BM25: the file's chunks inside the global BM25 window that
+    # `_bm25_search` fetches for N, i.e. BM25 only votes for a chapter chunk that is
+    # lexically strong corpus-wide).
+    _GENERIC_VAR_INFILE_DEPTH = 10
+
     # Cap on VARIABLE_INDEX sections union-added from one query (top_k=15 下三块注入
     # 仍给 cosine 尾巴留足名额)。**施加在 section 解析之后**: 先截锚点会让没有 VI 条目
     # 的变量白占名额, 把真能解出 section 的锚点挤掉 (规则 A 抽检 D-1)。
@@ -140,6 +155,8 @@ class RAGEngine:
         prompt_guardrail_enabled: bool = False,
         web_search_enabled: bool = False,
         study_lookup: StudyLookup | None = None,
+        spec_seat_by_ask: bool = True,
+        generic_var_usage_inject: bool = True,
     ):
         # 互斥闸放在最前: 配置错误必须在建 Chroma 连接前就响亮失败。
         if structured_lookup_enabled and study_lookup is not None:
@@ -188,6 +205,11 @@ class RAGEngine:
         # 共用**同一个**对象, 故这里只收不造。
         self.domain_expander = domain_expander
         self._structured_lookup = None
+        # F-2 B' + D4: S1's spec seats go to the variables the question names / filters on
+        # (see _spec_seat_chunks). F-1: '--' generic-variable asks pull unseen ch04 chunks
+        # (see _generic_var_usage_chunks). Kill switches; inert without S1.
+        self.spec_seat_by_ask = spec_seat_by_ask
+        self.generic_var_usage_inject = generic_var_usage_inject
         # 锚点 -> VARIABLE_INDEX section 全名; 首次用时从索引反建 (见 _vi_section_map)
         self._vi_sections: dict[str, str] | None = None
         if structured_lookup_enabled:
@@ -467,10 +489,65 @@ class RAGEngine:
                 cosine = chunks[:k]
 
         if self._structured_lookup is not None:
-            return self._apply_structured_lookup(query, cosine, where, k, query_embedding=q_emb)
+            merged = self._apply_structured_lookup(query, cosine, where, k, query_embedding=q_emb)
+            return self._add_generic_var_usage(query, merged, where, k, q_ret, q_emb)
         if self._study_lookup is not None:
             return self._apply_study_lookup(query, cosine, k, query_embedding=q_emb)
         return cosine[:k]
+
+    def _add_generic_var_usage(
+        self,
+        query: str,
+        merged: list[RetrievedChunk],
+        where: dict | None,
+        k: int,
+        search_text: str,
+        query_embedding: list[float] | None = None,
+    ) -> list[RetrievedChunk]:
+        """F-1: slot the generic-variable usage chunks into an S1 result — after the
+        deterministic lookup seats, ahead of the cosine tail — and re-cut to k.
+        `search_text` is the text `retrieve` actually searched (DM1 D3 expanded query)."""
+        extra = self._generic_var_usage_chunks(
+            query, merged, where, search_text, query_embedding=query_embedding)
+        if not extra:
+            return merged
+        n_lookup = next((i for i, c in enumerate(merged) if not c.via_lookup), len(merged))
+        return (merged[:n_lookup] + extra + merged[n_lookup:])[:k]
+
+    def _generic_var_usage_chunks(
+        self,
+        query: str,
+        retrieved: list[RetrievedChunk],
+        where: dict | None,
+        search_text: str,
+        query_embedding: list[float] | None = None,
+    ) -> list[RetrievedChunk]:
+        """F-1: for a non-distribution ask naming a generic '--' variable, the best
+        General-Assumptions (ch04) chunks that retrieval has NOT already returned.
+
+        Why: the '--XXX' token pulls the dense channel onto the per-domain same-name
+        variable blocks (28 of the top 30 for a Chinese "--DTC partial date" ask), so
+        the chapter section holding the rule never enters the 30-deep fusion pool.
+        Ranking inside the one file sidesteps that crowd. Only unseen chunks are added:
+        the file's best chunk is usually what retrieval already found, and re-adding it
+        would spend the seats on nothing."""
+        if not self.generic_var_usage_inject or self._structured_lookup is None:
+            return []
+        if where is not None and self._where_file_type(where) != "chapter":
+            return []  # caller scoped the search to something that excludes chapters
+        rel = self._structured_lookup.generic_var_usage_file(query)
+        if rel is None:
+            return []
+        depth = self._GENERIC_VAR_INFILE_DEPTH
+        src = self._source_where(rel)
+        dense = self._search(search_text, depth, src, query_embedding=query_embedding)
+        bm25 = self._bm25_search(search_text, depth, src) if self._bm25 is not None else []
+        have = {c.chunk_id for c in retrieved}
+        picks = [c for c in self._hybrid_fuse(dense, bm25, len(dense) + len(bm25))
+                 if c.chunk_id not in have][: self._GENERIC_VAR_USAGE_CHUNKS]
+        for c in picks:
+            c.via_lookup = True
+        return picks
 
     def _apply_structured_lookup(
         self,
@@ -523,7 +600,7 @@ class RAGEngine:
                 )
             else:
                 n = spec_n if single_spec else 1
-                chunks = self._lookup_chunks_for_file(
+                chunks = self._spec_seat_chunks(
                     query, rel_path, n, query_embedding=query_embedding
                 )
             for chunk in chunks:
@@ -594,6 +671,56 @@ class RAGEngine:
         query embedding (no fresh embedding call) so the injected chunks are the most
         relevant slices of that file. Empty list if the file has no chunks."""
         return self._search(query, n, self._source_where(rel_path), query_embedding=query_embedding)
+
+    def _spec_seat_chunks(
+        self, query: str, rel_path: str, n: int,
+        query_embedding: list[float] | None = None,
+    ) -> list[RetrievedChunk]:
+        """The `n` chunks of `rel_path` that S1 seats. For a domain spec.md the seats
+        go first to the variables the question points at — the ones it names, else the
+        ones matching the attribute value it filters on (F-2 B' + D4) — and only the
+        remainder is filled by in-file cosine. Per-variable spec chunks are 50-80
+        tokens differing in a name and an attribute or two, so in-file cosine picks
+        near-arbitrary rows ("VISITNUM in LB" seated LB's Controlled Terminology
+        chunk; "Req variables of DM" seated DMDY / DMDTC). Seat count is unchanged."""
+        names: list[str] = []
+        if self.spec_seat_by_ask and self._is_domain_spec(rel_path):
+            names = self._structured_lookup.spec_seat_variables(
+                query, rel_path.split("/")[1])
+        picked = self._spec_variable_chunks(rel_path, names[:n]) if names else []
+        if len(picked) >= n:
+            return picked[:n]
+        have = {c.chunk_id for c in picked}
+        fill = [
+            c for c in self._lookup_chunks_for_file(
+                query, rel_path, n + len(picked), query_embedding=query_embedding)
+            if c.chunk_id not in have
+        ]
+        return picked + fill[: n - len(picked)]
+
+    def _spec_variable_chunks(self, rel_path: str, names: list[str]) -> list[RetrievedChunk]:
+        """The spec chunks of `rel_path` whose section is one of `names` (a variable's
+        own block), in `names` order. Literal section pin, no similarity search."""
+        res = self.collection.get(
+            where={"$and": [self._source_where(rel_path), {"section": {"$in": names}}]},
+            include=["documents", "metadatas"],
+        )
+        by_section: dict[str, int] = {}
+        for i, meta in enumerate(res["metadatas"]):
+            by_section.setdefault(meta.get("section"), i)
+        out: list[RetrievedChunk] = []
+        for name in names:
+            i = by_section.get(name)
+            if i is None:
+                continue
+            meta = res["metadatas"][i]
+            out.append(RetrievedChunk(
+                chunk_id=res["ids"][i],
+                source=self._relative_source(meta.get("source", rel_path)),
+                domain=meta.get("domain"), file_type=meta.get("file_type"),
+                section=meta.get("section"), similarity=1.0, text=res["documents"][i],
+            ))
+        return out
 
     def _source_where(self, rel_path: str) -> dict:
         """Chroma `where`: source 等于 `rel_path` 的绝对形或 KB 相对形 (二者择一命中)。
@@ -898,13 +1025,24 @@ class RAGEngine:
 
     @staticmethod
     def _meta_matches_where(meta: dict, where: dict) -> bool:
-        """Replicate the (small) subset of Chroma `where` filters we emit
-        (_build_where only produces flat eq conditions and a top-level $and)."""
+        """Replicate the (small) subset of Chroma `where` filters we emit: flat eq
+        conditions and a top-level $and (_build_where), plus `{"$in": [...]}` /
+        `{"$eq": v}` values (_source_where, used by the in-file BM25 of
+        _generic_var_usage_chunks)."""
         if "$and" in where:
             return all(
                 RAGEngine._meta_matches_where(meta, cond) for cond in where["$and"]
             )
-        return all(meta.get(key) == val for key, val in where.items())
+
+        def _ok(actual, val) -> bool:
+            if isinstance(val, dict):
+                if "$in" in val:
+                    return actual in val["$in"]
+                if "$eq" in val:
+                    return actual == val["$eq"]
+            return actual == val
+
+        return all(_ok(meta.get(key), val) for key, val in where.items())
 
     def _hybrid_fuse(
         self,

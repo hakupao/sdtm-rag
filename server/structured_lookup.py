@@ -52,6 +52,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from server.attribute_filter import META_KEY, parse_attribute_ask
 from server.meta_store import MetaStore
 
 # uppercase token candidates in a query (>=2 chars so "AE"/"VS" qualify)
@@ -61,6 +62,7 @@ _QUERY_CT_RE = re.compile(r"\bC\d{4,6}\b")
 # DM1 D1 — domain code written in any case, but ONLY with a domain anchor.
 # `\b` is useless before CJK (`DS域`: S and 域 are both \w), hence the lookarounds.
 _DOMAIN_WORD = r"(?:域|ドメイン|データセット|domains?|datasets?)"
+_DOMAIN_WORD_RE = re.compile(_DOMAIN_WORD, re.IGNORECASE)
 _ANCHORED_CODE_RE = re.compile(
     rf"(?<![A-Za-z0-9])([A-Za-z]{{2,8}})(?![A-Za-z0-9])\s*{_DOMAIN_WORD}",
     re.IGNORECASE,
@@ -447,6 +449,77 @@ class StructuredLookup:
         if two_var_compare or _DASH_DEFVERB_RE.search(query):
             return [self.general_assumptions_file]
         return []
+
+    def query_domains(self, query: str) -> list[str]:
+        """Public form of the S1 domain recogniser (uppercase codes, anchored codes in
+        any case, long names) for the structured-answer channel, so both channels agree
+        on which domain a question is about."""
+        return self._query_domains(query)
+
+    def names_domain_specific_variable(self, query: str) -> bool:
+        """True when the query names a variable that is not a cross-domain identifier —
+        i.e. the ask is about that variable, not about the domain's variable set."""
+        return any(v not in self.generic_variables for v in self._query_variables(query))
+
+    def query_variables(self, query: str) -> list[str]:
+        """Known variable names the query spells out (uppercase tokens), in order."""
+        return self._query_variables(query)
+
+    def spec_seat_variables(self, query: str, domain: str) -> list[str]:
+        """Variables of `domain` whose spec blocks S1 should seat for this query, in
+        seat order; [] = no opinion (seats fall back to in-file cosine).
+
+          1. variables the query names that the domain carries (D4). A token that is
+             itself a domain anchor word ("the DS DOMAIN") is the English word, not the
+             DOMAIN variable, and is skipped;
+          2. else, for a variable-set question filtering on attribute values ("which
+             variables of X are Req"), the domain's variables carrying one of the named
+             values, in spec order (B'). Values come from the domain's OWN records."""
+        in_domain = set(self.store.variables_in_domain(domain))
+        named: list[str] = []
+        for tok in self._query_variables(query):
+            if tok in in_domain and tok not in named and not _DOMAIN_WORD_RE.fullmatch(tok):
+                named.append(tok)
+        if named:
+            return named
+        ask = parse_attribute_ask(query)
+        if ask is None or not ask.values or self.names_domain_specific_variable(query):
+            return []
+        wanted = set(ask.values)
+        return [rec["name"] for rec in self.store.domain_variable_records(domain)
+                if any((attr, rec[META_KEY[attr]]) in wanted for attr in ask.attrs)]
+
+    def generic_var_usage_file(self, query: str) -> str | None:
+        """ch04 (General Assumptions) for ANY non-distribution ask that names a generic
+        '--'-prefix variable — including usage asks ("how should I populate --DTC ...")
+        in any language, which `_query_generic_var_definition` deliberately leaves alone.
+
+        Why a second, separate channel rather than widening that one: a target returned
+        by resolve() takes a guaranteed seat chosen by in-file cosine, and counts toward
+        the "exactly one target -> single-domain enrichment" test. This channel instead
+        hands the file to RAGEngine, which adds only chunks NOT already retrieved (see
+        RAGEngine._generic_var_usage_chunks), so it neither spends seats on what cosine
+        already found nor changes the target count.
+
+        Provenance (.work/13_retrieval_gaps, 2026-12-22): the usage boundary pinned by
+        test_silent_on_distribution_usage_and_non_dash was a precision guard for usage
+        asks answered OUTSIDE ch04. Measured on a blind control set of 10 such asks, all
+        10 keep their answer chunk in top-15 with this channel on, while asks answered
+        IN ch04 that cosine misses (Chinese + '--' token) are recovered.
+
+        Distribution asks stay silent exactly as far as `_is_distribution_intent` sees
+        them (a named concrete variable or a CT code, e.g. "which domains use codelist
+        C66789 for their --STAT variable"). ⚠ A distribution ask that names ONLY the
+        generic token ("which domains use --STAT?") is not classified as distribution
+        there — '--STAT' is not a known variable — so this channel fires on it. Not
+        widened here on purpose: the distribution verb list is substring-matched and
+        includes what/which/use, so keying on "domains + verb + '--' token" would also
+        silence ordinary usage asks that merely mention "Findings domains"."""
+        if not self.general_assumptions_file or not _DASHVAR_RE.search(query):
+            return None
+        if self._is_distribution_intent(query, query.lower()):
+            return None
+        return self.general_assumptions_file
 
     def variable_index_anchors(self, query: str) -> list[str]:
         """VARIABLE_INDEX 内部定位用的**字面锚点候选** (CT 码 + 已知变量名), CT 码在前,

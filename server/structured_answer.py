@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from server.attribute_filter import META_KEY, parse_attribute_ask
 from server.meta_store import MetaStore
 
 # Generic language shapes — NOT tied to any q-id or variable. Each cue gates firing.
@@ -54,9 +55,57 @@ _VAR_TOKEN_RE = re.compile(r"\b[A-Z][A-Z0-9]{1,7}\b")
 _CT_TOKEN_RE = re.compile(r"\bC\d{4,6}\b")
 
 
+# Value order of the grouped attribute lines; attributes not listed keep first-seen order.
+_GROUP_ORDER = {"Core": ("Req", "Exp", "Perm")}
+# Cap on domains one question gets an attribute table for (same cap as the S1 spec seats).
+_MAX_TABLE_DOMAINS = 3
+
+
 class StructuredAnswerer:
-    def __init__(self, store: MetaStore):
+    def __init__(self, store: MetaStore, lookup=None):
+        """`lookup` (a server.structured_lookup.StructuredLookup, shared vocabulary with
+        S1) switches on the per-domain attribute facts (F-2): the grouped attribute
+        table and domain-own values on the named-variable line. None = legacy output,
+        byte-identical to before the lever existed."""
         self.store = store
+        self.lookup = lookup
+
+    def _asked_domains(self, query: str) -> list[str]:
+        return self.lookup.query_domains(query) if self.lookup is not None else []
+
+    def _attribute_table(self, query: str) -> str:
+        """Variables of the asked domain(s) grouped by the asked attribute, from each
+        domain's OWN records — the deterministic answer to "which variables of X are
+        Req / Timing / Num", which per-variable chunks cannot be ranked for. Names the
+        source file per domain so the answer can cite a file that S1 also seats."""
+        if self.lookup is None:
+            return ""
+        ask = parse_attribute_ask(query)
+        if ask is None:
+            return ""
+        domains = self._asked_domains(query)
+        if not 1 <= len(domains) <= _MAX_TABLE_DOMAINS:
+            return ""
+        if self.lookup.names_domain_specific_variable(query):
+            return ""  # a question about one named variable, not about the variable set
+        lines: list[str] = []
+        for dom in domains:
+            recs = self.store.domain_variable_records(dom)
+            if not recs:
+                continue
+            for attr in ask.attrs:
+                groups: dict[str, list[str]] = {}
+                for rec in recs:
+                    groups.setdefault(rec[META_KEY[attr]], []).append(rec["name"])
+                order = [v for v in _GROUP_ORDER.get(attr, ()) if v in groups]
+                order += [v for v in groups if v not in order]
+                lines.append(
+                    f"- Domain **{dom}** — variables grouped by {attr} "
+                    f"(from domains/{dom}/spec.md; all {len(recs)} variables, each listed once):"
+                )
+                lines += [f"  - {attr} = {val} ({len(groups[val])}): {', '.join(groups[val])}"
+                          for val in order]
+        return "\n".join(lines)
 
     def _anchored_variables(self, query: str) -> list[str]:
         # only uppercase tokens that are real meta.yaml variables (entity anchoring)
@@ -76,6 +125,17 @@ class StructuredAnswerer:
         return [t for t in _VAR_TOKEN_RE.findall(query) if t in self.store.known_domains]
 
     def resolve(self, query: str) -> StructuredFacts | None:
+        base = self._resolve_entities(query)
+        table = self._attribute_table(query)
+        if not table:
+            return base
+        if base is None:
+            return StructuredFacts(text_block=table)
+        return StructuredFacts(text_block=f"{base.text_block}\n{table}",
+                               checkable_counts=base.checkable_counts,
+                               advisory_block=base.advisory_block)
+
+    def _resolve_entities(self, query: str) -> StructuredFacts | None:
         intents = detect_intents(query)
         if not intents:
             return None  # must-not-fire: entity without capability intent
@@ -105,6 +165,7 @@ class StructuredAnswerer:
 
         lines_: list[str] = []
         counts: list[CheckableCount] = []
+        asked_domains = self._asked_domains(query)
 
         for var in dict.fromkeys(variables):  # de-dupe, preserve order
             attr = self.store.variable_attributes(var)
@@ -112,10 +173,24 @@ class StructuredAnswerer:
                 continue
             domains_ = self.store.domains_for_variable(var)
             n = len(domains_)
-            lines_.append(
-                f"- **{var}** — {attr['label']} "
-                f"(Role: {attr['role']}; Type: {attr['type']}; Core: {attr['core']})."
-            )
+            # F-2: Role/Core differ across domains for some variables; `attr` is the
+            # first-seen domain's record. When the question names a domain that carries
+            # the variable, state THAT domain's values (and say which) — otherwise the
+            # block would contradict the grouped attribute table for the same domain.
+            own = [(d, rec) for d in asked_domains
+                   if (rec := self.store.variable_attributes_in_domain(var, d)) is not None]
+            if own:
+                lines_ += [
+                    f"- **{var}** in domain {d} — {rec['label']} "
+                    f"(Role: {rec['role']}; Type: {rec['type']}; Core: {rec['core']}) "
+                    f"[from domains/{d}/spec.md]."
+                    for d, rec in own
+                ]
+            else:
+                lines_.append(
+                    f"- **{var}** — {attr['label']} "
+                    f"(Role: {attr['role']}; Type: {attr['type']}; Core: {attr['core']})."
+                )
             lines_.append(f"  Appears in exactly **{n}** SDTM domains: {', '.join(domains_)}.")
             if attr["ct_codes"]:
                 lines_.append(
@@ -161,6 +236,18 @@ class StructuredAnswerer:
         if not lines_:
             return None
         return StructuredFacts(text_block="\n".join(lines_), checkable_counts=counts)
+
+
+def build_structured_answerer(store: MetaStore, kb_root, attribute_facts: bool) -> StructuredAnswerer:
+    """The one assembly point for StructuredAnswerer (server/main.py and
+    eval/run_eval.py both call it, so prod and eval cannot wire it differently).
+    `attribute_facts` is the domain_attribute_facts lever: on -> the answerer shares
+    S1's domain/variable recogniser; off -> legacy output."""
+    lookup = None
+    if attribute_facts:
+        from server.structured_lookup import StructuredLookup  # lazy: avoids an import cycle
+        lookup = StructuredLookup(kb_root, store)
+    return StructuredAnswerer(store, lookup=lookup)
 
 
 def merge_facts(*facts: StructuredFacts | None) -> StructuredFacts | None:
