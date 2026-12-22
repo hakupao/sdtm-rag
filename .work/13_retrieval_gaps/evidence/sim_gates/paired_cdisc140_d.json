@@ -1,0 +1,508 @@
+{
+ "J": {
+  "recall_down": [],
+  "recall_up": [],
+  "top5_src_changed": [
+   "q36",
+   "q68",
+   "q88",
+   "q89"
+  ],
+  "top15_changed": [
+   "q36",
+   "q68",
+   "q71",
+   "q78",
+   "q88",
+   "q89",
+   "q114",
+   "q119"
+  ],
+  "detail": {
+   "q36": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/DS/assumptions.md#4 [-]",
+     "chapters/ch04_general_assumptions.md#27 [-]"
+    ],
+    "in": [
+     "chapters/ch03_submitting_data.md#0 [3.1 Standard Metadata for Dataset Contents and Attributes]",
+     "model/01_concepts_and_terms.md#4 [1.4 Significant Changes from Prior Versions]"
+    ],
+    "miss_new": []
+   },
+   "q68": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/CP/spec.md#38 [--STAT]",
+     "domains/PP/spec.md#14 [--STAT]"
+    ],
+    "in": [
+     "domains/CV/spec.md#19 [CVSTAT]",
+     "domains/AG/spec.md#15 [AGSTAT]"
+    ],
+    "miss_new": []
+   },
+   "q71": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/PE/spec.md#22 [--EVAL]"
+    ],
+    "in": [
+     "domains/RS/spec.md#25 [RSEVAL]"
+    ],
+    "miss_new": []
+   },
+   "q78": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 6,
+    "n_in": 6,
+    "same_set_reorder": false,
+    "out": [
+     "domains/CV/spec.md#9 [--TESTCD]",
+     "domains/SC/spec.md#6 [--TESTCD]",
+     "domains/FT/spec.md#7 [--TESTCD]",
+     "domains/DD/spec.md#4 [--TESTCD]",
+     "domains/QS/spec.md#6 [--TESTCD]",
+     "domains/QS/assumptions.md#7 [-]"
+    ],
+    "in": [
+     "chapters/ch02_fundamentals.md#5 [2.5 The SDTM Standard Domain Models]",
+     "chapters/ch02_fundamentals.md#1 [2.1 Observations and Variables]",
+     "chapters/ch04_general_assumptions.md#25 [4.4.1 Formats for Date/Time Variables]",
+     "domains/FT/assumptions.md#9 [item_7]",
+     "model/01_concepts_and_terms.md#4 [1.4 Significant Changes from Prior Versions]",
+     "chapters/ch01_introduction.md#3 [1.4 How to Read this Implementation Guide]"
+    ],
+    "miss_new": []
+   },
+   "q88": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/SC/spec.md#6 [--TESTCD]",
+     "domains/DD/spec.md#4 [--TESTCD]"
+    ],
+    "in": [
+     "domains/DM/assumptions.md#4 [item_4]",
+     "VARIABLE_INDEX.md#10 [§一 通用变量: ARM]"
+    ],
+    "miss_new": []
+   },
+   "q89": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 6,
+    "n_in": 6,
+    "same_set_reorder": false,
+    "out": [
+     "domains/AE/spec.md#58 [--ENRTPT]",
+     "domains/AE/spec.md#57 [--ENRF]",
+     "domains/PR/spec.md#41 [--STRTPT]",
+     "domains/AG/spec.md#37 [--STRTPT]",
+     "domains/CE/spec.md#27 [--ENRF]",
+     "domains/CE/spec.md#30 [--ENRTPT]"
+    ],
+    "in": [
+     "domains/MH/assumptions.md#5 [item_5]",
+     "chapters/ch04_general_assumptions.md#35 [4.4.11 Disease Milestones and Disease Milestone Timing Variables]",
+     "domains/AE/assumptions.md#5 [item_5]",
+     "terminology/supplementary/supplementary_part4.md#2 [Mini-Mental State Examination Functional Test Test Name]",
+     "chapters/ch04_general_assumptions.md#24 [4.3.7 Use of \"Yes\" and \"No\" Values]",
+     "terminology/supplementary/supplementary_part4.md#0 [Mini-Mental State Examination 2 Standard Version Functional Test Test Name]"
+    ],
+    "miss_new": []
+   },
+   "q114": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/PC/examples.md#6 [-]"
+    ],
+    "in": [
+     "domains/PC/examples.md#5 [Method A (Many to Many, Using PCGRPID and PPGRPID)]"
+    ],
+    "miss_new": []
+   },
+   "q119": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "chapters/ch01_introduction.md#4 [-]"
+    ],
+    "in": [
+     "VARIABLE_INDEX.md#83 [TU — Tumor/Lesion Identification (Findings)]"
+    ],
+    "miss_new": []
+   }
+  }
+ },
+ "Ex_new1": {
+  "recall_down": [],
+  "recall_up": [],
+  "top5_src_changed": [
+   "q36",
+   "q78",
+   "q88",
+   "q89",
+   "q119"
+  ],
+  "top15_changed": [
+   "q36",
+   "q78",
+   "q88",
+   "q89",
+   "q119"
+  ],
+  "detail": {
+   "q36": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "chapters/ch04_general_assumptions.md#27 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#34 [4.4.10 Representing Time Points]"
+    ],
+    "miss_new": []
+   },
+   "q78": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/QS/assumptions.md#7 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#8 [4.1.9 Assigning Natural Keys in the Metadata]"
+    ],
+    "miss_new": []
+   },
+   "q88": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/DD/spec.md#4 [--TESTCD]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#16 [4.2.8 Multiple Values for a Variable]"
+    ],
+    "miss_new": []
+   },
+   "q89": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/CE/assumptions.md#5 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#24 [4.3.7 Use of \"Yes\" and \"No\" Values]"
+    ],
+    "miss_new": []
+   },
+   "q119": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 1,
+    "n_in": 1,
+    "same_set_reorder": false,
+    "out": [
+     "domains/RELREC/examples.md#1 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#36 [4.5.1 Original and Standardized Results of Findings and Tests Not Done]"
+    ],
+    "miss_new": []
+   }
+  }
+ },
+ "Ex_new2": {
+  "recall_down": [],
+  "recall_up": [],
+  "top5_src_changed": [
+   "q36",
+   "q78",
+   "q88",
+   "q89",
+   "q119"
+  ],
+  "top15_changed": [
+   "q36",
+   "q78",
+   "q88",
+   "q89",
+   "q119"
+  ],
+  "detail": {
+   "q36": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "chapters/ch04_general_assumptions.md#28 [-]",
+     "chapters/ch04_general_assumptions.md#27 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#34 [4.4.10 Representing Time Points]",
+     "chapters/ch04_general_assumptions.md#30 [4.4.6 Representing Additional Study Days]"
+    ],
+    "miss_new": []
+   },
+   "q78": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/QS/spec.md#6 [--TESTCD]",
+     "domains/QS/assumptions.md#7 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#8 [4.1.9 Assigning Natural Keys in the Metadata]",
+     "chapters/ch04_general_assumptions.md#10 [4.2.2 Two-character Domain Identifier]"
+    ],
+    "miss_new": []
+   },
+   "q88": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/SC/spec.md#6 [--TESTCD]",
+     "domains/DD/spec.md#4 [--TESTCD]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#16 [4.2.8 Multiple Values for a Variable]",
+     "chapters/ch04_general_assumptions.md#38 [4.5.3 Text Strings that Exceed the Maximum Length for General Observation-class Domain Variables]"
+    ],
+    "miss_new": []
+   },
+   "q89": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "domains/CE/spec.md#30 [--ENRTPT]",
+     "domains/CE/assumptions.md#5 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#24 [4.3.7 Use of \"Yes\" and \"No\" Values]",
+     "chapters/ch04_general_assumptions.md#35 [4.4.11 Disease Milestones and Disease Milestone Timing Variables]"
+    ],
+    "miss_new": []
+   },
+   "q119": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 2,
+    "n_in": 2,
+    "same_set_reorder": false,
+    "out": [
+     "chapters/ch01_introduction.md#4 [-]",
+     "domains/RELREC/examples.md#1 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#36 [4.5.1 Original and Standardized Results of Findings and Tests Not Done]",
+     "chapters/ch04_general_assumptions.md#44 [4.5.9 Baseline Values]"
+    ],
+    "miss_new": []
+   }
+  }
+ },
+ "Ex_new3": {
+  "recall_down": [],
+  "recall_up": [],
+  "top5_src_changed": [
+   "q36",
+   "q78",
+   "q88",
+   "q89",
+   "q119"
+  ],
+  "top15_changed": [
+   "q36",
+   "q78",
+   "q88",
+   "q89",
+   "q119"
+  ],
+  "detail": {
+   "q36": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/DS/assumptions.md#4 [-]",
+     "chapters/ch04_general_assumptions.md#28 [-]",
+     "chapters/ch04_general_assumptions.md#27 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#34 [4.4.10 Representing Time Points]",
+     "chapters/ch04_general_assumptions.md#30 [4.4.6 Representing Additional Study Days]",
+     "chapters/ch04_general_assumptions.md#29 [4.4.5 Clinical Encounters and Visits]"
+    ],
+    "miss_new": []
+   },
+   "q78": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/DD/spec.md#4 [--TESTCD]",
+     "domains/QS/spec.md#6 [--TESTCD]",
+     "domains/QS/assumptions.md#7 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#8 [4.1.9 Assigning Natural Keys in the Metadata]",
+     "chapters/ch04_general_assumptions.md#10 [4.2.2 Two-character Domain Identifier]",
+     "chapters/ch04_general_assumptions.md#4 [4.1.5 SDTM Core Designations]"
+    ],
+    "miss_new": []
+   },
+   "q88": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "VARIABLE_INDEX.md#11 [-]",
+     "domains/SC/spec.md#6 [--TESTCD]",
+     "domains/DD/spec.md#4 [--TESTCD]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#16 [4.2.8 Multiple Values for a Variable]",
+     "chapters/ch04_general_assumptions.md#38 [4.5.3 Text Strings that Exceed the Maximum Length for General Observation-class Domain Variables]",
+     "chapters/ch04_general_assumptions.md#31 [4.4.7 Use of Relative Timing Variables]"
+    ],
+    "miss_new": []
+   },
+   "q89": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/CE/spec.md#27 [--ENRF]",
+     "domains/CE/spec.md#30 [--ENRTPT]",
+     "domains/CE/assumptions.md#5 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#24 [4.3.7 Use of \"Yes\" and \"No\" Values]",
+     "chapters/ch04_general_assumptions.md#35 [4.4.11 Disease Milestones and Disease Milestone Timing Variables]",
+     "chapters/ch04_general_assumptions.md#34 [4.4.10 Representing Time Points]"
+    ],
+    "miss_new": []
+   },
+   "q119": {
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "n_out": 3,
+    "n_in": 3,
+    "same_set_reorder": false,
+    "out": [
+     "domains/TU/assumptions.md#6 [-]",
+     "chapters/ch01_introduction.md#4 [-]",
+     "domains/RELREC/examples.md#1 [-]"
+    ],
+    "in": [
+     "chapters/ch04_general_assumptions.md#36 [4.5.1 Original and Standardized Results of Findings and Tests Not Done]",
+     "chapters/ch04_general_assumptions.md#44 [4.5.9 Baseline Values]",
+     "chapters/ch04_general_assumptions.md#35 [4.4.11 Disease Milestones and Disease Milestone Timing Variables]"
+    ],
+    "miss_new": []
+   }
+  }
+ }
+}

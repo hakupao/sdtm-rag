@@ -1,0 +1,3374 @@
+{
+ "sim": ".work/13_retrieval_gaps/evidence/probes/sim_policies.py:J",
+ "set": "heldout_v1.yml",
+ "summary": {
+  "control": {
+   "green": 4,
+   "red": 2
+  },
+  "f1": {
+   "green": 20,
+   "red": 0
+  },
+  "f2": {
+   "green": 3,
+   "red": 10
+  }
+ },
+ "results": [
+  {
+   "id": "h1_01",
+   "group": "f1",
+   "lang": "zh",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.4.4 位次=[1]",
+   "question": "--DY 研究日变量是怎么算出来的? 有没有第 0 天?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#28",
+     "section": "4.4.4 Use of the Study Day Variables",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#30",
+     "section": "4.4.6 Representing Additional Study Days",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/02_observation_classes.md#6",
+     "section": "3.1.5 Timing Variables for All Classes",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#32",
+     "section": "VSDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#15",
+     "section": "item_15",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PP/spec.md#21",
+     "section": "PPDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SE/assumptions.md#11",
+     "section": "item_11",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/NV/spec.md#36",
+     "section": "NVDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/BE/spec.md#22",
+     "section": "BESTDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#29",
+     "section": "4.4.5 Clinical Encounters and Visits",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/QS/spec.md#27",
+     "section": "QSDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SE/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PC/spec.md#33",
+     "section": "PCDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch10_appendices.md#4",
+     "section": "Appendix D: CDISC Variable-naming Fragments",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#53",
+     "section": "LBDY",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_02",
+   "group": "f1",
+   "lang": "en",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.4.4 位次=[1]",
+   "question": "How is a --DY study day value derived, and is there a study day 0?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#28",
+     "section": "4.4.4 Use of the Study Day Variables",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#30",
+     "section": "4.4.6 Representing Additional Study Days",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DM/assumptions.md#9",
+     "section": "item_9",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CP/spec.md#56",
+     "section": "CPDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MH/spec.md#23",
+     "section": "MHDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#29",
+     "section": "4.4.5 Clinical Encounters and Visits",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/QS/spec.md#27",
+     "section": "QSDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SE/assumptions.md#11",
+     "section": "item_11",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#32",
+     "section": "VSDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#9",
+     "section": "item_9",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/02_observation_classes.md#6",
+     "section": "3.1.5 Timing Variables for All Classes",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MS/spec.md#52",
+     "section": "MSDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SE/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CE/spec.md#24",
+     "section": "CESTDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PP/spec.md#21",
+     "section": "PPDY",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_03",
+   "group": "f1",
+   "lang": "zh",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.5.1 位次=[2]",
+   "question": "--ORRES 采集到的是数值时, --STRESC 和 --STRESN 应该怎么填?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "domains/RS/spec.md#16",
+     "section": "RSSTRESN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#36",
+     "section": "4.5.1 Original and Standardized Results of Findings and Tests Not Done",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#13",
+     "section": "VSSTRESC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/02_observation_classes.md#4",
+     "section": "3.1.3 The Findings Observation Class",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CP/assumptions.md#3",
+     "section": "item_3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/NV/spec.md#16",
+     "section": "NVSTRESC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/QS/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EC/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FT/assumptions.md#6",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MB/spec.md#17",
+     "section": "MBSTRESC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RS/assumptions.md#18",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/IS/spec.md#22",
+     "section": "ISSTRESC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/GF/assumptions.md#7",
+     "section": "item_7",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_04",
+   "group": "f1",
+   "lang": "en",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.5.1 位次=[5]",
+   "question": "When --ORRES holds a numeric result, how should --STRESC and --STRESN be populated?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "domains/RS/spec.md#16",
+     "section": "RSSTRESN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/NV/spec.md#16",
+     "section": "NVSTRESC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/BS/spec.md#14",
+     "section": "BSSTRESC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#14",
+     "section": "VSSTRESN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#36",
+     "section": "4.5.1 Original and Standardized Results of Findings and Tests Not Done",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/NV/spec.md#17",
+     "section": "NVSTRESN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/02_observation_classes.md#4",
+     "section": "3.1.3 The Findings Observation Class",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/BS/spec.md#15",
+     "section": "BSSTRESN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/QS/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TR/spec.md#14",
+     "section": "TRSTRESN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RS/assumptions.md#18",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FT/assumptions.md#6",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MS/spec.md#20",
+     "section": "MSSTRESN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/IS/spec.md#23",
+     "section": "ISSTRESN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_05",
+   "group": "f1",
+   "lang": "zh",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.4.10 位次=[1]",
+   "question": "--TPT、--TPTNUM、--ELTM 和 --TPTREF 这几个时间点变量要怎么配合使用?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#34",
+     "section": "4.4.10 Representing Time Points",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SE/assumptions.md#11",
+     "section": "item_11",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/02_observation_classes.md#6",
+     "section": "3.1.5 Timing Variables for All Classes",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#15",
+     "section": "item_15",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CO/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/ML/spec.md#32",
+     "section": "MLTPTREF",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DM/assumptions.md#7",
+     "section": "item_7",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MB/spec.md#45",
+     "section": "MBTPTREF",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/OE/spec.md#50",
+     "section": "OETPTREF",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/NV/spec.md#41",
+     "section": "NVRFTDTC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#35",
+     "section": "4.4.11 Disease Milestones and Disease Milestone Timing Variables",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CM/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch10_appendices.md#4",
+     "section": "Appendix D: CDISC Variable-naming Fragments",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PC/spec.md#36",
+     "section": "PCTPTNUM",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/IS/assumptions.md#10",
+     "section": "item_10",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_06",
+   "group": "f1",
+   "lang": "en",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.4.10 位次=[1]",
+   "question": "How do --TPT, --TPTNUM, --ELTM and --TPTREF work together to represent a time point?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#34",
+     "section": "4.4.10 Representing Time Points",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PP/spec.md#22",
+     "section": "PPTPTREF",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CO/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/OE/spec.md#50",
+     "section": "OETPTREF",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SE/assumptions.md#11",
+     "section": "item_11",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EG/spec.md#42",
+     "section": "EGTPTREF",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#15",
+     "section": "item_15",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EG/spec.md#39",
+     "section": "EGTPT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/02_observation_classes.md#6",
+     "section": "3.1.5 Timing Variables for All Classes",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/ML/spec.md#29",
+     "section": "MLTPT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/questionnaires/questionnaires_part33.md#2",
+     "section": "Quality Of Life Enjoyment And Satisfaction Questionnaire Test Name",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EC/spec.md#43",
+     "section": "ECTPTREF",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/questionnaires/questionnaires_part33.md#1",
+     "section": "Quality Of Life Enjoyment And Satisfaction Questionnaire Test Code",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/ML/spec.md#32",
+     "section": "MLTPTREF",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/questionnaires/questionnaires_part22.md#2",
+     "section": "International Physical Activity Questionnaire (October 2002) Long Last 7 Days Self-Administered Format Questionnaire Test Name",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_07",
+   "group": "f1",
+   "lang": "zh",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.2.6 位次=[1]",
+   "question": "--CAT 和 --SCAT 的取值由谁来定? 和 --GRPID 有什么不同?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#14",
+     "section": "4.2.6 Grouping Variables and Categorization",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FT/assumptions.md#4",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/QS/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RS/assumptions.md#16",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#21",
+     "section": "VSBLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FT/assumptions.md#8",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#4",
+     "section": "SCGRPID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RS/assumptions.md#20",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#16",
+     "section": "§一 通用变量: IDVARVAL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/QS/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#9",
+     "section": "SCSCAT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CO/spec.md#6",
+     "section": "IDVARVAL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/GF/spec.md#15",
+     "section": "GFSCAT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#11",
+     "section": "VSORRES",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FT/assumptions.md#3",
+     "section": "item_1",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_08",
+   "group": "f1",
+   "lang": "en",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.2.6 位次=[1]",
+   "question": "Who defines --CAT and --SCAT values, and how do they differ from --GRPID?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#14",
+     "section": "4.2.6 Grouping Variables and Categorization",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FT/assumptions.md#8",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FT/assumptions.md#4",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/QS/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RS/assumptions.md#20",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/QS/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RS/assumptions.md#16",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/GF/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CV/spec.md#28",
+     "section": "CVEVAL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/GF/spec.md#15",
+     "section": "GFSCAT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/NV/spec.md#28",
+     "section": "NVEVAL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DM/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#4",
+     "section": "SCGRPID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch08_relationships.md#3",
+     "section": "8.3.1 RELREC Dataset Relationship Example",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SR/spec.md#11",
+     "section": "SRSCAT",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_09",
+   "group": "f1",
+   "lang": "zh",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.5.7 位次=[3]",
+   "question": "--PRESP 和 --OCCUR 怎么配合, 表示预先列出的事件没有发生?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "domains/DS/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DV/assumptions.md#3",
+     "section": "item_3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#42",
+     "section": "4.5.7 Presence or Absence of Prespecified Interventions and Events",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EC/spec.md#15",
+     "section": "ECREASOC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CE/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/02_observation_classes.md#3",
+     "section": "3.1.2 The Events Observation Class",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#16",
+     "section": "item_16",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CE/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/spec.md#34",
+     "section": "AEPATT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CE/spec.md#11",
+     "section": "CEPRESP",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/spec.md#20",
+     "section": "AEPRESP",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#20",
+     "section": "4.3.3 Controlled Terminology Values",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/02_observation_classes.md#2",
+     "section": "3.1.1 The Interventions Observation Class",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_10",
+   "group": "f1",
+   "lang": "en",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.5.7 位次=[2]",
+   "question": "How are --PRESP and --OCCUR used together to show that a prespecified event did not occur?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "domains/CE/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#42",
+     "section": "4.5.7 Presence or Absence of Prespecified Interventions and Events",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/assumptions.md#10",
+     "section": "item_10",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CE/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EC/spec.md#15",
+     "section": "ECREASOC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AG/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MH/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PC/spec.md#17",
+     "section": "PCREASND",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CP/spec.md#39",
+     "section": "CPREASND",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FA/examples.md#3",
+     "section": "Example 4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FA/examples.md#4",
+     "section": "Example 5",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RP/spec.md#19",
+     "section": "RPREASND",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#16",
+     "section": "SCREASND",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_11",
+   "group": "f1",
+   "lang": "zh",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.5.9 位次=[2]",
+   "question": "--LOBXFL 和 --BLFL 有什么区别? 基线标志该用哪个?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "domains/RS/spec.md#23",
+     "section": "RSBLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#44",
+     "section": "4.5.9 Baseline Values",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#21",
+     "section": "VSBLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#40",
+     "section": "LBBLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/IE/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DD/assumptions.md#5",
+     "section": "item_5",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FT/spec.md#23",
+     "section": "FTBLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/assumptions.md#3",
+     "section": "item_3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MS/spec.md#37",
+     "section": "MSBLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DA/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/OE/spec.md#34",
+     "section": "OEBLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MI/assumptions.md#3",
+     "section": "item_3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/IS/spec.md#36",
+     "section": "ISLOBXFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CP/spec.md#47",
+     "section": "CPBLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SS/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_12",
+   "group": "f1",
+   "lang": "en",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.5.9 位次=[1]",
+   "question": "What is the difference between --LOBXFL and --BLFL for flagging baseline?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#44",
+     "section": "4.5.9 Baseline Values",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/RS/spec.md#23",
+     "section": "RSBLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FT/spec.md#23",
+     "section": "FTBLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#21",
+     "section": "VSBLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/IE/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MI/spec.md#28",
+     "section": "MIBLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DD/assumptions.md#5",
+     "section": "item_5",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#40",
+     "section": "LBBLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/assumptions.md#3",
+     "section": "item_3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/IS/spec.md#37",
+     "section": "ISBLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MS/spec.md#37",
+     "section": "MSBLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/questionnaires/questionnaires_part7.md#0",
+     "section": "Columbia-Suicide Severity Rating Scale Children's Baseline/Screening Questionnaire Test Code",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FA/spec.md#21",
+     "section": "FABLFL",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/questionnaires/questionnaires_part6.md#6",
+     "section": "Columbia-Suicide Severity Rating Scale Children's Baseline Questionnaire Test Code",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PE/spec.md#21",
+     "section": "PEBLFL",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_13",
+   "group": "f1",
+   "lang": "zh",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.5.3 位次=[14]",
+   "question": "--TEST 的检查名称超过 40 个字符怎么办?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "domains/IE/assumptions.md#3",
+     "section": "item_3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TU/spec.md#10",
+     "section": "TUTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CV/spec.md#10",
+     "section": "CVTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#8",
+     "section": "LBTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/OE/spec.md#9",
+     "section": "OETEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MB/spec.md#11",
+     "section": "MBTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TR/spec.md#10",
+     "section": "TRTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CP/spec.md#10",
+     "section": "CPTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MS/spec.md#10",
+     "section": "MSTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#7",
+     "section": "VSTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/NV/spec.md#11",
+     "section": "NVTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#7",
+     "section": "SCTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FT/spec.md#8",
+     "section": "FTTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#38",
+     "section": "4.5.3 Text Strings that Exceed the Maximum Length for General Observation-class Domain Variables",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/QS/assumptions.md#7",
+     "section": "item_7",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_14",
+   "group": "f1",
+   "lang": "en",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.5.3 位次=[1]",
+   "question": "What should be done when a --TEST name is longer than 40 characters?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#38",
+     "section": "4.5.3 Text Strings that Exceed the Maximum Length for General Observation-class Domain Variables",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CV/spec.md#10",
+     "section": "CVTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CP/spec.md#10",
+     "section": "CPTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#9",
+     "section": "4.2.1 Variable-naming Conventions",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TU/spec.md#10",
+     "section": "TUTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TR/spec.md#10",
+     "section": "TRTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FT/spec.md#8",
+     "section": "FTTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#8",
+     "section": "LBTEST",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CV/spec.md#9",
+     "section": "CVTESTCD",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FT/assumptions.md#9",
+     "section": "item_7",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/IE/assumptions.md#3",
+     "section": "item_3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/QS/assumptions.md#7",
+     "section": "item_7",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RS/assumptions.md#21",
+     "section": "item_7",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TS/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/IS/spec.md#9",
+     "section": "ISTEST",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_15",
+   "group": "f1",
+   "lang": "zh",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.4.8 位次=[1]",
+   "question": "Findings 域里样本是在一段时间内采集的 (比如 24 小时尿), 起止时间分别放在 --DTC 还是别的变量?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#32",
+     "section": "4.4.8 Date and Time Reported in a Domain Based on Findings",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/BE/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SE/assumptions.md#11",
+     "section": "item_11",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/examples.md#1",
+     "section": "Example 2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#28",
+     "section": "4.4.4 Use of the Study Day Variables",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/02_observation_classes.md#6",
+     "section": "3.1.5 Timing Variables for All Classes",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/BS/spec.md#28",
+     "section": "BSDTC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/IS/spec.md#23",
+     "section": "ISSTRESN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CM/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#2",
+     "section": "4.1.3 Additional Timing Variables",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SU/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#23",
+     "section": "LBSTRESN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#15",
+     "section": "item_15",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_16",
+   "group": "f1",
+   "lang": "en",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.4.8 位次=[3]",
+   "question": "For a specimen collected over an interval in a Findings domain (e.g. 24-hour urine), which variables hold the start and end: --DTC or others?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "domains/LB/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/BE/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#32",
+     "section": "4.4.8 Date and Time Reported in a Domain Based on Findings",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/02_observation_classes.md#6",
+     "section": "3.1.5 Timing Variables for All Classes",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#2",
+     "section": "4.1.3 Additional Timing Variables",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#15",
+     "section": "item_15",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/examples.md#1",
+     "section": "Example 2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SM/assumptions.md#3",
+     "section": "item_3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SE/assumptions.md#11",
+     "section": "item_11",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SU/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PC/spec.md#32",
+     "section": "PCENDTC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#27",
+     "section": "4.4.3 Intervals of Time and Use of Duration for --DUR Variables",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/GF/spec.md#50",
+     "section": "GFDTC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#35",
+     "section": "4.4.11 Disease Milestones and Disease Milestone Timing Variables",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_17",
+   "group": "f1",
+   "lang": "zh",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.4.5 位次=[1]",
+   "question": "计划外访视的 VISITNUM 应该怎么赋值? VISITDY 要填吗?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#29",
+     "section": "4.4.5 Clinical Encounters and Visits",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FA/spec.md#24",
+     "section": "VISIT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#8",
+     "section": "item_8",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/ML/spec.md#19",
+     "section": "VISITDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SS/spec.md#16",
+     "section": "VISIT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CV/spec.md#32",
+     "section": "VISITDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MK/spec.md#32",
+     "section": "VISITDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SR/spec.md#28",
+     "section": "VISIT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/BE/spec.md#18",
+     "section": "VISITDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EG/spec.md#33",
+     "section": "VISIT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/UR/spec.md#33",
+     "section": "VISITDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PC/spec.md#27",
+     "section": "VISIT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/GF/spec.md#49",
+     "section": "VISITDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MI/spec.md#31",
+     "section": "VISIT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MB/spec.md#37",
+     "section": "VISITDY",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_18",
+   "group": "f1",
+   "lang": "en",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.4.5 位次=[1]",
+   "question": "How should VISITNUM be assigned for unplanned visits, and should VISITDY be populated?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#29",
+     "section": "4.4.5 Clinical Encounters and Visits",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#8",
+     "section": "item_8",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TV/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/ML/spec.md#19",
+     "section": "VISITDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DM/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FA/spec.md#24",
+     "section": "VISIT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TV/examples.md#1",
+     "section": "Trial Visits Issues",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PE/spec.md#25",
+     "section": "VISITDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SE/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RP/spec.md#25",
+     "section": "VISITDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/GF/spec.md#49",
+     "section": "VISITDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TV/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MB/spec.md#37",
+     "section": "VISITDY",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_19",
+   "group": "f1",
+   "lang": "zh",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.2.3 位次=[1]",
+   "question": "USUBJID 在同一产品的多个研究之间要怎么保证唯一?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#11",
+     "section": "4.2.3 Use of \"Subject\" and USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DM/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RELSUB/spec.md#1",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DA/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DM/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch03_submitting_data.md#1",
+     "section": "3.2 Using the CDISC Domain Models in Regulatory Submissions — Dataset Metadata",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch08_relationships.md#12",
+     "section": "RELSUB — Specification",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PP/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SUPPQUAL/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CO/spec.md#3",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RELREC/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RELSUB/spec.md#2",
+     "section": "POOLID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RELSUB/assumptions.md#7",
+     "section": "item_7",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RELSPEC/spec.md#1",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch08_relationships.md#13",
+     "section": "RELSUB — Assumptions",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h1_20",
+   "group": "f1",
+   "lang": "en",
+   "green": true,
+   "detail": "期望 chapters/ch04_general_assumptions.md §4.2.3 位次=[1]",
+   "question": "How must USUBJID be kept unique across multiple studies of the same product?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#11",
+     "section": "4.2.3 Use of \"Subject\" and USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DM/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DM/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RELSUB/spec.md#1",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SUPPQUAL/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CV/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PP/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AG/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PR/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PC/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/OE/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/IS/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RE/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/GF/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MB/spec.md#2",
+     "section": "USUBJID",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h2_01",
+   "group": "f2",
+   "lang": "en",
+   "green": true,
+   "detail": "PR.Core=Exp: 期望 1 个, 上下文里关联到 1 个 (来源 ['VI域表']), 误关联 0 个 []; 缺 []",
+   "question": "Which variables are Expected (Core = Exp) in the PR domain?",
+   "has_facts": true,
+   "top15": [
+    {
+     "chunk_id": "domains/PR/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/PR/spec.md#12",
+     "section": "PRPRESP",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/PR/spec.md#9",
+     "section": "PRDECOD",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/PR/spec.md#8",
+     "section": "PRTRT",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/PR/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PR/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#4",
+     "section": "4.1.5 SDTM Core Designations",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AG/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PR/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/OE/examples.md#2",
+     "section": "Example 3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PR/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#60",
+     "section": "PR — Procedures (Interventions)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CE/examples.md#2",
+     "section": "Example 3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch02_fundamentals.md#3",
+     "section": "2.3 The General Observation Classes",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DD/assumptions.md#3",
+     "section": "item_3",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h2_02",
+   "group": "f2",
+   "lang": "zh",
+   "green": true,
+   "detail": "PR.Core=Exp: 期望 1 个, 上下文里关联到 1 个 (来源 ['VI域表']), 误关联 0 个 []; 缺 []",
+   "question": "PR 域里 Core = Exp 的变量有哪些?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "domains/PR/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/PR/spec.md#8",
+     "section": "PRTRT",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/PR/spec.md#12",
+     "section": "PRPRESP",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/PR/spec.md#9",
+     "section": "PRDECOD",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/PR/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PR/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#60",
+     "section": "PR — Procedures (Interventions)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#94",
+     "section": "§三 CT 交叉引用: C101858",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MH/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#97",
+     "section": "§三 CT 交叉引用: C106478",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#218",
+     "section": "§三 CT 交叉引用: C85494",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CV/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RE/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/spec.md#61",
+     "section": "Related Domains",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SR/spec.md#40",
+     "section": "Related Domains",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h2_03",
+   "group": "f2",
+   "lang": "zh",
+   "green": false,
+   "detail": "SC.Core=Perm: 期望 16 个, 上下文里关联到 11 个 (来源 ['VI域表', 'spec块']), 误关联 0 个 []; 缺 ['VISITNUM', 'VISIT', 'VISITDY', 'TAETORD', 'EPOCH']",
+   "question": "SC 域里哪些变量的 Core 是 Perm?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "domains/SC/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#9",
+     "section": "SCSCAT",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#24",
+     "section": "Controlled Terminology",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#8",
+     "section": "SCCAT",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#68",
+     "section": "SC — Subject Characteristics (Findings)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#4",
+     "section": "4.1.5 SDTM Core Designations",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/examples.md#1",
+     "section": "Example 2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#12",
+     "section": "§一 通用变量: ELEMENT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/examples.md#2",
+     "section": "Example 3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CP/spec.md#26",
+     "section": "CPORRESU",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CP/spec.md#22",
+     "section": "CPCAT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/OE/examples.md#1",
+     "section": "Example 2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/supplementary/supplementary_part4.md#15",
+     "section": "Observational Study Model",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h2_04",
+   "group": "f2",
+   "lang": "en",
+   "green": false,
+   "detail": "SC.Core=Perm: 期望 16 个, 上下文里关联到 11 个 (来源 ['VI域表', 'spec块']), 误关联 0 个 []; 缺 ['VISITNUM', 'VISIT', 'VISITDY', 'TAETORD', 'EPOCH']",
+   "question": "Which variables have Core = Perm in the SC domain?",
+   "has_facts": true,
+   "top15": [
+    {
+     "chunk_id": "domains/SC/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#9",
+     "section": "SCSCAT",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#8",
+     "section": "SCCAT",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SC/spec.md#1",
+     "section": "DOMAIN",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#68",
+     "section": "SC — Subject Characteristics (Findings)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/assumptions.md#3",
+     "section": "item_3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch08_relationships.md#7",
+     "section": "8.4.4 When Not to Use Supplemental Qualifiers",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#4",
+     "section": "4.1.5 SDTM Core Designations",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/examples.md#1",
+     "section": "Example 2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/supplementary/supplementary_part4.md#15",
+     "section": "Observational Study Model",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/core/general_part4.md#8",
+     "section": "SDTM Domain Abbreviation",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SC/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#35",
+     "section": "4.4.11 Disease Milestones and Disease Milestone Timing Variables",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PC/spec.md#10",
+     "section": "PCSCAT",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h2_05",
+   "group": "f2",
+   "lang": "zh",
+   "green": false,
+   "detail": "RELREC.Core=Req: 期望 4 个, 上下文里关联到 1 个 (来源 ['VI域表', 'spec块']), 误关联 0 个 []; 缺 ['STUDYID', 'RDOMAIN', 'IDVAR']",
+   "question": "RELREC 数据集里哪些变量是 Req (必需) 的?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "domains/RELREC/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/RELREC/spec.md#6",
+     "section": "RELID",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/RELREC/spec.md#5",
+     "section": "RELTYPE",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/RELREC/spec.md#9",
+     "section": "General References",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#63",
+     "section": "RELREC — Related Records (Relationship)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch08_relationships.md#1",
+     "section": "8.2.1 Related Records (RELREC)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RELREC/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/06_relationship_datasets.md#1",
+     "section": "6.1 Related Records Dataset (RELREC)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch08_relationships.md#2",
+     "section": "8.2.2 RELREC Dataset Examples",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch08_relationships.md#0",
+     "section": "8.1.1 --GRPID Example",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TR/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch08_relationships.md#12",
+     "section": "RELSUB — Specification",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#17",
+     "section": "§一 通用变量: RDOMAIN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch08_relationships.md#3",
+     "section": "8.3.1 RELREC Dataset Relationship Example",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RELREC/examples.md#1",
+     "section": "Dataset Relationship Example",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h2_06",
+   "group": "f2",
+   "lang": "en",
+   "green": false,
+   "detail": "LB.Core=Req: 期望 6 个, 上下文里关联到 3 个 (来源 ['VI域表', 'spec块']), 误关联 0 个 []; 缺 ['STUDYID', 'DOMAIN', 'USUBJID']",
+   "question": "In the Laboratory Test Results dataset, which variables are Required?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "domains/LB/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#62",
+     "section": "Controlled Terminology",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#8",
+     "section": "LBTEST",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#7",
+     "section": "LBTESTCD",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/LB/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#36",
+     "section": "4.5.1 Original and Standardized Results of Findings and Tests Not Done",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RS/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/assumptions.md#8",
+     "section": "item_8",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/01_concepts_and_terms.md#6",
+     "section": "2.1 Model Concepts and Terms – Variables",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CP/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#47",
+     "section": "LB — Laboratory Test Results (Findings)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MS/spec.md#27",
+     "section": "MSNAM",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MB/spec.md#23",
+     "section": "MBNAM",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RE/examples.md#1",
+     "section": "Example 2",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h2_07",
+   "group": "f2",
+   "lang": "zh",
+   "green": false,
+   "detail": "EX.Role=Timing: 期望 12 个, 上下文里关联到 11 个 (来源 ['VI域表', 'spec块']), 误关联 0 个 []; 缺 ['TAETORD']",
+   "question": "EX 域中 Role 为 Timing 的变量有哪些?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "domains/EX/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/EX/spec.md#34",
+     "section": "EXELTM",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/EX/spec.md#26",
+     "section": "EPOCH",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/EX/spec.md#35",
+     "section": "EXTPTREF",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#5",
+     "section": "item_5",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TA/assumptions.md#12",
+     "section": "item_12",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#40",
+     "section": "EX — Exposure (Interventions)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EC/spec.md#34",
+     "section": "EPOCH",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/examples.md#0",
+     "section": "§6.1.3.3 Exposure/Exposure as Collected Examples",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/examples.md#2",
+     "section": "Example 2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#3",
+     "section": "§一 通用变量: EPOCH",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EC/spec.md#46",
+     "section": "Related Domains",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h2_08",
+   "group": "f2",
+   "lang": "en",
+   "green": false,
+   "detail": "EX.Role=Timing: 期望 12 个, 上下文里关联到 2 个 (来源 ['spec块']), 误关联 0 个 []; 缺 ['TAETORD', 'EPOCH', 'EXENDTC', 'EXSTDY', 'EXENDY', 'EXDUR', 'EXTPT', 'EXTPTNUM']",
+   "question": "Which variables in the EX domain have the Role Timing?",
+   "has_facts": true,
+   "top15": [
+    {
+     "chunk_id": "domains/EX/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/EX/spec.md#34",
+     "section": "EXELTM",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/EX/spec.md#38",
+     "section": "Related Domains",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/EX/spec.md#27",
+     "section": "EXSTDTC",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#5",
+     "section": "item_5",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EC/spec.md#46",
+     "section": "Related Domains",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#24",
+     "section": "4.3.7 Use of \"Yes\" and \"No\" Values",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EC/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/examples.md#0",
+     "section": "§6.1.3.3 Exposure/Exposure as Collected Examples",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/02_observation_classes.md#6",
+     "section": "3.1.5 Timing Variables for All Classes",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CM/spec.md#42",
+     "section": "Related Domains",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/examples.md#2",
+     "section": "Example 2",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h2_09",
+   "group": "f2",
+   "lang": "en",
+   "green": false,
+   "detail": "VS.Type=Num: 期望 7 个, 上下文里关联到 4 个 (来源 ['VI域表', 'spec块']), 误关联 0 个 []; 缺 ['VISITNUM', 'VISITDY', 'TAETORD']",
+   "question": "Which variables in the VS domain have the data type Num?",
+   "has_facts": true,
+   "top15": [
+    {
+     "chunk_id": "domains/VS/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#38",
+     "section": "Controlled Terminology",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#32",
+     "section": "VSDY",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#16",
+     "section": "VSSTAT",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#86",
+     "section": "VS — Vital Signs (Findings)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#18",
+     "section": "VSLOC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/01_concepts_and_terms.md#6",
+     "section": "2.1 Model Concepts and Terms – Variables",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/assumptions.md#3",
+     "section": "item_3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#36",
+     "section": "4.5.1 Original and Standardized Results of Findings and Tests Not Done",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#10",
+     "section": "VSPOS",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#8",
+     "section": "VSCAT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#9",
+     "section": "VSSCAT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch02_fundamentals.md#6",
+     "section": "2.6 Creating a New Domain",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h2_10",
+   "group": "f2",
+   "lang": "zh",
+   "green": true,
+   "detail": "AE.Core=Exp: 期望 16 个, 上下文里关联到 16 个 (来源 ['VI域表']), 误关联 0 个 []; 缺 []",
+   "question": "AE 域有哪些 Expected (Exp) 变量?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "domains/AE/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/AE/spec.md#60",
+     "section": "Controlled Terminology",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/AE/spec.md#20",
+     "section": "AEPRESP",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/AE/spec.md#35",
+     "section": "AEOUT",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/AE/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#24",
+     "section": "AE — Adverse Events (Events)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/assumptions.md#10",
+     "section": "item_10",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FA/examples.md#3",
+     "section": "Example 4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/core/ae.md#3",
+     "section": "Severity/Intensity Scale for Adverse Events",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/assumptions.md#2",
+     "section": "item_2",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CE/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FA/examples.md#5",
+     "section": "Example 6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/assumptions.md#8",
+     "section": "item_8",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h2_11",
+   "group": "f2",
+   "lang": "en",
+   "green": false,
+   "detail": "SV.Core=Req: 期望 4 个, 上下文里关联到 0 个 (来源 []), 误关联 0 个 []; 缺 ['STUDYID', 'DOMAIN', 'USUBJID', 'VISITNUM']",
+   "question": "List the Required variables of the SV domain.",
+   "has_facts": true,
+   "top15": [
+    {
+     "chunk_id": "domains/SV/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SV/spec.md#5",
+     "section": "SVPRESP",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SV/spec.md#7",
+     "section": "SVREASOC",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SV/spec.md#15",
+     "section": "SVUPDES",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#75",
+     "section": "SV — Subject Visits (Special-Purpose)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/03_special_purpose_domains.md#3",
+     "section": "3.2.3 Subject Summary Domains",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#29",
+     "section": "4.4.5 Clinical Encounters and Visits",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TV/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#6",
+     "section": "§一 通用变量: VISITDY",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#43",
+     "section": "4.5.8 Accounting for Long-term Follow-up",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#4",
+     "section": "4.1.5 SDTM Core Designations",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h2_12",
+   "group": "f2",
+   "lang": "zh",
+   "green": false,
+   "detail": "TA.Role=Topic: 期望 1 个, 上下文里关联到 0 个 (来源 []), 误关联 0 个 []; 缺 ['ARMCD']",
+   "question": "TA 域里哪个变量是 Topic 变量?",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "domains/TA/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/TA/spec.md#11",
+     "section": "Related Domains",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/TA/spec.md#7",
+     "section": "TABRANCH",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/TA/spec.md#13",
+     "section": "Model Definition",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/TV/spec.md#9",
+     "section": "Related Domains",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TA/examples.md#7",
+     "section": "Trial Arms Issues",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TE/spec.md#7",
+     "section": "Related Domains",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#76",
+     "section": "TA — Trial Arms (Trial Design)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TA/examples.md#2",
+     "section": "Example 3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DM/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TA/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TE/examples.md#3",
+     "section": "Trial Elements Issues",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TE/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TA/examples.md#5",
+     "section": "Example 6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TE/assumptions.md#7",
+     "section": "item_7",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "h2_13",
+   "group": "f2",
+   "lang": "en",
+   "green": false,
+   "detail": "SM.Core=Req: 期望 6 个, 上下文里关联到 2 个 (来源 ['VI域表', 'spec块']), 误关联 0 个 []; 缺 ['STUDYID', 'DOMAIN', 'USUBJID', 'MIDS']",
+   "question": "Which SM domain variables have Core = Req?",
+   "has_facts": true,
+   "top15": [
+    {
+     "chunk_id": "domains/SM/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SM/spec.md#5",
+     "section": "MIDSTYPE",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SM/spec.md#8",
+     "section": "SMSTDY",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SM/spec.md#9",
+     "section": "SMENDY",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SM/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#70",
+     "section": "SM — Subject Disease Milestones (Special-Purpose)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TM/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#35",
+     "section": "4.4.11 Disease Milestones and Disease Milestone Timing Variables",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#23",
+     "section": "§一 通用变量: MIDSTYPE",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/core/general_part4.md#8",
+     "section": "SDTM Domain Abbreviation",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/03_special_purpose_domains.md#3",
+     "section": "3.2.3 Subject Summary Domains",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#80",
+     "section": "TM — Trial Disease Milestones (Trial Design)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#22",
+     "section": "§一 通用变量: MIDS",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SM/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RS/assumptions.md#5",
+     "section": "item_5",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "c_01",
+   "group": "control",
+   "lang": "zh",
+   "green": true,
+   "detail": "2 块都在",
+   "question": "LBDTC 和 VSDTC 各自的 Label 和 Core 是什么?",
+   "has_facts": true,
+   "top15": [
+    {
+     "chunk_id": "domains/LB/spec.md#51",
+     "section": "LBDTC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#31",
+     "section": "VSDTC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#110",
+     "section": "§三 CT 交叉引用: C116108",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DV/spec.md#9",
+     "section": "DVSCAT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#32",
+     "section": "4.4.8 Date and Time Reported in a Domain Based on Findings",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#175",
+     "section": "§三 CT 交叉引用: C65047",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/examples.md#3",
+     "section": "Example 4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#7",
+     "section": "LBTESTCD",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/examples.md#2",
+     "section": "Example 3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#215",
+     "section": "§三 CT 交叉引用: C85491",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#86",
+     "section": "VS — Vital Signs (Findings)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#13",
+     "section": "LBSCAT",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#34",
+     "section": "4.4.10 Representing Time Points",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#1",
+     "section": "DOMAIN",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "c_02",
+   "group": "control",
+   "lang": "zh",
+   "green": false,
+   "detail": "--DTC 族不同域块数=0 (要求 >= 3)",
+   "question": "举三个域的例子, 说明各域 --DTC 变量的 Label 分别是什么",
+   "has_facts": false,
+   "top15": [
+    {
+     "chunk_id": "domains/TI/spec.md#1",
+     "section": "DOMAIN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#28",
+     "section": "4.4.4 Use of the Study Day Variables",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TE/spec.md#1",
+     "section": "DOMAIN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#32",
+     "section": "4.4.8 Date and Time Reported in a Domain Based on Findings",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TV/spec.md#1",
+     "section": "DOMAIN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#15",
+     "section": "item_15",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MS/spec.md#1",
+     "section": "DOMAIN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SE/assumptions.md#11",
+     "section": "item_11",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TA/spec.md#1",
+     "section": "DOMAIN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/BE/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/PC/spec.md#1",
+     "section": "DOMAIN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#25",
+     "section": "4.4.1 Formats for Date/Time Variables",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TR/spec.md#1",
+     "section": "DOMAIN",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/02_observation_classes.md#6",
+     "section": "3.1.5 Timing Variables for All Classes",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/VS/spec.md#1",
+     "section": "DOMAIN",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "c_03",
+   "group": "control",
+   "lang": "en",
+   "green": true,
+   "detail": "2 块都在",
+   "question": "What are the Label and Core of EXSTDTC and EXENDTC in the EX domain?",
+   "has_facts": true,
+   "top15": [
+    {
+     "chunk_id": "domains/EX/spec.md#28",
+     "section": "EXENDTC",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/EX/spec.md#13",
+     "section": "EXDOSTXT",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/EX/spec.md#30",
+     "section": "EXENDY",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/EX/spec.md#27",
+     "section": "EXSTDTC",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/DM/spec.md#7",
+     "section": "RFXENDTC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#5",
+     "section": "item_5",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#40",
+     "section": "EX — Exposure (Interventions)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/examples.md#0",
+     "section": "§6.1.3.3 Exposure/Exposure as Collected Examples",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EC/spec.md#46",
+     "section": "Related Domains",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EC/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DM/spec.md#6",
+     "section": "RFXSTDTC",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/EX/spec.md#29",
+     "section": "EXSTDY",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "c_04",
+   "group": "control",
+   "lang": "en",
+   "green": true,
+   "detail": "1 块都在",
+   "question": "What is the Core designation of AESEV in the AE domain?",
+   "has_facts": true,
+   "top15": [
+    {
+     "chunk_id": "domains/AE/spec.md#26",
+     "section": "AESEV",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/AE/spec.md#60",
+     "section": "Controlled Terminology",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/AE/spec.md#35",
+     "section": "AEOUT",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/AE/spec.md#19",
+     "section": "AESCAT",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/AE/assumptions.md#10",
+     "section": "item_10",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "terminology/core/ae.md#3",
+     "section": "Severity/Intensity Scale for Adverse Events",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#24",
+     "section": "AE — Adverse Events (Events)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/assumptions.md#7",
+     "section": "item_7",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/FA/examples.md#5",
+     "section": "Example 6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CE/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/CE/assumptions.md#3",
+     "section": "item_3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AE/examples.md#3",
+     "section": "Example 4",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "c_05",
+   "group": "control",
+   "lang": "en",
+   "green": true,
+   "detail": "事实段含全部 10 个",
+   "question": "List the variables in the TA domain.",
+   "has_facts": true,
+   "top15": [
+    {
+     "chunk_id": "domains/TA/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/TA/spec.md#11",
+     "section": "Related Domains",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/TA/spec.md#7",
+     "section": "TABRANCH",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/TA/spec.md#4",
+     "section": "TAETORD",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/TV/spec.md#9",
+     "section": "Related Domains",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TE/spec.md#7",
+     "section": "Related Domains",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TA/examples.md#7",
+     "section": "Trial Arms Issues",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TA/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#76",
+     "section": "TA — Trial Arms (Trial Design)",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/DM/assumptions.md#4",
+     "section": "item_4",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TA/examples.md#2",
+     "section": "Example 3",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TE/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TA/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TE/examples.md#3",
+     "section": "Trial Elements Issues",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TA/examples.md#1",
+     "section": "Example 2",
+     "via_lookup": false
+    }
+   ]
+  },
+  {
+   "id": "c_06",
+   "group": "control",
+   "lang": "zh",
+   "green": false,
+   "detail": "缺 ['domains/LB/spec.md#VISITNUM']",
+   "question": "VISITNUM 在 SV 域和 LB 域里的 Core 分别是什么?",
+   "has_facts": true,
+   "top15": [
+    {
+     "chunk_id": "domains/SV/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/LB/assumptions.md#1",
+     "section": "item_1",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/SV/spec.md#3",
+     "section": "VISITNUM",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "domains/LB/spec.md#62",
+     "section": "Controlled Terminology",
+     "via_lookup": true
+    },
+    {
+     "chunk_id": "VARIABLE_INDEX.md#7",
+     "section": "§一 通用变量: VISITNUM",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/AG/spec.md#25",
+     "section": "VISITNUM",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/LB/assumptions.md#0",
+     "section": "overview",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/TV/spec.md#2",
+     "section": "VISITNUM",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/examples.md#0",
+     "section": "Example 1",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/RE/spec.md#35",
+     "section": "VISITNUM",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "chapters/ch04_general_assumptions.md#29",
+     "section": "4.4.5 Clinical Encounters and Visits",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/MB/spec.md#35",
+     "section": "VISITNUM",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/SV/assumptions.md#6",
+     "section": "item_6",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "domains/UR/spec.md#31",
+     "section": "VISITNUM",
+     "via_lookup": false
+    }
+   ]
+  }
+ ]
+}
