@@ -697,15 +697,64 @@ def test_deploy_public_network_prechecks_are_wired():
     for flag in ('--isolation-probe "$ISOLATION_PROBE"', '--isolation-lan "$ISOLATION_LAN"', '--isolation-egress "$ISOLATION_EGRESS"'):
         assert flag in main, flag
     assert env["ISOLATION_PROBE"] == "deploy/public-net/isolation_probe.py"  # 隧道那条线的文件 (本分支上还没有)
-    target = re.compile(r"[A-Za-z0-9.\-]+:\d{1,5}")
-    lan, egress = env["ISOLATION_LAN"].split(), env["ISOLATION_EGRESS"].split()
-    assert len(lan) >= 5 and len(egress) >= 2 and all(target.fullmatch(t) for t in lan + egress)
-    assert "10.201.8.1:22" in lan and "192.168.100.58:443" in lan  # 公开网桥的网关、局域网里的镜像仓库
-    assert all(re.match(r"(10|172|192)\.", t) for t in lan), "内网目标应当都是私有地址"
-    assert "api.anthropic.com:443" in egress and not any(re.match(r"\d", t) for t in egress)
+    # 目标清单只有一份 (2026-12-22 起): workflow 不再自己写一遍, 步骤里从文件读出来再传给 kbsync。
+    # 清单内容的绝对值钉在 tests/test_boot_isolation_probe.py (test_targets_file_holds_the_pinned_lists)。
+    assert env["ISOLATION_TARGETS"] == "deploy/public-net/isolation_targets.env"
+    assert "ISOLATION_LAN" not in env and "ISOLATION_EGRESS" not in env
+    assert not re.search(r"ISOLATION_(LAN|EGRESS)\s*[:=]", (ROOT / WF_FILES["sdtm-rag"]).read_text())   # 全文件没有第二份
+    read = 'if ! . "$ISOLATION_TARGETS"; then echo "读不到隔离探测的目标清单 $ISOLATION_TARGETS"; exit 1; fi'
+    assert read in main and main.index(read) < main.index("python3 deploy/kbsync/kbsync.py deploy-public")
     # 镜像下限: 照抄隧道那条线给的写法 (脚本经标准输入送进待部署的镜像; 退出码与输出两样都核对), 排在拉镜像之后
     pre = _step("sdtm-rag", "deploy_public", "pre")["run"]
     assert IMAGE_FLOOR in pre and pre.index("docker pull") < pre.index(IMAGE_FLOOR)
+
+
+ISOLATION_LAN = ("10.201.8.1:22 192.168.5.15:22 192.168.5.15:8000 192.168.5.2:22 192.168.64.1:22 "
+                 "192.168.100.58:443 172.22.0.1:22")
+ISOLATION_EGRESS = "api.anthropic.com:443 api.openai.com:443 region1.v2.argotunnel.com:7844"
+
+
+def _run_deploy_public_step(tmp_path, targets: str):
+    """把 deploy_public 那一步的脚本原样拿出来跑 (bash 的参数与 runner 默认的相同), python3 换成只记录参数的桩。"""
+    job = _job("sdtm-rag", "deploy_public")
+    main = _step("sdtm-rag", "deploy_public", "临时容器验收，通过后才换正式容器")["run"]
+    argv = tmp_path / "argv"
+    stub = tmp_path / "bin" / "python3"
+    stub.parent.mkdir()
+    stub.write_text(f'#!/bin/sh\nfor a in "$@"; do printf "%s\\n" "$a"; done > {argv}\n')
+    stub.chmod(0o755)
+    env = {k: str(v) for k, v in {**WF["sdtm-rag"]["env"], **job["env"]}.items() if "${{" not in str(v)}
+    env.update(TAG="0" * 40, ISOLATION_TARGETS=targets, PATH=f"{stub.parent}:/usr/bin:/bin")
+    r = subprocess.run(["bash", "--noprofile", "--norc", "-e", "-o", "pipefail", "-c", main], cwd=ROOT, env=env,
+                       capture_output=True, text=True)
+    return r, (argv.read_text().split("\n")[:-1] if argv.exists() else None)
+
+
+def test_deploy_public_step_hands_kbsync_the_targets_from_the_single_file(tmp_path):
+    """行为: 步骤真的把清单文件里的两组目标传到了 kbsync 的命令行上 (只看接线字样的话, 读错变量名也是绿的)。"""
+    r, argv = _run_deploy_public_step(tmp_path, _job("sdtm-rag", "deploy_public")["env"]["ISOLATION_TARGETS"])
+    assert r.returncode == 0 and argv is not None, r.stderr
+    assert argv[:2] == ["deploy/kbsync/kbsync.py", "deploy-public"]
+    got = {argv[i]: argv[i + 1] for i in range(2, len(argv) - 1) if argv[i].startswith("--")}
+    assert got["--isolation-lan"] == ISOLATION_LAN and got["--isolation-egress"] == ISOLATION_EGRESS
+    assert got["--isolation-probe"] == "deploy/public-net/isolation_probe.py"
+    assert len(ISOLATION_LAN.split()) == 7 and "10.201.8.1:22" in ISOLATION_LAN.split()   # 公开网桥的网关在清单里
+
+
+def test_deploy_public_step_fails_before_kbsync_when_the_targets_file_is_missing(tmp_path):
+    r, argv = _run_deploy_public_step(tmp_path, str(tmp_path / "no-such-file.env"))
+    assert r.returncode != 0 and argv is None, (r.returncode, argv)          # kbsync 没有被调用: 公开实例没人动
+
+
+def test_deploy_public_step_passes_empty_lists_through_for_kbsync_to_reject(tmp_path):
+    """清单文件在、但两行赋值被删空: 步骤照常调用 kbsync, 传的是空串 —— 由 kbsync 的 isolation_check 拒绝
+    (tests/test_kbsync_deploy_public.py 的 test_isolation_check_failure_stops_the_deploy 钉着空清单被拒)。"""
+    empty = tmp_path / "empty.env"
+    empty.write_text("# 只有注释\n")
+    r, argv = _run_deploy_public_step(tmp_path, str(empty))
+    assert r.returncode == 0 and argv is not None
+    got = {argv[i]: argv[i + 1] for i in range(2, len(argv) - 1) if argv[i].startswith("--")}
+    assert got["--isolation-lan"] == "" and got["--isolation-egress"] == ""
 
 
 IMAGE_FLOOR = ('out=$(docker run --rm -i --entrypoint python "$IMG" - < deploy/public-net/image_floor_check.py) \\\n'
