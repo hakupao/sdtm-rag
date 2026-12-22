@@ -1,12 +1,12 @@
 {
   "unit": "13_retrieval_gaps (问答站检索缺口 F-1 / F-2)",
   "tier": 2,
-  "branch": "fix/retrieval-gaps-f1-f2",
+  "branch": "fix/retrieval-gaps-f1-f2 (已以合并提交 53cb573 进 main; 本地分支 2026-12-22 收尾时用 git branch -d 删除, 提交都在 main 上)",
   "base": "main f93144d",
   "started": "2026-12-22",
-  "status": "已上线 (2026-12-22): 两个站运行镜像 aa2cc88 (run 363); 公开站连接器升到 cloudflared 2026.12.2 (同日 14:29Z, C1 ~ C5 过, C6 要次日复查); 两个远端 main = fcd9ba0; 连接器升级的记录在本地提交里, 未推送",
-  "current_step": "3.2 上线第二段 (上线记录独立核对与更正 → 推送 → 连接器升级) 完成, 停下汇报",
-  "next_step": "等协调方: 第三段 —— 收尾文档与本地提交的推送; C6 次日复查 (连接器新日志里 outdated 的条数); 按预登记重新抽检 (第 2、5 题换成同类新题, 其余 3 题照旧)",
+  "status": "已上线并收尾 (2026-12-22): 两个站运行镜像 aa2cc88 (run 363, 回滚镜像 b31d27a); 公开站连接器 cloudflared 2026.12.2 (C6 待 2026-12-23 14:30Z 之后复查); 上线记录与连接器记录都经 verifier 独立核对; 第三次规则 A 抽检只登记了规则, 没有做",
+  "current_step": "3.3 上线第三段 (连接器记录的独立核对 → 抽检预登记 → 看板与过期说法 → 存档引用的约定 → 收尾推送) 完成, 停下汇报",
+  "next_step": "由协调方另派: 按预登记重新抽检 (规则在 .work/10_split_and_public/evidence/audit_matrix.md「3.5 规则 A 抽检 第三次 —— 预登记」); C6 次日复查; 「开机后自动隔离探测」的装机。本线没有剩下的步骤",
   "steps": {
     "1.1 分档与 PLAN": "done — Tier 2, PLAN.md",
     "1.2 基线 (两条闸各 5 趟)": "done — CDISC 0.9917 / study 0.875; 波动机制 = Chroma HNSW 近似检索 (跨进程)",
@@ -28,7 +28,8 @@
     "2.10 复盘与汇报": "done — docs/retrospectives/RETROSPECTIVE_retrieval_gaps.md; evidence/checkpoints/stage2_report.md",
     "2.11 协调方对第二段的裁定": "done — 2026-12-22 (bot 受托代裁): Ex(3) 三个开关上线时都开; §11 的 1 2 3 8 接受为已知限制, 5 6 7 照旧, 4 有条件接受 (补跑通过), 9 补跑 (已做)",
     "3.1 上线第一段": "done — evidence/deploy/DEPLOY.md; run 361 (只构建, CI 红 3 条: 测试依赖本机数据) → 修测试 aa2cc88 (verifier 独立审查 PASS) → run 362 (只构建) → 测试端口 T1 ~ T9 全过 → run 363 (部署两个站) → P1 ~ P6 全过; 模型调用 8 次约 0.13 美元",
-    "3.2 上线第二段": "done — evidence/deploy/CONNECTOR.md; DEPLOY.md 经 verifier 独立核对 (三轮, 最后 PASS) 并更正; 推送 fcd9ba0; cloudflared 2026.11.2 → 2026.12.2, 外部探测只丢 1 个样本 (不超过约 2 秒), 没有回退"
+    "3.2 上线第二段": "done — evidence/deploy/CONNECTOR.md; DEPLOY.md 经 verifier 独立核对 (三轮, 最后 PASS) 并更正; 推送 fcd9ba0; cloudflared 2026.11.2 → 2026.12.2, 外部探测只丢 1 个样本 (不超过约 2 秒), 没有回退",
+    "3.3 上线第三段 (收尾)": "done — CONNECTOR.md 经 verifier 独立核对 (evidence/deploy/REVIEW_connector.md); 抽检预登记写进 10 的 audit_matrix.md; 10 的看板补记与 todo_later 追加 9 条; docs/PROGRESS.md、CLAUDE.md、复盘补上线一段; 本机存档引用的约定与 repo_cleanup_2026-12-22.md; 分支 fix/retrieval-gaps-f1-f2 已删 (已合入); 收尾推送"
   },
   "pending_rulings": "无 (D1 ~ D12 已裁定, PLAN §4.1)",
   "evidence": [
@@ -49,7 +50,9 @@
     "evidence/deploy/DEPLOY.md (上线记录、判据、脚本、原始输出、CI 日志)",
     "evidence/failures/deploy_step3_build_only_attempt_1.md",
     "evidence/deploy/CONNECTOR.md + evidence/deploy/connector/ (连接器升级)",
-    "evidence/deploy/REVIEW_record.md (上线记录的独立核对, 三轮)"
+    "evidence/deploy/REVIEW_record.md (上线记录的独立核对, 三轮)",
+    "evidence/deploy/REVIEW_connector.md (连接器记录的独立核对)",
+    "docs/retrospectives/RETROSPECTIVE_retrieval_gaps.md「上线 (2026-12-22)」一节"
   ],
-  "recovery_hint": "新会话: 读 evidence/deploy/CONNECTOR.md 与 DEPLOY.md 的「结束状态」; 线上两个站 aa2cc88、连接器 2026.12.2 (旧镜像 2026.11.2 还在虚拟机里); 本地 main 比远端多连接器升级的记录提交, 等收尾推送"
+  "recovery_hint": "新会话: 本线已收尾。线上状态看 docs/PROGRESS.md; 两份记录 evidence/deploy/DEPLOY.md、CONNECTOR.md; 回滚镜像 b31d27a、连接器旧镜像 2026.11.2 还在虚拟机里"
 }

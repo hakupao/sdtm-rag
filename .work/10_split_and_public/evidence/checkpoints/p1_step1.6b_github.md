@@ -10,3 +10,4 @@
 
 ## 切换部署前置 (预检 2026-11-25)
 - `/opt/sdtm-rag/.env` 25 个键中只有 `SDTM_RAG_DOGFOOD_LOG_OVERRIDE` 的值含旧绝对路径 (只列键名, 未读值)。切 B 镜像 (/app) 前: `cp -a /opt/sdtm-rag/.env /opt/sdtm-rag/.env.bak-20261125`, 再只替换该行前缀 `/Volumes/DevSSD/Project/sdtm-pedia/sdtm-rag/` → `/app/` (sed, 不打印); 回滚旧镜像时还原 .env.bak。
+  - 补记 2026-12-22: 上一行末尾「回滚旧镜像时还原 .env.bak」这一步不再适用 —— 那份备份 (`.env.bak-20261125`) 经主人同意已于 2026-12-22 删除 (协调方转达; 写这条补记的会话没有去部署机上看)。原句保留不改。

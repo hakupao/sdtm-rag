@@ -101,6 +101,8 @@ nft 是 docker 的 5 张表加 `inet sdtm_rag_public_isolation`；`nftables.serv
 
 第 6 步执行之后（2026-11-29）：`docker ps -a --filter name=sdtm-rag-public` 多出一行连接器 `sdtm-rag-public-cloudflared`（`Up`，镜像 `cloudflare/cloudflared:2026.11.2`）；其余不变。
 
+（补记 2026-12-22：上一段是 2026-11-29 当时的记录，原文不改。连接器已于 2026-12-22 升级，现在的镜像是 `cloudflare/cloudflared:2026.12.2`，记录见 `.work/13_retrieval_gaps/evidence/deploy/CONNECTOR.md`。）
+
 ## 第 2 步：重建公开网络
 
 现有网络是早先试跑时自动建的，没有固定子网。改成固定子网必须删掉重建。公开容器现在是停着的，没有入口，重建期间对外没有影响。

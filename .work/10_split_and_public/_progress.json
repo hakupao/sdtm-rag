@@ -248,7 +248,7 @@
     "阶段 C 仍未验证: deploy_public 全部步骤; kb-sync 公开腿的任何一条失败路径 (key 无效 / 基线不配对 / kb-only 不过 / 闸不过) 在真机上的表现; always() 的另一半 (私有腿失败后公开腿照跑); concurrency 是否让 kb-sync 与部署排队; 这一步没有独立审查",
     "⚠ 阻塞公开站上线 (2026-11-28, run id 219): 公开档启动自检依赖联网取到的 litellm 价格表, 没有网络的临时验收容器过不去; 正式公开容器每次启动也有同样的依赖 (取不到就拒绝启动)。修法由协调方定为把可选模型的价格固定进代码, 另一个会话在分支上做; 修完用 checkpoints/p3_stageDE_price_probe.py 在 --network none 下复核, 最好补一条「没有网络也能过启动自检」的测试",
     "阶段 D 之后仍未验证 (checkpoints/p3_stageDE_first_public_deploy.md「仍未验证的事项」): deploy_public 在临时验收之后的全部步骤 (答题 key 探测 —— 公开站的 Anthropic key 仍然一次都没有被验证过 / 换入 / up --no-start / finish); 没有网络的临时容器能否起到 healthy、要多久; 阶段 E 的全部核对与 5a / 5b; 其余失败路径; 这一步没有独立审查",
-    "阶段 D 的发现: p3_public_leg_impl.md §7 第 2 条「lifespan 没有出站调用」的依据不成立 (已加更正); 派发前可以用不挂数据的一次性容器先试「应用在没有网络的容器里能不能过启动自检」, 这次没有试; 隔离核对串行等满超时约 30 秒, 嫌慢可并行; 公开 env 文件所在目录里有一个协调方留下的旧备份 (未读未动, 协调方说等公开站的 Anthropic key 验证通过后处理)",
+    "阶段 D 的发现: p3_public_leg_impl.md §7 第 2 条「lifespan 没有出站调用」的依据不成立 (已加更正); 派发前可以用不挂数据的一次性容器先试「应用在没有网络的容器里能不能过启动自检」, 这次没有试; 隔离核对串行等满超时约 30 秒, 嫌慢可并行; 公开 env 文件所在目录里有一个协调方留下的旧备份 (未读未动, 协调方说等公开站的 Anthropic key 验证通过后处理) (补记 2026-12-22: 句末说的那份公开 env 目录里的旧备份 2026-11-29 就已经不在了, 协调方 2026-12-22 核对过并转达; 执笔的会话没有去部署机上看。这一条里「备份待处理」已没有要处理的东西)",
     "价格固定 (checkpoints/public_price_pin.md + public_price_pin_ext.md) 之后留下的: ① 合并 (协调方定: 快进、头提交带 [skip ci], push 不触发) + 手动「只构建 → 测试端口验证 → 部署」要主人同意; 合并后第一次公开部署才会知道「没有网络的临时容器能否起到 healthy」; ② 对照部署机上 SDTM_RAG_FALLBACK_MAX_OUTPUT_TOKENS 的实际值: 回退档是 Haiku 5.5 时不超过 108000 才能通过扩之后的启动自检 (旧记录是 16000, 这次没有人读到实际值); ③ (协调方裁定这次不做) provider registry 的模型能力位依赖 litellm 在线价格表: 取不到时 Claude 5.x 的联网检索 / 图像 / 研读包自动挂载全部降级。要和「镜像里固定用包内价格表 (LITELLM_LOCAL_MODEL_COST_MAP)」一起做 —— 只做后者, 线上的能力位会全部落到保守默认值; 能力位按官方资料核对; 私有站也受影响; 方向是保守降级, 不挡上线; ④ 一次预留对应多次实际调用时 (Router 重试、流中途回退) 费用之和可以超过预留; litellm 合并流中途回退的用量时丢掉主模型那一段 (安全审查实测), 上游中途断流时输出量是 litellm 估的 —— 都是改之前就有; ⑤ 固定表是 2026-11-28 的官方价, 调价后要人工更新表和测试里的字面量; 联网检索的单价 quota_web_search_usd 在代码里一直标着未核实",
     "经验 (阶段 D / E 第二次, 2026-11-28): 涉及环境变量的测试, 合并前要在带本机 .env 的检出里也跑一遍 —— 分支上的守卫用例只在没有 .env 的检出里跑过, 合并后在主仓必红 (模块级快照取在模块级夹具 engines 清环境之前)。连同此前三种 (快照文件两用 / CI 浅克隆 / Linux runner 僵尸进程), 「换个环境才红」已经出现四种",
     "经验 (同上): 在仓库副本里做实验要用副本自带的 venv, 或设 LITELLM_MODE=PRODUCTION —— litellm 在默认模式下导入时会从安装位置往上找 .env, 拿工作区的 venv 跑副本会把工作区的 .env 带进去 (这次让独立审查者的「没有 .env」条件不成立, 并让主仓 .env 的几个非密钥取值显示在它的工具输出里)",
@@ -291,7 +291,16 @@
     "检索·Chroma HNSW 近似检索使同一问题的结果随进程变 (13_retrieval_gaps D9, 2026-12-22; 即本列表下标 10 那条波动的机制): 默认 ef_search = 100, 30 名查询会漏掉精确前 30 名里的若干条 (最高漏到精确第 4 名), 每次进程不同、进程内稳定; 线上容器重启后同题取到的块也可能不同。可选做法 (调 ef_search / 查询时多取再截断 / 改精确检索) 与各自要动什么见 .work/13_retrieval_gaps/evidence/checkpoints/stage2_report.md §10。两条检索闸要重定基线, 建议单独立项",
     "检索·只点通用记号的分布题不算分布题 (13_retrieval_gaps, 2026-12-22): 「which domains use --STAT?」这类题 S1 的 _is_distribution_intent 不认 ('--STAT' 不是已知变量, 也没有 CT 码), 所以不会路由到 VARIABLE_INDEX, 新的「通用变量用法题补第 4 章」通道也会在它上面触发。没有扩大判定: 分布动词表按子串匹配且含 what / which / use, 一扩会把提到「Findings domains」的普通用法题也压掉。已钉成已知缺口测试 (tests/test_retrieval_gap_levers.py::test_bare_dash_distribution_ask_is_a_known_gap)",
     "部署·索引新鲜度指纹不覆盖切块代码 (13_retrieval_gaps 第一段 §6, 2026-12-22): scripts/kb_freshness.py 的 kb_fingerprint 只哈希知识库 *.md, kb-sync 的候选目录也按它命名。只改切块代码而知识库不变时, 指纹不变 → 新鲜度检查报新鲜、kb-sync 不建候选、部署不换数据, 线上静默沿用旧切法。任何切块改动 (含本列表下标 41 的章节切块) 之前要先把切块版本并进指纹",
-    "测试·一条按墙钟卡时间的用例在高负载下偶发失败 (2026-12-22): tests/test_byok_key_retention.py::test_a_round_that_fires_right_after_the_request_ended_does_not_blank_it_yet 断言「刚结束 0.05 秒内还没被抹」, 机器 15 分钟负载均值 52 时全量跑里红了一次, 单跑与重跑都过。见 .work/13_retrieval_gaps/evidence/failures/step_2.9_pytest_attempt_1.md"
+    "测试·一条按墙钟卡时间的用例在高负载下偶发失败 (2026-12-22): tests/test_byok_key_retention.py::test_a_round_that_fires_right_after_the_request_ended_does_not_blank_it_yet 断言「刚结束 0.05 秒内还没被抹」, 机器 15 分钟负载均值 52 时全量跑里红了一次, 单跑与重跑都过。见 .work/13_retrieval_gaps/evidence/failures/step_2.9_pytest_attempt_1.md",
+    "检索·计数闸新放行的三类计数里「点名各组之和」「多属性交集」只有单元测试守着, 没有被任何一份真实回答碰到过 (2026-12-22; 出处: .work/13_retrieval_gaps/evidence/checkpoints/stage2_report.md §8.1、.work/13_retrieval_gaps/evidence/deploy/DEPLOY.md「仍未验证」第 3 条)",
+    "检索·中、日文题面下计数闸没有「域变量总数」这条核对, 回答里说错某个域的变量总数不会被这道闸抓到 (改动之前就是这样; 2026-12-22; 出处: .work/13_retrieval_gaps/evidence/checkpoints/stage2_report.md §8.1 第 2 点)",
+    "部署·「关开关」回滚 (三个检索开关设成 false) 只在私有档、三个一起关、容器环境变量这条路上验过, 经 env 文件这条路没有验过 (2026-12-22; 出处: .work/13_retrieval_gaps/evidence/deploy/DEPLOY.md「回滚办法」第 2 条与第 4 步的 T6)",
+    "测试·会启动 lifespan 的测试夹具要把依赖研究数据的开关关掉, 否则在没有 data/study 的 CI 上起不来 (只构建 run 361 就是这样红了 3 条); tests/test_retrieval_gap_levers.py 的 boot 夹具现在是逐项关的, 审查者建议复用 tests/test_p2_l3_instance.py 的 STUDY_SWITCHES (2026-12-22; 出处: .work/13_retrieval_gaps/evidence/failures/deploy_step3_build_only_attempt_1.md、.work/13_retrieval_gaps/evidence/deploy/REVIEW_fix_dossier_fixture.md「其他发现」的备注第 2 条)",
+    "公开站·连接器新版本的潜在出站依赖 api.cftunnel.com:443 不在隔离探测的外网目标清单里 (工作流的 ISOLATION_EGRESS 与演练方案第 3 步): cloudflared 2026.12.1 起新增「启动时引导」, 由 Cloudflare 灰度打开, 打开后连接器启动时先访问它; 现在对我们是关的, 从公开网络到它也通。协调方 2026-12-22 定 (bot 受托代裁): 这次不改清单 —— 它在工作流里, 改它是部署路径的改动, 留到下一次计划内的部署 (出处: .work/13_retrieval_gaps/evidence/deploy/CONNECTOR.md「发现」第 1 条)",
+    "公开站·连接器 2026.12.2 起只接受 TLS 1.3 去连接入点; 这条网络路径现在没有问题, 以后如果在虚拟机与外网之间加了会降级或拦截 TLS 的设备, 连接器会连不上 (2026-12-22; 出处: .work/13_retrieval_gaps/evidence/deploy/CONNECTOR.md「发现」第 2 条)",
+    "公开站·连接器版本过期的提示每天一条, 没有人盯 (这次是提示出现约三周后才升级); 可并入周期性的线上统计: 数连接器日志里 outdated 的条数与它建议的版本 (2026-12-22; 出处: .work/13_retrieval_gaps/evidence/deploy/CONNECTOR.md「发现」第 4 条)",
+    "文档·README.md 等处写的测试数已过时, 留给「开机后自动隔离探测」合入之后按 CI 实测一起改 (2026-12-22; 出处: 协调方第三段收尾的派单)",
+    "公开站·连接器升级的判据 C6 (日志里不再有版本过期的提示) 待 2026-12-23 14:30Z 之后复查: 数一次连接器新日志里 outdated 的条数; 升级当场只确认了「新日志 0 条」和「已是最新正式版」, 复查由协调方另行安排 (2026-12-22; 出处: .work/13_retrieval_gaps/evidence/deploy/CONNECTOR.md 判据表 C6; 独立核对者指出「启动后约一天出现第一条」依据不够 —— 可参照的只有 12-14 那次, 间隔 23–47 小时 —— 建议 12-24 14:30Z 之后再数一次, 或两天各数一次)"
   ],
   "decisions_1_9": "2026-11-25 用户: CI 检测+闸+报告, 升级提交由本地「KB 更新」双推; pyproject 作者→hakupao; mini-home/lan-services 改名 .archived-20261125",
   "log": [
@@ -722,7 +731,23 @@
         "docs/plans/P3_4_tunnel_owner_steps.md"
       ],
       "gates": "原件在仓库之外脱敏后再拷入, 按路径逐个 add; 推送前检查 (逐提交新增行 + 提交信息) 拦截项 0; 独立审查 (verifier, 规则 D), 同一位审查者三轮: 第一轮「有条件通过」, 2 处必须改 —— 看板把还没做的审查写成了已做、操作说明里「没关上」时的排查办法会误导人; 第二轮确认这两处改到位, 又查出 1 处必须改 —— 修改时新写的一句指示 (启动时间没有变时怎么办) 照着做会卡在「备份已存在」; 都已改, 每次改完重做本地提交; 两次不通过归档在 failures/p3_records_checkin_review_attempt_1.md、_attempt_2.md; 三轮的原样意见都在 checkpoints/p3_records_checkin_20261222_review.md, 最后一轮的结论见该文件末尾",
-      "note": "主人 2026-12-22 回答「现在入库并推送」(经协调方待办项转达)。入库: 上线后观察记录 + 7 个脚本 + 6 个汇总输出 (connector_detail_out.txt 含 journal 原始行, 没有入; connector_and_host_out.txt 里 4 个虚拟机 boot ID 打码); 演练方案 v3.1 + 两份审查意见 + 被打回的 v2; 演练执行记录 + 核对意见 + 第一稿 + 输出 + 脚本 + 5 张截图; 操作说明「只关免费题、不下线」补成完整步骤。没有入库的原件留在协调方待办项的附件里。只改文档, 提交带 [skip ci]; 推送等协调方放行"
+      "note": "主人 2026-12-22 回答「现在入库并推送」(经协调方待办项转达)。入库: 上线后观察记录 + 7 个脚本 + 6 个汇总输出 (connector_detail_out.txt 含 journal 原始行, 没有入; connector_and_host_out.txt 里 4 个虚拟机 boot ID 打码); 演练方案 v3.1 + 两份审查意见 + 被打回的 v2; 演练执行记录 + 核对意见 + 第一稿 + 输出 + 脚本 + 5 张截图; 操作说明「只关免费题、不下线」补成完整步骤。没有入库的原件留在协调方待办项的附件里。只改文档, 提交带 [skip ci]; 推送等协调方放行",
+      "addendum": "补记 2026-12-22: 已于当天推送, 两个远端的 main = e382539 (status 一栏保留写入时的原值, 没有改)。"
+    },
+    {
+      "date": "2026-12-22",
+      "step": "13-retrieval-gaps-go-live+connector-upgrade+closing",
+      "status": "DONE_3_5_STILL_OPEN",
+      "evidence": [
+        ".work/13_retrieval_gaps/evidence/deploy/DEPLOY.md",
+        ".work/13_retrieval_gaps/evidence/deploy/REVIEW_record.md",
+        ".work/13_retrieval_gaps/evidence/deploy/CONNECTOR.md",
+        ".work/13_retrieval_gaps/evidence/deploy/REVIEW_connector.md",
+        "audit_matrix.md「3.5 规则 A 抽检 第三次 —— 预登记」",
+        "checkpoints/repo_cleanup_2026-12-22.md"
+      ],
+      "gates": "三段都由协调方派单, 每段做完停下汇报: ① 合并 53cb573 → 只构建 run 361 失败 (3 条测试依赖本机数据) → 修测试 aa2cc88 (verifier 独立审查 PASS) → run 362 → 测试端口 T1–T9 → 部署 run 363 → 部署后核对 P1–P6; ② 上线记录经 verifier 独立核对三轮 (最后 PASS) 并更正 → 推送 fcd9ba0 → 连接器 cloudflared 2026.11.2 → 2026.12.2 (C1–C5 过, C6 待次日复查); ③ 连接器记录的独立核对、第三次抽检的预登记、看板与过期说法的补记、本机存档引用的约定、收尾推送",
+      "note": "主人 2026-12-22 在协调方待办项「问答站检索修复与重新抽检」上对「检索修复上线吗？…」回答「上线，同意后就开始」, 对「上线后重新抽检用哪些题？」回答「第 2、5 题换成同类新题，其余 3 题照旧」; 在「全站封顶与紧急开关演练」上对连接器升级回答「等检索修复上线那次一起做」(都经协调方待办项转达)。线上: 两个站镜像 aa2cc88 (回滚镜像 b31d27a, 知识库指纹相同不换数据), 连接器 2026.12.2 (旧镜像留在虚拟机里)。**3.5 仍未完成**: 第三次规则 A 抽检只登记了规则 (新题没有出, 没有提过问); 额度耗尽与各家自带 key 的冒烟仍未做; Haiku 5.5 维持「未验证」。新增待办见 todo_later 末尾 9 条"
     }
   ],
   "decisions_1_9_drill": "2026-11-26 用户: 正例不造演练改动, 用 pedia 下次真实发版 (A 本地 main 领先 67 提交/110 KB 文件, 未推)",
@@ -891,6 +916,7 @@
       "convention_partial_elsewhere": "「所标来源支持主干、修饰或例子的依据在同题另一个已检索到的块里」不使该题不通过, 逐条保留记录 (F-3, 8 条); 以后的抽检沿用, 已写进 audit_matrix.md 的判定规则",
       "structured_facts_source": "Q5 所标的 structured facts 不在返回的 15 个来源里、用本机复算核对: 接受这次的做法; 改进见 todo_later (采集线上实际上下文)"
     },
-    "reaudit_2026_12_10": "NOT_MET —— 同 5 题重跑, Q2-S02 / Q3-S16 判分者判事实错、核对者判存疑 (存疑从严), Q2-S02 有相反先例, Q5 通过, Q1/Q4 待裁; 维持「未验证」。下一次建议先修检索 F-1/F-2 再抽 (见 failures/p3_5_haiku_reaudit_attempt_1.md)"
+    "reaudit_2026_12_10": "NOT_MET —— 同 5 题重跑, Q2-S02 / Q3-S16 判分者判事实错、核对者判存疑 (存疑从严), Q2-S02 有相反先例, Q5 通过, Q1/Q4 待裁; 维持「未验证」。下一次建议先修检索 F-1/F-2 再抽 (见 failures/p3_5_haiku_reaudit_attempt_1.md)",
+    "third_audit_prereg": "2026-12-22 只登记了第三次抽检的规则 (没有出题, 没有提问, 没有结果): evidence/audit_matrix.md「3.5 规则 A 抽检 第三次 —— 预登记」。题目方案与口径 A 是主人选定 (经协调方待办项转达), 细则是协调方定的 (bot 受托代裁)。上面 result 一栏的结论不变。"
   }
 }

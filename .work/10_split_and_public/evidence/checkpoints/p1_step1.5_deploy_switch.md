@@ -7,3 +7,4 @@
 - 生产冒烟: CDISC 题 1704 字 (sources 相对路径); ST01 题 auto→`both` (24 源中 16 张 study 卡), corpus=study → 23/23 study; LAN `http://192.168.100.150:8000/api/health` 200
 - 1.6b-gitea: Gitea `bojiang/sdtm-pedia` 无分支保护/镜像; `--force-with-lease` c2d396b → **ebf0c8a**; 10 tag 与 GitHub 一致。monorepo 已 no_push。
 - 回滚: Actions 手动 tag=20b8983… (旧镜像, APP_DIR 自动取旧 WorkingDir) + 还原 `.env.bak-20261125`
+  - 补记 2026-12-22: 上一行里「还原 `.env.bak-20261125`」这一步不再适用 —— 那份备份经主人同意已于 2026-12-22 删除 (协调方转达; 写这条补记的会话没有去部署机上看)。原句保留不改。
