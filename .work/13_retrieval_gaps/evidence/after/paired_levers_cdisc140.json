@@ -296,19 +296,15 @@
      1.0,
      1.0
     ],
-    "n_out": 3,
-    "n_in": 3,
+    "n_out": 1,
+    "n_in": 1,
     "same_set_reorder": false,
     "question": "What are the timing variables in SDTM (such as --DTC, --STDTC, --ENDTC) and how are they structured across domains?",
     "out": [
-     "domains/DS/assumptions.md#4 [item_4]",
-     "chapters/ch04_general_assumptions.md#28 [4.4.4 Use of the Study Day Variables]",
-     "chapters/ch04_general_assumptions.md#27 [4.4.3 Intervals of Time and Use of Duration for --DUR Variables]"
+     "domains/DS/assumptions.md#4 [item_4]"
     ],
     "in": [
-     "chapters/ch04_general_assumptions.md#34 [4.4.10 Representing Time Points]",
-     "chapters/ch04_general_assumptions.md#30 [4.4.6 Representing Additional Study Days]",
-     "chapters/ch04_general_assumptions.md#29 [4.4.5 Clinical Encounters and Visits]"
+     "chapters/ch04_general_assumptions.md#34 [4.4.10 Representing Time Points]"
     ],
     "top5_before": [
      "chapters/ch04_general_assumptions.md",
@@ -608,7 +604,7 @@
      "chapters/ch04_general_assumptions.md",
      "chapters/ch04_general_assumptions.md",
      "chapters/ch04_general_assumptions.md",
-     "domains/QS/assumptions.md",
+     "domains/FT/assumptions.md",
      "model/01_concepts_and_terms.md"
     ],
     "top5_after": [
@@ -2106,19 +2102,15 @@
      1.0,
      1.0
     ],
-    "n_out": 3,
-    "n_in": 3,
+    "n_out": 1,
+    "n_in": 1,
     "same_set_reorder": false,
     "question": "What are the timing variables in SDTM (such as --DTC, --STDTC, --ENDTC) and how are they structured across domains?",
     "out": [
-     "domains/DS/assumptions.md#4 [item_4]",
-     "chapters/ch04_general_assumptions.md#28 [4.4.4 Use of the Study Day Variables]",
-     "chapters/ch04_general_assumptions.md#27 [4.4.3 Intervals of Time and Use of Duration for --DUR Variables]"
+     "domains/DS/assumptions.md#4 [item_4]"
     ],
     "in": [
-     "chapters/ch04_general_assumptions.md#34 [4.4.10 Representing Time Points]",
-     "chapters/ch04_general_assumptions.md#30 [4.4.6 Representing Additional Study Days]",
-     "chapters/ch04_general_assumptions.md#29 [4.4.5 Clinical Encounters and Visits]"
+     "chapters/ch04_general_assumptions.md#34 [4.4.10 Representing Time Points]"
     ],
     "top5_before": [
      "chapters/ch04_general_assumptions.md",
@@ -2158,7 +2150,7 @@
      "chapters/ch04_general_assumptions.md",
      "chapters/ch04_general_assumptions.md",
      "chapters/ch04_general_assumptions.md",
-     "domains/QS/assumptions.md",
+     "domains/FT/assumptions.md",
      "model/01_concepts_and_terms.md"
     ],
     "top5_after": [

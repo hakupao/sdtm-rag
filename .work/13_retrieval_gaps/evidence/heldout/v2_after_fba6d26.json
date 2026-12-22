@@ -890,18 +890,18 @@
    "has_facts": false,
    "top15": [
     {
+     "chunk_id": "chapters/ch04_general_assumptions.md#29",
+     "section": "4.4.5 Clinical Encounters and Visits",
+     "via_lookup": true
+    },
+    {
      "chunk_id": "chapters/ch04_general_assumptions.md#34",
      "section": "4.4.10 Representing Time Points",
      "via_lookup": true
     },
     {
-     "chunk_id": "chapters/ch04_general_assumptions.md#42",
-     "section": "4.5.7 Presence or Absence of Prespecified Interventions and Events",
-     "via_lookup": true
-    },
-    {
-     "chunk_id": "chapters/ch04_general_assumptions.md#27",
-     "section": "4.4.3 Intervals of Time and Use of Duration for --DUR Variables",
+     "chunk_id": "chapters/ch04_general_assumptions.md#35",
+     "section": "4.4.11 Disease Milestones and Disease Milestone Timing Variables",
      "via_lookup": true
     },
     {
@@ -1927,18 +1927,18 @@
      "via_lookup": true
     },
     {
-     "chunk_id": "domains/TU/spec.md#0",
-     "section": "STUDYID",
+     "chunk_id": "domains/TU/spec.md#7",
+     "section": "TULNKID",
      "via_lookup": true
     },
     {
-     "chunk_id": "domains/TU/spec.md#1",
-     "section": "DOMAIN",
+     "chunk_id": "domains/TU/spec.md#11",
+     "section": "TUORRES",
      "via_lookup": true
     },
     {
-     "chunk_id": "domains/TU/spec.md#2",
-     "section": "USUBJID",
+     "chunk_id": "domains/TU/spec.md#12",
+     "section": "TUSTRESC",
      "via_lookup": true
     },
     {
@@ -1992,8 +1992,8 @@
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/TU/spec.md#11",
-     "section": "TUORRES",
+     "chunk_id": "VARIABLE_INDEX.md#81",
+     "section": "TR — Tumor/Lesion Results (Findings)",
      "via_lookup": false
     }
    ]
@@ -2230,6 +2230,11 @@
      "via_lookup": false
     },
     {
+     "chunk_id": "domains/BE/spec.md#8",
+     "section": "BETERM",
+     "via_lookup": false
+    },
+    {
      "chunk_id": "domains/BE/spec.md#11",
      "section": "BECAT",
      "via_lookup": false
@@ -2237,11 +2242,6 @@
     {
      "chunk_id": "domains/BE/spec.md#24",
      "section": "BEDUR",
-     "via_lookup": false
-    },
-    {
-     "chunk_id": "domains/BE/spec.md#8",
-     "section": "BETERM",
      "via_lookup": false
     },
     {

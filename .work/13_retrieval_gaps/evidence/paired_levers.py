@@ -31,7 +31,11 @@ else:
                     hybrid_enabled=True, hybrid_fusion=s.hybrid_fusion, hybrid_alpha=s.hybrid_alpha,
                     hybrid_pool=s.hybrid_pool, bm25_query_stopwords=s.bm25_query_stopwords_enabled)
     qs = load_test_set("data/study/st01/eval/test_set_study_v2.yml")
-assert rag.spec_seat_by_ask is True and rag.generic_var_usage_inject is True, "引擎没有收到默认开的开关"
+if mode == "cdisc":
+    assert rag.spec_seat_by_ask is True and rag.generic_var_usage_inject is True, "引擎没有收到 settings 里默认开的开关"
+else:
+    # study 引擎在生产里不传这两个开关 (没有 S1, 它们在上面是空操作); 这里照样把属性拨开再比, 证明确实是空操作
+    assert rag.spec_seat_by_ask is False and rag._structured_lookup is None
 ARMS = {"both": (True, True), "spec_seat_only": (True, False), "generic_var_only": (False, True)}
 
 

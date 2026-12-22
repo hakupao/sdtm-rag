@@ -375,13 +375,13 @@
      "via_lookup": true
     },
     {
-     "chunk_id": "chapters/ch04_general_assumptions.md#25",
-     "section": "4.4.1 Formats for Date/Time Variables",
+     "chunk_id": "chapters/ch04_general_assumptions.md#35",
+     "section": "4.4.11 Disease Milestones and Disease Milestone Timing Variables",
      "via_lookup": true
     },
     {
-     "chunk_id": "chapters/ch04_general_assumptions.md#9",
-     "section": "4.2.1 Variable-naming Conventions",
+     "chunk_id": "chapters/ch04_general_assumptions.md#25",
+     "section": "4.4.1 Formats for Date/Time Variables",
      "via_lookup": true
     },
     {
@@ -501,23 +501,23 @@
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/SV/assumptions.md#15",
-     "section": "item_15",
-     "via_lookup": false
-    },
-    {
      "chunk_id": "domains/PP/spec.md#22",
      "section": "PPTPTREF",
      "via_lookup": false
     },
     {
-     "chunk_id": "model/02_observation_classes.md#6",
-     "section": "3.1.5 Timing Variables for All Classes",
+     "chunk_id": "domains/SV/assumptions.md#15",
+     "section": "item_15",
      "via_lookup": false
     },
     {
      "chunk_id": "domains/FT/spec.md#36",
      "section": "FTTPTREF",
+     "via_lookup": false
+    },
+    {
+     "chunk_id": "model/02_observation_classes.md#6",
+     "section": "3.1.5 Timing Variables for All Classes",
      "via_lookup": false
     },
     {
@@ -714,6 +714,11 @@
    "has_facts": false,
    "top15": [
     {
+     "chunk_id": "chapters/ch04_general_assumptions.md#20",
+     "section": "4.3.3 Controlled Terminology Values",
+     "via_lookup": true
+    },
+    {
      "chunk_id": "chapters/ch04_general_assumptions.md#41",
      "section": "4.5.6 Supplemental Reason Variables",
      "via_lookup": true
@@ -721,11 +726,6 @@
     {
      "chunk_id": "chapters/ch04_general_assumptions.md#15",
      "section": "4.2.7 Submitting Free Text from the CRF",
-     "via_lookup": true
-    },
-    {
-     "chunk_id": "chapters/ch04_general_assumptions.md#36",
-     "section": "4.5.1 Original and Standardized Results of Findings and Tests Not Done",
      "via_lookup": true
     },
     {
