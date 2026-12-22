@@ -459,7 +459,25 @@ class StructuredLookup:
         a domain code ("the PR pipeline", "the IS department") is not enough."""
         if _DOMAIN_CONTEXT_RE.search(query):
             return True
-        return bool(self._query_longname_domains(query))
+        if self._query_longname_domains(query):
+            return True
+        # ... unless the bare code sits where only a domain can: right before the
+        # variable noun ("DM variables", "AE の変数"), after a preposition and at the end
+        # of its phrase ("variables in LB are Required"), or before a CJK particle
+        # ("AE 有哪些…", "LB 里"). "the PR pipeline" / "the IS department" fit none of
+        # these (review re-check N3: dropping "domain" is the normal way to ask here).
+        for code in self._query_domains(query):
+            c = re.escape(code)
+            if re.search(
+                rf"(?<![A-Za-z0-9]){c}(?![A-Za-z0-9])\s*(?:[的の]\s*)?(?i:variables?|vars?)(?![A-Za-z])"
+                rf"|(?<![A-Za-z0-9]){c}\s*(?:[的の]\s*)?(?:变量|変数)"
+                rf"|(?i:(?<![A-Za-z])(?:in|of|for|within|from)\s+(?:the\s+)?){c}"
+                rf"(?=\s*(?:$|[?？.,;:!]|(?i:are|is|have|has|carry|carries|contain|contains|include|includes|must|should|need|needs)(?![A-Za-z])))"
+                rf"|(?<![A-Za-z0-9]){c}\s*(?:里|中|内|有|的|で|では|に|には|の)",
+                query,
+            ):
+                return True
+        return False
 
     def query_domains(self, query: str) -> list[str]:
         """Public form of the S1 domain recogniser (uppercase codes, anchored codes in
@@ -496,6 +514,8 @@ class StructuredLookup:
         ask = parse_attribute_ask(query)
         if ask is None or not ask.values or self.names_domain_specific_variable(query):
             return []
+        if not self.has_domain_context(query):
+            return []  # same guard as the attribute table: "the PR pipeline" is not PR
         # a domain's own long name may carry a negation word ("... Criteria Not Met")
         bare = query
         for pattern, _code in self._longname_matchers:
@@ -521,9 +541,9 @@ class StructuredLookup:
         Why a second, separate channel rather than widening that one: a target returned
         by resolve() takes a guaranteed seat chosen by in-file cosine, and counts toward
         the "exactly one target -> single-domain enrichment" test. This channel instead
-        hands the file to RAGEngine, which adds only chunks NOT already retrieved (see
-        RAGEngine._generic_var_usage_chunks), so it neither spends seats on what cosine
-        already found nor changes the target count.
+        hands the file to RAGEngine, which adds only chunks that are not already safely
+        in the result (see RAGEngine._generic_var_usage_chunks), so it neither spends
+        seats on what cosine already found nor changes the target count.
 
         Provenance (.work/13_retrieval_gaps, 2026-12-22): the usage boundary pinned by
         test_silent_on_distribution_usage_and_non_dash was a precision guard for usage

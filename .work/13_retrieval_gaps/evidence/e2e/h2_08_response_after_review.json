@@ -1,0 +1,32 @@
+{
+ "id": "h2_08",
+ "finish_reason": "stop",
+ "expect_n": 12,
+ "missing": [],
+ "extra": [],
+ "n_citations": 5,
+ "citations_unmatched": [],
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "checkable_counts": [
+  [
+   "EX",
+   "variables",
+   37,
+   [
+    1,
+    2,
+    5,
+    8,
+    9,
+    12
+   ]
+  ]
+ ],
+ "dm_spec_seats": [
+  "TAETORD",
+  "EPOCH",
+  "EXSTDTC"
+ ],
+ "answer": "The EX domain has **12 variables with Role = Timing**:\n\n1. TAETORD\n2. EPOCH\n3. EXSTDTC\n4. EXENDTC\n5. EXSTDY\n6. EXENDY\n7. EXDUR\n8. EXTPT\n9. EXTPTNUM\n10. EXELTM\n11. EXTPTREF\n12. EXRFTDTC\n\n[Source: domains/EX/spec.md, Role grouping in Structured Facts]\n\nThree of these have full specification rows in the retrieved context:\n\n- **TAETORD** (Order 26): Label \"Planned Order of Element within Arm\", Type Num, Role Timing, Core Perm. [Source: domains/EX/spec.md]\n- **EPOCH** (Order 27): Label \"Epoch\", Type Char, Role Timing, Core Perm, Controlled Terms (EPOCH) C99079. [Source: domains/EX/spec.md]\n- **EXSTDTC** (Order 28): Label \"Start Date/Time of Treatment\", Type Char, Role Timing, Core Exp, Controlled Terms: ISO 8601 datetime or interval. [Source: domains/EX/spec.md]\n\nThe retrieved context does not include the full spec rows for the other nine Timing variables, so their Type and Core are not shown here. The EX assumptions also state that EXSTDTC should be copied to EXENDTC when only a point-in-time administration date/time is collected. [Source: domains/EX/assumptions.md, item_4]"
+}

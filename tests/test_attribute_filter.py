@@ -65,7 +65,7 @@ def test_core_counts_as_the_attribute_name_only_when_used_as_one(query, expected
 @pytest.mark.parametrize("query", [
     "What is the core purpose of the DM domain and its variables?",      # core 修饰别的名词
     "AE 域里所有变量的长度必须小于 200 吗?",                                  # 必须 = must, 不是 Req
-    "哪些变量有必要保留?",                                                  # 必要 同理
+    "哪些变量有必要保留?",                                                  # 必要 + 动词, 不是「必要的变量」
 ])
 def test_everyday_words_are_not_attribute_words(query):
     assert parse_attribute_ask(query) is None, query
@@ -75,6 +75,12 @@ def test_everyday_words_are_not_attribute_words(query):
     ("Which variables in the AE domain are not required?", True),
     ("AE 域里 Perm 以外的变量有哪些?", True),
     ("DMドメインで必須ではない変数はどれですか？", True),
+    ("Which variables are neither Required nor Expected in AE?", True),
+    ("Which variables aren’t required in the AE domain?", True),          # 弯引号
+    ("AE 域里哪些变量不必填?", True),
+    ("Which non-required variables does AE have?", True),
+    ("非计划访视的 VISITNUM 怎么填?", False),                              # 「非」单独不算否定
+    ("Which variables can have no missing values in AE?", False),          # no 单独不算
     ("Which variables in the AE domain are required?", False),
     ("AE 域里哪些变量是必需的?", False),
 ])

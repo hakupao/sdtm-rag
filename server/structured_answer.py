@@ -63,6 +63,24 @@ _VAR_TOKEN_RE = re.compile(r"\b[A-Z][A-Z0-9]{1,7}\b")
 _CT_TOKEN_RE = re.compile(r"\bC\d{4,6}\b")
 
 
+def _statable_counts(group_sizes: dict[str, int], asked: set[str], total: int) -> set[int]:
+    """Counts a correct answer may state about one attribute's grouping of a domain:
+    every group's size and its complement ("54 variables are not Required"); with at
+    most three groups (Core, Type) every sum of groups ("24 are Required or Expected");
+    with more (Role) only the sum of the groups the question named, and its complement
+    ("38 variables with a Qualifier role") — all subset sums of nine Role groups would
+    allow almost any number and blind the gate."""
+    sizes = list(group_sizes.values())
+    out = set(sizes) | {total - n for n in sizes}
+    if len(sizes) <= 3:
+        for mask in range(1, 2 ** len(sizes)):
+            out.add(sum(n for i, n in enumerate(sizes) if mask >> i & 1))
+    named = sum(n for val, n in group_sizes.items() if val in asked)
+    if named:
+        out |= {named, total - named}
+    return {n for n in out if 0 < n < total}
+
+
 # Value order of the grouped attribute lines; attributes not listed keep first-seen order.
 _GROUP_ORDER = {"Core": ("Req", "Exp", "Perm")}
 # Cap on domains one question gets an attribute table for (same cap as the S1 spec seats).
@@ -86,8 +104,8 @@ class StructuredAnswerer:
         domain's OWN records — the deterministic answer to "which variables of X are
         Req / Timing / Num", which per-variable chunks cannot be ranked for. Names the
         source file per domain so the answer can cite a file that S1 also seats.
-        Returns (text, {domain: sizes of its listed groups}); ("", {}) when it does
-        not apply."""
+        Returns (text, {domain: counts an answer may legitimately state about that
+        domain's variables besides the total}); ("", {}) when it does not apply."""
         if self.lookup is None:
             return "", {}
         ask = parse_attribute_ask(query)
@@ -122,7 +140,9 @@ class StructuredAnswerer:
                 # STUDYID, DOMAIN") — without the domain the second one would be dropped.
                 lines += [f"  - {dom} — {attr} = {val} ({len(groups[val])}): {', '.join(groups[val])}"
                           for val in order]
-                sizes.update(len(names) for names in groups.values())
+                sizes.update(_statable_counts(
+                    {val: len(names) for val, names in groups.items()},
+                    {v for a, v in ask.values if a == attr}, len(recs)))
         return "\n".join(lines), covered
 
     def _anchored_variables(self, query: str) -> list[str]:
@@ -159,9 +179,10 @@ class StructuredAnswerer:
         # An answer to "which variables of EX are Timing" states GROUP sizes ("12 Timing
         # variables"). The counting gate knew only the domain total (37) and read "12
         # variables" next to "EX" as a wrong total, appending a correction (seen
-        # end-to-end, .work/13_retrieval_gaps/evidence/e2e h2_08). The group sizes the
-        # table states are therefore allowed alongside the total; any other number is
-        # still a violation ("EX has 30 variables").
+        # end-to-end, .work/13_retrieval_gaps/evidence/e2e h2_08). The counts the table
+        # supports (group sizes and their sums, see _statable_counts) are therefore
+        # allowed alongside the total; any other number is still a violation ("EX has
+        # 30 variables").
         counts = [
             CheckableCount(c.subject, c.kind, c.value,
                            also_ok=tuple(sorted(group_sizes[c.subject] - {c.value})))

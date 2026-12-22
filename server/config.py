@@ -226,7 +226,8 @@ class Settings(BaseSettings):
     #   spec_seat_by_ask — S1's spec seats go to the variables the question names /
     #     filters on instead of the file's top cosine rows (server/rag.py).
     # F-1: generic_var_usage_inject — a non-distribution ask naming a '--' generic
-    #     variable adds up to 3 not-yet-retrieved General-Assumptions (ch04) chunks.
+    #     variable adds up to 3 General-Assumptions (ch04) chunks that are not already
+    #     safely in the result (one per five seats: 3 at top_k 15, 1 at 8).
     # Evidence: .work/13_retrieval_gaps/ (held-out sets + paired gates).
     domain_attribute_facts_enabled: bool = True
     spec_seat_by_ask_enabled: bool = True

@@ -15,7 +15,7 @@ from pathlib import Path
 
 TESTS = ["tests/test_attribute_filter.py", "tests/test_domain_attribute_facts.py", "tests/test_retrieval_gap_levers.py",
          "tests/test_heldout_retrieval_gaps.py", "tests/test_structured_lookup.py", "tests/test_structured_answer.py",
-         "tests/test_grounding.py"]
+         "tests/test_grounding.py", "tests/test_code_grounding_fidelity.py"]
 sha = lambda b: hashlib.sha256(b).hexdigest()[:12]
 
 M = [  # (编号, 文件, old, new, 说明)
@@ -74,6 +74,15 @@ M = [  # (编号, 文件, old, new, 说明)
  ("M49", "server/structured_answer.py", "_MAX_TABLE_DOMAINS = 3", "_MAX_TABLE_DOMAINS = 2", "属性表的域上限 3 改 2"),
  ("M50", "server/structured_answer.py", "            log.warning(\"attribute_table_failed\", exc_info=True)\n            return base", "            raise", "属性表出错时连旧事实段一起丢"),
  ("M51", "server/structured_answer.py", "                    f\"(Role: {attr['role']}; Type: {attr['type']}; Core: {attr['core']}).\"", "                    f\"(role: {attr['role']}; Type: {attr['type']}; Core: {attr['core']}).\"", "改掉旧格式行的文字 (「关 = 旧输出」是否真的在比)"),
+ # ── 独立审查复核 N1 ~ N4 ──
+ ("M52", "eval/prod_wirein/check_code_grounding.py", "        \"spec_seat_by_ask\": levers.get(\"spec_seat_by_ask\", False),", "        \"spec_seat_by_ask\": False,", "CT 码闸重建引擎时不读席位开关"),
+ ("M53", "eval/prod_wirein/check_code_grounding.py", "        \"generic_var_usage_inject\": levers.get(\"generic_var_usage_inject\", False),", "        \"generic_var_usage_inject\": levers.get(\"generic_var_usage_inject\", True),", "CT 码闸重建老报告时把注入开关当成开"),
+ ("M54", "server/structured_answer.py", "    if named:\n        out |= {named, total - named}", "    if False:\n        out |= {named, total - named}", "允许的计数不含题面点名各组之和"),
+ ("M55", "server/structured_answer.py", "    if len(sizes) <= 3:", "    if len(sizes) <= 99:", "Role 也放行所有子集和 (计数闸变瞎)"),
+ ("M56", "server/structured_answer.py", "    out = set(sizes) | {total - n for n in sizes}", "    out = set(sizes)", "允许的计数不含补数"),
+ ("M57", "server/structured_lookup.py", "        if self._query_longname_domains(query):\n            return True\n        # ... unless", "        if self._query_longname_domains(query):\n            return True\n        return False\n        # ... unless", "裸域码处在 SDTM 位置也不算有语境 (正常问法被误杀)"),
+ ("M58", "server/structured_lookup.py", "        if not self.has_domain_context(query):\n            return []  # same guard", "        if False:\n            return []  # same guard", "按属性选席不要求域的语境"),
+ ("M59", "server/attribute_filter.py", "(\"必需\", \"必填\", \"必須\", \"必须的\", \"必要的\", \"必要な\")", "(\"必需\", \"必填\", \"必須\", \"必须\", \"必要\")", "「必须 / 必要」不限形态 (日常的 must 也算 Req)"),
 ]
 
 

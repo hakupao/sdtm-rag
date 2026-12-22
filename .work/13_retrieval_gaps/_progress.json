@@ -4,9 +4,9 @@
   "branch": "fix/retrieval-gaps-f1-f2",
   "base": "main f93144d",
   "started": "2026-12-22",
-  "status": "第二段进行中 (裁定见 PLAN §4.1)",
-  "current_step": "2.1 独立出题人出新题 v2 (后台) + 预登记",
-  "next_step": "新题冻结 → main 上基线 → 模拟 J / Ex(m) 按 PREREG_stage2.md 选定 F-1 做法 → 实现 F-2 → 实现 F-1 → 变异 / 闸 / 全量测试 → 端到端 → 代码审查 → 复盘汇报, 上线前停下",
+  "status": "第二段完成 (实现到过闸), 上线前停下, 等主人决定",
+  "current_step": "2.12 复盘与汇报",
+  "next_step": "等协调方 / 主人: 是否合并与上线 (只构建 → 测试端口两条闸 → 正式部署); 是否接受 stage2_report.md §11 的偏差; 上线后按同一预登记重抽 Haiku 5.5",
   "steps": {
     "1.1 分档与 PLAN": "done — Tier 2, PLAN.md",
     "1.2 基线 (两条闸各 5 趟)": "done — CDISC 0.9917 / study 0.875; 波动机制 = Chroma HNSW 近似检索 (跨进程)",
@@ -15,7 +15,17 @@
     "1.5 留出题与红单": "done (F-1 形只有 1/20 红, 见 failures/step_1.5_heldout_attempt_1.md) — heldout_v1 39 题, 冻结于 f5877e1",
     "1.6 方案与影响面模拟": "done — 推荐 F-2 = A + B', F-1 = Ex (须裁定是否推翻 3b 通道的用法题边界), 同族限额这次不做",
     "1.7 预登记判据写入 PLAN": "done — PLAN §5",
-    "1.8 停下汇报": "done — evidence/checkpoints/stage1_report.md (§11 = 协调方追加的 VARIABLE_INDEX Type / CT 列问题)"
+    "1.8 停下汇报": "done — evidence/checkpoints/stage1_report.md (§11 = 协调方追加的 VARIABLE_INDEX Type / CT 列问题)",
+    "2.1 独立出题人出新题 v2 + 预登记": "done — heldout_v2 38 题, 冻结 45e7bb9; 预登记 530d27d",
+    "2.2 F-1 做法选定": "done — 按预登记规则选 Ex(3) (只靠 B03 一道题分出来), evidence/checkpoints/f1_selection.md",
+    "2.3 实现 F-2 (A + B' + D4, 条件 1、2)": "done — df17979 / 68aca46 / ecf415d / fba6d26",
+    "2.4 实现 F-1 Ex(3)": "done — 同上; 不进 resolve() 的目标, 被钉住的测试断言未改",
+    "2.5 变异验证": "done — 51 个变异全部被抓住, evidence/checkpoints/mutation_output.md",
+    "2.6 两条检索闸 + 成对比较": "done — recall 0 降; CDISC top5 变 15 题 / 全 15 块变 37 题; study 成对 0 / 0",
+    "2.7 全量测试": "done — pytest 3952 passed 3 skipped (Playwright 本机未装); node 166",
+    "2.8 端到端 (D8)": "done — Haiku 5.5, 38 次调用, 0.101 美元; F-2 23/23 列全",
+    "2.9 独立代码审查 (规则 D)": "done — code-reviewer, PASS 有条件, 逐条处理见 evidence/checkpoints/code_review.md",
+    "2.10 复盘与汇报": "done — docs/retrospectives/RETROSPECTIVE_retrieval_gaps.md; evidence/checkpoints/stage2_report.md"
   },
   "pending_rulings": "无 (D1 ~ D12 已裁定, PLAN §4.1)",
   "evidence": [
@@ -24,7 +34,15 @@
     "evidence/heldout/ (红单 + 各候选做法的模拟)",
     "evidence/sim_gates/ (两条闸的同进程成对比较)",
     "evidence/probes/ (p01 ~ p07, sim_policies.py, paired_gate.py)",
-    "evidence/failures/step_1.5_heldout_attempt_1.md"
+    "evidence/failures/step_1.5_heldout_attempt_1.md",
+    "evidence/checkpoints/stage2_report.md",
+    "evidence/checkpoints/f1_selection.md",
+    "evidence/checkpoints/code_review.md",
+    "evidence/checkpoints/mutation_output.md",
+    "evidence/after/",
+    "evidence/e2e/",
+    "PREREG_stage2.md",
+    "eval/heldout_gaps/ (留出题与判定的仓内实现)"
   ],
-  "recovery_hint": "新会话: 读 PLAN.md 与 evidence/checkpoints/stage1_report.md; 确认在分支 fix/retrieval-gaps-f1-f2 且工作区干净; 第二段需要协调方的裁定原文"
+  "recovery_hint": "新会话: 读 evidence/checkpoints/stage2_report.md; 分支 fix/retrieval-gaps-f1-f2 只有本地提交, 不要 push / 合并 / 部署, 等主人决定"
 }

@@ -111,7 +111,23 @@ def test_second_domains_identical_group_survives_the_facts_merge():
     lines = _lines(facts)
     assert "  - TA — Role = Identifier (2): STUDYID, DOMAIN" in lines
     assert "  - TE — Role = Identifier (2): STUDYID, DOMAIN" in lines
-    assert facts.advisory_block or "C66742" in facts.text_block     # 另一个 answerer 确实也触发了
+    # 另一个 answerer (图通道) 确实也触发了 —— 用它独有的措辞判, 结构化事实段自己也会写出 C66742
+    assert "Changing codelist" in facts.text_block or "Changing C66742" in facts.text_block, facts.text_block[-400:]
+
+
+@pytest.mark.parametrize("query, domain", [
+    ("Which variables in LB are Required?", "LB"),                 # 介词 + 域码收尾
+    ("Which DM variables are Required?", "DM"),                    # 域码紧邻变量名词
+    ("AE 有哪些必填变量?", "AE"),                                    # 域码 + 中文助词
+    ("AE 域里哪些变量是必须的?", "AE"),                              # 「必须的」是形容变量的用法
+    ("DMドメインで必要な変数はどれですか?", "DM"),
+    ("列出 DM 域所有变量的 Core", "DM"),                            # Core 收尾
+    ("List all DM domain variables with their Core.", "DM"),
+])
+def test_normal_sdtm_phrasings_without_the_word_domain_still_fire(on, query, domain):
+    """这是一个专门的 SDTM 服务, 省略「domain」是常态 (独立审查复核 N3)。"""
+    facts = on.resolve(query)
+    assert facts is not None and f"- Domain **{domain}** — variables grouped by Core" in facts.text_block
 
 
 @pytest.mark.parametrize("query", [
@@ -158,7 +174,7 @@ def test_table_does_not_fire(on, query):
 
 def test_subset_count_is_not_corrected_as_a_wrong_domain_total(on, off):
     """端到端实测 (h2_08): 回答说「EX 域有 12 个 Timing 变量」, 计数闸只认得 EX 的总数 37,
-    把 12 当成说错的总数, 在答案末尾追加一段「更正」。属性表覆盖的域撤掉这条总数核对。"""
+    把 12 当成说错的总数, 在答案末尾追加一段「更正」。总数核对保留, 属性表支持的计数列为允许值。"""
     q = "Which variables in the EX domain have the Role Timing?"
     answer = "The EX domain has 12 variables with the Timing role: TAETORD, EPOCH, EXSTDTC."
     f_on, f_off = on.resolve(q), off.resolve(q)
@@ -177,6 +193,29 @@ def test_a_wrong_domain_total_is_still_corrected_when_the_table_fires(on):
     assert "EX — Role = Timing (12)" in facts.text_block
     _out, violations = apply_counting_gate("The EX domain has 30 variables.", facts)
     assert violations == [{"subject": "EX", "kind": "variables", "expected": 37, "stated": 30}]
+
+
+@pytest.mark.parametrize("query, answer", [
+    ("Which variables in the LB domain are qualifiers?", "The LB domain has 38 variables with a Qualifier role."),
+    ("Which variables in the AE domain are not required?", "The AE domain has 54 variables that are not Required."),
+    ("Which variables in the DM domain are Required or Expected?",
+     "The DM domain has 24 variables that are Required or Expected."),
+])
+def test_correct_sums_of_groups_are_not_corrected(on, query, answer):
+    """合计也是对的数: 题面点名的几组之和 (38 个 Qualifier)、补数 (60 − 6 = 54)、Core 的两组之和 (7 + 17 = 24)。
+    只放单个分组的大小, 这三句正确的回答都会被追加「更正」(独立审查复核 N2)。"""
+    out, violations = apply_counting_gate(answer, on.resolve(query))
+    assert violations == [] and out == answer
+
+
+def test_role_sums_are_limited_to_what_the_question_named(on):
+    """Role 有九组: 把所有子集和都放行, 几乎任何数字都算对, 闸就瞎了。只放题面点名的那几组之和。"""
+    facts = on.resolve("Which variables in the EX domain have the Role Timing?")
+    ex = next(c for c in facts.checkable_counts if (c.subject, c.kind) == ("EX", "variables"))
+    assert 12 in ex.also_ok and 25 in ex.also_ok          # Timing 组与它的补数
+    assert 13 not in ex.also_ok                           # Timing (12) + Topic (1): 没人问, 不放行
+    _out, violations = apply_counting_gate("The EX domain has 13 variables.", facts)
+    assert violations == [{"subject": "EX", "kind": "variables", "expected": 37, "stated": 13}]
 
 
 def test_total_count_check_is_untouched_when_no_table_fires(on):

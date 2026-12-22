@@ -65,6 +65,25 @@ def test_attribute_selection_uses_the_domains_own_values(lookup):
     assert "VISITNUM" in perm and len(perm) == 16             # 首见值 Exp 会漏掉 VISITNUM
 
 
+def test_attribute_seats_need_domain_context_too(lookup):
+    """与属性表同一条守卫: 「the PR pipeline」里的 PR 不是域, 不给它的 Req 变量占席。"""
+    assert lookup.spec_seat_variables("Which env vars are required for the PR pipeline?", "PR") == []
+    assert lookup.spec_seat_variables("Which variables in PR are Required?", "PR")[:2] == ["STUDYID", "DOMAIN"]
+
+
+@pytest.mark.parametrize("query, expected", [
+    ("Which variables in LB are Required?", True),
+    ("Which DM variables are Required?", True),
+    ("AE 有哪些必填变量?", True),
+    ("PCドメインの変数", True),
+    ("In the Vital Signs dataset, which variables are Required?", True),
+    ("Which env vars are required for the PR pipeline?", False),
+    ("What variables are required in the IS department, and what is my role?", False),
+])
+def test_domain_context(lookup, query, expected):
+    assert lookup.has_domain_context(query) is expected
+
+
 def test_negated_filter_gets_no_opinion(lookup):
     """「哪些不是 Req」不能靠给 Req 变量的块来回答 —— 方向正好相反。"""
     assert lookup.spec_seat_variables("Which variables in the AE domain are not required?", "AE") == []
@@ -490,3 +509,29 @@ def test_each_lever_reaches_the_engine_independently(real_engine_factory, monkey
     assert (a.spec_seat_by_ask, a.generic_var_usage_inject) == (True, False)
     b = real_engine_factory(monkeypatch, spec_seat_by_ask=False, generic_var_usage_inject=True)
     assert (b.spec_seat_by_ask, b.generic_var_usage_inject) == (False, True)
+
+
+# ───────────────────────── CT 码闸按报告重建引擎 (独立审查复核 N1) ─────────────────────────
+
+_LEVERS = {"top_k": 15, "structured_lookup": True, "hybrid": True, "rerank": False, "query_expansion": "none"}
+
+
+def test_code_grounding_rebuild_honours_the_recorded_levers_both_ways():
+    """run_eval 把两个开关写进报告的 retrieval_levers; 重建引擎时不读, 开着跑出来的报告就会按关着的引擎
+    重建 —— 而 fidelity 只比 top5 的来源文件, 席位开关换的是同一个 spec.md 里的块, 会静默通过。"""
+    from eval.prod_wirein.check_code_grounding import engine_kwargs_from_levers
+
+    on = engine_kwargs_from_levers({**_LEVERS, "spec_seat_by_ask": True, "generic_var_usage_inject": True})
+    assert on["spec_seat_by_ask"] is True and on["generic_var_usage_inject"] is True
+    off = engine_kwargs_from_levers({**_LEVERS, "spec_seat_by_ask": False, "generic_var_usage_inject": False})
+    assert off["spec_seat_by_ask"] is False and off["generic_var_usage_inject"] is False
+    mixed = engine_kwargs_from_levers({**_LEVERS, "spec_seat_by_ask": True, "generic_var_usage_inject": False})
+    assert (mixed["spec_seat_by_ask"], mixed["generic_var_usage_inject"]) == (True, False)
+
+
+def test_code_grounding_rebuild_of_an_old_report_keeps_both_levers_off():
+    """缺键 = 那轮跑的时候这两条通道还不存在 = OFF (与其他后加的开关同一约定)。"""
+    from eval.prod_wirein.check_code_grounding import engine_kwargs_from_levers
+
+    old = engine_kwargs_from_levers(dict(_LEVERS))
+    assert old["spec_seat_by_ask"] is False and old["generic_var_usage_inject"] is False

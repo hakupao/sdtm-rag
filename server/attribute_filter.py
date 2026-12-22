@@ -41,10 +41,13 @@ _ATTR_NAME: dict[str, re.Pattern[str]] = {
     # "core" alone is an everyday word ("the core purpose of the DM domain"); as an
     # attribute NAME it must be used like one: "Core = Req", "Core designation",
     # "Core 是 Perm", "Core が…" (review M5, 2026-12-22).
+    # Also when it closes the phrase ("...variables with their Core.", "所有变量的 Core"),
+    # which is how "list everything by Core" is asked (review re-check N3).
     "Core": re.compile(
         r"(?i:(?<![A-Za-z])core(?![A-Za-z]))\s*"
         r"(?:=|:|：|(?i:designations?|status|values?|attributes?|columns?)(?![A-Za-z])"
-        r"|是|为|值|属性|列|が|は|の)"
+        r"|是|为|值|属性|列|が|は|の|[?？.。!！]|$)"
+        r"|(?:(?i:(?<![A-Za-z])(?:their|its|by|each|per))\s+|[的の]\s*)(?i:core(?![A-Za-z]))"
     ),
     "Role": _any(("role",), ("角色", "役割", "ロール")),
     "Type": _any((r"data\s+type", "datatype"), ("数据类型", "データ型")),
@@ -54,9 +57,11 @@ _ATTR_NAME: dict[str, re.Pattern[str]] = {
 _QUAL = ("Record Qualifier", "Variable Qualifier", "Result Qualifier",
          "Grouping Qualifier", "Synonym Qualifier")
 _VALUE: tuple[tuple[str, str, re.Pattern[str]], ...] = (
-    # 必须 / 必要 were in the pre-registered lexicon and are dropped (review M5): they
-    # are the everyday "must / necessary" ("所有变量的长度必须小于 200 吗"), not the Req value.
-    ("Core", "Req", _any(("req", "required", "mandatory"), ("必需", "必填", "必須"))),
+    # 必须 / 必要 are the everyday "must / necessary" ("所有变量的长度必须小于 200 吗", review
+    # M5), so they count only in the adjectival form that describes a variable: 必须的,
+    # 必要的, 必要な (review re-check N3). The pre-registered lexicon had them bare.
+    ("Core", "Req", _any(("req", "required", "mandatory"),
+                         ("必需", "必填", "必須", "必须的", "必要的", "必要な"))),
     ("Core", "Exp", _any(("exp", "expected"), ("期望", "预期", "期待"))),
     ("Core", "Perm", _any(("perm", "permissible", "optional"),
                           ("可选", "许可", "任意", "許容", "省略可"))),
@@ -91,8 +96,10 @@ _SET_CUE = _any(
 # A negated filter ("which variables are NOT required", "Perm 以外") cannot be answered
 # by seating the variables that DO carry the named value — the caller gives no opinion.
 _NEGATION = _any(
-    ("not", "non", "no", r"isn't", r"aren't", "except", r"other\s+than", "excluding", "without"),
-    ("不是", "不属于", "非", "以外", "除了", "除外", "ではない", "でない", "じゃない", "を除"),
+    ("not", "neither", "nor", r"non-?\w+", r"(?:is|are|do|does)n['’]t", "except",
+     r"other\s+than", "excluding", "without"),
+    ("不是", "不属于", "不必", "不需要", "非必", "以外", "除了", "除外",
+     "ではない", "でない", "じゃない", "を除"),
 )
 
 

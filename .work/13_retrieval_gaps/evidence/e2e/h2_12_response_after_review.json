@@ -1,0 +1,28 @@
+{
+ "id": "h2_12",
+ "finish_reason": "stop",
+ "expect_n": 1,
+ "missing": [],
+ "extra": [
+  "ARM",
+  "DOMAIN",
+  "ELEMENT",
+  "EPOCH",
+  "ETCD",
+  "STUDYID",
+  "TABRANCH",
+  "TAETORD",
+  "TATRANS"
+ ],
+ "n_citations": 2,
+ "citations_unmatched": [],
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "checkable_counts": [],
+ "dm_spec_seats": [
+  "ARMCD",
+  "Related Domains",
+  "TABRANCH"
+ ],
+ "answer": "TA 域中的 Topic 变量是 **ARMCD**（Planned Arm Code）。\n\n- **Label:** Planned Arm Code\n- **Type:** Char\n- **Role:** Topic\n- **Core:** Req\n- **Controlled Terms:** 规范表中记录为 `*`，上下文中没有对应的 codelist 代码。\n\nCDISC Notes 指出，ARMCD 限长 20 个字符，且没有特殊字符限制。它比其他\"短\"变量允许更长的值，以适应交叉试验的需要。例如，若 7 周期交叉试验的 ARMCD 由每种治疗的 2 字符缩写加连字符构成，则长度正好为 20。 **[Source: domains/TA/spec.md -- ARMCD]**\n\nTA 域其余变量的 Role 分布如下，供对照：Identifier（STUDYID、DOMAIN）、Synonym Qualifier（ARM、ELEMENT）、Timing（TAETORD、EPOCH）、Record Qualifier（ETCD）、Rule（TABRANCH、TATRANS）。 **[Source: domains/TA/spec.md（Structured Facts 汇总）]**"
+}

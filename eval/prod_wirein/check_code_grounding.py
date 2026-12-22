@@ -110,6 +110,12 @@ def engine_kwargs_from_levers(levers: dict) -> dict:
         # domain_expander): RAGEngine 构造默认是 True, 不给就会按老报告重建出一台会停用
         # 泛用语的引擎 ⇒ query 侧 BM25 tokenize 用的停用表和当时那轮不一致, top5 对不上。
         "bm25_query_stopwords": levers.get("bm25_query_stopwords", False),
+        # 检索缺口 (2026-12) 起才有的两条通道。缺键 = 那轮跑的时候它们还不存在 = OFF。
+        # 引擎构造默认也是 OFF, 所以这里**不读**就会把一份开着跑出来的报告按关着的引擎重建;
+        # 而 fidelity 只比 top5 的来源文件 —— 席位开关换的是同一个 spec.md 里的块, 来源不变,
+        # 重建会静默通过, 再把上下文里本来有的 CT 码判成无出处 (独立审查复核 N1)。
+        "spec_seat_by_ask": levers.get("spec_seat_by_ask", False),
+        "generic_var_usage_inject": levers.get("generic_var_usage_inject", False),
     }
 
 
