@@ -237,8 +237,177 @@ sudo stat -c '%a %u:%g %s 字节' /opt/sdtm-rag-public/cloudflared/tunnel-token 
 - **紧急下线**：`docker stop sdtm-rag-public-cloudflared`。
 - **公开站自己下线了**：虚拟机里有一个每分钟一次的巡检，每次把隔离规则重装一遍；装不上就停掉连接器，让公开站下线，
   而不是让它在没有隔离的情况下继续对外。这时让协调方按演练方案排查，修好后 `docker start sdtm-rag-public-cloudflared`。
-- **只关免费题、不下线**：公开站 `.env` 里设 `SDTM_RAG_FREE_TIER_DISABLED=true` 后重启公开实例。
+- **只关免费题、不下线**：公开站 `.env` 里设 `SDTM_RAG_FREE_TIER_DISABLED=true` 后重启公开实例。**不要只照这一句做**：这一行写错一点，后果不是「没关上」就是「整站下线」，而且容器显示 `healthy` 不代表关上了。照文末「只关免费题、不下线：完整步骤」做（2026-12-22 补）。
 - **同一个出口 IP 后面的人共用限流额度**：公司里从同一个出口上网的同事，在两层限流和「每 IP」的提问限额里算作一个来源
   （每分钟 60 个请求、其中最多 20 题；打开页面取的静态文件不计）。几个人同时用问题不大；一个部门同时用，可能有人看到「服务错误 429」，过几秒再试即可。
 - **调限流**：应用里的全局限流写在部署配置 `deploy/container/compose.public.yml` 里（改它要走一次部署）；
   Cloudflare 的那条在第 5 步的规则里改。两边要一起看：Cloudflare 的阈值应高于应用在 10 秒内会放行的数量，否则正常用户会先被 Cloudflare 挡。
+
+## 只关免费题、不下线：完整步骤
+
+> 2026-12-22 补。这套操作当天在线上实际做过一遍：打开，约 45 秒后关回去，每一步都符合预先登记的判据
+> （记录 `.work/10_split_and_public/evidence/checkpoints/p3_5_cap_killswitch_drill.md`，方案 `docs/plans/P3_5_cap_killswitch_drill.md`）。
+> 下面的命令逐字取自那次跑过并通过的脚本（记录同目录 `p3_5_cap_killswitch_drill/scripts/` 里的 `drill_lib.sh`、`b0.vm.sh`、`b1.vm.sh`、`b7.vm.sh`、`b10.vm.sh`），
+> 只有主机名写成了 `<mini 主机>`。演练里没有做过的事，这里要么不写，要么标了「没有试过」。
+
+**它做什么**：公开站照常在线，不带 key 的提问一律被拒，访客在回答的位置看到「免费提问暂时关闭；填写自己的 API key 仍可使用。」
+自带 key 的提问不受影响——这一点的依据是测试副本上的检查（带一串编出来的 key 的请求过得了开关）和自动化测试（方案 1.2 列的那一条）；线上没有用真 key 试过。
+
+**先看这四条**
+
+1. **确认关上了，只认一样东西**：启动日志 `quota_settings` 那一行里的 `free_tier_disabled=True`（下面的 `LIVE_RESTART` 会把它打印出来）。容器 `healthy` 不算数。
+2. **那一行不要手敲**，从下面的代码块复制。写错的后果（五种里，标「试过」的两种在测试副本上看到了，其余三种是读代码的结论，没有试过）：
+
+   | 写成什么 | 后果 | 依据 |
+   |---|---|---|
+   | 键名小写（`sdtm_rag_free_tier_disabled=true`） | 正常启动、健康检查通过，但**不生效**（日志里是 `free_tier_disabled=False`，免费提问照常放行） | 试过 |
+   | 取值留空（`SDTM_RAG_FREE_TIER_DISABLED=`） | 正常启动，但不生效 | 读代码，没有试过 |
+   | 键名前半截拼错（如 `SDTM_RAG_FRE_TIER_DISABLED`） | 正常启动，但不生效 | 读代码，没有试过 |
+   | 取值拼错（如 `ture`；能用的取值是 `true / false / 1 / 0 / yes / no / on / off`） | **公开站起不来，等于整站下线**（测试副本上：`health=0`，拒绝启动的报错 2 行） | 试过 |
+   | 键名后半截拼错（如 `…_DISABLD`） | 公开站起不来，等于整站下线 | 读代码，没有试过 |
+
+   表里的例子和「能用的取值」出自方案 1.3 的读码结论。
+
+3. **每次重启，访客有几秒打不开**：演练里两次分别是 6–10 秒和 2–6 秒，这几秒访客经 Cloudflare 拿到的是 502。打开一次、关回去一次，一共两次。
+4. **打开之后它不会自己关**：那一行一直留在文件里，之后每次重启都会读到它（演练里实际看到的是「追加后重启即生效」；按部署的方式，部署也不会动这个文件，但演练期间没有赶上部署，这一点没有试过）。关回去要有人动手。
+
+**准备**（在自己的终端里，不用先登进虚拟机）
+
+把下面这一段粘进终端。第一行的 `<mini 主机>` 先换成第 2 步第一段里 `ssh` 后面的那个主机名；不换的话，后面每一步都会报「找不到文件 `mini`」而什么都不做，不会去连任何机器（演练里没有这一步；这是入库时在本机用 zsh 和 bash 各试了一次的结果）。
+演练时这一段是存成文件再 `source` 的，直接粘贴进终端没有试过。下面的代码块里都只有命令本身，没有注释行，可以整块粘贴。
+
+```bash
+VMS() { ssh <mini 主机> 'export PATH=/opt/homebrew/bin:$PATH LIMA_HOME=/Volumes/DevSSD/lima; limactl shell deploy -- bash -s'; }
+STATE() { VMS <<'EOF'
+F=/opt/sdtm-rag-public/.env; B=$F.before-killswitch-drill
+sudo stat -c '%n|%s|%y|%a|%U:%G|%i' $F
+sudo test -e $B && sudo stat -c '%n|%s|%y|%a|%U:%G|%i' $B && { sudo cmp -s $F $B && echo "与备份逐字节相同" || echo "与备份不同"; }
+echo "行数=$(sudo sh -c "wc -l < $F") 开关键行数=$(sudo grep -ci '^SDTM_RAG_FREE_TIER_DISABLED=' $F)"
+sudo find /opt/sdtm-rag-public -maxdepth 1 -mindepth 1 -printf '%f|%y|%s|%m\n' | sort
+EOF
+}
+LIVE() { { echo "DO_RESTART=$1"; cat <<'EOF'
+t0=$(date -u +%Y-%m-%dT%H:%M:%SZ); st_before=$(docker inspect -f '{{.State.StartedAt}}' sdtm-rag-public-api)
+if [ "$DO_RESTART" = 1 ]; then docker restart sdtm-rag-public-api >/dev/null; echo "docker restart 退出码=$?"; since=$t0; else since=10m; fi
+ok=0; for i in $(seq 1 30); do [ "$(docker inspect -f '{{.State.Health.Status}}' sdtm-rag-public-api)" = healthy ] && { ok=1; break; }; sleep 3; done
+st=$(docker inspect -f '{{.State.StartedAt}}' sdtm-rag-public-api)
+echo "healthy=$ok 启动时间: 之前 $st_before 之后 $st 重启计数=$(docker inspect -f '{{.RestartCount}}' sdtm-rag-public-api) 此刻=$(date -u +%T)"
+docker logs --since "$st" sdtm-rag-public-api 2>&1 | grep 'quota_settings' | tail -1 | sed 's/\x1b\[[0-9;]*m//g' | grep -oE '\bfree_tier_disabled=[A-Za-z]+' || echo "没有取到生效值"
+echo "拒绝启动的报错行数=$(docker logs --since "$since" sdtm-rag-public-api 2>&1 | grep -ciE 'refuses to start|bad quota setting|unknown quota setting' || true)"
+EOF
+} | VMS; }
+LIVE_RESTART() { LIVE 1; }
+LIVE_CHECK()   { LIVE 0; }
+```
+
+- `VMS` 把一段命令送进虚拟机执行；`STATE` 只读，看配置文件的大小、权限、行数、开关那一行出现了几行，以及与备份是否相同（不显示文件内容）；
+  `LIVE_RESTART` 重启公开实例、等它健康、打印开关的生效值。
+- `LIVE_CHECK` 只看现状、不重启（不想多断一次时用）。它和 `LIVE_RESTART` 是同一段命令，但演练里没有用到，**没有试过**。
+- **改配置文件的命令一律照下面这样用 `VMS <<'EOF' … EOF` 送进去。** 不要把带管道、分号、重定向的命令直接写在 `ssh … limactl shell deploy -- …` 后面：
+  符号后面的那一截会落在 mini 上执行，文件写不进虚拟机。（演练时这几条命令是存在文件里、用 `VMS < 文件` 送进去的，送进虚拟机的内容与下面相同；
+  `VMS <<'EOF'` 这种写法演练里用在 `STATE` 上。）
+
+**打开**
+
+先跑一次 `STATE`，记下 `.env` 那一行的大小和修改时间（后面核对「有没有恢复成原样」要用；演练里这一步是开工前的基线）：
+
+```bash
+STATE
+```
+
+第 1 步，备份（恢复时要用；备份和原件一样含密钥）：
+
+```bash
+VMS <<'EOF'
+F=/opt/sdtm-rag-public/.env; B=$F.before-killswitch-drill
+if sudo test -e $B; then echo "备份=已存在，停下，不要覆盖"; exit 1; fi
+sudo cp -p $F $B && sudo cmp -s $F $B && echo "备份=可用" || echo "备份=不可用"
+EOF
+```
+
+应输出 `备份=可用`。别的输出都停下，不往下做（下面两种做法出自方案的回滚表，演练里没有遇到，**没有试过**）：
+
+- `备份=已存在`：那一份可能是上一次留下的唯一原样副本，不要覆盖、不要删，找协调方。
+- `备份=不可用`：原件没有动过，坏的是这次的备份。**不要做「关回去」的第 1 步**（那会用坏备份盖掉原件）；用「关回去」第 3 步的命令删掉这份坏备份（它可能含密钥，留着还会让下一次报「已存在」），再用 `STATE` 确认 `.env` 的大小和修改时间没有变。
+
+备份的文件名里带 `drill` 是演练时的叫法，照用，`STATE` 认的就是这个名字。
+
+第 2 步，追加开关那一行（命令里开头的 `\n` 是故意的：原文件末尾没有换行时，不会接到最后一个键后面）：
+
+```bash
+VMS <<'EOF'
+printf '\nSDTM_RAG_FREE_TIER_DISABLED=true\n' | sudo tee -a /opt/sdtm-rag-public/.env >/dev/null
+EOF
+STATE
+```
+
+`STATE` 应显示：文件比原来大 34 字节，权限仍是 `600 root:root`，`开关键行数=1`，`与备份不同`。**这几样只说明「追加了一行」，不说明那一行写对了**（见下面第 3 步里「没关上」那一条）。
+
+`STATE` 不是这样（比如大小不是多 34 字节，或 `开关键行数` 不是 1）：**先不要重启**。公开站这时还按旧配置在跑，访客无感。做「关回去」的第 1 步把文件恢复，`STATE` 确认回到了开头记下的大小和修改时间，再重新做这一步；不想再试就接着做「关回去」的第 3 步删掉备份。（恢复、不重启是方案回滚表里的做法，重试是这份文档加的；演练里没有遇到，**没有试过**。）
+
+第 3 步，重启并确认：
+
+```bash
+LIVE_RESTART
+```
+
+应输出 `docker restart 退出码=0`、`healthy=1`、`启动时间` 一栏「之后」的时刻与「之前」不同、**`free_tier_disabled=True`**、`拒绝启动的报错行数=0`。演练里这一步用了约 11 秒；公开站起不来时，这条命令最多要等约 90 秒才有输出，不是卡死。
+
+- 看到 `free_tier_disabled=True`：关上了。想从访客一侧再看一眼，就开一个无痕窗口、不填 key 问一题，回答的位置应是上面那句话
+  （演练时是用脚本驱动的浏览器这样看的，一次，中文界面；手工开无痕窗口没有试过。被拒的提问不计数、不花钱）。
+- `启动时间` 没有变：没有重启成，旧进程还在跑，上面的 `healthy=1` 和生效值都是旧进程的（所以先看这一条，再看下一条）。方案里这种情形按回滚处理：做「关回去」的第 1、2 步；确认恢复后，再从「打开」的第 2 步重新来（备份还在，不用重做第 1 步）。演练里没有遇到，**没有试过**。
+- `healthy=1`、启动时间变了，但是 `free_tier_disabled=False` 或「没有取到生效值」：没关上，多半是那一行写错了。**这时不要靠 `STATE` 判断写没写对**：
+  它数「开关键行数」时不分大小写、也不看取值，键名小写、取值留空时照样显示 1，键名小写时文件也同样大 34 字节。
+  做法：先做「关回去」的第 1 步把文件恢复（`STATE` 应显示 `与备份逐字节相同`、`开关键行数=0`），再从上面第 2 步重新来，那一行从代码块复制。
+  （键名小写时「能启动、不生效」在测试副本上看到过；「恢复后重新追加」这条路演练里**没有试过**，其中每一步各自走过。方案的回滚表在这里多一次重启；这时进程里开关本来就没有生效，所以这里没有写那一次。）
+- `healthy=0` 或 `拒绝启动的报错行数` 不是 0：公开站起不来了。马上做下面「关回去」的第 1、2 步恢复；确认恢复后（`healthy=1`、`free_tier_disabled=False`），要再试就从「打开」的第 2 步重新来（备份还在，不用重做第 1 步）。
+  （恢复的每一步演练里都走过，但「起不来之后再恢复」这条路**没有试过**。）
+
+上面三种情形，恢复之后如果决定不再试：把「关回去」做完，第 3 步（删备份）不能漏——备份含密钥，留着还会让下一次停在 `备份=已存在`。
+
+演练里量到的：从追加那一行到核对生效约 19 秒（不含备份；演练里从备份算起约 29 秒，其中包括建那个演练专用的保险）。
+
+**关回去**
+
+第 1 步，用备份原地覆盖回去：
+
+```bash
+VMS <<'EOF'
+F=/opt/sdtm-rag-public/.env; sudo cp -p $F.before-killswitch-drill $F
+EOF
+STATE
+```
+
+`STATE` 应显示 `与备份逐字节相同`、`开关键行数=0`，大小和修改时间回到打开之前。**显示 `与备份不同`，或大小不是打开之前的值：不要重启**，停下找协调方；备份是唯一的原样副本，不要动它（方案回滚表里的做法，演练里没有遇到，**没有试过**）。
+
+第 2 步，重启并确认：
+
+```bash
+LIVE_RESTART
+```
+
+应输出 `healthy=1`、`启动时间` 变了、**`free_tier_disabled=False`**。
+
+不是这样（重启后仍是 `True`、取不到值、启动时间没有变，或 `healthy=0`）：**备份不要删**，不要反复重启，找协调方。方案 4.3 的回滚表对这几种情形各有做法；演练里没有遇到，**没有试过**。
+
+第 3 步，确认关回去了，再删备份（备份含密钥，不能留）：
+
+```bash
+VMS <<'EOF'
+sudo rm -- /opt/sdtm-rag-public/.env.before-killswitch-drill
+EOF
+STATE
+```
+
+`STATE` 里目录应只剩 `.env` 和 `cloudflared` 两项。备份还在（删除失败）：重试一次；仍失败就找协调方——站点是正常的，但含密钥的备份还在机器上（方案回滚表里的做法，演练里没有遇到，**没有试过**）。
+
+**真出事时与演练不同的地方**
+
+- **不要建演练用的那个「25 分钟后自动恢复」的保险**（方案里的 B0b）。它是给演练兜底的：到点会用备份盖回配置文件并重启，等于把开关自己关回去。
+  真出事时开关要一直开到你决定关为止。
+- 演练里开关只开了约 45 秒，备份两分多钟后就删了。真出事时备份要一直留到关回去之后——它含密钥，权限与原件相同（`cp -p`），别忘了最后删。
+- 「关回去」是把整个文件恢复成打开之前的样子。如果打开期间这个文件还改过别的东西（比如换了 key），用备份覆盖会把那些改动一起冲掉；
+  那种情况下应该只删掉开关那一行，这个做法演练里**没有试过**，先找协调方。
+- 页面顶部的「今日免费剩余 N/10 次」在开关打开之后不会变，访客要到提问那一下才看到提示（现状如此，演练时确认过）。
+- 访客看到的那句话是前端按响应里的 `code` 显示的；经 Cloudflare 到达浏览器的是源站带 `code` 的 JSON（503），不是 Cloudflare 自己的错误页
+  （依据是演练里的一次 curl 和一次中文界面的浏览器访问）。
