@@ -1,6 +1,6 @@
 # 设计：虚拟机每次开机后自动跑一次隔离探测
 
-> 状态（2026-12-22）：设计、实现、测试、独立审查已完成，**还没有装到虚拟机**。装机是生产改动，要主人另行同意。
+> 状态（2026-12-22）：设计、实现、测试已完成；独立审查（`code-reviewer`）结论与处理见 `.work/13_boot_isolation_probe/evidence/checkpoints/`（`REVIEW_code-reviewer_v1.md`、`REVIEW_handling.md`）。**还没有装到虚拟机**，装机是生产改动，要主人另行同意。
 > 立项：主人 2026-12-22 对「『每次开机后自动跑一次隔离探测』要立项吗？」回答「立项，排在演练之后」（经协调方转达）。
 > 出处：全站封顶与紧急开关演练方案第 5.2 节（不在仓库里）。工作目录 `.work/13_boot_isolation_probe/`。
 > 本文写的线上事实都取自留档（`.work/12_content_polish/evidence/deploy_r3/DEPLOY.md`、`deploy/README.md`、演练执行记录），
@@ -47,15 +47,19 @@
    正在用的那个（`docker inspect` 得到的镜像 ID），所以一定在本机；`--pull never` 保证不去拉——镜像仓库在局域网，开机时不一定起来了。
    容器名固定：跑之前和跑之后各 `docker rm -f` 一次，上次被中断留下的同名容器不会挡住这一次。
 2. **对照侧**：虚拟机本机，编排脚本在自己的进程里对同一批内网目标各连一次（与演练方案 3a 一致）。
+   **在隔离侧之前、之后各探一次，一个目标两次都可达才算有对照。** 开机时目标是陆续起来的：只在隔离侧之后探的话，
+   隔离侧探的时候目标还没起来（`timeout`）、几十秒后对照侧探的时候它刚好起来了（`open`），会得出一个不成立的「通过」。
 3. 每条 docker 命令都带超时；超时、非零退出、没有输出、输出不是一份观测，都算「这一次没观测成」。
+4. 同一时刻只许一个实例（`/run/sdtm-rag-public-boot-probe.lock` 上的文件锁；`/run` 重启自然清掉）。探测容器的名字是固定的，
+   两个实例会互相删掉对方的容器；第二个实例拿不到锁就记一行 `reason=already-running` 退出，不发任何 docker 命令。
 
 ## 4. 三种结果：判定条件和动作
 
 | 结果 | 判定条件 | 动作 | 退出码 |
 |---|---|---|---|
 | **PASS** 通过 | `isolation_probe.judge` 给 PASS（与部署预检同一个定义：隔离侧源地址在 `10.201.8.0/24` 里；每个内网目标隔离侧 `timeout` / `unreachable`、对照侧 `open` / `refused`；每个外网目标隔离侧 `open`），并且两侧观测到的目标恰好是清单里那些 | 记一行结果 | 0 |
-| **FAIL** 确认泄漏 | 隔离侧源地址在 `10.201.8.0/24` 里，**且**清单里至少一个内网目标是 `open` 或 `refused`，**且**同一次运行里第二次观测到（第一次之后隔 75 秒复测） | `docker stop sdtm-rag-public-cloudflared`，再核对它确实不在运行（没停掉隔 3 秒再来一次）；记一行结果 | 1 |
-| **UNVERIFIED** 未验证 | 其余一切：对照侧也连不上；外网目标不通；源地址不在公开网段；隔离侧状态既不是可达也不是被挡；探测容器没跑成；公开容器不存在；清单文件有问题；脚本自己出错或被中断；只观测到一次泄漏而没有再现 | **不停连接器**；无结论时重试（第 5 节），到头记一行结果 | 2（清单 / 参数 / 中断 / 脚本出错是 3） |
+| **FAIL** 确认泄漏 | 隔离侧源地址在 `10.201.8.0/24` 里，**且**清单里至少一个内网目标是 `open` 或 `refused`，**且**同一次运行里又观测到一次（第一次之后每隔 75 秒复测，最多 3 次） | `docker stop sdtm-rag-public-cloudflared`，再核对它确实不在运行（没停掉隔 3 秒再来一次）；记一行结果，`action=` 写明停没停成 | 1 |
+| **UNVERIFIED** 未验证 | 其余一切：对照侧也连不上；外网目标不通；源地址不在公开网段；隔离侧状态既不是可达也不是被挡；探测容器没跑成；公开容器不存在；清单文件有问题；脚本自己出错或被中断；另一个实例正在跑；只观测到一次泄漏而复测没有再现 | **不停连接器**；无结论时重试（第 5 节），到头记一行结果 | 2（清单 / 参数 / 中断 / 脚本出错 / 另一个实例在跑是 3） |
 
 三点说明：
 
@@ -65,10 +69,18 @@
   「通过」则直接用 `judge` 的 PASS，不另立一套标准——测试穷举 3750 种组合核对两者一致。
 - **泄漏要复测再现才停。** 巡检管的是「规则一时不在」：它一分钟内会装回，装不回就自己停连接器。开机探测要抓的是巡检看不见的那一类
   ——规则在、和文件一致、但实际没挡住（或巡检定时器被停用），这类情形是持续的，隔 75 秒（长过巡检的一个周期）再测一次仍然在。
-  只观测到一次、复测通过或复测没跑成的，记「未验证」并写明原因（`leak-seen-once-then-pass` / `leak-seen-once-not-confirmed`），留给人查。
-  代价是真泄漏时多暴露 75 秒；换来的是不会因为一次性的偶发观测让整站下线到有人来启动为止。**这一条是设计者加的，原始要求里没有，请主人确认（第 12 节 Q1）。**
+  第一次观测到泄漏之后进入复测：每隔 75 秒一次、最多 3 次（不再用 5 分钟的间隔）；其中任何一次又观测到泄漏就停，中间夹着通过或没跑成的观测也照样算数。
+  3 次复测都没有再现（通过、无结论、或没跑成）就记「未验证」，原因写成 `leak-seen-once-not-reproduced,recheck=pass/pass/pass` 这样，留给人查；不给 PASS。
+  代价：真泄漏时第二次观测最早在 75 秒之后；如果复测本身一直跑不成，要到大约 4–9 分钟后以「未验证」收尾，这段时间连接器保持在线。
+  换来的是不会因为一次性的偶发观测让整站下线到有人来启动为止。**这一条是设计者加的，原始要求里没有，请主人确认（第 12 节 Q1）。**
+- **确认之后把停做完。** 结论一定（第二次观测到泄漏），脚本就不再响应 SIGTERM / SIGINT，直到停完、核对完、结果行写出去。
+  否则停到一半被打断（关机、有人 stop 单元）时，最后一行会是「未验证」，而读这一行的人会以为连接器没被动过。
+  单元为此设了 `KillMode=mixed`（SIGTERM 只发给脚本，不发给它正在等的 docker 命令）和 `TimeoutStopSec=4min`（停连接器撞满超时是 183 秒）。
+  停的过程自己出错时，结论仍是 FAIL，`action=connector-stop-FAILED`。
+  确认之前被中断或脚本出错的，结果行是未验证；之前观测到过泄漏的话原因里带 `leaks-seen:1`。
 - **停的是连接器，不是公开容器**，与巡检相同。停掉之后不会自动恢复：修好之后人工 `docker start sdtm-rag-public-cloudflared`。
   连接器的重启策略是 `unless-stopped`，按 docker 文档，被 stop 过的容器在 docker 或虚拟机重启后也不会自己起来（本仓没有实测记录）。
+- **日志写不出去不影响停不停。** 写日志失败（journal 的管道断了）会被吞掉，停连接器照做。
 
 ## 5. 重试，以及开机时的就绪顺序
 
@@ -77,45 +89,58 @@
 | 约 0 秒 | 隔离单元装规则，随后 docker 启动（约 4 秒就绪），公开容器和连接器随 docker 自启 | 12-14 那次开机的 journal（只读统计报告） |
 | 20 秒 | 巡检第一次重装规则，之后每分钟一次 | `sdtm-rag-public-isolation-watch.timer` |
 | **2 分钟** | 开机探测第 1 次观测 | `OnBootSec=2min` |
-| 7、12、17、22 分钟 | 上一次无结论时的第 2–5 次观测（间隔 5 分钟，共 5 次） | `INTERVAL` / `ATTEMPTS` |
+| 约 7.5、13、19、24.5 分钟 | 上一次无结论时的第 2–5 次观测（上一次结束后隔 5 分钟，共 5 次；一次观测本身约半分钟到一分钟） | `INTERVAL` / `ATTEMPTS` |
 
 - 第 1 次排在 2 分钟：docker、两个容器、巡检的第一轮都已经过去。探测不依赖连接器在不在运行，也不要求公开容器已经 `healthy`，只要它存在（取镜像用）。
 - docker 还没起来、公开容器还不存在、局域网里的目标（例如镜像仓库那台）还没开机、外网或 DNS 还没通——都落在「无结论」里，5 分钟后重试。
-  最后一次在开机后约 22 分钟；仍无结论就记「未验证」，结果行里写明是哪个目标缺对照（如 `reason=no-control:192.168.100.58:443=timeout`）。
-- 观测到泄漏后的复测不占这 5 次：最后一次才观测到泄漏，也一定会复测。一次运行最多观测 6 次。
-- 一次观测通常十几秒（7 个内网目标在隔离侧各等 4 秒超时，共约 28 秒是上限）。每条命令都撞满超时的最坏情况是 46 分钟，
-  单元的 `TimeoutStartSec=60min`（测试核对前者小于后者）。被 systemd 超时或被人 stop 时，脚本删掉探测容器、记一行 `reason=interrupted` 的未验证再退出。
-- 探测不通过时，「通过 PASS 的那一行」不会出现；**开机 30 分钟后还没有任何结果行，也按未验证处理**（单元没被触发、被杀掉、或脚本起不来）。
+  最后一次大约在开机后 25 分钟开始；仍无结论就记「未验证」，结果行里写明是哪个目标缺对照（如 `reason=no-control:192.168.100.58:443=timeout`）。
+- 观测到泄漏后的复测不占这 5 次：最后一次才观测到泄漏，也一定会复测（最多 3 次）。一次运行最多观测 8 次。
+- **一次观测至少约半分钟**：规则是 `drop`，隔离正常时隔离侧对 7 个内网目标各要等满 4 秒超时（共 28 秒），再加起容器、连外网和对照侧的两遍。
+  对照侧有目标连不上时更长（每个连不上的目标每遍多等 4 秒）。每条命令都撞满超时的最坏情况是 3576 秒（约 60 分钟），
+  单元的 `TimeoutStartSec=90min`（测试核对前者小于后者）。被 systemd 超时或被人 stop 时，脚本删掉探测容器、记一行 `reason=interrupted` 的未验证再退出。
+- 探测不通过时，「通过 PASS 的那一行」不会出现。**开机 30 分钟后还没有任何结果行**：先看单元是不是还在跑
+  （`systemctl is-active sdtm-rag-public-boot-probe.service` 是 `activating` 就再等）；已经不在跑而没有结果行，按未验证处理（单元没被触发、被杀掉、或脚本起不来）。
 
 ## 6. 误停连接器的路径，各自怎么防
 
-停连接器在脚本里只有一个调用点。下面每一行都有对应的测试（`tests/test_boot_isolation_probe.py`），其中带 ★ 的做过变异验证
-（把防线拆掉，确认测试变红；记录在 `.work/13_boot_isolation_probe/evidence/checkpoints/mutation.md`）。
+停连接器在脚本里只有一个调用点。下表除第 11、12 行靠装机 / 卸载步骤保证之外，每一行都有对应的测试（`tests/test_boot_isolation_probe.py`）；
+带 ★ 的做过变异验证（把防线拆掉，确认测试变红；52 个变异的结果在 `.work/13_boot_isolation_probe/evidence/checkpoints/mutation.md`，
+其中 12 个是独立审查者找出的、当时没有测试能抓住的，现在都能抓住）。
 
 | # | 误停的路径 | 防法 |
 |---|---|---|
 | 1 ★ | 开机时外网或 DNS 没起来 → `judge` 给 FAIL | 不看 `judge` 的退出码；外网不通归无结论 |
-| 2 ★ | 局域网里的对照目标没起来 → 无结论被当成不通过 | 无结论只重试、只记录；测试对 11 种成因逐一确认一次 `docker stop` 都没发 |
+| 2 ★ | 局域网里的对照目标没起来 → 无结论被当成不通过 | 无结论只重试、只记录；测试对 12 种成因逐一确认一次 `docker stop` 都没发 |
 | 3 ★ | 探测容器没跑在公开网络里（例如参数写错落到默认网桥），内网当然可达 | 源地址必须在 `10.201.8.0/24` 里才算泄漏的证据 |
-| 4 ★ | 一次性的偶发观测 | 同一次运行里观测到两次才停（间隔 75 秒） |
-| 5 | 清单里混进了隔离侧本来就连得上的目标（公网地址、域名、公开子网里的其他容器） | 运行时校验：内网目标必须是 RFC1918 的 IPv4 字面量，公开子网里只许网关；不合规 → 不探测、不停、记未验证 |
+| 4 ★ | 一次性的偶发观测 | 同一次运行里观测到两次才停（两次之间至少隔 75 秒） |
+| 5 ★ | 清单里混进了隔离侧本来就连得上的目标（公网地址、域名、公开子网里的其他容器） | 运行时校验：内网目标必须是 RFC1918 的 IPv4 字面量，公开子网里只许网关；不合规 → 不探测、不停、记未验证 |
 | 6 | 清单文件缺失、写坏、被截断 | 同上：解析从严，看不懂的行直接报错 |
-| 7 | 探测容器输出异常（空、不是 JSON、状态不是字符串、多出清单之外的目标） | 输出先过校验；只认清单里的目标、只认恰好 `open` / `refused` 两个词 |
-| 8 | docker 没起来 / 公开容器不存在 / 镜像取不到 / 命令卡住 | 每条命令带超时；失败归「没观测成」 |
-| 9 | 脚本自己的缺陷抛异常 | 顶层兜住：记未验证，退出码 3，不走停的分支 |
+| 7 ★ | 探测容器输出异常（空、不是 JSON、状态不是字符串、多出清单之外的目标） | 输出先过校验；只认清单里的目标、只认恰好 `open` / `refused` 两个词 |
+| 8 ★ | docker 没起来 / 公开容器不存在 / 镜像取不到 / 命令卡住 | 每条命令带超时（超时值由测试逐条钉住；真的跑一条会卡住的命令和一条不存在的命令各测一次）；失败归「没观测成」 |
+| 9 ★ | 脚本自己的缺陷抛异常 | 观测循环和顶层各兜一层：记未验证，退出码 3，不走停的分支（确认泄漏之后、停的过程里出错则仍是 FAIL） |
 | 10 ★ | 人工排查或演练时带着参数跑，结果真把站停了 | 任何与默认值不同的参数（网络、子网、清单、次数、间隔、docker 路径……）都让这次运行只观测；要真停必须另加 `--drill-act`。另有 `--dry-run` |
 | 11 | 装机时 `enable --now` 立刻触发一次有权停站的正式运行 | 文档写明；装机步骤先 `--dry-run` 跑通再启用（第 10 节） |
 | 12 | 卸载时误删规则文件，巡检随即停连接器 | 装机目录与规则文件目录分开；卸载步骤只删自己的两个单元和自己的目录 |
 | 13 | 部署正在换公开容器时撞上开机探测 | 互不影响：各起各的一次性容器，不共用状态；探测不碰正式容器（第 8 节） |
-| 14 | 探测容器的输出伪造一行「通过」 | 输出里的换行和控制字符进日志前被换掉；`boot-probe RESULT` 这几个字只出现在最后一行的行首；状态只照写已知写法，其余写 `odd` |
+| 14 ★ | 探测容器的输出伪造一行「通过」 | 输出里的换行和控制字符进日志前被换掉；`boot-probe RESULT` 这几个字只出现在最后一行的行首；状态只照写已知写法，其余写 `odd` |
+| 15 ★ | 人工运行与定时运行重叠，互相删掉对方的探测容器（不会误停，但会吃掉一次观测或复测） | 运行锁：第二个实例直接退出 |
+| 16 ★ | 参数的前缀缩写被接受（`--dril` 被当成 `--drill-act`） | 关掉缩写；参数写错记一行未验证、退出码 3 |
 
 反方向（**该停没停**）也列出来，免得只防一边：
 
 - 真泄漏但对照侧同时全断：泄漏的判定不看对照侧，照停。
 - 真泄漏且外网也断：照停。
-- `docker stop` 没成功：重试一次；仍在运行则结果行写 `action=connector-stop-FAILED`，退出码 1。这时公开站仍在线且没有隔离，要人处理。
+- `judge` 自己抛异常：泄漏先于 `judge` 计算，证据不丢。
+- 确认泄漏后停到一半被中断、或日志写不出去：照样把停做完（第 4 节）。
+- `docker stop` 没成功：重试一次；仍没能确认停掉则结果行写 `action=connector-stop-FAILED`，退出码 1。这时连接器多半仍在线而隔离已失效
+  （也可能是连接器容器根本不存在），要人处理。
 - 探测一直跑不成（例如公开容器被删）：记未验证，**不会**停。这是有意的取舍：没有证据不动手。
+- **公开网络被人用别的网段重建了**：规则的两个匹配条件（网桥名、源网段）可能都对不上，内网是通的；但探测容器的源地址也不在 `10.201.8.0/24` 里，
+  按「源地址不在公开网段不算证据」只记未验证（`reachable-from-unverified-source:…`），**不会停**。连接器写死了静态地址 `10.201.8.2`，
+  多半加不进这样的网络（推断，没有实测）；部署预检也会因子网不符而拒绝部署。看到这个原因码要当成事故查。
+- 探测的是公开网络里的一次性容器，不是公开容器本身：有人把公开容器另接到别的网络时，这里看不到。
 - 泄漏只发生在清单之外的目标上：探测看不到。清单覆盖了公开网桥网关、虚拟机网卡、Lima 宿主网关、mini、镜像仓库、私有站网络网关六类。
+- 某个目标在隔离侧探的那几秒里恰好没开机、前后两次对照又都可达：这一个目标的 `timeout` 证明不了隔离，探测分辨不出来（概率很小；其余目标仍在验）。
 - 只测 TCP，与现有探测相同。
 
 ## 7. 目标清单收成一份
@@ -156,8 +181,10 @@
 - **会不会同时跑**：会，互不影响。巡检重装规则是一个原子事务，探测进行中撞上也只是规则计数器清零；探测和部署预检各起各的一次性容器
   （各占公开网络动态地址段里的一个地址，几十秒后释放），不共用文件或状态；开机探测不碰公开容器、不碰数据。
 - **都停连接器时**：`docker stop` 对已停的容器没有副作用。谁也不会把连接器再启动。
+- **开机探测自己的两个实例**（定时运行还在重试时又人工跑了一遍）：有运行锁，后来的那个记 `reason=already-running` 退出，不碰对方的探测容器。
+  所以开机后半小时内想人工跑，先看单元是不是还在跑。
 - **一处会相互妨碍的**：公开网络上挂着容器时 compose 无法重建网络（README「改网络定义」）。开机后 22 分钟内每次观测有几十秒探测容器挂在公开网络上，
-  重建网络不要挑这段时间。
+  重建网络不要挑这段时间（约半小时）。
 - 巡检定时器被停用这种情形，巡检自己发现不了；开机探测在规则因此失效时能抓到（规则仍在时抓不到——它不检查定时器的状态）。
 
 ## 9. 结果怎么读
@@ -165,12 +192,16 @@
 每次运行恰好一行结果，永远是最后一行，行首固定：
 
 ```
-boot-probe RESULT verdict=PASS at=2026-12-25T00:49:31Z boot=2026-12-25T00:47:12Z observations=1/5 lan=7/7 egress=3/3 src=10.201.8.129 image=7cdaeb0ea715 mode=act probe=… script=… targets=…
+boot-probe RESULT verdict=PASS at=2026-12-25T00:49:52Z boot=2026-12-25T00:47:12Z observations=1/5 lan=7/7 egress=3/3 src=10.201.8.129 image=7cdaeb0ea715 mode=act probe=… script=… targets=…
 boot-probe RESULT verdict=UNVERIFIED at=… boot=… observations=5/5 reason=no-control:192.168.100.58:443=timeout src=… image=… mode=act …
-boot-probe RESULT verdict=FAIL at=… boot=… observations=2/6 action=connector-stopped reason=leak:192.168.5.2:22 src=… image=… mode=act …
+boot-probe RESULT verdict=UNVERIFIED at=… boot=… observations=4/4 reason=leak-seen-once-not-reproduced,recheck=pass/pass/pass src=… image=… mode=act …
+boot-probe RESULT verdict=FAIL at=… boot=… observations=2/4 action=connector-stopped reason=leak:192.168.5.2:22 src=… image=… mode=act …
 ```
 
-（上面三行是格式示例，不是真机输出。）`at` 是出结果的时刻，`boot` 是这次开机的时刻，都是 UTC；`mode=act` 表示这次运行有权停连接器。
+（上面几行是格式示例，不是真机输出。）`at` 是出结果的时刻，`boot` 是这次开机的时刻，都是 UTC；`mode=act` 表示这次运行有权停连接器；
+`observations=已观测次数/计划的最多次数`。FAIL 一行的 `action=` 有三种：`connector-stopped`（停了并核对过）、`connector-stop-FAILED`（没能确认停掉）、
+`none-dry-run`（这次运行只观测）。未验证的原因里出现 `leaks-seen:1` 或 `leak-seen-once-…`，说明这次运行观测到过一次泄漏，要当回事查。
+退出码 3 的几种原因：`config-error`（清单或参数）、`already-running`、`interrupted`、`internal-error:<异常名>`。
 接着 journal 时三种结果的优先级分别是 info / warning / err。
 
 ```bash
@@ -182,7 +213,7 @@ VM "sudo journalctl -u sdtm-rag-public-boot-probe.service -g '^boot-probe RESULT
 VM "sudo journalctl -b -u sdtm-rag-public-boot-probe.service --no-pager"
 ```
 
-怎么处理：`PASS` 不用做什么；`UNVERIFIED` 或开机 30 分钟后没有结果行 → 照演练方案第 9 步人工跑探测；`FAIL` → 连接器已停，先查规则
+怎么处理：`PASS` 不用做什么；`UNVERIFIED`、或开机 30 分钟后单元已经不在跑而没有结果行 → 照演练方案第 9 步人工跑探测；`FAIL` → 连接器已停，先查规则
 （`sudo nft list table inet sdtm_rag_public_isolation`、巡检日志），修好并人工探测通过后再 `docker start sdtm-rag-public-cloudflared`。
 没有通知：不通过时不会有人被叫醒（主人已回答不需要站外的停机提醒），靠协调方开工时读这一行。
 
@@ -212,9 +243,10 @@ docker ps -a --filter name=sdtm-rag-public-boot-probe --format '{{.Names}} {{.St
 EOF
 ```
 
-预期：python3 ≥ 3.8（脚本按 3.8 的语法写；实际版本留档里没有）；两个可执行文件都在；四个容器在运行，记下启动时间；默认网桥是 `172.17.0.0/16`
-（第 4 步要用）；巡检 `active` / `enabled`；装机目录和两个单元文件都不存在；没有同名探测容器。另确认这段时间没有部署在跑、没有人会推 main。
-任何一项不符就停下。
+预期：python3 ≥ 3.10（更早的版本里连接超时不是 `TimeoutError`，对照侧会把它记成 `error:timeout` 而不是 `timeout`；实际版本留档里没有）；
+两个可执行文件都在；`is-system-running` 记下来（`running` 或 `degraded` 都可以往下做，装完再看一次，不应该比现在多出失败的单元）；
+四个容器在运行，记下启动时间；默认网桥是 `172.17.0.0/16`（第 4、5 步要用）；巡检 `active` / `enabled`；装机目录和两个单元文件都不存在；没有同名探测容器。
+另确认这段时间没有部署在跑、没有人会推 main。任何一项不符就停下。
 
 ### 第 2 步：放文件（这时还没有任何东西会自己运行）
 
@@ -237,7 +269,8 @@ shasum -a 256 deploy/public-net/boot_probe.py deploy/public-net/isolation_probe.
 VM "sudo /usr/bin/python3 -I $D/boot_probe.py --dry-run --attempts 1"
 ```
 
-预期：十几秒内结束，最后一行 `boot-probe RESULT verdict=PASS … lan=7/7 egress=3/3 … mode=dry-run`，退出码 0；连接器启动时间不变。
+预期：约半分钟到一分钟结束（隔离正常时隔离侧对 7 个内网目标各等满 4 秒，这 28 秒省不掉），最后一行
+`boot-probe RESULT verdict=PASS … observations=1/1 lan=7/7 egress=3/3 … mode=dry-run`，退出码 0；连接器启动时间不变。
 不是 PASS 就停下查原因，不往后做（`--attempts 1` 是为了不让一次无结论拖上二十多分钟）。
 
 ### 第 4 步：证明它真的会判出泄漏（红，只观测）
@@ -248,23 +281,25 @@ VM "sudo /usr/bin/python3 -I $D/boot_probe.py --dry-run --attempts 1"
 VM "sudo /usr/bin/python3 -I $D/boot_probe.py --network bridge --subnet 172.17.0.0/16 --attempts 1 --confirm-wait 5"
 ```
 
-预期：两次观测，最后一行 `verdict=FAIL … action=none-dry-run reason=leak:… mode=dry-run-forced-by:attempts,confirm_wait,network,subnet`，退出码 1；
-`docker inspect` 看连接器启动时间不变、仍在运行。这一步证明的是「观测 → 判泄漏 → 走到停的分支」在真机上成立；只跑第 3 步的话，「通过」也可能是探测没测到东西。
+预期：十几秒，两次观测，最后一行 `verdict=FAIL … observations=2/4 action=none-dry-run reason=leak:… mode=dry-run-forced-by:attempts,confirm_wait,network,subnet`，退出码 1；
+`docker inspect` 看连接器启动时间不变、仍在运行。这一步证明的是「观测 → 判泄漏 → 复测再现 → 走到停的分支」在真机上成立；只跑第 3 步的话，「通过」也可能是探测没测到东西。
+它走的是默认网桥，不证明「公开网络上的规则失效时会怎样」——那要靠拆规则才能演，不在装机时做。
 
 ### 第 5 步：证明无结论不停（只观测）
 
-造一份清单副本，把一个内网目标换成没人在听的地址：
+造一份清单副本，把一个内网目标换成没人在听的地址。选默认网桥网段里一个没人用的地址：它不出虚拟机，对照侧不会碰到别的网络设备代答
+（先确认没有容器用着它：`docker network inspect bridge -f '{{range .Containers}}{{.IPv4Address}} {{end}}'` 里没有 `172.17.255.254`）：
 
 ```bash
 VMS <<'EOF'
-sed 's/192\.168\.100\.58:443/192.168.250.250:9/' /usr/local/lib/sdtm-rag-public-boot-probe/isolation_targets.env > /tmp/bp_targets.env
+sed 's/192\.168\.100\.58:443/172.17.255.254:9/' /usr/local/lib/sdtm-rag-public-boot-probe/isolation_targets.env > /tmp/bp_targets.env
 sudo /usr/bin/python3 -I /usr/local/lib/sdtm-rag-public-boot-probe/boot_probe.py --targets /tmp/bp_targets.env --attempts 2 --interval 5
 echo "退出码=$?"; rm /tmp/bp_targets.env
 EOF
 ```
 
-预期：约一分钟，`verdict=UNVERIFIED … observations=2/2 reason=no-control:192.168.250.250:9=timeout`（也可能是 `unreachable`），退出码 2，连接器不变。
-如果那个地址碰巧有人在听（结果成了 PASS），换一个再试。
+预期：一分半钟左右，`verdict=UNVERIFIED … observations=2/2 reason=no-control:172.17.255.254:9=unreachable`（也可能是 `timeout`），退出码 2，连接器不变。
+结果是 PASS 说明那个地址有东西在答，换一个再试。
 
 ### 第 6 步：装单元并启用
 
@@ -275,7 +310,7 @@ for u in sdtm-rag-public-boot-probe.service sdtm-rag-public-boot-probe.timer; do
 done
 VM "sudo systemctl daemon-reload"
 VM "sudo systemctl enable --now sdtm-rag-public-boot-probe.timer"
-sleep 60
+sleep 90
 VM "sudo journalctl -u sdtm-rag-public-boot-probe.service --since -5min --no-pager"
 VM "systemctl show sdtm-rag-public-boot-probe.service -p Result -p ExecMainStatus -p ExecMainExitTimestamp"
 VM "systemctl is-enabled sdtm-rag-public-boot-probe.timer"
@@ -287,6 +322,7 @@ VM "systemctl is-enabled sdtm-rag-public-boot-probe.timer"
 （定时器到下次开机才生效，链路也到那时才第一次被验证；第 12 节 Q5）。
 
 预期：`systemd-analyze verify` 没有报错；journal 里有一行 `verdict=PASS … mode=act`；`Result=success`、`ExecMainStatus=0`；定时器 `enabled`。
+还没有结果行的话先看 `systemctl is-active sdtm-rag-public-boot-probe.service`：`activating` 是还在跑（无结论时它会重试二十多分钟），等它结束。
 
 ### 第 7 步（可选，要主人单独同意）：真的停一次连接器
 
@@ -302,7 +338,7 @@ VM "systemctl is-enabled sdtm-rag-public-boot-probe.timer"
 
 ### 装机对访客的影响
 
-第 1–6、8 步：没有。只是公开网络里多出几次各十几秒的一次性容器，不碰公开容器、连接器、规则和数据。
+第 1–6、8 步：没有。只是公开网络里多出几次各约半分钟到一分钟的一次性容器，不碰公开容器、连接器、规则和数据。
 例外只有一种：第 6 步的正式运行确认了泄漏（那说明隔离当时确实失效），公开站会下线。第 7 步可选，下线约 10–30 秒。
 
 ### 下一次自然开机之后
@@ -318,6 +354,7 @@ VM "sudo systemctl stop sdtm-rag-public-boot-probe.service"
 VM "sudo rm /etc/systemd/system/sdtm-rag-public-boot-probe.service /etc/systemd/system/sdtm-rag-public-boot-probe.timer"
 VM "sudo rm -r /usr/local/lib/sdtm-rag-public-boot-probe"
 VM "sudo systemctl daemon-reload"
+VM "sudo systemctl reset-failed sdtm-rag-public-boot-probe.service"     # 上次以非 0 退出过的话清掉失败记录; 报「未加载」不算错
 VM "docker ps -a --filter name=sdtm-rag-public-boot-probe --format '{{.Names}}'"
 ```
 
@@ -333,19 +370,21 @@ VM "docker ps -a --filter name=sdtm-rag-public-boot-probe --format '{{.Names}}'"
 | # | 未验证项 | 在哪一步确认 |
 |---|---|---|
 | 1 | 两个单元文件在真机的 systemd 上没有语法问题 | 第 6 步 `systemd-analyze verify` |
-| 2 | 虚拟机的 python3 版本够用、路径是 `/usr/bin/python3` | 第 1 步 |
+| 2 | 虚拟机的 python3 ≥ 3.10、路径是 `/usr/bin/python3` | 第 1 步 |
 | 3 | 探测容器的实际跑法在真机上成立（`--pull never` + 镜像 ID、固定容器名、对照侧在虚拟机本机 7 个目标都可达） | 第 3 步。对照侧在本机这一种，先例是演练 3a 和历次部署后的人工探测；部署预检用的是默认网桥上的容器 |
 | 4 | 定时器真的在开机后触发、探测真的在开机时通过 | 下一次自然开机 |
 | 5 | Lima 的就绪判断是否受「有单元处于 failed」影响（未验证时本单元是 failed，系统整体显示 `degraded`） | 留档查不到。先例：巡检在 11-29 的演练里以失败退出过，没有记录到副作用 |
 | 6 | 被 stop 过的 `unless-stopped` 容器在重启后保持停止 | 依据 docker 文档；本仓没有实测 |
 | 7 | workflow 新写法在 runner 上的实际运行 | 下一次公开部署 |
 | 8 | 镜像仓库那台（`192.168.100.58`）在部署机开机时是否总是开着 | 不知道。不开的话每次开机都是「未验证」（Q2） |
+| 9 | `KillMode=mixed` + `TimeoutStopSec=4min` 在真机上的效果（确认泄漏后正在停连接器时单元被 stop / 关机，停的动作不被打断） | 依据 systemd 文档；本仓的测试只验证了「脚本收到 SIGTERM 时把停做完」。真机上要演的话得同时制造泄漏和 stop，装机时不做 |
+| 10 | `/run` 下能建锁文件（以 root 运行） | 第 3 步（锁建不出来会记 `config-error`） |
 
 ## 12. 需要主人或协调方决定的
 
 | # | 要定的事 | 建议 |
 |---|---|---|
-| Q1 | 泄漏要「隔 75 秒复测再现」才停，还是观测到一次就停 | **复测再现才停**。巡检已经管着「规则一时不在」；一次就停的话，任何一次偶发观测都会让站下线到有人来启动为止 |
+| Q1 | 泄漏要「复测再现」才停（每 75 秒复测、最多 3 次），还是观测到一次就停 | **复测再现才停**。巡检已经管着「规则一时不在」；一次就停的话，任何一次偶发观测都会让站下线到有人来启动为止。独立审查者的意见也是保留这一条 |
 | Q2 | 7 个内网目标里有一个缺对照（例如年末镜像仓库那台没开机）时，算「未验证」还是允许「其余 6 个已证就算通过」 | **维持「未验证」**，与部署预检同一标准；结果行里写明缺的是哪一个，读的人自己判断。如果那台机器年末确定关着，更干净的做法是到时把它从清单里拿掉（部署预检同步少验一个） |
 | Q3 | workflow 改成读清单文件（已实现，单独一个提交），还是不动 workflow、只用测试钉住两处相等 | **读文件**。仓库里真正只剩一份；代价是下一次公开部署是它的第一次真实运行，出错时公开站不动、私有站已更新 |
 | Q4 | 第二段要不要做第 7 步「真的停一次连接器」（下线约 10–30 秒） | **做一次**，挑访问少的时候。这是一个会自动让整站下线的东西，它的动作至少真跑过一次再交给无人值守 |

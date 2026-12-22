@@ -26,28 +26,28 @@ TGT = "deploy/public-net/isolation_targets.env"
 WF = ".gitea/workflows/sdtm-rag.yml"
 TESTS = ["tests/test_boot_isolation_probe.py", "tests/test_workflow_conditions.py"]
 
-# (编号, 拆的是哪道防线, 文件, 原文, 换成)
+# (编号, 拆的是哪道防线, 文件, 原文, 换成)。M01–M25 是审查前就有的 (随代码改动调整了锚点); R 开头的是独立审查者做过、
+# 当时存活的那 12 个 (见 REVIEW_code-reviewer_v1.md 第 5 节); F 开头的对应审查后新加的防线。
 MUTATIONS = [
     ("M01", "judge 说 FAIL 就当泄漏 (外网不通、源地址不在网段也会停)", BP,
      '    if hit:\n        return LEAK, [f"leak:{token(t)}" for t in hit], lines\n',
      '    if hit or verdict == "FAIL":\n        return LEAK, [f"leak:{token(t)}" for t in hit] or ["judge-fail"], lines\n'),
     ("M02", "无结论也停连接器", BP,
-     "        else:\n            wait = cfg.interval\n",
-     "        else:\n            stop_connector(cfg, run, sleep, log)\n            wait = cfg.interval\n"),
+     "            if n < budget:\n                wait = cfg.confirm_wait if leaks else cfg.interval\n",
+     "            if kind == INCONCLUSIVE:\n                stop_connector(cfg, run, sleep, log)\n"
+     "            if n < budget:\n                wait = cfg.confirm_wait if leaks else cfg.interval\n"),
     ("M03", "泄漏判定不看源地址", BP,
      '    if not in_net(isolated.get("src"), subnet):\n        return []\n    states = isolated.get("lan")\n',
      '    states = isolated.get("lan")\n'),
     ("M04", "观测到一次泄漏就停 (不复测)", BP,
      "LEAKS_TO_STOP = 2 ", "LEAKS_TO_STOP = 1 "),
     ("M05", "dry-run 也照停", BP,
-     'action = stop_connector(cfg, run, sleep, log) if cfg.act else "none-dry-run"',
-     "action = stop_connector(cfg, run, sleep, log)"),
+     "        if cfg.act:\n            try:\n", "        if True:\n            try:\n"),
     ("M06", "改了参数的运行照样有权停", BP,
      '    elif changed:\n        act, mode = False, "dry-run-forced-by:" + ",".join(changed)\n',
      '    elif changed:\n        act, mode = True, "dry-run-forced-by:" + ",".join(changed)\n'),
     ("M07", "确认泄漏也不停 (反方向)", BP,
-     'action = stop_connector(cfg, run, sleep, log) if cfg.act else "none-dry-run"',
-     'action = "none-dry-run"'),
+     "        if cfg.act:\n            try:\n", "        if False:\n            try:\n"),
     ("M08", "停错容器 (停成公开实例)", BP,
      'CONNECTOR = "sdtm-rag-public-cloudflared"', 'CONNECTOR = "sdtm-rag-public-api"'),
     ("M09", "judge 给 PASS 就通过, 不核对观测是否覆盖清单", BP,
@@ -57,7 +57,8 @@ MUTATIONS = [
     ("M11", "内网目标可以写公开子网里的其他地址", BP,
      "        if in_net(host, subnet) and ip != ipaddress.IPv4Address(GATEWAY):\n", "        if False:\n"),
     ("M12", "泄漏一次、复测通过时给 PASS", BP,
-     "            if leaks:   # 先观测到过泄漏", "            if False:   # 先观测到过泄漏"),
+     "            elif leaks:\n                rechecks.append(kind)",
+     "            elif leaks and kind != PASS:\n                rechecks.append(kind)"),
     ("M13", "中断信号会被对照侧的宽泛 except 吞掉", BP,
      "class Interrupted(BaseException):", "class Interrupted(Exception):"),
     ("M14", "不核对连接器是否真的停了", BP,
@@ -74,7 +75,7 @@ MUTATIONS = [
     ("M19", "单元的 ExecStart 带上 --dry-run (永远不会停)", SVC,
      "boot_probe.py\n", "boot_probe.py --dry-run\n"),
     ("M20", "服务进了开机事务", SVC,
-     "TimeoutStartSec=60min\n", "TimeoutStartSec=60min\n\n[Install]\nWantedBy=multi-user.target\n"),
+     "TimeoutStopSec=4min\n", "TimeoutStopSec=4min\n\n[Install]\nWantedBy=multi-user.target\n"),
     ("M21", "定时器开机 10 秒就触发 (早于巡检第一轮)", TMR, "OnBootSec=2min", "OnBootSec=10s"),
     ("M22", "清单少一个内网目标", TGT, " 192.168.100.58:443", ""),
     ("M23", "workflow 读了别的文件", WF,
@@ -84,6 +85,70 @@ MUTATIONS = [
      '      ISOLATION_TARGETS: deploy/public-net/isolation_targets.env\n      ISOLATION_LAN: "10.201.8.1:22"\n'),
     ("M25", "workflow 的步骤不读清单文件", WF,
      '          if ! . "$ISOLATION_TARGETS"; then echo "读不到隔离探测的目标清单 $ISOLATION_TARGETS"; exit 1; fi\n', ""),
+    # ── 审查者做过、当时存活的 ──
+    ("R01", "探测容器的超时改成 1 秒", BP,
+     "limit = cfg.connect_timeout * (len(cfg.lan) + len(cfg.egress)) + RUN_SLACK", "limit = 1.0"),
+    ("R02", "默认的对照侧一个目标都不探", BP,
+     "probe_mod.probe(cfg.lan, [], cfg.connect_timeout))", "probe_mod.probe([], [], cfg.connect_timeout))"),
+    ("R03", "sh 不接超时", BP,
+     "    except subprocess.TimeoutExpired:\n", "    except ZeroDivisionError:\n"),
+    ("R04", "sh 不接 OSError (命令不存在)", BP,
+     '    except OSError as e:\n        return Proc(127, "", f"{type(e).__name__}: {e}")\n',
+     '    except ZeroDivisionError as e:\n        return Proc(127, "", f"{type(e).__name__}: {e}")\n'),
+    ("R05", "顶层不兜异常", BP,
+     "    except Exception as e:   # noqa: BLE001 — 脚本自己出错不等于隔离失效: 记未验证, 不停连接器\n"
+     '        return unverified(f"internal-error',
+     "    except ZeroDivisionError as e:   # noqa: BLE001 — 脚本自己出错不等于隔离失效: 记未验证, 不停连接器\n"
+     '        return unverified(f"internal-error'),
+    ("R06a", "脚本出错时停连接器 (顶层)", BP,
+     '        return unverified(f"internal-error:{type(e).__name__}", f"脚本出错: {type(e).__name__}: {e}")\n',
+     '        sh([args.docker, "stop", CONNECTOR])\n'
+     '        return unverified(f"internal-error:{type(e).__name__}", f"脚本出错: {type(e).__name__}: {e}")\n'),
+    ("R06b", "脚本出错时停连接器 (观测循环里)", BP,
+     '        log.detail(f"脚本出错, 没有停连接器: {type(e).__name__}: {e}")\n',
+     '        stop_connector(cfg, run, sleep, log)\n        log.detail(f"脚本出错, 没有停连接器: {type(e).__name__}: {e}")\n'),
+    ("R07", "被中断时停连接器", BP,
+     '        log.detail(f"被 {e} 中断, 没有停连接器")\n',
+     '        stop_connector(cfg, run, sleep, log)\n        log.detail(f"被 {e} 中断, 没有停连接器")\n'),
+    ("R08", "清单与探测脚本的摘要对调", BP,
+     '"targets": sha(raw), "probe": sha(script)', '"targets": sha(script), "probe": sha(raw)'),
+    ("R09", "docker stop 的超时改成 1 秒", BP, "STOP_TIMEOUT = 60.0 ", "STOP_TIMEOUT = 1.0 "),
+    ("R10", "JOURNAL_STREAM 写错 (结果行永远不带优先级)", BP,
+     'os.environ.get("JOURNAL_STREAM")', 'os.environ.get("JOURNAL_STREAMX")'),
+    ("R11", "开机时刻恒为 unknown", BP,
+     "                return utc(float(line.split()[1]))\n", '                return "unknown"\n'),
+    ("R12", "对照侧的连接超时改成 0.001 秒", BP,
+     "probe_mod.probe(cfg.lan, [], cfg.connect_timeout))", "probe_mod.probe(cfg.lan, [], 0.001))"),
+    # ── 审查后新加的防线 ──
+    ("F01", "确认泄漏后仍响应中断 (停到一半被打断会记成未验证)", BP,
+     "                    shield()     # 结论已定", "                    pass         # 结论已定"),
+    ("F02", "停的过程出错时不兜 (结论不再是 FAIL)", BP,
+     "            except Exception as e:   # noqa: BLE001 — 停的过程出错: 结论仍是 FAIL, 写明没能确认停掉\n",
+     "            except ZeroDivisionError as e:   # noqa: BLE001 — 停的过程出错: 结论仍是 FAIL, 写明没能确认停掉\n"),
+    ("F03", "对照侧只在隔离侧之后探一次", BP,
+     '                ctl = merge_controls(before, control_side("after"), cfg.lan)\n',
+     '                ctl = control_side("after")\n'),
+    ("F04", "对照侧两次里有一次可达就算有对照", BP,
+     "            out[t] = a[t] if a[t] not in LEAK_STATES else b[t]\n",
+     "            out[t] = a[t] if a[t] in LEAK_STATES else b[t]\n"),
+    ("F05", "见过泄漏之后仍用 300 秒的间隔", BP,
+     "wait = cfg.confirm_wait if leaks else cfg.interval", "wait = cfg.interval"),
+    ("F06", "泄漏后只复测 1 次", BP, "RECHECKS = 3 ", "RECHECKS = 1 "),
+    ("F07", "日志写不出去时异常往外抛 (会挡住停连接器)", BP,
+     "        with contextlib.suppress(Exception):   # 日志写不出去不能决定停不停连接器\n            self.write(line)\n",
+     "        self.write(line)\n"),
+    ("F08", "运行锁形同虚设", BP,
+     "        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)\n", "        pass\n"),
+    ("F09", "参数允许前缀缩写 (--dril 等于 --drill-act)", BP, "allow_abbrev=False)", "allow_abbrev=True)"),
+    ("F10", "参数写错时走 argparse 默认的退出 (退出码 2, 没有结果行)", BP,
+     '        raise ConfigError(f"参数不对: {message}")\n', "        super().error(message)\n"),
+    ("F11", "judge 抛异常时泄漏的证据丢掉", BP,
+     '    except Exception as e:   # noqa: BLE001\n        verdict, lines = "ERROR"',
+     '    except ZeroDivisionError as e:   # noqa: BLE001\n        verdict, lines = "ERROR"'),
+    ("F12", "中断 / 出错时结果行不带「之前观测到过泄漏」", BP,
+     '        return [f"leaks-seen:{leaks}"] if leaks else []\n', "        return []\n"),
+    ("F13", "单元去掉 KillMode=mixed", SVC, "KillMode=mixed\n", ""),
+    ("F14", "单元的 TimeoutStopSec 短于停连接器的最坏用时", SVC, "TimeoutStopSec=4min\n", "TimeoutStopSec=90s\n"),
 ]
 
 
@@ -116,7 +181,7 @@ def main() -> int:
         return 2
     print(f"# 变异验证结果\n\n基线提交 `{head}`; 基线: `{baseline}`\n")
     print("| # | 拆掉的防线 | 文件 | summary 行 | 变红的测试 (首行信息) |\n|---|---|---|---|---|")
-    survived = []
+    survived, invalid = [], []
     for mid, what, path, old, new in MUTATIONS:
         target = ROOT / path
         before = target.read_bytes()
@@ -139,6 +204,8 @@ def main() -> int:
         collect_error = any(ln.startswith("ERROR ") for ln in failed) or "error" in summary and "failed" not in summary
         if rc == 0:
             survived.append(mid)
+        if collect_error:      # 变异把文件改坏到收集不了测试: 这不算「测试抓住了」, 这个变异本身无效
+            invalid.append(mid)
         # 失败信息里的本机绝对路径 (带用户名、临时目录) 不进留档
         tidy = [re.sub(r"/(?:private/)?var/folders/\S+", "<临时目录>", ln.replace(str(ROOT), "<仓库根>")) for ln in failed]
         shown = [re.sub(r"\s+", " ", ln).replace("|", "\\|").replace("tests/test_boot_isolation_probe.py::", "")
@@ -153,7 +220,9 @@ def main() -> int:
     clean = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     print(f"\n全部还原后再跑一遍: `{after}`; `git status --porcelain` 输出{'为空' if not clean else ': ' + clean}")
     print(f"\n存活的变异 (没有任何测试变红): {', '.join(survived) or '无'}")
-    return 0 if not survived and rc == 0 and not clean else 1
+    print(f"\n无效的变异 (collection 期出错): {', '.join(invalid) or '无'}")
+    print(f"\n共 {len(MUTATIONS)} 个变异")
+    return 0 if not survived and not invalid and rc == 0 and not clean else 1
 
 
 if __name__ == "__main__":

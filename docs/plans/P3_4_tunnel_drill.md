@@ -534,7 +534,7 @@ Cloudflare 那一层（操作说明第 5 步的规则：10 秒 50 次，挡 10 �
   「虚拟机重启之后」这一半有一个自动的版本：开机探测（`deploy/public-net/boot_probe.py` + `sdtm-rag-public-boot-probe.{service,timer}`，
   设计与装机步骤见 `docs/design/DESIGN_boot_isolation_probe.md`）。**它装到虚拟机上之前，重启后仍照上面人工重跑。**
   装上之后：重启后先读它的结果行（`VM "sudo journalctl -b -u sdtm-rag-public-boot-probe.service -g '^boot-probe RESULT' --no-pager"`）；
-  是 `verdict=PASS` 就不用再人工跑，是 `UNVERIFIED`、或者开机 30 分钟后还没有这一行，照上面人工重跑；是 `FAIL` 说明连接器已被它停掉，先查规则。
+  是 `verdict=PASS` 就不用再人工跑；是 `UNVERIFIED`、或者开机 30 分钟后单元已经不在跑而没有这一行，照上面人工重跑；是 `FAIL` 说明它已经去停连接器（`action=` 写着停没停成），先查规则。
   部署之后的那一半不变。
 - 升级 cloudflared：同时改 `compose.tunnel.yml` 里的版本标签和摘要，然后重做第 6 步。
 

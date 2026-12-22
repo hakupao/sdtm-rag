@@ -6,16 +6,16 @@
   "stage": "第一段: 设计 + 实现 + 测试 + 审查 (不装机)",
   "steps": {
     "S1": "done",
-    "S2": "todo",
-    "S3": "todo",
-    "S4": "todo",
-    "S5": "todo",
-    "S6": "todo",
-    "S7": "todo",
-    "S8": "todo",
+    "S2": "done",
+    "S3": "done",
+    "S4": "done",
+    "S5": "done",
+    "S6": "done",
+    "S7": "done (审查前一轮 25 个变异; 审查后扩到 52 个)",
+    "S8": "in progress (code-reviewer 第一轮: 有条件通过, M1–M3 + S1–S8 + N1–N9 已处理, 待复核)",
     "S9": "todo",
     "S10": "blocked (第二段: 装机要主人另行同意)"
   },
   "status": "in progress",
-  "next_step": "S2"
+  "next_step": "S8 复核 → S9"
 }

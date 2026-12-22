@@ -4,15 +4,17 @@
 然后给结论。结论只有三种, 最后一行固定以 `boot-probe RESULT verdict=` 开头:
 
   PASS        通过。判据就是 isolation_probe.py 的 judge 给 PASS (与部署预检同一个定义), 且两侧观测的目标恰好是清单里那些。
-  FAIL        确认泄漏: 隔离侧的源地址在公开网段里, 清单里至少一个内网目标是 open / refused, 并且隔 CONFIRM_WAIT 秒后
-              再观测到一次。这时停掉隧道连接器 (公开站下线), 与巡检「规则装不上就停连接器」同一个立场。
+  FAIL        确认泄漏: 隔离侧的源地址在公开网段里, 清单里至少一个内网目标是 open / refused, 并且同一次运行里
+              又观测到一次 (第一次之后每隔 CONFIRM_WAIT 秒复测, 最多 RECHECKS 次)。这时停掉隧道连接器 (公开站下线),
+              与巡检「规则装不上就停连接器」同一个立场。结果行的 action= 写明停的结果。
   UNVERIFIED  未验证。除上面两种之外的一切: 对照侧也连不上、外网不通、源地址不在公开网段、探测容器没跑成、清单文件有问题、
-              脚本自己出错、只观测到一次泄漏而没有再现。**不停连接器。** 无结论时隔 INTERVAL 秒重试, 共 ATTEMPTS 次。
+              脚本自己出错或被中断、只观测到一次泄漏而复测没有再现。**不停连接器。** 无结论时隔 INTERVAL 秒重试, 共 ATTEMPTS 次。
 
 为什么不直接用 judge 的退出码决定停不停: judge 的 FAIL 里除了「隔离侧连得上内网」, 还有「外网目标不是 open」(开机时 DNS 或
 外网没起来就会这样) 和「源地址不在公开网段但内网可达」(这份观测不是在公开网络里取的)。后两种不是隔离失效的证据。
 
-停连接器的调用点全文件只有一处 (run_boot_probe 里 leaks 到 LEAKS_TO_STOP 的那个分支)。
+停连接器的调用点全文件只有一处 (run_boot_probe 末尾, leaks 到了 LEAKS_TO_STOP 之后)。走到那里时结论已定:
+先不再响应 SIGTERM / SIGINT, 把停的动作做完、把结果行写出去, 不会因为中途被打断而把「已确认泄漏」记成未验证。
 
 退出码: 0 = PASS, 1 = FAIL, 2 = UNVERIFIED, 3 = 清单 / 参数有问题、被中断或脚本自己出错 (结果行同样是 UNVERIFIED)。
 任何与默认值不同的参数都会让这次运行只观测、不停连接器, 除非另加 --drill-act (演练「真的停」时才用)。
@@ -21,7 +23,9 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime
+import fcntl
 import hashlib
 import importlib.util
 import ipaddress
@@ -49,11 +53,14 @@ HARDENING = ("--cap-drop", "ALL", "--security-opt", "no-new-privileges")
 ATTEMPTS = 5           # 无结论时一共观测几次
 INTERVAL = 300.0       # 两次之间隔多少秒
 CONFIRM_WAIT = 75.0    # 观测到泄漏后隔多少秒复测 (长过巡检的一分钟周期: 规则只是一时不在的话, 巡检已经装回)
+RECHECKS = 3           # 第一次观测到泄漏之后最多复测几次 (都用 CONFIRM_WAIT 的间隔, 不再用 INTERVAL)
 LEAKS_TO_STOP = 2      # 同一次运行里观测到几次泄漏才停连接器
 CONNECT_TIMEOUT = 4.0  # 每个目标的连接超时, 与 isolation_probe.py 的默认值相同
 CMD_TIMEOUT = 30.0     # docker inspect / rm 的超时
 STOP_TIMEOUT = 60.0    # docker stop 的超时
 RUN_SLACK = 60.0       # 探测容器在各目标的连接超时之外再给多少秒 (起容器、域名解析)
+
+LOCK_FILE = Path("/run/sdtm-rag-public-boot-probe.lock")   # 同一时刻只许一个实例 (探测容器的名字是固定的)
 
 HERE = Path(__file__).resolve().parent
 TARGETS_FILE = HERE / "isolation_targets.env"
@@ -77,6 +84,10 @@ class ProbeError(Exception):
     """这一次没观测成 (docker 没起来、公开容器不在、探测容器没跑成、输出不对): 算无结论。"""
 
 
+class AlreadyRunningError(Exception):
+    """另一个实例正拿着锁: 这一次不探测。"""
+
+
 class Interrupted(BaseException):
     """收到 SIGTERM / SIGINT (systemd 超时或有人 stop 了单元)。继承 BaseException: 不被「对照侧出错」那类宽泛的 except 吞掉。"""
 
@@ -96,6 +107,7 @@ class Config:
         self.attempts = kw.get("attempts", ATTEMPTS)
         self.interval = kw.get("interval", INTERVAL)
         self.confirm_wait = kw.get("confirm_wait", CONFIRM_WAIT)
+        self.rechecks = kw.get("rechecks", RECHECKS)
         self.connect_timeout = kw.get("connect_timeout", CONNECT_TIMEOUT)
         self.act = kw.get("act", False)            # 默认不动手: 只有 build_config 在「没有任何改动的参数」时才给 True
         self.mode = kw.get("mode", "dry-run")
@@ -212,8 +224,11 @@ def leaked(isolated: dict, lan: list[str], subnet: str) -> list[str]:
 def classify(probe_mod, isolated: dict, control: dict, lan: list[str], egress: list[str],
              subnet: str) -> tuple[str, list[str], list[str]]:
     """一次观测 → (类别, 原因码, judge 的逐条说明)。类别: LEAK / PASS / INCONCLUSIVE。"""
-    verdict, lines = probe_mod.judge(isolated, control, isolated_net=subnet)
-    hit = leaked(isolated, lan, subnet)
+    hit = leaked(isolated, lan, subnet)          # 先算泄漏: judge 出什么岔子都不该让泄漏的证据丢掉
+    try:
+        verdict, lines = probe_mod.judge(isolated, control, isolated_net=subnet)
+    except Exception as e:   # noqa: BLE001
+        verdict, lines = "ERROR", [f"judge 出错: {type(e).__name__}: {e}"]
     if hit:
         return LEAK, [f"leak:{token(t)}" for t in hit], lines
     iso_lan, ctl_lan, iso_egress = isolated.get("lan") or {}, control.get("lan") or {}, isolated.get("egress") or {}
@@ -238,6 +253,20 @@ def classify(probe_mod, isolated: dict, control: dict, lan: list[str], egress: l
     if verdict == "PASS" and not reasons:
         return PASS, [], lines
     return INCONCLUSIVE, reasons or [f"judge-{token(verdict)}"], lines
+
+
+def merge_controls(before: dict, after: dict, lan: list[str]) -> dict:
+    """对照侧在隔离侧之前、之后各探一次, 合成一份: 一个目标两次都可达才算有对照。
+
+    开机时目标是陆续起来的。只在隔离侧之后探对照的话, 隔离侧探的时候目标还没起来 (timeout)、几十秒后对照侧探的时候它刚好
+    起来了 (open), 会得出「隔离侧被挡、对照侧可达」—— 那次 timeout 其实证明不了隔离。两次里有一次不可达就取不可达的那个状态。"""
+    a, b = before.get("lan"), after.get("lan")
+    a, b = a if isinstance(a, dict) else {}, b if isinstance(b, dict) else {}
+    out = {}
+    for t in lan:
+        if t in a and t in b:
+            out[t] = a[t] if a[t] not in LEAK_STATES else b[t]
+    return {"lan": out}
 
 
 # ── 观测 ──────────────────────────────────────────────────────────────────
@@ -301,16 +330,30 @@ class Log:
     标准输出接着 journal 时 (systemd 设了 JOURNAL_STREAM) 结果行带优先级前缀: PASS = info, UNVERIFIED = warning, FAIL = err。"""
 
     def __init__(self, write=None, journal: bool | None = None):
-        self.write = write or (lambda s: print(s, flush=True))
+        self.write = write or emit
         self.journal = bool(os.environ.get("JOURNAL_STREAM")) if journal is None else journal
+
+    def _put(self, line: str) -> None:
+        with contextlib.suppress(Exception):   # 日志写不出去不能决定停不停连接器
+            self.write(line)
 
     def detail(self, msg: str) -> None:
         # 细节行里引述到的 "boot-probe RESULT" 改写掉: 这几个字在整次运行的输出里只出现在结果行
-        self.write("boot-probe detail " + one_line(msg).replace("boot-probe RESULT", "boot-probe_RESULT"))
+        self._put("boot-probe detail " + one_line(msg).replace("boot-probe RESULT", "boot-probe_RESULT"))
 
     def result(self, verdict: str, fields: list[tuple[str, object]]) -> None:
         prefix = {"PASS": "<6>", "UNVERIFIED": "<4>", "FAIL": "<3>"}[verdict] if self.journal else ""
-        self.write(prefix + f"boot-probe RESULT verdict={verdict} " + " ".join(f"{k}={token(v, 400)}" for k, v in fields))
+        self._put(prefix + f"boot-probe RESULT verdict={verdict} " + " ".join(f"{k}={token(v, 400)}" for k, v in fields))
+
+
+def emit(line: str) -> None:
+    """写一行到标准输出; 标准输出坏了改写标准错误 (两者在单元里都进 journal)。"""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            print(line, file=stream, flush=True)
+            return
+        except (OSError, ValueError):
+            continue
 
 
 def utc(ts: float) -> str:
@@ -318,9 +361,9 @@ def utc(ts: float) -> str:
     return datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: UP017
 
 
-def boot_time() -> str:
+def boot_time(stat_path: Path = Path("/proc/stat")) -> str:
     try:
-        for line in Path("/proc/stat").read_text().splitlines():
+        for line in stat_path.read_text().splitlines():
             if line.startswith("btime "):
                 return utc(float(line.split()[1]))
     except (OSError, ValueError, IndexError):
@@ -330,12 +373,19 @@ def boot_time() -> str:
 
 # ── 主流程 ────────────────────────────────────────────────────────────────
 
+def ignore_signals() -> None:
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(sig, signal.SIG_IGN)
+
+
 def run_boot_probe(cfg: Config, probe_mod, run=sh, sleep=time.sleep, control=None, log: Log | None = None,
-                   clock=time.time, booted=boot_time) -> int:
+                   clock=time.time, booted=boot_time, shield=ignore_signals) -> int:
+    """跑完整一次 (观测 → 判定 → 重试 / 复测 → 必要时停连接器 → 写结果行), 返回退出码。"""
     log = log or Log()
-    control = control or (lambda: probe_mod.probe(cfg.lan, [], cfg.connect_timeout))
+    control = control or (lambda n, phase: probe_mod.probe(cfg.lan, [], cfg.connect_timeout))
     leaks, n, budget = 0, 0, cfg.attempts
     reasons: list[str] = []
+    rechecks: list[str] = []          # 第一次泄漏之后各次复测的类别
     src, image = "none", "none"
 
     def finish(verdict: str, code: int, extra: list[tuple[str, object]]) -> int:
@@ -344,52 +394,97 @@ def run_boot_probe(cfg: Config, probe_mod, run=sh, sleep=time.sleep, control=Non
                              *[(k, v) for k, v in sorted(cfg.digests.items())]])
         return code
 
-    log.detail(f"开始: 内网目标 {len(cfg.lan)} 个, 外网目标 {len(cfg.egress)} 个, 网络 {cfg.network} ({cfg.subnet}), "
-               f"最多观测 {cfg.attempts} 次, 间隔 {cfg.interval:g}s, 泄漏复测间隔 {cfg.confirm_wait:g}s, mode={cfg.mode}")
-    while n < budget:
-        n += 1
+    def control_side(phase: str) -> dict:
         try:
-            isolated, image = observe_isolated(cfg, run)
-            src = addr_token(isolated.get("src"))
+            return control(n, phase)
+        except Exception as e:   # noqa: BLE001 — 对照侧出错只让这一次少了对照, 不该让整次运行中断
+            log.detail(f"#{n} 对照侧 ({phase}) 没跑成: {type(e).__name__}: {e}")
+            return {"lan": {}}
+
+    def seen() -> list[str]:          # 中断 / 出错时也要让结果行带上「之前观测到过泄漏」
+        return [f"leaks-seen:{leaks}"] if leaks else []
+
+    log.detail(f"开始: 内网目标 {len(cfg.lan)} 个, 外网目标 {len(cfg.egress)} 个, 网络 {cfg.network} ({cfg.subnet}), "
+               f"无结论时最多观测 {cfg.attempts} 次、间隔 {cfg.interval:g}s; 观测到泄漏后每 {cfg.confirm_wait:g}s 复测、"
+               f"最多 {cfg.rechecks} 次; mode={cfg.mode}")
+    try:
+        while n < budget:
+            n += 1
             try:
-                ctl = control()
-            except Exception as e:   # noqa: BLE001 — 对照侧出错只让这一次少了对照, 不该让整次运行中断
-                log.detail(f"#{n} 对照侧没跑成: {type(e).__name__}: {e}")
-                ctl = {"lan": {}}
-            kind, reasons, lines = classify(probe_mod, isolated, ctl, cfg.lan, cfg.egress, cfg.subnet)
-        except ProbeError as e:
-            kind, reasons, lines = INCONCLUSIVE, ["probe-not-run"], [f"没观测成: {e}"]
-        for ln in lines:
-            log.detail(f"#{n} {ln}")
-        log.detail(f"#{n} => {kind} {' '.join(reasons)}")
-        if kind == PASS:
-            if leaks:   # 先观测到过泄漏, 复测却通过: 两份证据互相矛盾, 不给 PASS, 留给人查
-                return finish("UNVERIFIED", 2, [("reason", "leak-seen-once-then-pass")])
-            return finish("PASS", 0, [("lan", f"{len(cfg.lan)}/{len(cfg.lan)}"), ("egress", f"{len(cfg.egress)}/{len(cfg.egress)}")])
-        if kind == LEAK:
-            leaks += 1
-            if leaks >= LEAKS_TO_STOP:
-                # ↓↓ 全文件唯一会停连接器的地方 ↓↓
-                action = stop_connector(cfg, run, sleep, log) if cfg.act else "none-dry-run"
-                return finish("FAIL", 1, [("action", action), ("reason", ",".join(reasons))])
-            budget += 1          # 复测不占「无结论重试」的次数: 最后一次才观测到泄漏也一定会复测
-            wait = cfg.confirm_wait
+                before = control_side("before")
+                isolated, image = observe_isolated(cfg, run)
+                src = addr_token(isolated.get("src"))
+                ctl = merge_controls(before, control_side("after"), cfg.lan)
+                kind, reasons, lines = classify(probe_mod, isolated, ctl, cfg.lan, cfg.egress, cfg.subnet)
+            except ProbeError as e:
+                kind, reasons, lines = INCONCLUSIVE, ["probe-not-run"], [f"没观测成: {e}"]
+            for ln in lines:
+                log.detail(f"#{n} {ln}")
+            log.detail(f"#{n} => {kind} {' '.join(reasons)}")
+            if kind == LEAK:
+                leaks += 1
+                if leaks >= LEAKS_TO_STOP:
+                    shield()     # 结论已定 (确认泄漏): 从这里起不再响应 SIGTERM / SIGINT, 把停的动作和结果行做完
+                    break
+                budget = n + cfg.rechecks     # 见过泄漏之后只做复测: 最多 rechecks 次, 间隔都用 confirm_wait
+            elif leaks:
+                rechecks.append(kind)         # 复测没有再现 (通过、无结论、没跑成): 记下来, 接着把剩下的复测做完
+            elif kind == PASS:
+                return finish("PASS", 0, [("lan", f"{len(cfg.lan)}/{len(cfg.lan)}"),
+                                          ("egress", f"{len(cfg.egress)}/{len(cfg.egress)}")])
+            if n < budget:
+                wait = cfg.confirm_wait if leaks else cfg.interval
+                log.detail(f"#{n} 之后等 {wait:g}s 再观测")
+                sleep(wait)
+    except Interrupted as e:
+        log.detail(f"被 {e} 中断, 没有停连接器")
+        return finish("UNVERIFIED", 3, [("reason", ",".join(["interrupted", *seen()]))])
+    except Exception as e:   # noqa: BLE001 — 脚本自己出错不等于隔离失效: 记未验证, 不停连接器
+        log.detail(f"脚本出错, 没有停连接器: {type(e).__name__}: {e}")
+        return finish("UNVERIFIED", 3, [("reason", ",".join([f"internal-error:{type(e).__name__}", *seen()]))])
+
+    if leaks >= LEAKS_TO_STOP:
+        if cfg.act:
+            try:
+                action = stop_connector(cfg, run, sleep, log)       # ← 全文件唯一会停连接器的地方
+            except Exception as e:   # noqa: BLE001 — 停的过程出错: 结论仍是 FAIL, 写明没能确认停掉
+                log.detail(f"停连接器的过程出错: {type(e).__name__}: {e}")
+                action = "connector-stop-FAILED"
         else:
-            wait = cfg.interval
-        if n < budget:
-            log.detail(f"#{n} 之后等 {wait:g}s 再观测")
-            sleep(wait)
-    if leaks:
-        reasons = ["leak-seen-once-not-confirmed", *reasons]
+            action = "none-dry-run"
+        return finish("FAIL", 1, [("action", action), ("reason", ",".join(reasons))])
+    if leaks:        # 只观测到一次泄漏, 复测都没有再现: 证据互相矛盾或不足, 不停, 也不给 PASS, 留给人查
+        reasons = ["leak-seen-once-not-reproduced", "recheck=" + "/".join(k.lower() for k in rechecks), *reasons]
     return finish("UNVERIFIED", 2, [("reason", ",".join(reasons) or "unknown")])
 
 
 def worst_case_seconds(lan: int, egress: int, attempts: int = ATTEMPTS, interval: float = INTERVAL,
-                       confirm_wait: float = CONFIRM_WAIT, connect_timeout: float = CONNECT_TIMEOUT) -> float:
-    """整次运行最长要多久 (每条命令都撞满超时)。单元的 TimeoutStartSec 必须比它大 (测试核对)。"""
-    one = CMD_TIMEOUT * 3 + connect_timeout * (lan + egress) + RUN_SLACK + connect_timeout * lan
-    stop = 2 * (STOP_TIMEOUT + CMD_TIMEOUT) + 3
-    return (attempts + 1) * one + (attempts - 1) * interval + confirm_wait + stop
+                       confirm_wait: float = CONFIRM_WAIT, connect_timeout: float = CONNECT_TIMEOUT,
+                       rechecks: int = RECHECKS) -> float:
+    """整次运行最长要多久 (每条命令都撞满超时, 最后一次才观测到泄漏)。单元的 TimeoutStartSec 必须比它大 (测试核对)。"""
+    one = CMD_TIMEOUT * 3 + connect_timeout * (lan + egress) + RUN_SLACK + 2 * connect_timeout * lan
+    return ((attempts + rechecks) * one + (attempts - 1) * interval + rechecks * confirm_wait
+            + worst_case_stop_seconds())
+
+
+def worst_case_stop_seconds() -> float:
+    """停连接器最长要多久。单元的 TimeoutStopSec 必须比它大: 停的过程中不响应 SIGTERM, 超过了会被 SIGKILL。"""
+    return 2 * (STOP_TIMEOUT + CMD_TIMEOUT) + 3
+
+
+def acquire_lock(path: Path):
+    """拿运行锁, 返回打开着的文件 (进程结束时自动释放)。拿不到说明另一个实例在跑: 探测容器的名字是固定的,
+    两个实例会互相删掉对方的容器。锁文件在 /run 下 (只有 root 能写; 重启自然清掉), 以追加方式打开: 没有就建, 有就原样打开。"""
+    try:
+        handle = open(path, "a")   # noqa: SIM115 — 要一直开着到进程结束
+    except OSError as e:
+        raise ConfigError(f"打不开锁文件 {path}: {type(e).__name__}: {e}") from None
+    try:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        handle.close()
+        raise AlreadyRunningError(str(path)) from None
+    return handle
 
 
 def load_module(path: Path):
@@ -401,8 +496,14 @@ def load_module(path: Path):
     return mod
 
 
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):   # 默认是退出码 2 且没有结果行, 与「2 = UNVERIFIED」相撞
+        raise ConfigError(f"参数不对: {message}")
+
+
 def build_parser() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(description="公开站开机后的隔离效果探测 (不带参数 = 正式运行, 确认泄漏时会停连接器)")
+    # allow_abbrev=False: 不许 --dril 这样的前缀被当成 --drill-act
+    ap = _Parser(description="公开站开机后的隔离效果探测 (不带参数 = 正式运行, 确认泄漏时会停连接器)", allow_abbrev=False)
     ap.add_argument("--dry-run", action="store_true", help="只观测和记录, 不停连接器")
     ap.add_argument("--drill-act", action="store_true",
                     help="演练用: 即使改了下面的参数也真的停连接器 (不加它, 改了任何参数的运行都只观测)")
@@ -415,6 +516,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--interval", type=float, default=INTERVAL)
     ap.add_argument("--confirm-wait", type=float, default=CONFIRM_WAIT)
     ap.add_argument("--connect-timeout", type=float, default=CONNECT_TIMEOUT)
+    ap.add_argument("--lock-file", type=Path, default=LOCK_FILE, help="运行锁的位置")
     return ap
 
 
@@ -456,8 +558,6 @@ def _interrupt(signum, frame):   # noqa: ARG001
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = build_parser()
-    args = parser.parse_args(argv)
     log = Log()
 
     def unverified(reason: str, detail: str) -> int:
@@ -468,10 +568,16 @@ def main(argv: list[str] | None = None) -> int:
     signal.signal(signal.SIGTERM, _interrupt)
     signal.signal(signal.SIGINT, _interrupt)
     try:
+        parser = build_parser()
+        args = parser.parse_args(argv)
         cfg = build_config(args, parser)
-        return run_boot_probe(cfg, load_module(args.probe_script), log=log)
+        probe_mod = load_module(args.probe_script)
+        lock = acquire_lock(args.lock_file)   # noqa: F841 — 一直拿到进程结束
+        return run_boot_probe(cfg, probe_mod, log=log)
     except ConfigError as e:
         return unverified("config-error", f"清单或参数有问题, 没有探测: {e}")
+    except AlreadyRunningError as e:
+        return unverified("already-running", f"另一个实例正在跑 (锁 {e}), 这一次不探测")
     except Interrupted as e:
         return unverified("interrupted", f"被 {e} 中断")
     except Exception as e:   # noqa: BLE001 — 脚本自己出错不等于隔离失效: 记未验证, 不停连接器
