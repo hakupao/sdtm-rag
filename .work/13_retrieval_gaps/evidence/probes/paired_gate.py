@@ -33,7 +33,7 @@ else:
                     hybrid_pool=s.hybrid_pool, bm25_query_stopwords=s.bm25_query_stopwords_enabled)
     qs = load_test_set("data/study/st01/eval/test_set_study_v2.yml")
 pol = Policy(rag, None)
-DEFAULT = dict(f1_cap=None, f1_where="pre", sandwich=False, f2_facts=False, f2_seats=0, dash_ch04=0, dist_exempt=False, dash_keep_dist_silent=False)
+DEFAULT = dict(f1_cap=None, f1_where="pre", sandwich=False, f2_facts=False, f2_seats=0, dash_ch04=0, dist_exempt=False, dash_keep_dist_silent=False, dash_new=0, j_strip=False)
 
 
 def run(q):

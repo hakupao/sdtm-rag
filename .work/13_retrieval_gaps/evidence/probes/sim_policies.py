@@ -41,12 +41,14 @@ def family(c) -> str | None:
 
 class Policy:
     def __init__(self, rag, answerer, *, f1_cap=None, f1_where="pre", sandwich=False, f2_facts=False, f2_seats=0,
-                 dash_ch04=0, dist_exempt=False, dash_keep_dist_silent=False):
+                 dash_ch04=0, dist_exempt=False, dash_keep_dist_silent=False,
+                 dash_new=0, j_strip=False):
         self.rag, self.answerer = rag, answerer
         self.f1_cap, self.f1_where, self.sandwich = f1_cap, f1_where, sandwich
         self.dash_ch04 = dash_ch04
         self.dist_exempt = dist_exempt
         self.dash_keep_dist_silent = dash_keep_dist_silent
+        self.dash_new, self.j_strip = dash_new, j_strip
         self._dist = False
         self.f2_facts, self.f2_seats = f2_facts, f2_seats
         self.on = True
@@ -100,7 +102,7 @@ class Policy:
         out = self._o_retrieve(query, **kw)
         if self.on and self.sandwich:
             out = self._sandwich(out)
-        if self.on and self.dash_ch04:
+        if self.on and (self.dash_ch04 or self.dash_new):
             out = self._dash_ch04(query, out)
         return out
 
@@ -116,7 +118,11 @@ class Policy:
         q_ret = self.rag.domain_expander.expand(query) if self.rag.domain_expander else query
         dense = self._o_search(q_ret, 10, self.rag._source_where(rel), query_embedding=self.rag._embed_query(q_ret))
         bm25 = self._o_bm25(q_ret, 10, {"source": rel})
-        picks = self._o_fuse(dense, bm25, self.dash_ch04)
+        if self.dash_new:   # D11: 文件内排名最高、且不在已取结果里的前 dash_new 块
+            have = {c.chunk_id for c in chunks}
+            picks = [c for c in self._o_fuse(dense, bm25, 10**6) if c.chunk_id not in have][: self.dash_new]
+        else:
+            picks = self._o_fuse(dense, bm25, self.dash_ch04)
         self.stats["dash_fired"] = self.stats.get("dash_fired", 0) + 1
         seen, out = set(), []
         for c in picks + chunks:
@@ -124,8 +130,25 @@ class Policy:
                 seen.add(c.chunk_id); out.append(c)
         return out[: len(chunks)]
 
+    # ---- F-1 候选 J (不推翻 3b 边界): 题面有 '--XXX' 记号时, dense 通道再发一路去掉记号的查询,
+    #      两路 dense 结果按 RRF 合成一份、截到池深, 再照常与 BM25 融合 (dense 的权重不变) ----
+    def _j_dense(self, text, n, where, query_embedding):
+        from server.structured_lookup import _DASHVAR_RE
+        import re as _re
+        base = self._o_search(text, n, where, query_embedding=query_embedding)
+        if not _DASHVAR_RE.findall(self.q):
+            return base
+        stripped = _re.sub(r'\s{2,}', ' ', _DASHVAR_RE.sub(' ', text)).strip()
+        if len(stripped) < 4:
+            return base
+        self.stats['j_fired'] = self.stats.get('j_fired', 0) + 1
+        alt = self._o_search(stripped, n, where)
+        return self.rag._rrf_fuse([base, alt], n)
+
     # ---- F-1: 融合前限额 ----
     def _search(self, text, n, where, query_embedding=None):
+        if self.on and self.j_strip and not self._is_lookup_where(where) and n >= self.rag.hybrid_pool:
+            return self._j_dense(text, n, where, query_embedding)
         if self.on and self.f1_cap and self.f1_where in ("pre", "both") and not self._is_lookup_where(where) and n >= self.rag.hybrid_pool:
             deep = self._o_search(text, n * _DEEP_MULT, where, query_embedding=query_embedding)
             return self._cap(deep, n)
@@ -223,6 +246,10 @@ POLICIES = {
     "f2_facts_seats_same": dict(f2_facts=True, f2_seats=-1),
     "f1_dash2x": dict(dash_ch04=2, dash_keep_dist_silent=True),
     "f1_dash1x": dict(dash_ch04=1, dash_keep_dist_silent=True),
+    "J": dict(j_strip=True),
+    "Ex_new1": dict(dash_new=1, dash_keep_dist_silent=True),
+    "Ex_new2": dict(dash_new=2, dash_keep_dist_silent=True),
+    "Ex_new3": dict(dash_new=3, dash_keep_dist_silent=True),
     "f2_facts_seats8": dict(f2_facts=True, f2_seats=8),
     "combo": dict(dash_ch04=2, f2_facts=True, f2_seats=8),
     "combo_post3": dict(dash_ch04=2, f1_cap=3, f1_where="post", f2_facts=True, f2_seats=8),

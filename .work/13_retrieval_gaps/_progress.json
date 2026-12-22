@@ -4,9 +4,9 @@
   "branch": "fix/retrieval-gaps-f1-f2",
   "base": "main f93144d",
   "started": "2026-12-22",
-  "status": "第一段 (诊断与方案) 完成, 等协调方裁定",
-  "current_step": "1.8 停下汇报",
-  "next_step": "等协调方对 PLAN §4 的 D1 ~ D12 答复; 答复后按 PLAN §6 进第二段 (2.1 起)。未答复前不改产品代码",
+  "status": "第二段进行中 (裁定见 PLAN §4.1)",
+  "current_step": "2.1 独立出题人出新题 v2 (后台) + 预登记",
+  "next_step": "新题冻结 → main 上基线 → 模拟 J / Ex(m) 按 PREREG_stage2.md 选定 F-1 做法 → 实现 F-2 → 实现 F-1 → 变异 / 闸 / 全量测试 → 端到端 → 代码审查 → 复盘汇报, 上线前停下",
   "steps": {
     "1.1 分档与 PLAN": "done — Tier 2, PLAN.md",
     "1.2 基线 (两条闸各 5 趟)": "done — CDISC 0.9917 / study 0.875; 波动机制 = Chroma HNSW 近似检索 (跨进程)",
@@ -17,7 +17,7 @@
     "1.7 预登记判据写入 PLAN": "done — PLAN §5",
     "1.8 停下汇报": "done — evidence/checkpoints/stage1_report.md (§11 = 协调方追加的 VARIABLE_INDEX Type / CT 列问题)"
   },
-  "pending_rulings": "PLAN §4 D1 ~ D12",
+  "pending_rulings": "无 (D1 ~ D12 已裁定, PLAN §4.1)",
   "evidence": [
     "evidence/checkpoints/stage1_report.md",
     "evidence/baseline/ (CDISC 5 趟 + 固定向量 2 趟); study 原始输出在 gitignored 的 data/study/st01/eval/runs/rg13_baseline/",
