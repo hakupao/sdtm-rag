@@ -1,0 +1,7 @@
+连接器: id=37473e88b0c4 image=cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6 status=running started=2026-12-14T00:47:29.558866083Z restarts=0
+公开站: health=healthy http=200 restarts=0
+私有 ui: http=200
+ENV /opt/sdtm-rag/.env: 3569 字节|2026-11-25 14:48:09.096929198 +0900|600|root:root|inode 1357378 行数=70 三个新开关键名出现次数=0
+ENV /opt/sdtm-rag-public/.env: 1112 字节|2026-11-29 01:21:50.766528930 +0900|600|root:root|inode 310299 行数=15 三个新开关键名出现次数=0
+两份 meta.yaml sha256: 私有 b484d49ef76cc8d5246f68ff2761c49ba70976ca8071fcce78ab922c3078f5c5 公开 b484d49ef76cc8d5246f68ff2761c49ba70976ca8071fcce78ab922c3078f5c5
+[T] 2026-12-22T14:28:53Z

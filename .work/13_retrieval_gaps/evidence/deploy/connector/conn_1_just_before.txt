@@ -1,0 +1,226 @@
+[T] 2026-12-22T14:28:53Z
+== 连接器容器 ==
+id=37473e88b0c4 image=cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6 imageid=sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6 status=running started=2026-12-14T00:47:29.558866083Z restarts=0 oom=false exit=0
+ip=10.201.8.2 ro=true cap_drop=[ALL] user=65532:65532 ports=map[] portbindings=map[] secopt=[no-new-privileges:true] mem=268435456 restart=unless-stopped cmd=[tunnel --no-autoupdate run] mounts=/etc/cloudflared/tunnel-token:rw=false 
+compose: project=sdtm-rag-public-tunnel config_files=- working_dir=<虚拟机里登录用户的 home> config_hash=994c38019c6bcac03ae854d53d2197de03b1470792fb93ef4fb9bf09ee362bdb
+环境变量名 (只列名字):  NO_AUTOUPDATE PATH SSL_CERT_FILE TUNNEL_EDGE_IP_VERSION TUNNEL_METRICS TUNNEL_TOKEN_FILE TUNNEL_TRANSPORT_PROTOCOL 
+inspect 里 eyJ 的个数: 0 (行数 256); 日志里 eyJ 的个数: 0
+== 本地 cloudflared 镜像 ==
+cloudflare/cloudflared:2026.12.2 sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4 id=1984c699f486 4 days ago
+cloudflare/cloudflared:<none> sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6 id=55c7e3e8d89d 4 weeks ago
+== token 文件 (只 stat) ==
+400 UNKNOWN:UNKNOWN(65532:65532) 241 字节
+目录 700 root:root
+== 连接器日志: 行数 / 首末行时间 ==
+879 2026-11-29T04:13:21 2026-12-22T09:41:29
+== 连接器日志: UTC 日 | 级别 | 固定措辞 → 行数 ==
+2026-11-29|INF|(其他) 23
+2026-11-29|INF|Connectivity 8
+2026-11-29|INF|Generated Connector ID 1
+2026-11-29|INF|ICMP 4
+2026-11-29|INF|Initial protocol 1
+2026-11-29|INF|Registered tunnel connection 4
+2026-11-29|INF|Settings 1
+2026-11-29|INF|Starting tunnel 1
+2026-11-29|INF|Updated to new configuration 1
+2026-11-29|INF|Version 2
+2026-11-29|WRN|No ingress rules 1
+2026-12-02|ERR|context canceled 3
+2026-12-02|ERR|stream 2
+2026-12-02|INF|(其他) 5
+2026-12-02|INF|Lost connection 1
+2026-12-02|INF|Registered tunnel connection 5
+2026-12-02|INF|Retrying connection 5
+2026-12-02|WRN|Connection terminated 5
+2026-12-02|WRN|Serve tunnel error 3
+2026-12-03|ERR|(其他) 4
+2026-12-03|ERR|Connection terminated 30
+2026-12-03|ERR|Serve tunnel error 28
+2026-12-03|ERR|context canceled 5
+2026-12-03|ERR|stream 3
+2026-12-03|ERR|timeout 29
+2026-12-03|INF|(其他) 40
+2026-12-03|INF|Lost connection 2
+2026-12-03|INF|Registered tunnel connection 8
+2026-12-03|INF|Retrying connection 40
+2026-12-03|WRN|(其他) 4
+2026-12-03|WRN|Connection terminated 10
+2026-12-03|WRN|Serve tunnel error 3
+2026-12-04|INF|(其他) 46
+2026-12-04|INF|Connectivity 16
+2026-12-04|INF|Generated Connector ID 2
+2026-12-04|INF|ICMP 8
+2026-12-04|INF|Initial protocol 2
+2026-12-04|INF|Registered tunnel connection 8
+2026-12-04|INF|Settings 2
+2026-12-04|INF|Starting tunnel 2
+2026-12-04|INF|Updated to new configuration 2
+2026-12-04|INF|Version 4
+2026-12-04|WRN|No ingress rules 2
+2026-12-04|WRN|outdated 1
+2026-12-05|ERR|context canceled 3
+2026-12-05|ERR|stream 2
+2026-12-05|INF|(其他) 5
+2026-12-05|INF|Lost connection 5
+2026-12-05|INF|Registered tunnel connection 5
+2026-12-05|INF|Retrying connection 5
+2026-12-05|WRN|Connection terminated 5
+2026-12-05|WRN|Serve tunnel error 5
+2026-12-05|WRN|outdated 1
+2026-12-06|WRN|outdated 1
+2026-12-07|ERR|context canceled 1
+2026-12-07|ERR|stream 4
+2026-12-07|INF|(其他) 5
+2026-12-07|INF|Lost connection 3
+2026-12-07|INF|Registered tunnel connection 5
+2026-12-07|INF|Retrying connection 5
+2026-12-07|INF|Updated to new configuration 1
+2026-12-07|WRN|Connection terminated 5
+2026-12-07|WRN|Serve tunnel error 4
+2026-12-07|WRN|outdated 1
+2026-12-08|ERR|context canceled 6
+2026-12-08|ERR|stream 1
+2026-12-08|INF|(其他) 7
+2026-12-08|INF|Lost connection 6
+2026-12-08|INF|Registered tunnel connection 7
+2026-12-08|INF|Retrying connection 7
+2026-12-08|WRN|Connection terminated 7
+2026-12-08|WRN|Serve tunnel error 6
+2026-12-08|WRN|outdated 1
+2026-12-09|ERR|context canceled 1
+2026-12-09|INF|(其他) 1
+2026-12-09|INF|Lost connection 1
+2026-12-09|INF|Registered tunnel connection 1
+2026-12-09|INF|Retrying connection 1
+2026-12-09|WRN|Connection terminated 1
+2026-12-09|WRN|Serve tunnel error 1
+2026-12-09|WRN|outdated 1
+2026-12-10|ERR|context canceled 13
+2026-12-10|ERR|stream 3
+2026-12-10|INF|(其他) 14
+2026-12-10|INF|Lost connection 7
+2026-12-10|INF|Registered tunnel connection 14
+2026-12-10|INF|Retrying connection 14
+2026-12-10|INF|Updated to new configuration 2
+2026-12-10|WRN|Connection terminated 14
+2026-12-10|WRN|Serve tunnel error 9
+2026-12-10|WRN|outdated 1
+2026-12-11|ERR|(其他) 1
+2026-12-11|ERR|Connection terminated 4
+2026-12-11|INF|Initiating graceful shutdown 1
+2026-12-11|INF|Metrics server 1
+2026-12-11|INF|Tunnel server stopped 1
+2026-12-11|INF|Unregistered tunnel connection 4
+2026-12-14|ERR|(其他) 1
+2026-12-14|ERR|Connection terminated 4
+2026-12-14|ERR|context canceled 4
+2026-12-14|ERR|stream 4
+2026-12-14|INF|(其他) 32
+2026-12-14|INF|Connectivity 8
+2026-12-14|INF|Generated Connector ID 1
+2026-12-14|INF|ICMP 4
+2026-12-14|INF|Initial protocol 1
+2026-12-14|INF|Lost connection 8
+2026-12-14|INF|Registered tunnel connection 12
+2026-12-14|INF|Retrying connection 9
+2026-12-14|INF|Settings 1
+2026-12-14|INF|Starting tunnel 1
+2026-12-14|INF|Updated to new configuration 1
+2026-12-14|INF|Version 2
+2026-12-14|WRN|(其他) 1
+2026-12-14|WRN|Connection terminated 5
+2026-12-14|WRN|No ingress rules 1
+2026-12-14|WRN|Serve tunnel error 8
+2026-12-15|ERR|context canceled 4
+2026-12-15|ERR|stream 3
+2026-12-15|INF|(其他) 7
+2026-12-15|INF|Lost connection 4
+2026-12-15|INF|Registered tunnel connection 7
+2026-12-15|INF|Retrying connection 7
+2026-12-15|WRN|Connection terminated 7
+2026-12-15|WRN|Serve tunnel error 4
+2026-12-15|WRN|outdated 1
+2026-12-16|ERR|context canceled 2
+2026-12-16|ERR|stream 2
+2026-12-16|INF|(其他) 4
+2026-12-16|INF|Lost connection 1
+2026-12-16|INF|Registered tunnel connection 4
+2026-12-16|INF|Retrying connection 4
+2026-12-16|WRN|Connection terminated 4
+2026-12-16|WRN|Serve tunnel error 3
+2026-12-16|WRN|outdated 1
+2026-12-17|ERR|context canceled 4
+2026-12-17|ERR|stream 4
+2026-12-17|INF|(其他) 8
+2026-12-17|INF|Lost connection 2
+2026-12-17|INF|Registered tunnel connection 8
+2026-12-17|INF|Retrying connection 8
+2026-12-17|WRN|Connection terminated 8
+2026-12-17|WRN|Serve tunnel error 6
+2026-12-17|WRN|outdated 1
+2026-12-18|WRN|outdated 1
+2026-12-19|WRN|outdated 1
+2026-12-20|WRN|outdated 1
+2026-12-21|ERR|stream 1
+2026-12-21|INF|(其他) 1
+2026-12-21|INF|Lost connection 1
+2026-12-21|INF|Registered tunnel connection 1
+2026-12-21|INF|Retrying connection 1
+2026-12-21|WRN|Connection terminated 1
+2026-12-21|WRN|Serve tunnel error 1
+2026-12-21|WRN|outdated 1
+2026-12-22|ERR|Unable to reach the origin service 12
+2026-12-22|ERR|context canceled 3
+2026-12-22|ERR|stream 2
+2026-12-22|INF|(其他) 3
+2026-12-22|INF|Lost connection 2
+2026-12-22|INF|Registered tunnel connection 3
+2026-12-22|INF|Retrying connection 3
+2026-12-22|WRN|Connection terminated 3
+2026-12-22|WRN|Serve tunnel error 3
+2026-12-22|WRN|outdated 1
+版本过期提示里出现的版本号 (版本号 → 次数): {'2026.11.2': 15, '2026.12.0': 9, '2026.12.1': 1, '2026.12.2': 5}
+注册记录的协议: {'http2': 92} | 最近一次启动之后的注册 (时刻, connIndex, 接入点): [('2026-12-17T08:10:54', '2', 'nrt12'), ('2026-12-17T10:46:29', '0', 'nrt09'), ('2026-12-17T12:17:46', '3', 'nrt15'), ('2026-12-17T12:22:44', '1', 'nrt17'), ('2026-12-21T01:46:18', '0', 'nrt10'), ('2026-12-22T00:47:45', '0', 'nrt10'), ('2026-12-22T00:47:46', '2', 'nrt09'), ('2026-12-22T00:47:50', '1', 'nrt15')]
+== 连接器 metrics (进程启动以来的累计; 只取计数) ==
+build_info{goversion="go1.27.4",revision="2026-11-23-13:15 UTC",type="",version="2026.11.2"} 1
+cloudflared_tunnel_concurrent_requests_per_tunnel 0
+cloudflared_tunnel_ha_connections 4
+cloudflared_tunnel_request_errors 7
+cloudflared_tunnel_response_by_code{status_code="200"} 1348
+cloudflared_tunnel_response_by_code{status_code="304"} 1025
+cloudflared_tunnel_response_by_code{status_code="404"} 1162
+cloudflared_tunnel_response_by_code{status_code="405"} 105
+cloudflared_tunnel_response_by_code{status_code="429"} 7
+cloudflared_tunnel_response_by_code{status_code="503"} 2
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt01"} 0
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt05"} 0
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt09"} 0
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt10"} 1
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt12"} 0
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt08"} 0
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt14"} 0
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt15"} 1
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt17"} 0
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt18"} 0
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt01"} 0
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt05"} 0
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt09"} 1
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt10"} 0
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt12"} 0
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt08"} 0
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt14"} 0
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt15"} 1
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt17"} 0
+cloudflared_tunnel_total_requests 3656
+cloudflared_tunnel_tunnel_register_fail{error="server_error",rpcName="registerConnection"} 1
+cloudflared_tunnel_tunnel_register_success{rpcName="registerConnection"} 35
+process_start_time_seconds 1.79720924981e+09
+== 两个站与巡检 ==
+/sdtm-rag-api image=sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 started=2026-12-22T13:49:22.360055875Z restarts=0 status=running
+/sdtm-rag-ui image=sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 started=2026-12-22T13:49:32.940083816Z restarts=0 status=running
+/sdtm-rag-public-api image=sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 started=2026-12-22T13:50:29.78714096Z restarts=0 status=running
+sdtm-rag-public-isolation.service active=active enabled=enabled
+sdtm-rag-public-isolation-watch.timer active=active enabled=enabled
+nftables.service active=inactive enabled=disabled
+巡检上次触发: Tue 2026-12-22 23:28:00 JST | 隔离表 drop 规则数: 5 | 巡检近 1 小时: 成功 60 失败 0 reload failed 0
+公开网络成员数 2 | 容器总数 29 运行中 29

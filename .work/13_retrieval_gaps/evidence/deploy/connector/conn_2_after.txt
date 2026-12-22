@@ -1,0 +1,51 @@
+[T] 2026-12-22T14:30:13Z
+== 连接器容器 ==
+id=5f30a3a8523c image=cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4 imageid=sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4 status=running started=2026-12-22T14:29:28.82876752Z restarts=0 oom=false exit=0
+ip=10.201.8.2 ro=true cap_drop=[ALL] user=65532:65532 ports=map[] portbindings=map[] secopt=[no-new-privileges:true] mem=268435456 restart=unless-stopped cmd=[tunnel --no-autoupdate run] mounts=/etc/cloudflared/tunnel-token:rw=false 
+compose: project=sdtm-rag-public-tunnel config_files=- working_dir=<虚拟机里登录用户的 home> config_hash=e4aa113ee070d8c41c5370dbd57f5fc23bf2b1a921c228011b0028584e6b9c0a
+环境变量名 (只列名字):  NO_AUTOUPDATE PATH SSL_CERT_FILE TUNNEL_EDGE_IP_VERSION TUNNEL_METRICS TUNNEL_TOKEN_FILE TUNNEL_TRANSPORT_PROTOCOL 
+inspect 里 eyJ 的个数: 0 (行数 256); 日志里 eyJ 的个数: 0
+== 本地 cloudflared 镜像 ==
+cloudflare/cloudflared:2026.12.2 sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4 id=1984c699f486 4 days ago
+cloudflare/cloudflared:<none> sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6 id=55c7e3e8d89d 4 weeks ago
+== token 文件 (只 stat) ==
+400 UNKNOWN:UNKNOWN(65532:65532) 241 字节
+目录 700 root:root
+== 连接器日志: 行数 / 首末行时间 ==
+47 2026-12-22T14:29:28 2026-12-22T14:29:39
+== 连接器日志: UTC 日 | 级别 | 固定措辞 → 行数 ==
+2026-12-22|INF|(其他) 23
+2026-12-22|INF|Connectivity 8
+2026-12-22|INF|Generated Connector ID 1
+2026-12-22|INF|ICMP 4
+2026-12-22|INF|Initial protocol 1
+2026-12-22|INF|Registered tunnel connection 4
+2026-12-22|INF|Settings 1
+2026-12-22|INF|Starting tunnel 1
+2026-12-22|INF|Updated to new configuration 1
+2026-12-22|INF|Version 2
+2026-12-22|WRN|No ingress rules 1
+版本过期提示里出现的版本号 (版本号 → 次数): {}
+注册记录的协议: {'http2': 4} | 最近一次启动之后的注册 (时刻, connIndex, 接入点): [('2026-12-22T14:29:29', '0', 'nrt07'), ('2026-12-22T14:29:29', '1', 'nrt10'), ('2026-12-22T14:29:30', '2', 'nrt17'), ('2026-12-22T14:29:31', '3', 'nrt10')]
+== 连接器 metrics (进程启动以来的累计; 只取计数) ==
+build_info{goversion="go1.27.5",revision="2026-12-17-17:31 UTC",type="",version="2026.12.2"} 1
+cloudflared_tunnel_concurrent_requests_per_tunnel 0
+cloudflared_tunnel_ha_connections 4
+cloudflared_tunnel_request_errors 0
+cloudflared_tunnel_response_by_code{status_code="200"} 91
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt07"} 1
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt10"} 1
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt17"} 1
+cloudflared_tunnel_server_locations{connection_id="…",edge_location="nrt10"} 1
+cloudflared_tunnel_total_requests 91
+cloudflared_tunnel_tunnel_register_success{rpcName="registerConnection"} 4
+process_start_time_seconds 1.79794976855e+09
+== 两个站与巡检 ==
+/sdtm-rag-api image=sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 started=2026-12-22T13:49:22.360055875Z restarts=0 status=running
+/sdtm-rag-ui image=sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 started=2026-12-22T13:49:32.940083816Z restarts=0 status=running
+/sdtm-rag-public-api image=sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 started=2026-12-22T13:50:29.78714096Z restarts=0 status=running
+sdtm-rag-public-isolation.service active=active enabled=enabled
+sdtm-rag-public-isolation-watch.timer active=active enabled=enabled
+nftables.service active=inactive enabled=disabled
+巡检上次触发: Tue 2026-12-22 23:30:00 JST | 隔离表 drop 规则数: 5 | 巡检近 1 小时: 成功 60 失败 0 reload failed 0
+公开网络成员数 2 | 容器总数 29 运行中 29

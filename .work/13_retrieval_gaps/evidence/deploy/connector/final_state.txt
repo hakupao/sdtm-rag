@@ -1,0 +1,8 @@
+[T] 2026-12-22T14:47:18Z
+/sdtm-rag-public-cloudflared cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4 running started=2026-12-22T14:29:28.82876752Z restarts=0
+/sdtm-rag-api sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 running started=2026-12-22T13:49:22.360055875Z restarts=0
+/sdtm-rag-ui sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 running started=2026-12-22T13:49:32.940083816Z restarts=0
+/sdtm-rag-public-api sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 running started=2026-12-22T13:50:29.78714096Z restarts=0
+连接器日志行数 47 | outdated 0 | Registered 4 | Lost/Retrying/Unregistered 0
+残留: /tmp [] 非运行容器 0 | 容器总数 29 运行中 29 | cloudflared 本地镜像 2 个 | 巡检 active drop 5
+经 Cloudflare: 首页 200 健康检查 200
