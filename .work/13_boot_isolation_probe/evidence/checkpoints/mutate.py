@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -91,8 +92,11 @@ def sha(data: bytes) -> str:
 
 
 def run_tests() -> tuple[str, list[str], int]:
+    # COLUMNS 调大: 短摘要里每条失败后面跟着的首行信息不被截断 (规则 5: 只记条数分不出「红对了」和「红错了原因」)
     r = subprocess.run([str(ROOT / ".venv/bin/python"), "-m", "pytest", *TESTS, "-q", "-o", "addopts=", "-p",
-                        "no:cacheprovider", "-rfE", "--tb=no"], cwd=ROOT, capture_output=True, text=True)
+                        "no:cacheprovider", "-rfE", "--tb=no", "-o",
+                        "disable_test_id_escaping_and_forfeit_all_rights_to_community_support=True"],
+                       cwd=ROOT, capture_output=True, text=True, env={**os.environ, "COLUMNS": "600"})
     lines = r.stdout.strip().splitlines()
     summary = lines[-1] if lines else "(没有输出)"
     failed = [ln for ln in lines if ln.startswith(("FAILED ", "ERROR "))]
@@ -135,7 +139,11 @@ def main() -> int:
         collect_error = any(ln.startswith("ERROR ") for ln in failed) or "error" in summary and "failed" not in summary
         if rc == 0:
             survived.append(mid)
-        cell = "<br>".join(re.sub(r"\s+", " ", ln).replace("|", "\\|")[:230] for ln in failed) or "**（没有测试变红）**"
+        shown = [re.sub(r"\s+", " ", ln).replace("|", "\\|").replace("tests/test_boot_isolation_probe.py::", "")
+                 .replace("tests/test_workflow_conditions.py::", "wf::")[:330] for ln in failed[:4]]
+        if len(failed) > 4:
+            shown.append(f"…… 共 {len(failed)} 条")
+        cell = "<br>".join(shown) or "**（没有测试变红）**"
         if collect_error:
             cell = "**collection 期出错, 不算测试抓住:** " + cell
         print(f"| {mid} | {what} | `{path}` | `{summary}` | {cell} |")
