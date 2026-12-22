@@ -1,0 +1,14 @@
+# 公开站开机后隔离效果探测的定时器: 每次开机 2 分钟后触发一次同名 .service, 之后不再触发。
+# 2 分钟: 排在 docker 就绪、公开容器和连接器自启、巡检第一次重装规则 (开机 20 秒) 之后。
+# 注意: 在已经开机很久的机器上 start 这个定时器 (包括 enable --now) 会立刻触发一次 —— OnBootSec 已经过了。
+# 那是一次正式运行 (确认泄漏时会停连接器)。装机时先手工带 --dry-run 跑一遍再启用, 步骤见设计文档。
+# 安装位置 (虚拟机内): /etc/systemd/system/, 与 sdtm-rag-public-boot-probe.service 一起。
+[Unit]
+Description=sdtm-rag public network isolation probe (2 minutes after boot)
+
+[Timer]
+OnBootSec=2min
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

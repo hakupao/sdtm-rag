@@ -1,0 +1,21 @@
+# 公开站: 虚拟机开机后的隔离效果探测, 由同名 .timer 每次开机触发一次 (开机 2 分钟后)。
+# 巡检 (sdtm-rag-public-isolation-watch) 保证「内核里的规则 = 规则文件」; 本单元验证实际效果: 公开网络里的容器确实连不上内网。
+# 结果是 journal 里的一行, 以 `boot-probe RESULT verdict=` 开头:
+#   PASS        通过
+#   FAIL        确认泄漏 (隔 75 秒两次都观测到隔离侧连得上内网) → 已停掉隧道连接器 (公开站下线); 修好后手工 docker start
+#   UNVERIFIED  未验证 (对照侧也连不上 / 外网不通 / 探测没跑成 ...): 不停连接器; 每 5 分钟重试, 共 5 次
+# 查: journalctl -b -u sdtm-rag-public-boot-probe.service -g "^boot-probe RESULT" --no-pager
+# 退出码: 0 = PASS, 1 = FAIL, 2 = UNVERIFIED, 3 = 清单有问题 / 被中断 / 脚本出错。非 0 时单元显示为 failed, 没有别的单元依赖它。
+# 不在开机事务里 (没有 [Install], 只由定时器拉起): 探测最长要四十多分钟, 不能让开机等它。
+# 与 docker、隔离单元、巡检之间只有先后, 没有依赖: 它失败不影响任何单元, 别的单元失败也不妨碍它跑。
+# 安装位置 (虚拟机内): /etc/systemd/system/; 脚本、探测脚本、目标清单在 /usr/local/lib/sdtm-rag-public-boot-probe/
+# (与规则文件 /etc/sdtm-rag-public/ 分开放: 卸载本单元时不会碰到规则文件)。
+# 设计、装机、卸载: docs/design/DESIGN_boot_isolation_probe.md
+[Unit]
+Description=sdtm-rag public network isolation probe (once after boot)
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/local/lib/sdtm-rag-public-boot-probe/boot_probe.py
+TimeoutStartSec=60min

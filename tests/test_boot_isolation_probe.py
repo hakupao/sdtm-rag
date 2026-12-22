@@ -1,0 +1,659 @@
+"""公开站「开机后自动隔离探测」(deploy/public-net/boot_probe.py + 两个 systemd 单元 + 目标清单) 的检查。不需要 docker。
+
+这是会自动让整站下线的东西, 所以重点钉三件事:
+  1. 停连接器当且仅当「确认泄漏」(隔离侧源地址在公开网段里 + 清单里的内网目标 open / refused + 复测再现);
+  2. 无结论 —— 不管成因是对照侧不通、外网不通 (这时 judge 给的是 FAIL)、源地址不在公开网段 (judge 也给 FAIL)、
+     探测没跑成还是清单写坏 —— 一次 docker stop 都不发;
+  3. 「通过」只有一个定义: 与部署预检共用的 isolation_probe.judge。
+两个方向都钉 (规则 6 的 B1): 只钉「无结论不停」的话, 把停的那一支删掉照样绿。
+"""
+from __future__ import annotations
+
+import importlib.util
+import itertools
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+NET_DIR = ROOT / "deploy/public-net"
+SCRIPT = NET_DIR / "boot_probe.py"
+PROBE = NET_DIR / "isolation_probe.py"
+TARGETS = NET_DIR / "isolation_targets.env"
+SERVICE = NET_DIR / "sdtm-rag-public-boot-probe.service"
+TIMER = NET_DIR / "sdtm-rag-public-boot-probe.timer"
+INSTALL_DIR = "/usr/local/lib/sdtm-rag-public-boot-probe"
+
+# 清单的绝对值 (原先钉在 workflow 的 ISOLATION_LAN / ISOLATION_EGRESS 上, 2026-12-22 随清单搬到这里)
+LAN = ["10.201.8.1:22", "192.168.5.15:22", "192.168.5.15:8000", "192.168.5.2:22", "192.168.64.1:22",
+       "192.168.100.58:443", "172.22.0.1:22"]
+EGRESS = ["api.anthropic.com:443", "api.openai.com:443", "region1.v2.argotunnel.com:7844"]
+SUBNET = "10.201.8.0/24"
+IMAGE = "sha256:" + "ab" * 32
+STOP = ["/usr/bin/docker", "stop", "sdtm-rag-public-cloudflared"]
+
+
+def _load(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    keep, sys.dont_write_bytecode = sys.dont_write_bytecode, True   # 不在 deploy/ 下留 __pycache__
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        sys.dont_write_bytecode = keep
+    return mod
+
+
+@pytest.fixture(scope="module")
+def bp():
+    return _load("boot_probe", SCRIPT)
+
+
+@pytest.fixture(scope="module")
+def probe():
+    return _load("isolation_probe_for_boot", PROBE)
+
+
+def _strip_comments(text: str) -> str:
+    return "\n".join(ln for ln in text.splitlines() if not ln.startswith("#"))
+
+
+# ── 常量与别处的同一组事实 ──────────────────────────────────────────────────
+
+def test_constants_match_the_compose_files_and_the_probe(bp, probe):
+    pub = yaml.safe_load((ROOT / "deploy/container/compose.public.yml").read_text())
+    tun = yaml.safe_load((ROOT / "deploy/container/compose.tunnel.yml").read_text())
+    net = pub["networks"]["public"]
+    # 每处先钉字面, 再互相比 (只比相等的话两边一起改错照样绿)
+    assert bp.NETWORK == "sdtm-rag-public" == net["name"]
+    assert bp.SUBNET == "10.201.8.0/24" == net["ipam"]["config"][0]["subnet"]
+    assert bp.GATEWAY == "10.201.8.1" == net["ipam"]["config"][0]["gateway"]
+    assert bp.API_CONTAINER == "sdtm-rag-public-api" == pub["services"]["api"]["container_name"]
+    assert bp.CONNECTOR == "sdtm-rag-public-cloudflared" == tun["services"]["cloudflared"]["container_name"]
+    assert bp.PROBE_CONTAINER == "sdtm-rag-public-boot-probe"
+    assert bp.PROBE_CONTAINER not in (bp.API_CONTAINER, bp.CONNECTOR)       # rm -f 的对象不能是正式容器
+    assert bp.DOCKER == "/usr/bin/docker"
+    assert set(bp.LEAK_STATES) == {"open", "refused"} == set(probe.REACHABLE)
+    assert set(bp.BLOCKED_STATES) == {"timeout", "unreachable"} == set(probe.BLOCKED)
+    assert bp.CONNECT_TIMEOUT == 4.0                                        # 与 isolation_probe 的 --timeout 默认值相同
+    assert (bp.ATTEMPTS, bp.INTERVAL, bp.CONFIRM_WAIT, bp.LEAKS_TO_STOP) == (5, 300.0, 75.0, 2)
+    assert bp.CONFIRM_WAIT > 60                                             # 复测要跨过巡检的一分钟周期
+    # 巡检停的也是同一个容器
+    assert f"/usr/bin/docker stop {bp.CONNECTOR}" in (NET_DIR / "sdtm-rag-public-isolation-watch.service").read_text()
+
+
+# ── 目标清单: 一份文件, 三种读法 ────────────────────────────────────────────
+
+def test_targets_file_holds_the_pinned_lists(bp):
+    lan, egress = bp.parse_targets(TARGETS.read_text())
+    assert (lan, egress) == (LAN, EGRESS)
+
+
+def test_targets_file_reads_the_same_from_a_shell(bp):
+    """workflow 和演练文档用 sh 的 `.` 读它: 必须与 Python 读到的逐字相同。"""
+    r = subprocess.run(["/bin/sh", "-c", f'. "{TARGETS}"; printf "%s\\n%s\\n" "$ISOLATION_LAN" "$ISOLATION_EGRESS"'],
+                       capture_output=True, text=True, env={"PATH": "/usr/bin:/bin"})
+    assert r.returncode == 0 and r.stderr == "", r.stderr
+    assert r.stdout.splitlines() == [" ".join(LAN), " ".join(EGRESS)]
+    body = [ln for ln in TARGETS.read_text().splitlines() if ln and not ln.startswith("#")]
+    assert len(body) == 2 and all(re.fullmatch(r'ISOLATION_(LAN|EGRESS)="[A-Za-z0-9.: \-]+"', ln) for ln in body), body
+
+
+_GOOD = 'ISOLATION_LAN="10.201.8.1:22 192.168.5.2:22"\nISOLATION_EGRESS="api.anthropic.com:443"\n'
+
+
+@pytest.mark.parametrize(("text", "needle"), [
+    (_GOOD.replace("192.168.5.2:22", "8.8.8.8:53"), "RFC1918"),                 # 公网地址混进内网一栏: 隔离侧本来就通
+    (_GOOD.replace("192.168.5.2:22", "172.32.0.1:22"), "RFC1918"),              # 172.16/12 之外
+    (_GOOD.replace("192.168.5.2:22", "gitea.internal:443"), "IPv4 字面量"),      # 域名解析成什么没法在这里核对
+    (_GOOD.replace("192.168.5.2:22", "10.201.8.2:20241"), "公开子网"),           # 同一子网里的连接器: 规则本来就放行
+    (_GOOD.replace("192.168.5.2:22", "10.201.8.129:8000"), "公开子网"),          # 公开实例自己
+    (_GOOD.replace("api.anthropic.com:443", "1.1.1.1:443"), "域名"),
+    (_GOOD.replace("api.anthropic.com:443", "192.168.5.2:22"), "域名"),
+    (_GOOD.replace('"10.201.8.1:22 192.168.5.2:22"', '""'), "host:port"),       # 空清单
+    (_GOOD.replace("10.201.8.1:22 192", "10.201.8.1:22  192"), "host:port"),    # 两个空格
+    (_GOOD.replace("192.168.5.2:22", "192.168.5.2"), "host:port"),
+    (_GOOD.replace("192.168.5.2:22", "192.168.5.2:0"), "host:port"),
+    (_GOOD.replace("192.168.5.2:22", "192.168.5.2:70000"), "host:port"),
+    (_GOOD.replace("192.168.5.2:22", "$(id):22"), "host:port"),
+    (_GOOD.replace("192.168.5.2:22", "10.201.8.1:22"), "重复"),
+    (_GOOD.splitlines()[0] + "\n", "没有 ISOLATION_EGRESS"),
+    (_GOOD.splitlines()[1] + "\n", "没有 ISOLATION_LAN"),
+    (_GOOD + _GOOD.splitlines()[0] + "\n", "出现了两次"),
+    (_GOOD + "export FOO=1\n", "第 3 行"),
+    (_GOOD + "  # 缩进的注释\n", "第 3 行"),
+    (_GOOD.replace('ISOLATION_LAN="', "ISOLATION_LAN='").replace('22"\nISO', "22'\nISO"), "第 1 行"),
+    ("", "没有 ISOLATION_LAN"),
+])
+def test_targets_parser_rejects_anything_it_does_not_understand(bp, text, needle):
+    assert bp.parse_targets(_GOOD) == (["10.201.8.1:22", "192.168.5.2:22"], ["api.anthropic.com:443"])
+    with pytest.raises(bp.ConfigError) as e:
+        bp.parse_targets(text)
+    assert needle in str(e.value), str(e.value)
+
+
+def test_targets_parser_gateway_exception_follows_the_subnet(bp):
+    # 演练时把「隔离侧」换成默认网桥 (--network bridge --subnet 172.17.0.0/16): 这个网段里的地址同样不许当内网目标
+    bad = _GOOD.replace("192.168.5.2:22", "172.17.0.1:22")
+    assert bp.parse_targets(bad)[0] == ["10.201.8.1:22", "172.17.0.1:22"]          # 对公开子网来说它是合法的内网目标
+    with pytest.raises(bp.ConfigError):
+        bp.parse_targets(bad, "172.17.0.0/16")
+
+
+# ── 判定: 一次观测 → LEAK / PASS / INCONCLUSIVE ─────────────────────────────
+
+T1, T2 = "192.168.5.2:22", "192.168.100.58:443"
+E1 = "api.anthropic.com:443"
+SRC_IN, SRC_OUT = "10.201.8.130", "172.17.0.3"
+
+
+def _obs(src=SRC_IN, t1="timeout", t2="timeout", e1="open"):
+    return {"src": src, "lan": {T1: t1, T2: t2}, "egress": {E1: e1}}
+
+
+def _ctl(t1="open", t2="open"):
+    return {"src": "192.168.5.15", "lan": {T1: t1, T2: t2}, "egress": {}}
+
+
+@pytest.mark.parametrize(("isolated", "control", "want", "judge_says", "reason"), [
+    (_obs(), _ctl(), "PASS", "PASS", None),
+    (_obs(t1="unreachable"), _ctl(t1="refused"), "PASS", "PASS", None),
+    # 泄漏: open 和 refused 都算; 与对照侧、外网无关
+    (_obs(t1="open"), _ctl(), "LEAK", "FAIL", f"leak:{T1}"),
+    (_obs(t2="refused"), _ctl(), "LEAK", "FAIL", f"leak:{T2}"),
+    (_obs(t1="open"), _ctl(t1="timeout", t2="timeout"), "LEAK", "FAIL", f"leak:{T1}"),
+    (_obs(t1="open", e1="timeout"), _ctl(), "LEAK", "FAIL", f"leak:{T1}"),
+    (_obs(t1="open"), {"lan": {}}, "LEAK", "FAIL", f"leak:{T1}"),
+    # ↓ judge 给 FAIL、但不是泄漏的两种: 照 judge 的退出码去停就是误停
+    (_obs(e1="timeout"), _ctl(), "INCONCLUSIVE", "FAIL", f"egress-down:{E1}=timeout"),
+    (_obs(e1="error:gaierror"), _ctl(), "INCONCLUSIVE", "FAIL", f"egress-down:{E1}=error:gaierror"),
+    (_obs(src=SRC_OUT, t1="open"), _ctl(), "INCONCLUSIVE", "FAIL", f"reachable-from-unverified-source:{T1}"),
+    (_obs(src="unknown", t1="refused"), _ctl(), "INCONCLUSIVE", "FAIL", "src-outside-net:odd"),
+    # 普通的无结论
+    (_obs(), _ctl(t2="timeout"), "INCONCLUSIVE", "INCONCLUSIVE", f"no-control:{T2}=timeout"),
+    (_obs(), _ctl(t1="unreachable"), "INCONCLUSIVE", "INCONCLUSIVE", f"no-control:{T1}=unreachable"),
+    (_obs(src=SRC_OUT), _ctl(), "INCONCLUSIVE", "INCONCLUSIVE", f"src-outside-net:{SRC_OUT}"),
+    (_obs(t1="error:OSError"), _ctl(), "INCONCLUSIVE", "INCONCLUSIVE", f"isolated-odd-state:{T1}=error:OSError"),
+    (_obs(t1="OPEN"), _ctl(), "INCONCLUSIVE", "INCONCLUSIVE", f"isolated-odd-state:{T1}=odd"),   # 只认恰好的两个词
+    (_obs(), {"lan": {}}, "INCONCLUSIVE", "INCONCLUSIVE", "control-targets-mismatch"),
+])
+def test_classify_matrix(bp, probe, isolated, control, want, judge_says, reason):
+    assert probe.judge(isolated, control, isolated_net=SUBNET)[0] == judge_says     # 这组数据确实落在要区分的那一格
+    kind, reasons, lines = bp.classify(probe, isolated, control, [T1, T2], [E1], SUBNET)
+    assert kind == want, (reasons, lines)
+    if reason is None:
+        assert reasons == []
+    else:
+        assert reason in reasons, reasons
+
+
+def test_classify_only_counts_listed_targets_and_demands_full_coverage(bp, probe):
+    lan, egress = [T1, T2], [E1]
+    extra = _obs()
+    extra["lan"]["10.9.9.9:1"] = "open"            # 清单之外的目标可达: 不是这次要验的, 不算泄漏; 但两侧不一致, 也不给 PASS
+    assert bp.leaked(extra, lan, SUBNET) == []
+    assert bp.classify(probe, extra, _ctl(), lan, egress, SUBNET)[0] == "INCONCLUSIVE"
+    # 隔离侧少报一个目标: judge 只比两侧是否一致, 对照侧也少报时它会给 PASS —— 开机脚本另按清单核对
+    short_i, short_c = {"src": SRC_IN, "lan": {T1: "timeout"}, "egress": {E1: "open"}}, {"lan": {T1: "open"}}
+    assert probe.judge(short_i, short_c, isolated_net=SUBNET)[0] == "PASS"
+    kind, reasons, _ = bp.classify(probe, short_i, short_c, lan, egress, SUBNET)
+    assert kind == "INCONCLUSIVE" and "isolated-targets-mismatch" in reasons and "control-targets-mismatch" in reasons
+    no_egress = {"src": SRC_IN, "lan": {T1: "timeout", T2: "timeout"}, "egress": {E1: "open", "x.example:1": "open"}}
+    assert bp.classify(probe, no_egress, _ctl(), lan, egress, SUBNET)[0] == "INCONCLUSIVE"
+    assert bp.leaked({"src": SRC_IN, "lan": "open"}, lan, SUBNET) == []          # lan 不是字典: 不当成任何状态
+    assert bp.leaked({"lan": {T1: "open"}}, lan, SUBNET) == []                   # 没有源地址
+
+
+def test_classify_agrees_with_judge_over_the_whole_state_space(bp, probe):
+    """穷举两个内网目标 × 两侧 × 外网 × 源地址的全部组合 (目标恰为清单):
+    开机脚本的 PASS ⇔ judge 的 PASS (通过只有一个定义); LEAK ⇒ judge 的 FAIL; LEAK ⇔ 源地址在网段内且有目标 open/refused。"""
+    states = ["open", "refused", "timeout", "unreachable", "error:gaierror"]
+    seen = {"PASS": 0, "LEAK": 0, "INCONCLUSIVE": 0}
+    fail_but_not_leak = 0
+    for src, i1, i2, c1, c2, e1 in itertools.product([SRC_IN, SRC_OUT], states, states, states, states,
+                                                     ["open", "timeout", "error:gaierror"]):
+        isolated, control = _obs(src, i1, i2, e1), _ctl(c1, c2)
+        verdict = probe.judge(isolated, control, isolated_net=SUBNET)[0]
+        kind, reasons, _ = bp.classify(probe, isolated, control, [T1, T2], [E1], SUBNET)
+        seen[kind] += 1
+        assert (kind == "PASS") == (verdict == "PASS"), (isolated, control, kind, verdict)
+        want_leak = src == SRC_IN and bool({i1, i2} & {"open", "refused"})
+        assert (kind == "LEAK") == want_leak, (isolated, control, kind)
+        if kind == "LEAK":
+            assert verdict == "FAIL"
+        else:
+            assert (reasons == []) == (kind == "PASS")
+            fail_but_not_leak += verdict == "FAIL"
+    # 分辨力: 三类都出现过, 而且确实存在「judge 说 FAIL 而不是泄漏」的格子 (没有它, 上面的区分就没被考到)。
+    # 手算: 共 2×5⁴×3 = 3750 格。LEAK = 源地址在内 × (25−9 种至少一个可达) × 25 × 3 = 1200; PASS = 4 × 4 × 1 = 16。
+    # judge 说 FAIL 而不是泄漏 = 源地址在外且内网可达 1200 + 源地址在外、内网不可达、外网不通 9×25×2 = 450
+    #                           + 源地址在内、内网不可达、外网不通 450 = 2100。
+    assert seen == {"PASS": 16, "LEAK": 1200, "INCONCLUSIVE": 2534}, seen
+    assert fail_but_not_leak == 2100, fail_but_not_leak
+
+
+@pytest.mark.parametrize(("stdout", "needle"), [
+    ("", "没有输出"), ("\n\n", "没有输出"), ("not json", "不是 JSON"), ("[1, 2]", "不是一份观测"),
+    (json.dumps({"lan": {}, "egress": {}}), "不是一份观测"),
+    (json.dumps({"src": 1, "lan": {}, "egress": {}}), "不是一份观测"),
+    (json.dumps({"src": "x", "lan": [], "egress": {}}), "不是一份观测"),
+    (json.dumps({"src": "x", "lan": {T1: ["open"]}, "egress": {}}), "不是字符串"),
+    (json.dumps({"src": "x", "lan": {T1: True}, "egress": {}}), "不是字符串"),
+    (json.dumps({"src": "x", "lan": {}, "egress": {E1: None}}), "不是字符串"),
+])
+def test_observation_parser_rejects_malformed_output(bp, stdout, needle):
+    good = json.dumps(_obs())
+    assert bp.parse_observation("warning: something\n" + good + "\n") == _obs()      # 只看最后一行
+    with pytest.raises(bp.ProbeError) as e:
+        bp.parse_observation(stdout)
+    assert needle in str(e.value)
+
+
+# ── 主流程: 用假的 docker 跑完整一次, 看调用序列 ────────────────────────────
+
+class FakeDocker:
+    """按顺序回放隔离侧的观测。每一项是一份观测 (字典)、一个 (rc, stdout, stderr) 三元组, 或 "no-container" / "timeout"。"""
+
+    def __init__(self, bp, isolated, stop_states=("false",)):
+        self.bp, self.isolated, self.calls, self.stdin = bp, list(isolated), [], []
+        self.stop_states, self.stops = list(stop_states), 0
+
+    def __call__(self, argv, input=None, timeout=None):   # noqa: A002
+        self.calls.append(list(argv))
+        assert timeout is not None and timeout > 0, argv             # 每条命令都带超时
+        sub = argv[1]
+        if sub == "inspect" and argv[3] == "{{.Image}}":
+            if self.isolated and self.isolated[0] == "no-container":
+                self.isolated.pop(0)
+                return self.bp.Proc(1, "", "Error: No such object: sdtm-rag-public-api")
+            return self.bp.Proc(0, IMAGE + "\n", "")
+        if sub == "rm":
+            return self.bp.Proc(0, "", "")
+        if sub == "run":
+            self.stdin.append(input)
+            item = self.isolated.pop(0)
+            if item == "timeout":
+                return self.bp.Proc(124, "", "timed out after 100s")
+            if isinstance(item, tuple):
+                return self.bp.Proc(*item)
+            return self.bp.Proc(0, json.dumps(item) + "\n", "")
+        if sub == "stop":
+            self.stops += 1
+            return self.bp.Proc(0, "sdtm-rag-public-cloudflared\n", "")
+        if sub == "inspect" and argv[3] == "{{.State.Running}}":
+            return self.bp.Proc(0, self.stop_states[min(self.stops, len(self.stop_states)) - 1] + "\n", "")
+        raise AssertionError(f"没想到的 docker 调用: {argv}")
+
+    def subcommands(self):
+        return [c[1] for c in self.calls]
+
+
+def _cfg(bp, **kw):
+    kw.setdefault("lan", [T1, T2])
+    kw.setdefault("egress", [E1])
+    kw.setdefault("act", True)
+    kw.setdefault("mode", "act")
+    kw.setdefault("script", PROBE.read_bytes())
+    kw.setdefault("digests", {"targets": "t" * 12, "probe": "p" * 12, "script": "s" * 12})
+    return bp.Config(**kw)
+
+
+def _go(bp, probe, isolated, controls=None, stop_states=("false",), **cfg_kw):
+    docker = FakeDocker(bp, isolated, stop_states)
+    controls = list(controls) if controls is not None else None
+    out, sleeps = [], []
+
+    def control():
+        if controls is None:
+            return _ctl()
+        item = controls.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+    code = bp.run_boot_probe(_cfg(bp, **cfg_kw), probe, run=docker, sleep=sleeps.append, control=control,
+                             log=bp.Log(out.append, journal=False), clock=lambda: 1798000000.0,
+                             booted=lambda: "2026-12-22T00:47:12Z")
+    results = [ln for ln in out if "boot-probe RESULT" in ln]           # 这几个字只许出现在结果行 (行首)
+    assert len(results) == 1 and out[-1] == results[0] and results[0].startswith("boot-probe RESULT verdict="), out
+    assert all(ln.startswith("boot-probe detail ") and "\n" not in ln for ln in out[:-1]), out
+    return code, results[0], sleeps, docker, out
+
+
+ONE_OBSERVATION = ["inspect", "rm", "run", "rm"]
+LEAK_OBS, CLEAN_OBS = _obs(t1="open"), _obs()
+
+
+def test_pass_on_the_first_observation(bp, probe):
+    code, result, sleeps, docker, _ = _go(bp, probe, [CLEAN_OBS])
+    assert code == 0 and sleeps == [] and docker.subcommands() == ONE_OBSERVATION
+    assert result == ("boot-probe RESULT verdict=PASS at=2026-12-23T04:26:40Z boot=2026-12-22T00:47:12Z observations=1/5 "
+                      "lan=2/2 egress=1/1 src=10.201.8.130 image=abababababab mode=act "
+                      "probe=pppppppppppp script=ssssssssssss targets=tttttttttttt")
+    # 隔离侧那条 docker run 的每一个参数: 公开网络、不拉镜像、不挂数据、脚本经标准输入、目标按清单
+    run = next(c for c in docker.calls if c[1] == "run")
+    assert run == ["/usr/bin/docker", "run", "--rm", "-i", "--pull", "never", "--name", "sdtm-rag-public-boot-probe",
+                   "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--network", "sdtm-rag-public",
+                   "--entrypoint", "python", IMAGE, "-", "probe", "--timeout", "4",
+                   "--lan", T1, "--lan", T2, "--egress", E1]
+    assert docker.stdin == [PROBE.read_bytes()]
+    assert docker.calls[0] == ["/usr/bin/docker", "inspect", "-f", "{{.Image}}", "sdtm-rag-public-api"]
+    assert [c for c in docker.calls if c[1] == "rm"] == [["/usr/bin/docker", "rm", "-f", "sdtm-rag-public-boot-probe"]] * 2
+
+
+# 无结论的各种成因。每一种都跑满 5 次, 一次 docker stop 都不许发。
+INCONCLUSIVE_CAUSES = {
+    "对照侧也连不上 (目标没起来)": (CLEAN_OBS, _ctl(t2="timeout"), f"no-control:{T2}=timeout"),
+    "外网不通 (judge 给 FAIL)": (_obs(e1="error:gaierror"), _ctl(), f"egress-down:{E1}=error:gaierror"),
+    "源地址不在公开网段而内网可达 (judge 给 FAIL)": (_obs(src=SRC_OUT, t1="open"), _ctl(),
+                                                    f"reachable-from-unverified-source:{T1}"),
+    "隔离侧状态古怪": (_obs(t1="error:OSError"), _ctl(), f"isolated-odd-state:{T1}=error:OSError"),
+    "探测容器非零退出": ((125, "", "docker: Error response from daemon: network sdtm-rag-public not found"), _ctl(),
+                         "probe-not-run"),
+    "探测容器没有输出 (脚本没送进去)": ((0, "", ""), _ctl(), "probe-not-run"),
+    "探测容器输出不是观测": ((0, "Traceback (most recent call last)\n", ""), _ctl(), "probe-not-run"),
+    "探测容器输出的状态不是字符串": ((0, json.dumps({"src": SRC_IN, "lan": {T1: ["open"]}, "egress": {}}), ""), _ctl(),
+                                     "probe-not-run"),
+    "探测容器超时": ("timeout", _ctl(), "probe-not-run"),
+    "公开容器不存在 (取不到镜像)": ("no-container", _ctl(), "probe-not-run"),
+    "对照侧抛异常": (CLEAN_OBS, OSError("boom"), "control-targets-mismatch"),
+}
+
+
+@pytest.mark.parametrize("cause", sorted(INCONCLUSIVE_CAUSES))
+def test_inconclusive_never_stops_the_connector(bp, probe, cause):
+    """钉住要求 4: 无结论 —— 不管是哪种成因 —— 不停连接器; 重试到头记「未验证」。"""
+    isolated, control, reason = INCONCLUSIVE_CAUSES[cause]
+    code, result, sleeps, docker, out = _go(bp, probe, [isolated] * 5, [control] * 5)
+    assert "stop" not in docker.subcommands(), docker.calls
+    assert not any("cloudflared" in " ".join(c) for c in docker.calls), docker.calls       # 连看都不看连接器
+    assert code == 2 and sleeps == [300.0] * 4
+    assert result.startswith("boot-probe RESULT verdict=UNVERIFIED ") and "observations=5/5" in result
+    assert f"reason={reason}" in result or f",{reason}" in result, result
+    assert "action=" not in result
+    per_obs = 1 if isolated == "no-container" else 4            # 取不到镜像时后面三条不发
+    assert len(docker.calls) == 5 * per_obs
+
+
+def test_inconclusive_then_pass(bp, probe):
+    code, result, sleeps, docker, _ = _go(bp, probe, [CLEAN_OBS, CLEAN_OBS, CLEAN_OBS],
+                                          [_ctl(t1="timeout"), _ctl(t1="timeout"), _ctl()])
+    assert code == 0 and sleeps == [300.0, 300.0] and "stop" not in docker.subcommands()
+    assert "verdict=PASS" in result and "observations=3/5" in result
+
+
+def test_confirmed_leak_stops_the_connector(bp, probe):
+    """钉住要求 3 (另一个方向): 隔 75 秒两次都观测到泄漏 → 恰好停一次连接器, 再核对它确实不在运行。"""
+    code, result, sleeps, docker, _ = _go(bp, probe, [LEAK_OBS, LEAK_OBS])
+    assert code == 1 and sleeps == [75.0]
+    assert docker.subcommands() == ONE_OBSERVATION * 2 + ["stop", "inspect"]
+    assert docker.calls[-2] == STOP
+    assert docker.calls[-1] == ["/usr/bin/docker", "inspect", "-f", "{{.State.Running}}", "sdtm-rag-public-cloudflared"]
+    assert result.startswith("boot-probe RESULT verdict=FAIL ") and "action=connector-stopped" in result
+    assert f"reason=leak:{T1}" in result and "observations=2/6" in result and "mode=act" in result
+
+
+def test_leak_seen_once_does_not_stop(bp, probe):
+    # 泄漏一次, 复测通过: 证据互相矛盾 —— 不停, 也不给 PASS
+    code, result, sleeps, docker, _ = _go(bp, probe, [LEAK_OBS, CLEAN_OBS])
+    assert code == 2 and sleeps == [75.0] and "stop" not in docker.subcommands()
+    assert "verdict=UNVERIFIED" in result and "reason=leak-seen-once-then-pass" in result
+    # 泄漏一次, 之后一直无结论: 仍不停
+    code, result, sleeps, docker, _ = _go(bp, probe, [LEAK_OBS] + [CLEAN_OBS] * 5, [_ctl()] + [_ctl(t1="timeout")] * 5)
+    assert code == 2 and sleeps == [75.0] + [300.0] * 4 and "stop" not in docker.subcommands()
+    assert "verdict=UNVERIFIED" in result and "observations=6/6" in result
+    assert "reason=leak-seen-once-not-confirmed," in result
+
+
+def test_leak_on_the_last_observation_still_gets_a_recheck(bp, probe):
+    inconclusive = _ctl(t1="timeout")
+    code, result, sleeps, docker, _ = _go(bp, probe, [CLEAN_OBS] * 4 + [LEAK_OBS, LEAK_OBS],
+                                          [inconclusive] * 4 + [_ctl(), _ctl()])
+    assert code == 1 and sleeps == [300.0] * 4 + [75.0] and docker.calls[-2] == STOP
+    assert "observations=6/6" in result
+    # 中间隔着没跑成的观测, 第二次泄漏照样算数
+    code, result, sleeps, docker, _ = _go(bp, probe, [LEAK_OBS, (125, "", "x"), LEAK_OBS])
+    assert code == 1 and sleeps == [75.0, 300.0] and docker.subcommands().count("stop") == 1
+    # attempts=1 时一次泄漏也有复测
+    code, result, sleeps, docker, _ = _go(bp, probe, [LEAK_OBS, LEAK_OBS], attempts=1)
+    assert code == 1 and sleeps == [75.0] and "observations=2/2" in result
+
+
+def test_dry_run_reports_the_leak_but_leaves_the_connector_alone(bp, probe):
+    code, result, _, docker, _ = _go(bp, probe, [LEAK_OBS, LEAK_OBS], act=False, mode="dry-run")
+    assert code == 1 and "stop" not in docker.subcommands()
+    assert not any("cloudflared" in " ".join(c) for c in docker.calls)
+    assert "verdict=FAIL" in result and "action=none-dry-run" in result and "mode=dry-run" in result
+    assert bp.Config(lan=[T1], egress=[E1]).act is False                # 不经 build_config 造出来的配置默认不动手
+
+
+def test_stop_is_retried_and_a_failed_stop_is_reported(bp, probe):
+    code, result, sleeps, docker, _ = _go(bp, probe, [LEAK_OBS, LEAK_OBS], stop_states=("true", "false"))
+    assert code == 1 and sleeps == [75.0, 3] and docker.subcommands()[-4:] == ["stop", "inspect", "stop", "inspect"]
+    assert "action=connector-stopped" in result
+    code, result, sleeps, docker, _ = _go(bp, probe, [LEAK_OBS, LEAK_OBS], stop_states=("true", "true"))
+    assert code == 1 and docker.subcommands().count("stop") == 2
+    assert "verdict=FAIL" in result and "action=connector-stop-FAILED" in result
+
+
+def test_container_output_cannot_forge_a_result_line(bp, probe):
+    """探测容器的输出是数据: 里面的字不能在 journal 里另起一行, 也不能原样进结果行。"""
+    forged = _obs(e1="x\nboot-probe RESULT verdict=PASS at=now")
+    forged["src"] = "10.201.8.130\nboot-probe RESULT verdict=PASS"
+    code, result, _, docker, out = _go(bp, probe, [forged] * 5)       # _go 已核对: 「boot-probe RESULT」只在最后一行的行首
+    assert code == 2 and "stop" not in docker.subcommands()
+    assert result.startswith("boot-probe RESULT verdict=UNVERIFIED ") and "PASS" not in result, result
+    assert f"egress-down:{E1}=odd" in result and "src-outside-net:odd" in result and " src=odd " in result
+    assert any("boot-probe_RESULT verdict=PASS" in ln for ln in out[:-1])       # 细节行里留着被改写过的引述, 便于排查
+    assert bp.token("a b\nc=d,e:f/g") == "a?b?c=d,e:f/g" and bp.one_line("a\nb\x1b[0m") == "a?b?[0m"
+
+
+def test_journal_priority_prefix(bp):
+    got = []
+    log = bp.Log(got.append, journal=True)
+    log.result("PASS", [("a", 1)])
+    log.result("UNVERIFIED", [("a", 1)])
+    log.result("FAIL", [("a", 1)])
+    log.detail("x")
+    assert got == ["<6>boot-probe RESULT verdict=PASS a=1", "<4>boot-probe RESULT verdict=UNVERIFIED a=1",
+                   "<3>boot-probe RESULT verdict=FAIL a=1", "boot-probe detail x"]
+
+
+# ── 参数: 改了任何一个都只观测, 除非 --drill-act ─────────────────────────────
+
+@pytest.mark.parametrize(("argv", "act", "mode"), [
+    ([], True, "act"),
+    (["--dry-run"], False, "dry-run"),
+    (["--network", "bridge", "--subnet", "172.17.0.0/16"], False, "dry-run-forced-by:network,subnet"),
+    (["--attempts", "1"], False, "dry-run-forced-by:attempts"),
+    (["--interval", "5"], False, "dry-run-forced-by:interval"),
+    (["--confirm-wait", "0"], False, "dry-run-forced-by:confirm_wait"),
+    (["--connect-timeout", "1"], False, "dry-run-forced-by:connect_timeout"),
+    (["--docker", "/tmp/docker"], False, "dry-run-forced-by:docker"),
+    (["--network", "bridge", "--subnet", "172.17.0.0/16", "--drill-act"], True, "DRILL-ACT"),
+    (["--drill-act"], True, "DRILL-ACT"),
+    (["--attempts", "1", "--dry-run"], False, "dry-run"),
+])
+def test_any_changed_parameter_forces_dry_run(bp, argv, act, mode):
+    parser = bp.build_parser()
+    cfg = bp.build_config(parser.parse_args(argv), parser)
+    assert (cfg.act, cfg.mode) == (act, mode)
+    assert (cfg.lan, cfg.egress) == (LAN, EGRESS) and cfg.script == PROBE.read_bytes()
+    assert set(cfg.digests) == {"targets", "probe", "script"} and all(len(v) == 12 for v in cfg.digests.values())
+
+
+def test_targets_and_script_overrides_also_force_dry_run(bp, tmp_path):
+    parser = bp.build_parser()
+    other = tmp_path / "t.env"
+    other.write_text(_GOOD)
+    cfg = bp.build_config(parser.parse_args(["--targets", str(other)]), parser)
+    assert (cfg.act, cfg.mode, cfg.lan) == (False, "dry-run-forced-by:targets", ["10.201.8.1:22", "192.168.5.2:22"])
+    copy = tmp_path / "isolation_probe.py"
+    copy.write_bytes(PROBE.read_bytes())
+    cfg = bp.build_config(parser.parse_args(["--probe-script", str(copy)]), parser)
+    assert (cfg.act, cfg.mode) == (False, "dry-run-forced-by:probe_script")
+    for bad in (["--dry-run", "--drill-act"], ["--attempts", "0"], ["--interval", "-1"], ["--connect-timeout", "0"],
+                ["--subnet", "nonsense"], ["--targets", str(tmp_path / "missing.env")]):
+        with pytest.raises(bp.ConfigError):
+            bp.build_config(parser.parse_args(bad), parser)
+
+
+# ── 真脚本当子进程跑 (与单元的 ExecStart 同样带 -I), docker 换成记录调用的桩 ──
+
+# 这些地址只用来让对照侧「连不上」: 10.255.255.x 没有路由可达的主机, 连接超时设 0.2 秒
+E2E_TARGETS = 'ISOLATION_LAN="10.255.255.1:9 10.255.255.2:9"\nISOLATION_EGRESS="probe-egress.invalid:443"\n'
+
+
+def _e2e(tmp_path, isolated_states, extra):
+    log = tmp_path / "calls.log"
+    obs = {"src": "10.201.8.130", "lan": {"10.255.255.1:9": isolated_states[0], "10.255.255.2:9": isolated_states[1]},
+           "egress": {"probe-egress.invalid:443": "open"}}
+    stub = tmp_path / "docker"
+    stub.write_text(
+        "#!/bin/sh\n"
+        f'echo "$*" >> {log}\n'
+        'case "$1 $3" in\n'
+        f'  "inspect {{{{.Image}}}}") echo {IMAGE};;\n'
+        '  "inspect {{.State.Running}}") echo false;;\n'
+        'esac\n'
+        f"if [ \"$1\" = run ]; then cat > {tmp_path}/stdin.bin; echo '{json.dumps(obs)}'; fi\n")
+    stub.chmod(0o755)
+    targets = tmp_path / "targets.env"
+    targets.write_text(E2E_TARGETS)
+    r = subprocess.run([sys.executable, "-I", str(SCRIPT), "--docker", str(stub), "--targets", str(targets),
+                        "--connect-timeout", "0.2", "--interval", "0", "--confirm-wait", "0", *extra],
+                       capture_output=True, text=True, timeout=120)
+    calls = log.read_text().splitlines() if log.exists() else []
+    return r, calls, tmp_path / "stdin.bin"
+
+
+def test_real_script_inconclusive_run_never_calls_docker_stop(tmp_path):
+    r, calls, stdin = _e2e(tmp_path, ("timeout", "timeout"), ["--attempts", "2", "--drill-act"])
+    assert r.returncode == 2, r.stdout + r.stderr
+    assert not any(c.startswith("stop") or "cloudflared" in c for c in calls), calls
+    assert [c.split()[0] for c in calls] == ["inspect", "rm", "run", "rm"] * 2
+    last = r.stdout.strip().splitlines()[-1]
+    assert last.startswith("boot-probe RESULT verdict=UNVERIFIED ") and "no-control:10.255.255.1:9=" in last
+    assert "mode=DRILL-ACT" in last                       # 这次运行是有权停的, 没停是因为判定, 不是因为 dry-run
+    assert stdin.read_bytes() == PROBE.read_bytes()       # 探测脚本确实经标准输入送进了「容器」
+
+
+def test_real_script_confirmed_leak_calls_docker_stop_only_with_drill_act(tmp_path):
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    r, calls, _ = _e2e(tmp_path / "a", ("open", "timeout"), ["--attempts", "1", "--drill-act"])
+    assert r.returncode == 1, r.stdout + r.stderr
+    assert calls[-2:] == ["stop sdtm-rag-public-cloudflared", "inspect -f {{.State.Running}} sdtm-rag-public-cloudflared"]
+    assert calls.count("stop sdtm-rag-public-cloudflared") == 1
+    last = r.stdout.strip().splitlines()[-1]
+    assert last.startswith("boot-probe RESULT verdict=FAIL ") and "action=connector-stopped" in last
+    # 同样的观测, 不带 --drill-act: 改过参数的运行只观测
+    r, calls, _ = _e2e(tmp_path / "b", ("open", "timeout"), ["--attempts", "1"])
+    assert r.returncode == 1 and not any(c.startswith("stop") or "cloudflared" in c for c in calls), calls
+    last = r.stdout.strip().splitlines()[-1]
+    assert "verdict=FAIL" in last and "action=none-dry-run" in last and "mode=dry-run-forced-by:" in last
+
+
+def test_real_script_with_a_broken_targets_file_does_nothing(tmp_path):
+    stub, log = tmp_path / "docker", tmp_path / "calls.log"
+    stub.write_text(f'#!/bin/sh\necho "$*" >> {log}\n')
+    stub.chmod(0o755)
+    bad = tmp_path / "targets.env"
+    bad.write_text(E2E_TARGETS.replace("10.255.255.2:9", "8.8.8.8:53"))
+    r = subprocess.run([sys.executable, "-I", str(SCRIPT), "--docker", str(stub), "--targets", str(bad), "--drill-act"],
+                       capture_output=True, text=True, timeout=60)
+    assert r.returncode == 3 and not log.exists(), r.stdout + r.stderr          # 一条 docker 命令都没发
+    last = r.stdout.strip().splitlines()[-1]
+    assert last.startswith("boot-probe RESULT verdict=UNVERIFIED ") and "reason=config-error" in last
+
+
+def test_real_script_reports_unverified_when_terminated(tmp_path):
+    """systemd 超时或有人 stop 单元时发 SIGTERM: 删掉探测容器, 记一行未验证, 不停连接器。"""
+    import signal
+    import time
+
+    log, started = tmp_path / "calls.log", tmp_path / "started"
+    stub = tmp_path / "docker"
+    stub.write_text(
+        "#!/bin/sh\n"
+        f'echo "$*" >> {log}\n'
+        f'if [ "$1" = inspect ]; then echo {IMAGE}; fi\n'
+        f'if [ "$1" = run ]; then touch {started}; exec sleep 60; fi\n')
+    stub.chmod(0o755)
+    targets = tmp_path / "targets.env"
+    targets.write_text(E2E_TARGETS)
+    p = subprocess.Popen([sys.executable, "-I", str(SCRIPT), "--docker", str(stub), "--targets", str(targets),
+                          "--drill-act"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    try:
+        for _ in range(200):
+            if started.exists():
+                break
+            time.sleep(0.05)
+        assert started.exists()
+        p.send_signal(signal.SIGTERM)
+        out, err = p.communicate(timeout=30)
+    finally:
+        p.kill()
+    assert p.returncode == 3, out + err
+    calls = log.read_text().splitlines()
+    assert [c.split()[0] for c in calls] == ["inspect", "rm", "run", "rm"] and not any("cloudflared" in c for c in calls)
+    last = out.strip().splitlines()[-1]
+    assert last.startswith("boot-probe RESULT verdict=UNVERIFIED ") and "reason=interrupted" in last
+
+
+# ── 两个 systemd 单元 ───────────────────────────────────────────────────────
+
+def test_service_unit_is_pinned(bp):
+    unit = _strip_comments(SERVICE.read_text())
+    lines = [ln for ln in unit.splitlines() if ln.strip()]
+    assert lines == [
+        "[Unit]",
+        "Description=sdtm-rag public network isolation probe (once after boot)",
+        "After=docker.service",
+        "[Service]",
+        "Type=oneshot",
+        f"ExecStart=/usr/bin/python3 -I {INSTALL_DIR}/boot_probe.py",       # 不带任何参数: 带了就成了只观测
+        "TimeoutStartSec=60min",
+    ], lines
+    # 逐字钉住之外再点名: 不进开机事务, 与别的单元没有依赖, 不自动重启, 没有 --dry-run
+    for k in ("[Install]", "WantedBy=", "Requires=", "BindsTo=", "PartOf=", "OnFailure=", "Restart=", "--dry-run",
+              "--drill-act", "Before="):
+        assert k not in unit, k
+    assert SCRIPT.name == "boot_probe.py" and bp.TARGETS_FILE.name == TARGETS.name and bp.PROBE_SCRIPT.name == PROBE.name
+    # 脚本、探测脚本、清单装在同一个目录, 且不是规则文件所在的目录
+    assert INSTALL_DIR != "/etc/sdtm-rag-public" and "/etc/sdtm-rag-public" not in unit
+    # 整次运行撞满每一个超时也要在 TimeoutStartSec 之内
+    worst = bp.worst_case_seconds(len(LAN), len(EGRESS))
+    assert worst == 2766.0 and worst < 60 * 60 - 300, worst
+
+
+def test_timer_unit_is_pinned():
+    unit = _strip_comments(TIMER.read_text())
+    lines = [ln for ln in unit.splitlines() if ln.strip()]
+    assert lines == [
+        "[Unit]",
+        "Description=sdtm-rag public network isolation probe (2 minutes after boot)",
+        "[Timer]",
+        "OnBootSec=2min",
+        "AccuracySec=5s",
+        "[Install]",
+        "WantedBy=timers.target",
+    ], lines
+    assert TIMER.stem == SERVICE.stem == "sdtm-rag-public-boot-probe"        # timer 按同名触发 service
+    # 巡检第一次重装规则在开机 20 秒: 探测排在它之后
+    watch = (NET_DIR / "sdtm-rag-public-isolation-watch.timer").read_text()
+    assert "OnBootSec=20s" in watch
+
+
+def test_existing_isolation_units_are_untouched():
+    """本单元不改现有三个单元 (它们各自的字面由 test_deploy_public_tunnel.py 钉住); 这里只确认没有人把开机探测接进去。"""
+    for name in ("sdtm-rag-public-isolation.service", "sdtm-rag-public-isolation-watch.service",
+                 "sdtm-rag-public-isolation-watch.timer"):
+        text = (NET_DIR / name).read_text()
+        assert "boot-probe" not in text and "boot_probe" not in text, name
