@@ -54,7 +54,7 @@ M = [  # (编号, 文件, old, new, 说明)
  ("M31", "server/structured_answer.py", "    lookup = None\n    if attribute_facts:", "    lookup = None\n    if not attribute_facts:", "工厂把开关方向接反"),
  ("M32", "server/structured_answer.py", "                           also_ok=tuple(sorted(group_sizes[c.subject] - {c.value})))", "                           also_ok=())", "属性表触发时不把各组大小交给计数闸 (子集计数又会被当成说错的总数)"),
  ("M33", "server/grounding.py", "            if n in also_ok:", "            if False:", "计数闸不看允许的子集计数"),
- ("M34", "server/structured_answer.py", "        counts = [\n            CheckableCount(c.subject, c.kind, c.value,", "        counts = [c for c in base.checkable_counts if not (c.kind == \"variables\" and c.subject in group_sizes)] or [\n            CheckableCount(c.subject, c.kind, c.value,", "属性表触发时整条撤掉总数核对 (审查 M4 指出的旧做法)"),
+ ("M34", "server/structured_answer.py", "            if c.kind == \"variables\" and c.subject in group_sizes else c\n            for c in base.checkable_counts\n        ]", "            if c.kind == \"variables\" and c.subject in group_sizes else c\n            for c in base.checkable_counts\n            if not (c.kind == \"variables\" and c.subject in group_sizes)\n        ]", "属性表触发时整条撤掉总数核对 (审查 M4 指出的旧做法)"),
  # ── 独立审查 H1: 新功能进引擎之后的接线 ──
  ("M35", "server/rag.py", "            return self._add_generic_var_usage(query, merged, where, k, q_ret, q_emb)", "            return merged", "retrieve() 不再调用 F-1 通道"),
  ("M36", "server/rag.py", "                chunks = self._spec_seat_chunks(\n                    query, rel_path, n, query_embedding=query_embedding\n                )", "                chunks = self._lookup_chunks_for_file(\n                    query, rel_path, n, query_embedding=query_embedding\n                )", "S1 循环绕过按题面选席"),
@@ -84,7 +84,10 @@ def head_bytes(path):
 print("| # | 变异 | 结果 | pytest summary | 红的用例 (前 4) | 第一条失败信息 |")
 print("|---|---|---|---|---|---|")
 survived = []
+ONLY = set(sys.argv[1:])          # 可选: 只跑指定编号 (调试变异本身时用)
 for mid, path, old, new, why in M:
+    if ONLY and mid not in ONLY:
+        continue
     p = Path(path)
     orig = p.read_bytes()
     if orig != head_bytes(path):

@@ -88,6 +88,12 @@ def test_table_reaches_domain_by_long_name(on):
     assert "  - LB — Core = Req (6): STUDYID, DOMAIN, USUBJID, LBSEQ, LBTESTCD, LBTEST" in _lines(facts)
 
 
+def test_four_domain_query_is_blocked_by_the_domain_cap_not_by_another_guard(on):
+    """上面那条「超过 3 个域不出表」的输入要有分辨力: 去掉一个域, 同样的句子就该出表。"""
+    three = on.resolve("Which variables are Required in the DM, AE and CM domains?")
+    assert three is not None and three.text_block.count("variables grouped by Core") == 3
+
+
 def test_table_fires_for_exactly_three_domains(on):
     """上限是 3 个域 (含): 恰好 3 个要出表, 4 个不出 (见 test_table_does_not_fire)。"""
     facts = on.resolve("Which variables are Required in the DM, AE and CM domains?")
@@ -139,7 +145,9 @@ def test_table_failure_keeps_the_legacy_facts(on, off, monkeypatch):
     "What is the Core designation of AESEV in the AE domain?",   # 点了域专属变量 = 变量题
     "Which variables are Required?",                             # 没有认出域
     "What does Core = Exp mean in the LB domain?",               # 没有变量集合提问
-    "Which variables are Required in DM, AE, CM and EX?",        # 超过 3 个域
+    # 超过 3 个域。题面必须带域的语境词 —— 否则是语境守卫把它挡下的, 域数上限这条就没人在测
+    # (变异「去掉上限」曾因此存活)。
+    "Which variables are Required in the DM, AE, CM and EX domains?",
 ])
 def test_table_does_not_fire(on, query):
     facts = on.resolve(query)
