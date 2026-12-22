@@ -359,3 +359,10 @@ sh $E/hash_check.sh $TAG https://sdtm.bojiang.org <私有站根 URL>; VMS < $E/p
 .venv/bin/python $E/live_ask.py <输出目录> https://sdtm.bojiang.org '<题号>=<题面>'   # 每题花公开站 1 道免费额度
 sh $E/gitea.sh POST /repos/bojiang/sdtm-rag/actions/workflows/sdtm-rag.yml/dispatches '<正文见第 3 / 5 步>'   # 各一次
 ```
+
+## 推送前扫描 (本记录的提交; 给收尾推送用, 本段没有推送)
+
+对本地未推送的 3 个记录提交 (`origin/main..HEAD`) 预先跑了一遍 `p3_ui_byok_merge_prepush_scan.py`: **拦截项 6**, 全部是「白名单外邮箱」, 落在 3 份 CI 原始日志 (`ci_run361_job729.log`、`ci_run362_job731.log`、`ci_run363_job733.log`) 里, 各 2 处, 形状都是 `…@github.com`。
+它们是 checkout 步骤配置的 git 地址改写前缀 (`url.<镜像仓库>.insteadOf <组织>@github.com:`), 不是邮箱 —— 与 12 的 `deploy_r3/DEPLOY.md` 记下的那 4 处是同一种, 当时的处理是原始日志保持原样不改。
+home 路径、账号名、全名、邮箱原值、`.env` 取值都是 0; 密钥形状 0; PNG 2 张 (公开站页面截图, 侧栏有站点本来就公开显示的作者署名), 元数据块 0、原始字节里本机标识 0。pre-commit 红线闸三次提交都是 CLEAN。
+**这 6 处要不要放行由协调方在收尾推送时定**, 执行会话没有自己放行 (也没有推送)。
