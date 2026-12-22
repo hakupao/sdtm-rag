@@ -39,7 +39,7 @@ with sync_playwright() as p:
     if dry:
         print("dry: 没有提问"); b.close(); sys.exit(0)
     for n, (qid, q) in enumerate(qs.items()):
-        if n:                                        # 每题一个新会话 (不带上一题的历史)
+        if n:                                        # ⚠ 2026-12-22 实跑发现: 重新打开首页不是新会话 —— 页面会从本地存储恢复上一段对话, 第二题带着第一题的历史。下次用时改成每题一个新的浏览器上下文, 并等发送按钮退出「停止」状态再抓页面
             pg.goto(url, wait_until="networkidle"); pg.wait_for_timeout(600)
         turns0 = pg.evaluate("document.querySelectorAll('.turn').length"); n0 = len(streams)
         pg.fill("#input", q); pg.press("#input", "Enter")
