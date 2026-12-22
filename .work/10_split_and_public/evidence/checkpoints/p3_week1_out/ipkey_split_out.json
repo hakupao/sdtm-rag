@@ -1,0 +1,1 @@
+{"own_egress_addrs_given": 1, "by_day_ipkey": [["2026-12-10", "K1", 19], ["2026-12-18", "K1", 2], ["2026-12-18", "K2", 1], ["2026-12-21", "K2", 1]], "label_is_own_egress": {"K1": true, "K2": false}, "label_is_v6": {"K1": false, "K2": false}, "visitors_by_day [day, cookies, sum, max]": [["2026-12-10", 9, 19, 5], ["2026-12-18", 3, 3, 1], ["2026-12-21", 1, 1, 1]]}

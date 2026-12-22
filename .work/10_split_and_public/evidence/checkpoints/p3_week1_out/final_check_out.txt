@@ -1,0 +1,22 @@
+[T] 2026-12-22T08:27:15Z
+== /opt/sdtm-rag-public (与开头那次对比) ==
+/opt/sdtm-rag-public/.env|f|1112|2026-11-29 01:21:50.7665289300|310299|600|root:root
+/opt/sdtm-rag-public/cloudflared|d|4096|2026-11-29 12:37:14.6668761440|262187|700|root:root
+/opt/sdtm-rag-public|d|4096|2026-11-29 12:37:14.6656956320|263291|700|root:root
+== 容器 ==
+/sdtm-rag-public-api status=running health=healthy started=2026-12-18T03:46:37.277582813Z restarts=0 oom=false
+/sdtm-rag-public-cloudflared status=running health=n/a started=2026-12-14T00:47:29.558866083Z restarts=0 oom=false
+29
+29
+0
+== 额度库文件 (大小|修改时间) ==
+quota.sqlite-shm|32768|2026-12-21 10:25:06.3061856610
+quota.sqlite-wal|271952|2026-12-21 10:24:44.8448530990
+quota.sqlite|40960|2026-12-18 12:46:36.7568843160
+== quota_db_path 设置 (非密钥) 与数据根里的 .md 文件数 ==
+quota_db_path=
+0
+7
+0
+== 健康检查 (容器内, 不计数) ==
+200
