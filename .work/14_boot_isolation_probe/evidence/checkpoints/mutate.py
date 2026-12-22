@@ -1,6 +1,6 @@
 """开机探测的变异验证 (docs/RULES.md 规则 5)。把一道防线拆掉, 确认测试变红, 记下 summary 行与失败信息。
 
-    .venv/bin/python .work/13_boot_isolation_probe/evidence/checkpoints/mutate.py > <输出>.md
+    .venv/bin/python .work/14_boot_isolation_probe/evidence/checkpoints/mutate.py > <输出>.md
 
 守的几条 (规则 5 记过的栽法):
   - 开跑前工作区必须干净, 基线必须全绿;

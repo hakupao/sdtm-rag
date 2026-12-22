@@ -1,8 +1,8 @@
 # 设计：虚拟机每次开机后自动跑一次隔离探测
 
-> 状态（2026-12-22）：设计、实现、测试已完成；独立审查（`code-reviewer`）结论与处理见 `.work/13_boot_isolation_probe/evidence/checkpoints/`（`REVIEW_code-reviewer_v1.md`、`REVIEW_handling.md`）。**还没有装到虚拟机**，装机是生产改动，要主人另行同意。
+> 状态（2026-12-22）：设计、实现、测试已完成；独立审查（`code-reviewer`）结论与处理见 `.work/14_boot_isolation_probe/evidence/checkpoints/`（`REVIEW_code-reviewer_v1.md`、`REVIEW_handling.md`）。**还没有装到虚拟机**，装机是生产改动，要主人另行同意。
 > 立项：主人 2026-12-22 对「『每次开机后自动跑一次隔离探测』要立项吗？」回答「立项，排在演练之后」（经协调方转达）。
-> 出处：全站封顶与紧急开关演练方案第 5.2 节（不在仓库里）。工作目录 `.work/13_boot_isolation_probe/`。
+> 出处：全站封顶与紧急开关演练方案第 5.2 节（不在仓库里）。工作目录 `.work/14_boot_isolation_probe/`。
 > 本文写的线上事实都取自留档（`.work/12_content_polish/evidence/deploy_r3/DEPLOY.md`、`deploy/README.md`、演练执行记录），
 > 这一段没有进过部署机。真机上才能确认的事列在第 11 节。
 
@@ -104,7 +104,7 @@
 ## 6. 误停连接器的路径，各自怎么防
 
 停连接器在脚本里只有一个调用点。下表除第 11、12 行靠装机 / 卸载步骤保证之外，每一行都有对应的测试（`tests/test_boot_isolation_probe.py`）；
-带 ★ 的做过变异验证（把防线拆掉，确认测试变红；52 个变异的结果在 `.work/13_boot_isolation_probe/evidence/checkpoints/mutation.md`，
+带 ★ 的做过变异验证（把防线拆掉，确认测试变红；52 个变异的结果在 `.work/14_boot_isolation_probe/evidence/checkpoints/mutation.md`，
 其中 12 个是独立审查者找出的、当时没有测试能抓住的，现在都能抓住）。
 
 | # | 误停的路径 | 防法 |

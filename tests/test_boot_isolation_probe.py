@@ -322,6 +322,7 @@ class FakeDocker:
         self.stop_states, self.stops, self.run_timeout = list(stop_states), 0, run_timeout
         self.events = events if events is not None else []
         self.stop_raises = stop_raises
+        self.wrong_timeouts = []        # 跑完由 check_timeouts 断言为空 (在这里直接 assert 的话, 异常会被脚本自己的兜底吞掉)
 
     def __call__(self, argv, input=None, timeout=None):   # noqa: A002
         self.calls.append(list(argv))
@@ -329,7 +330,8 @@ class FakeDocker:
         self.events.append(sub)
         # 每条命令的超时都钉字面值: inspect / rm 30 秒, stop 60 秒, 探测容器 = 4 秒 × 目标数 + 60 秒
         want = {"inspect": 30.0, "rm": 30.0, "stop": 60.0, "run": self.run_timeout}[sub]
-        assert timeout == want, (argv[:3], timeout, want)
+        if timeout != want:
+            self.wrong_timeouts.append((sub, timeout, want))
         if sub == "inspect" and argv[3] == "{{.Image}}":
             if self.isolated and self.isolated[0] == "no-container":
                 self.isolated.pop(0)
@@ -358,6 +360,9 @@ class FakeDocker:
 
     def subcommands(self):
         return [c[1] for c in self.calls]
+
+    def check_timeouts(self):
+        assert self.wrong_timeouts == [], f"docker 命令的超时不对 (子命令, 实际, 应为): {self.wrong_timeouts}"
 
 
 def _cfg(bp, **kw):
@@ -389,6 +394,7 @@ def _go(bp, probe, isolated, controls=None, stop_states=("false",), write=None, 
                              log=bp.Log(write or out.append, journal=False), clock=lambda: 1798000000.0,
                              booted=lambda: "2026-12-22T00:47:12Z", shield=lambda: events.append("SHIELD"))
     docker.phases = phases
+    docker.check_timeouts()
     if write is None:
         results = [ln for ln in out if "boot-probe RESULT" in ln]           # 这几个字只许出现在结果行 (行首)
         assert len(results) == 1 and out[-1] == results[0] and results[0].startswith("boot-probe RESULT verdict="), out
@@ -614,6 +620,7 @@ def test_default_control_probes_every_lan_target_with_the_connect_timeout(bp, pr
     docker = FakeDocker(bp, [CLEAN_OBS])
     code = bp.run_boot_probe(_cfg(bp), Recorder, run=docker, sleep=lambda s: None, log=bp.Log(lambda s: None, journal=False),
                              shield=lambda: None)
+    docker.check_timeouts()
     assert code == 0 and seen == [([T1, T2], [], 4.0)] * 2           # 之前、之后各一次; 全部内网目标; 不探外网; 4 秒
 
 
@@ -627,9 +634,10 @@ def test_default_control_really_connects(bp, probe):
         target = f"127.0.0.1:{srv.getsockname()[1]}"
         obs = {"src": SRC_IN, "lan": {target: "timeout"}, "egress": {E1: "open"}}
         out = []
-        code = bp.run_boot_probe(_cfg(bp, lan=[target], connect_timeout=2.0), probe,
-                                 run=FakeDocker(bp, [obs], run_timeout=64.0), sleep=lambda s: None,
+        docker = FakeDocker(bp, [obs], run_timeout=64.0)             # 2 秒 × (1 个内网 + 1 个外网目标) + 60 秒
+        code = bp.run_boot_probe(_cfg(bp, lan=[target], connect_timeout=2.0), probe, run=docker, sleep=lambda s: None,
                                  log=bp.Log(out.append, journal=False), shield=lambda: None)
+        docker.check_timeouts()
     assert code == 0 and out[-1].startswith("boot-probe RESULT verdict=PASS "), out
     assert any(f"{target}: 隔离侧 timeout, 对照侧 open" in ln for ln in out)
 

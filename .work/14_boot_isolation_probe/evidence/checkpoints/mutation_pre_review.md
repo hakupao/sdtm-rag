@@ -3,7 +3,7 @@
 复跑命令（工作区必须干净；约 3–4 分钟；结果写到标准输出）：
 
 ```sh
-.venv/bin/python .work/13_boot_isolation_probe/evidence/checkpoints/mutate.py > <输出>.md
+.venv/bin/python .work/14_boot_isolation_probe/evidence/checkpoints/mutate.py > <输出>.md
 ```
 
 脚本的自我保护：开跑前工作区必须干净、基线必须全绿；每个变异前比对磁盘 sha256 与冻结的基线；变异写入后回读，sha256 必须变了且新内容在文件里；
