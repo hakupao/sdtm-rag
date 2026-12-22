@@ -1,0 +1,43 @@
+{
+ "id": "A01",
+ "kind": "chunk_id_any",
+ "question": "RELREC 里做数据集级关系（不写 USUBJID、不写 IDVARVAL）的时候，IDVAR 能填 --SEQ 吗？为什么？",
+ "finish_reason": "stop",
+ "prompt_tokens": 25763,
+ "completion_tokens": 1124,
+ "cost_usd": 0.00314,
+ "has_facts": false,
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "n_citations": 6,
+ "citations_unmatched": [],
+ "sources": [
+  "chapters/ch04_general_assumptions.md",
+  "chapters/ch08_relationships.md",
+  "domains/RELREC/assumptions.md",
+  "domains/RELREC/examples.md",
+  "domains/RELREC/spec.md",
+  "model/06_relationship_datasets.md"
+ ],
+ "top15": [
+  "domains/RELREC/spec.md#2",
+  "domains/RELREC/spec.md#4",
+  "domains/RELREC/spec.md#3",
+  "domains/RELREC/spec.md#6",
+  "chapters/ch04_general_assumptions.md#6",
+  "chapters/ch04_general_assumptions.md#39",
+  "chapters/ch04_general_assumptions.md#11",
+  "chapters/ch08_relationships.md#1",
+  "model/06_relationship_datasets.md#1",
+  "domains/RELREC/assumptions.md#0",
+  "chapters/ch08_relationships.md#3",
+  "domains/RELREC/examples.md#1",
+  "chapters/ch08_relationships.md#0",
+  "chapters/ch08_relationships.md#2",
+  "domains/RELREC/assumptions.md#3"
+ ],
+ "retrieval_green": true,
+ "retrieval_detail": "期望 ['chapters/ch08_relationships.md#3'] 任一, 位次=[11]",
+ "answer": "**结论：不能。** 数据集级关系中，IDVAR 不应填 `--SEQ`。\n\n**原因：**\n\n1. **`--SEQ` 只在同一受试者、同一数据集内有意义。** SDTMIG 明确指出，由于 IDVAR 标识的是可用于合并/连接两个数据集的键，因此 `--SEQ` 不能使用，它只在某个受试者的某个数据集内才有意义，跨数据集则没有意义 [Source: domains/RELREC/assumptions.md -- item_3]，[Source: chapters/ch08_relationships.md -- 8.3.1 RELREC Dataset Relationship Example]。\n\n2. **数据集级关系需要一个跨数据集的合并键。** 数据集级关系的 IDVAR 必须是两个数据集中都存在、且可用于 merge/join 的变量名。SDTMIG 给出的典型选择是 `--GRPID`、`--SPID`、`--REFID`、`--LNKID`、`--LNKGRP` [Source: chapters/ch08_relationships.md -- 8.3.1 RELREC Dataset Relationship Example]，[Source: domains/RELREC/examples.md -- Dataset Relationship Example]。\n\n3. **数据集级关系中 USUBJID 和 IDVARVAL 为空。** SDTMIG 示例说明，因为这是数据集到数据集的关系，所以 USUBJID 与 IDVARVAL 均为 null。关系由 RELTYPE（ONE/MANY）和 IDVAR 定义，例如 TU 的 `TULNKID`（ONE）对应 TR 的 `TRLNKID`（MANY）[Source: chapters/ch08_relationships.md -- 8.3.1 RELREC Dataset Relationship Example]。\n\n**对比：** 同一受试者内的记录级关系（如 AE 与 CM 的关联）则正是使用 `--SEQ` 作为 IDVAR，并同时填写 USUBJID 和 IDVARVAL，例如 `AESEQ` 对应 IDVARVAL = 5 [Source: chapters/ch08_relationships.md -- 8.2.2 RELREC Dataset Examples]。",
+ "raw_answer": "**结论：不能。** 数据集级关系中，IDVAR 不应填 `--SEQ`。\n\n**原因：**\n\n1. **`--SEQ` 只在同一受试者、同一数据集内有意义。** SDTMIG 明确指出，由于 IDVAR 标识的是可用于合并/连接两个数据集的键，因此 `--SEQ` 不能使用，它只在某个受试者的某个数据集内才有意义，跨数据集则没有意义 [Source: domains/RELREC/assumptions.md -- item_3]，[Source: chapters/ch08_relationships.md -- 8.3.1 RELREC Dataset Relationship Example]。\n\n2. **数据集级关系需要一个跨数据集的合并键。** 数据集级关系的 IDVAR 必须是两个数据集中都存在、且可用于 merge/join 的变量名。SDTMIG 给出的典型选择是 `--GRPID`、`--SPID`、`--REFID`、`--LNKID`、`--LNKGRP` [Source: chapters/ch08_relationships.md -- 8.3.1 RELREC Dataset Relationship Example]，[Source: domains/RELREC/examples.md -- Dataset Relationship Example]。\n\n3. **数据集级关系中 USUBJID 和 IDVARVAL 为空。** SDTMIG 示例说明，因为这是数据集到数据集的关系，所以 USUBJID 与 IDVARVAL 均为 null。关系由 RELTYPE（ONE/MANY）和 IDVAR 定义，例如 TU 的 `TULNKID`（ONE）对应 TR 的 `TRLNKID`（MANY）[Source: chapters/ch08_relationships.md -- 8.3.1 RELREC Dataset Relationship Example]。\n\n**对比：** 同一受试者内的记录级关系（如 AE 与 CM 的关联）则正是使用 `--SEQ` 作为 IDVAR，并同时填写 USUBJID 和 IDVARVAL，例如 `AESEQ` 对应 IDVARVAL = 5 [Source: chapters/ch08_relationships.md -- 8.2.2 RELREC Dataset Examples]。"
+}

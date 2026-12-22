@@ -1,0 +1,48 @@
+{
+ "id": "C02",
+ "kind": "attr_filter",
+ "question": "EG 域里哪些变量是数值型的？请列全。",
+ "finish_reason": "stop",
+ "prompt_tokens": 27051,
+ "completion_tokens": 914,
+ "cost_usd": 0.00316,
+ "has_facts": true,
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "n_citations": 2,
+ "citations_unmatched": [],
+ "sources": [
+  "VARIABLE_INDEX.md",
+  "domains/EG/assumptions.md",
+  "domains/EG/examples.md",
+  "domains/EG/spec.md",
+  "domains/PR/examples.md",
+  "terminology/core/eg_part2.md",
+  "terminology/core/eg_part3.md"
+ ],
+ "top15": [
+  "domains/EG/assumptions.md#1",
+  "domains/EG/spec.md#4",
+  "domains/EG/spec.md#8",
+  "domains/EG/spec.md#17",
+  "domains/EG/examples.md#0",
+  "VARIABLE_INDEX.md#39",
+  "domains/EG/assumptions.md#0",
+  "domains/EG/spec.md#44",
+  "domains/EG/examples.md#1",
+  "domains/EG/assumptions.md#2",
+  "terminology/core/eg_part3.md#2",
+  "terminology/core/eg_part3.md#1",
+  "domains/EG/examples.md#2",
+  "domains/PR/examples.md#1",
+  "terminology/core/eg_part2.md#1"
+ ],
+ "expect_n": 9,
+ "said_expected": 9,
+ "missing": [],
+ "extra": [
+  "EGORRES"
+ ],
+ "answer": "EG 域中数值型（Type = Num）变量共 9 个：\n\n1. **EGSEQ**：Sequence Number（Identifier，Core: Req）\n2. **EGBEATNO**：ECG Beat Number（Identifier，Core: Perm）\n3. **EGSTRESN**：Numeric Result/Finding in Standard Units（Result Qualifier，Core: Perm）\n4. **EGREPNUM**：Repetition Number（Record Qualifier，Core: Perm）\n5. **VISITNUM**：Visit Number\n6. **VISITDY**：Planned Study Day of Visit\n7. **TAETORD**：Planned Order of Element within Arm\n8. **EGDY**：Study Day of ECG（Timing，Core: Perm）\n9. **EGTPTNUM**：Planned Time Point Number（Timing，Core: Perm）\n\n[Source: domains/EG/spec.md]\n\n补充说明：\n- 其余 35 个变量均为字符型（Char），包括 EGORRES，即使原始结果常为数值字符串，也按 Char 存储。\n- 对于结果值，只有 EGSTRESN 是数值型。EGSTRESN 的 CDISC Notes 规定，所有数值型检查结果都应存放于此。[Source: domains/EG/spec.md]\n- 上下文中的结构化事实未列出 VISITNUM、VISITDY、TAETORD 各自的完整定义，所以这里只给出标签。如需其 Core 等属性，需进一步查询 spec.md。",
+ "raw_answer": "EG 域中数值型（Type = Num）变量共 9 个：\n\n1. **EGSEQ**：Sequence Number（Identifier，Core: Req）\n2. **EGBEATNO**：ECG Beat Number（Identifier，Core: Perm）\n3. **EGSTRESN**：Numeric Result/Finding in Standard Units（Result Qualifier，Core: Perm）\n4. **EGREPNUM**：Repetition Number（Record Qualifier，Core: Perm）\n5. **VISITNUM**：Visit Number\n6. **VISITDY**：Planned Study Day of Visit\n7. **TAETORD**：Planned Order of Element within Arm\n8. **EGDY**：Study Day of ECG（Timing，Core: Perm）\n9. **EGTPTNUM**：Planned Time Point Number（Timing，Core: Perm）\n\n[Source: domains/EG/spec.md]\n\n补充说明：\n- 其余 35 个变量均为字符型（Char），包括 EGORRES，即使原始结果常为数值字符串，也按 Char 存储。\n- 对于结果值，只有 EGSTRESN 是数值型。EGSTRESN 的 CDISC Notes 规定，所有数值型检查结果都应存放于此。[Source: domains/EG/spec.md]\n- 上下文中的结构化事实未列出 VISITNUM、VISITDY、TAETORD 各自的完整定义，所以这里只给出标签。如需其 Core 等属性，需进一步查询 spec.md。"
+}

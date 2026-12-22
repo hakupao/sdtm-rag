@@ -1,0 +1,43 @@
+{
+ "id": "C03",
+ "kind": "attr_filter",
+ "question": "肿瘤/病灶识别（Tumor/Lesion Identification）这个域里，哪些变量是“预期要有”的，也就是列必须保留但允许有空值？",
+ "finish_reason": "length",
+ "prompt_tokens": 22237,
+ "completion_tokens": 1600,
+ "cost_usd": 0.00302,
+ "has_facts": true,
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "n_citations": 2,
+ "citations_unmatched": [],
+ "sources": [
+  "VARIABLE_INDEX.md",
+  "domains/TU/assumptions.md",
+  "domains/TU/spec.md",
+  "terminology/core/oncology_part2.md"
+ ],
+ "top15": [
+  "domains/TU/assumptions.md#1",
+  "domains/TU/spec.md#0",
+  "domains/TU/spec.md#1",
+  "domains/TU/spec.md#2",
+  "terminology/core/oncology_part2.md#2",
+  "terminology/core/oncology_part2.md#3",
+  "terminology/core/oncology_part2.md#1",
+  "VARIABLE_INDEX.md#83",
+  "domains/TU/assumptions.md#0",
+  "domains/TU/spec.md#31",
+  "domains/TU/assumptions.md#2",
+  "domains/TU/assumptions.md#3",
+  "domains/TU/spec.md#10",
+  "domains/TU/assumptions.md#6",
+  "domains/TU/spec.md#11"
+ ],
+ "expect_n": 9,
+ "said_expected": 9,
+ "missing": [],
+ "extra": [],
+ "answer": "在 TU 域中，Core 为 **Exp（Expected）** 的变量共 9 个：**TULNKID、TUORRES、TUSTRESC、TULOC、TUMETHOD、TULOBXFL、TUEVAL、VISITNUM、TUDTC** [Source: domains/TU/spec.md]。\n\n| 变量 | Label | Type | Role | Core | Controlled Terms |\n|---|---|---|---|---|---|\n| TULNKID | Link ID | Char | Identifier | Exp | — |\n| TUORRES | Tumor/Lesion ID Result | Char | Result Qualifier | Exp | — |\n| TUSTRESC | Tumor/Lesion ID Result Std. Format | Char | Result Qualifier | Exp | C123650 |\n| TULOC | Location of the Tumor/Lesion | Char | Record Qualifier | Exp | C74456 |\n| TUMETHOD | Method of Identification | Char | Record Qualifier | Exp | C85492 |\n| TULOBXFL | Last Observation Before Exposure Flag | Char | Record Qualifier | Exp | C66742 |\n| TUEVAL | Evaluator | Char | Record Qualifier | Exp | C78735 |\n| VISITNUM | 上下文中未提供其 Label/Type/Role | — | — | Exp | — |\n| TUDTC | Date/Time of Tumor/Lesion Identification | Char | Timing | Exp | ISO 8601 datetime or interval |\n\n[Source: VARIABLE_INDEX.md, TU 分组表；Controlled Terms 参见 domains/TU/spec.md]\n\n补充说明：\n\n- **关于“允许空值”的含义**：检索到的上下文只给出了各变量的 Core 值，没有给出 Exp 的正式定义。“列必须保留、值可为空”是 SDTMIG 中对 Expected ",
+ "raw_answer": "在 TU 域中，Core 为 **Exp（Expected）** 的变量共 9 个：**TULNKID、TUORRES、TUSTRESC、TULOC、TUMETHOD、TULOBXFL、TUEVAL、VISITNUM、TUDTC** [Source: domains/TU/spec.md]。\n\n| 变量 | Label | Type | Role | Core | Controlled Terms |\n|---|---|---|---|---|---|\n| TULNKID | Link ID | Char | Identifier | Exp | — |\n| TUORRES | Tumor/Lesion ID Result | Char | Result Qualifier | Exp | — |\n| TUSTRESC | Tumor/Lesion ID Result Std. Format | Char | Result Qualifier | Exp | C123650 |\n| TULOC | Location of the Tumor/Lesion | Char | Record Qualifier | Exp | C74456 |\n| TUMETHOD | Method of Identification | Char | Record Qualifier | Exp | C85492 |\n| TULOBXFL | Last Observation Before Exposure Flag | Char | Record Qualifier | Exp | C66742 |\n| TUEVAL | Evaluator | Char | Record Qualifier | Exp | C78735 |\n| VISITNUM | 上下文中未提供其 Label/Type/Role | — | — | Exp | — |\n| TUDTC | Date/Time of Tumor/Lesion Identification | Char | Timing | Exp | ISO 8601 datetime or interval |\n\n[Source: VARIABLE_INDEX.md, TU 分组表；Controlled Terms 参见 domains/TU/spec.md]\n\n补充说明：\n\n- **关于“允许空值”的含义**：检索到的上下文只给出了各变量的 Core 值，没有给出 Exp 的正式定义。“列必须保留、值可为空”是 SDTMIG 中对 Expected "
+}

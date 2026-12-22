@@ -1,0 +1,46 @@
+{
+ "id": "C01",
+ "kind": "attr_filter",
+ "question": "Medical History 数据集里，哪些变量属于时间类变量？",
+ "finish_reason": "stop",
+ "prompt_tokens": 21072,
+ "completion_tokens": 1522,
+ "cost_usd": 0.00287,
+ "has_facts": true,
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "n_citations": 4,
+ "citations_unmatched": [],
+ "sources": [
+  "VARIABLE_INDEX.md",
+  "domains/FA/examples.md",
+  "domains/MH/assumptions.md",
+  "domains/MH/examples.md",
+  "domains/MH/spec.md"
+ ],
+ "top15": [
+  "domains/MH/assumptions.md#1",
+  "domains/MH/spec.md#18",
+  "domains/MH/spec.md#19",
+  "domains/MH/spec.md#20",
+  "VARIABLE_INDEX.md#49",
+  "domains/MH/examples.md#0",
+  "domains/MH/assumptions.md#4",
+  "domains/MH/assumptions.md#0",
+  "domains/MH/spec.md#21",
+  "domains/MH/examples.md#1",
+  "domains/MH/assumptions.md#3",
+  "domains/MH/spec.md#22",
+  "domains/MH/spec.md#27",
+  "domains/FA/examples.md#2",
+  "domains/MH/spec.md#10"
+ ],
+ "expect_n": 9,
+ "said_expected": 9,
+ "missing": [],
+ "extra": [
+  "MHEVDTYP"
+ ],
+ "answer": "在 MH 域中，**Role = Timing** 的变量共 9 个：TAETORD、EPOCH、MHDTC、MHSTDTC、MHENDTC、MHDY、MHENRF、MHENRTPT、MHENTPT。[Source: domains/MH/spec.md; VARIABLE_INDEX.md — MH — Medical History (Events)]\n\n| 变量 | Label | Type | Role | Core | Controlled Terms |\n|---|---|---|---|---|---|\n| TAETORD | Planned Order of Element within Arm | Num | Timing | Perm | — |\n| EPOCH | Epoch | Char | Timing | Perm | (EPOCH) C99079 |\n| MHDTC | Date/Time of History Collection | Char | Timing | Perm | ISO 8601 datetime or interval |\n| MHSTDTC | Start Date/Time of Medical History Event | Char | Timing | Perm | ISO 8601 datetime or interval |\n| MHENDTC | End Date/Time of Medical History Event | Char | Timing | Perm | ISO 8601 datetime or interval |\n| MHDY | Study Day of History Collection | Num | Timing | Perm | — |\n| MHENRF | End Relative to Reference Period | Char | Timing | Perm | C66728 |\n| MHENRTPT | End Relative to Reference Time Point | Char | Timing | Perm | C66728 |\n| MHENTPT | End Reference Time Point | Char | Timing | Perm | — |\n\n[Source: domains/MH/spec.md — TAETORD, EPOCH, MHDTC, MHSTDTC, MHENDTC; VARIABLE_INDEX.md — MH — Medical History (Events)]\n\n补充说明：\n- MHEVDTYP 的 Role 是 Variable Qualifier，不属于 Timing 类。它说明 MHSTDTC 和/或 MHENDTC 所依据的事件方面（如 DIAGNOSIS、SYMPTOMS），但本身不是时间变量。[Source: domains/MH/spec.md — MHEVDTYP]\n- MHENRF 和 MHENRTPT 的用法可参考示例：Example 1 中 MHENRTPT 根据 \"Ongoing\" 的回答填写为 ONGOING 或 BEFORE，MHENTPT 给出该参考时间点的日期；Example 2 中 MHENRF 根据 \"Ongoing at Study Start\" 的回答填写为 DURING/AFTER 或 BEFORE。[Source: domains/MH/examples.md — Example 1, Example 2]\n- 知识库中未提供 MHENTPT 的受控术语，也未给出 TAETORD 的 CT 信息。",
+ "raw_answer": "在 MH 域中，**Role = Timing** 的变量共 9 个：TAETORD、EPOCH、MHDTC、MHSTDTC、MHENDTC、MHDY、MHENRF、MHENRTPT、MHENTPT。[Source: domains/MH/spec.md; VARIABLE_INDEX.md — MH — Medical History (Events)]\n\n| 变量 | Label | Type | Role | Core | Controlled Terms |\n|---|---|---|---|---|---|\n| TAETORD | Planned Order of Element within Arm | Num | Timing | Perm | — |\n| EPOCH | Epoch | Char | Timing | Perm | (EPOCH) C99079 |\n| MHDTC | Date/Time of History Collection | Char | Timing | Perm | ISO 8601 datetime or interval |\n| MHSTDTC | Start Date/Time of Medical History Event | Char | Timing | Perm | ISO 8601 datetime or interval |\n| MHENDTC | End Date/Time of Medical History Event | Char | Timing | Perm | ISO 8601 datetime or interval |\n| MHDY | Study Day of History Collection | Num | Timing | Perm | — |\n| MHENRF | End Relative to Reference Period | Char | Timing | Perm | C66728 |\n| MHENRTPT | End Relative to Reference Time Point | Char | Timing | Perm | C66728 |\n| MHENTPT | End Reference Time Point | Char | Timing | Perm | — |\n\n[Source: domains/MH/spec.md — TAETORD, EPOCH, MHDTC, MHSTDTC, MHENDTC; VARIABLE_INDEX.md — MH — Medical History (Events)]\n\n补充说明：\n- MHEVDTYP 的 Role 是 Variable Qualifier，不属于 Timing 类。它说明 MHSTDTC 和/或 MHENDTC 所依据的事件方面（如 DIAGNOSIS、SYMPTOMS），但本身不是时间变量。[Source: domains/MH/spec.md — MHEVDTYP]\n- MHENRF 和 MHENRTPT 的用法可参考示例：Example 1 中 MHENRTPT 根据 \"Ongoing\" 的回答填写为 ONGOING 或 BEFORE，MHENTPT 给出该参考时间点的日期；Example 2 中 MHENRF 根据 \"Ongoing at Study Start\" 的回答填写为 DURING/AFTER 或 BEFORE。[Source: domains/MH/examples.md — Example 1, Example 2]\n- 知识库中未提供 MHENTPT 的受控术语，也未给出 TAETORD 的 CT 信息。"
+}

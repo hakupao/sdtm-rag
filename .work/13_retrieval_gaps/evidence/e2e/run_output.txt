@@ -1,0 +1,30 @@
+28 题; 模型 anthropic/claude-haiku-5-5; 单价 in/out = 0.1/0.5 美元每百万 token
+h1_13  finish=stop   in/out=18312/1184 assumptions.md §4.5.3 位次=[1] | 引用 12 对不上 0 | 计数闸违例 0
+h2_01  finish=stop   in/out=23377/503 期望 1 说到 1 缺 [] 多 0 | 引用 3 对不上 0 | 计数闸违例 0
+h2_02  finish=stop   in/out=17433/452 期望 1 说到 1 缺 [] 多 5 | 引用 2 对不上 0 | 计数闸违例 0
+h2_03  finish=stop   in/out=18356/1273 期望 16 说到 16 缺 [] 多 8 | 引用 4 对不上 0 | 计数闸违例 0
+h2_04  finish=stop   in/out=21519/1147 期望 16 说到 16 缺 [] 多 0 | 引用 3 对不上 0 | 计数闸违例 0
+h2_05  finish=stop   in/out=23162/827 期望 4 说到 4 缺 [] 多 3 | 引用 6 对不上 0 | 计数闸违例 0
+h2_06  finish=stop   in/out=24816/896 期望 6 说到 6 缺 [] 多 0 | 引用 4 对不上 0 | 计数闸违例 0
+h2_07  finish=length in/out=19401/1600 期望 12 说到 9 缺 ['EXELTM', 'EXRFTDTC', 'EXTPTREF'] 多 0 | 引用 8 对不上 0 | 计数闸违例 0
+h2_08  finish=stop   in/out=20804/861 期望 12 说到 12 缺 [] 多 2 | 引用 4 对不上 0 | 计数闸违例 1
+h2_09  finish=stop   in/out=19606/824 期望 7 说到 7 缺 [] 多 0 | 引用 7 对不上 0 | 计数闸违例 0
+h2_10  finish=length in/out=23468/1600 期望 16 说到 9 缺 ['AEACN', 'AEENDTC', 'AEREL', 'AESER', 'AESOC', 'AESOCCD', 'AESTDTC'] 多 0 | 引用 0 对不上 0 | 计数闸违例 0
+h2_11  finish=stop   in/out=22415/852 期望 4 说到 4 缺 [] 多 0 | 引用 5 对不上 0 | 计数闸违例 0
+h2_12  finish=stop   in/out=23374/556 期望 1 说到 1 缺 [] 多 9 | 引用 2 对不上 0 | 计数闸违例 0
+h2_13  finish=stop   in/out=20766/1039 期望 6 说到 6 缺 [] 多 4 | 引用 4 对不上 0 | 计数闸违例 0
+A01    finish=stop   in/out=25763/1124 tionships.md#3'] 任一, 位次=[11] | 引用 6 对不上 0 | 计数闸违例 0
+A03    finish=stop   in/out=24906/1393 ssumptions.md#4'] 任一, 位次=[8] | 引用 8 对不上 0 | 计数闸违例 0
+B03    finish=stop   in/out=26072/1349 sumptions.md#16'] 任一, 位次=[3] | 引用 6 对不上 0 | 计数闸违例 0
+B05    finish=stop   in/out=25938/1454 sumptions.md#40'] 任一, 位次=[4] | 引用 4 对不上 0 | 计数闸违例 0
+C01    finish=stop   in/out=21072/1522 期望 9 说到 9 缺 [] 多 1 | 引用 4 对不上 0 | 计数闸违例 0
+C02    finish=stop   in/out=27051/914 期望 9 说到 9 缺 [] 多 1 | 引用 2 对不上 0 | 计数闸违例 0
+C03    finish=length in/out=22237/1600 期望 9 说到 9 缺 [] 多 0 | 引用 2 对不上 0 | 计数闸违例 0
+C04    finish=stop   in/out=16723/1415 期望 9 说到 9 缺 [] 多 0 | 引用 10 对不上 0 | 计数闸违例 0
+C05    finish=stop   in/out=22011/1249 期望 7 说到 7 缺 [] 多 1 | 引用 4 对不上 0 | 计数闸违例 0
+C06    finish=stop   in/out=17253/950 期望 5 说到 5 缺 [] 多 1 | 引用 4 对不上 0 | 计数闸违例 0
+C07    finish=stop   in/out=21040/1409 期望 14 说到 14 缺 [] 多 0 | 引用 6 对不上 0 | 计数闸违例 0
+C08    finish=length in/out=23620/1600 期望 10 说到 10 缺 [] 多 0 | 引用 11 对不上 0 | 计数闸违例 0
+C09    finish=stop   in/out=18384/1329 期望 11 说到 11 缺 [] 多 5 | 引用 11 对不上 0 | 计数闸违例 0
+C10    finish=stop   in/out=19128/1035 期望 7 说到 7 缺 [] 多 0 | 引用 7 对不上 0 | 计数闸违例 0
+调用 28 次, 合计 0.0768 美元

@@ -51,6 +51,7 @@ M = [  # (编号, 文件, old, new, 说明)
  ("M29", "server/attribute_filter.py", "    if not (_VARIABLE_NOUN.search(query) and _SET_CUE.search(query)):\n        return None", "    if not _VARIABLE_NOUN.search(query):\n        return None", "去掉「集合提问词」这一条"),
  ("M30", "tests/test_heldout_retrieval_gaps.py", "         for it in hc.load_items(SETS / name) if it[\"kind\"] in hc.OFFLINE_KINDS]", "         for it in hc.load_items(SETS / name) if it[\"kind\"] in ()]", "常设闸的题目抽取端变空"),
  ("M31", "server/structured_answer.py", "    lookup = None\n    if attribute_facts:", "    lookup = None\n    if not attribute_facts:", "工厂把开关方向接反"),
+ ("M32", "server/structured_answer.py", "                  if not (c.kind == \"variables\" and c.subject in table_domains)]", "                  ]", "属性表触发时不撤掉域变量总数的计数核对"),
 ]
 
 

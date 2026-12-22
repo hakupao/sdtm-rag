@@ -1,0 +1,53 @@
+{
+ "id": "C09",
+ "kind": "attr_filter",
+ "question": "Protocol Deviations（治験実施計画書からの逸脱）のドメインで、任意で入れればよい変数はどれですか？",
+ "finish_reason": "stop",
+ "prompt_tokens": 18384,
+ "completion_tokens": 1329,
+ "cost_usd": 0.0025,
+ "has_facts": true,
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "n_citations": 11,
+ "citations_unmatched": [],
+ "sources": [
+  "VARIABLE_INDEX.md",
+  "domains/AE/assumptions.md",
+  "domains/DV/assumptions.md",
+  "domains/DV/examples.md",
+  "domains/DV/spec.md",
+  "domains/IE/assumptions.md",
+  "terminology/core/disposition.md",
+  "terminology/supplementary/supplementary_part2.md"
+ ],
+ "top15": [
+  "domains/DV/assumptions.md#1",
+  "domains/DV/spec.md#4",
+  "domains/DV/spec.md#5",
+  "domains/DV/spec.md#7",
+  "VARIABLE_INDEX.md#37",
+  "domains/DV/assumptions.md#2",
+  "domains/IE/assumptions.md#2",
+  "domains/DV/assumptions.md#0",
+  "domains/DV/examples.md#0",
+  "domains/DV/spec.md#6",
+  "domains/DV/spec.md#9",
+  "domains/DV/spec.md#8",
+  "domains/AE/assumptions.md#0",
+  "terminology/core/disposition.md#1",
+  "terminology/supplementary/supplementary_part2.md#4"
+ ],
+ "expect_n": 11,
+ "said_expected": 11,
+ "missing": [],
+ "extra": [
+  "DOMAIN",
+  "DVSEQ",
+  "DVTERM",
+  "STUDYID",
+  "USUBJID"
+ ],
+ "answer": "DV ドメインで Core が **Perm**（任意）の変数は **11 個**です。\n\n| 変数 | Label | Role | 補足 |\n|------|-------|------|------|\n| DVREFID | Reference ID | Identifier | 内部または外部の識別子 [Source: domains/DV/spec.md — DVREFID] |\n| DVSPID | Sponsor-Defined Identifier | Identifier | CRF 上の行番号など、スポンサー定義の参照番号 [Source: domains/DV/spec.md — DVSPID] |\n| DVDECOD | Protocol Deviation Coded Term | Synonym Qualifier | 逸脱名の標準化用語（CT あり） [Source: domains/DV/spec.md — DVDECOD] |\n| DVCAT | Category for Protocol Deviation | Grouping Qualifier | 逸脱カテゴリー（CT あり） [Source: domains/DV/spec.md — DVCAT] |\n| DVSCAT | Subcategory for Protocol Deviation | Grouping Qualifier | 逸脱のサブカテゴリー（CT あり） [Source: domains/DV/spec.md — DVSCAT] |\n| TAETORD | — | — | 構造化ファクトでは Perm に分類されていますが、検索された spec の抜粋には定義がありません |\n| EPOCH | — | — | 同上。構造化ファクトでは Perm です |\n| DVSTDTC | Start Date/Time of Deviation | Timing | ISO 8601 形式 [Source: domains/DV/spec.md（構造化ファクト）; VARIABLE_INDEX.md — DV] |\n| DVENDTC | End Date/Time of Deviation | Timing | ISO 8601 形式 [Source: VARIABLE_INDEX.md — DV] |\n| DVSTDY | Study Day of Start of Deviation Event | Timing | [Source: VARIABLE_INDEX.md — DV] |\n| DVENDY | Study Day of End of Deviation Event | Timing | [Source: VARIABLE_INDEX.md — DV] |\n\n**Req（必須）の 5 変数**は、STUDYID、DOMAIN、USUBJID、DVSEQ、DVTERM です [Source: domains/DV/spec.md（構造化ファクト）]。\n\nなお、DV ドメインは Events モデルで、収集された治験実施計画書からの逸脱を対象とします。組み入れ/除外基準の違反は IE ではなく DV に記録されます（ただし試験開始後に生じた違反の場合）[Source: domains/DV/assumptions.md — item_1, item_2]。",
+ "raw_answer": "DV ドメインで Core が **Perm**（任意）の変数は **11 個**です。\n\n| 変数 | Label | Role | 補足 |\n|------|-------|------|------|\n| DVREFID | Reference ID | Identifier | 内部または外部の識別子 [Source: domains/DV/spec.md — DVREFID] |\n| DVSPID | Sponsor-Defined Identifier | Identifier | CRF 上の行番号など、スポンサー定義の参照番号 [Source: domains/DV/spec.md — DVSPID] |\n| DVDECOD | Protocol Deviation Coded Term | Synonym Qualifier | 逸脱名の標準化用語（CT あり） [Source: domains/DV/spec.md — DVDECOD] |\n| DVCAT | Category for Protocol Deviation | Grouping Qualifier | 逸脱カテゴリー（CT あり） [Source: domains/DV/spec.md — DVCAT] |\n| DVSCAT | Subcategory for Protocol Deviation | Grouping Qualifier | 逸脱のサブカテゴリー（CT あり） [Source: domains/DV/spec.md — DVSCAT] |\n| TAETORD | — | — | 構造化ファクトでは Perm に分類されていますが、検索された spec の抜粋には定義がありません |\n| EPOCH | — | — | 同上。構造化ファクトでは Perm です |\n| DVSTDTC | Start Date/Time of Deviation | Timing | ISO 8601 形式 [Source: domains/DV/spec.md（構造化ファクト）; VARIABLE_INDEX.md — DV] |\n| DVENDTC | End Date/Time of Deviation | Timing | ISO 8601 形式 [Source: VARIABLE_INDEX.md — DV] |\n| DVSTDY | Study Day of Start of Deviation Event | Timing | [Source: VARIABLE_INDEX.md — DV] |\n| DVENDY | Study Day of End of Deviation Event | Timing | [Source: VARIABLE_INDEX.md — DV] |\n\n**Req（必須）の 5 変数**は、STUDYID、DOMAIN、USUBJID、DVSEQ、DVTERM です [Source: domains/DV/spec.md（構造化ファクト）]。\n\nなお、DV ドメインは Events モデルで、収集された治験実施計画書からの逸脱を対象とします。組み入れ/除外基準の違反は IE ではなく DV に記録されます（ただし試験開始後に生じた違反の場合）[Source: domains/DV/assumptions.md — item_1, item_2]。"
+}

@@ -73,26 +73,29 @@ class StructuredAnswerer:
     def _asked_domains(self, query: str) -> list[str]:
         return self.lookup.query_domains(query) if self.lookup is not None else []
 
-    def _attribute_table(self, query: str) -> str:
+    def _attribute_table(self, query: str) -> tuple[str, list[str]]:
         """Variables of the asked domain(s) grouped by the asked attribute, from each
         domain's OWN records — the deterministic answer to "which variables of X are
         Req / Timing / Num", which per-variable chunks cannot be ranked for. Names the
-        source file per domain so the answer can cite a file that S1 also seats."""
+        source file per domain so the answer can cite a file that S1 also seats.
+        Returns (text, domains the table covers); ("", []) when it does not apply."""
         if self.lookup is None:
-            return ""
+            return "", []
         ask = parse_attribute_ask(query)
         if ask is None:
-            return ""
+            return "", []
         domains = self._asked_domains(query)
         if not 1 <= len(domains) <= _MAX_TABLE_DOMAINS:
-            return ""
+            return "", []
         if self.lookup.names_domain_specific_variable(query):
-            return ""  # a question about one named variable, not about the variable set
+            return "", []  # a question about one named variable, not about the variable set
         lines: list[str] = []
+        covered: list[str] = []
         for dom in domains:
             recs = self.store.domain_variable_records(dom)
             if not recs:
                 continue
+            covered.append(dom)
             for attr in ask.attrs:
                 groups: dict[str, list[str]] = {}
                 for rec in recs:
@@ -105,7 +108,7 @@ class StructuredAnswerer:
                 )
                 lines += [f"  - {attr} = {val} ({len(groups[val])}): {', '.join(groups[val])}"
                           for val in order]
-        return "\n".join(lines)
+        return "\n".join(lines), covered
 
     def _anchored_variables(self, query: str) -> list[str]:
         # only uppercase tokens that are real meta.yaml variables (entity anchoring)
@@ -126,13 +129,21 @@ class StructuredAnswerer:
 
     def resolve(self, query: str) -> StructuredFacts | None:
         base = self._resolve_entities(query)
-        table = self._attribute_table(query)
+        table, table_domains = self._attribute_table(query)
         if not table:
             return base
         if base is None:
             return StructuredFacts(text_block=table)
+        # An answer to "which variables of EX are Timing" states SUBSET counts ("12
+        # Timing variables"). The counting gate knows only the domain total (37) and
+        # would read "12 variables" next to "EX" as a wrong total and append a
+        # correction (seen end-to-end, .work/13_retrieval_gaps/evidence/e2e h2_08). So
+        # the total-variables check is withdrawn for the domains the table covers; the
+        # table itself states each group's size and the domain total.
+        counts = [c for c in base.checkable_counts
+                  if not (c.kind == "variables" and c.subject in table_domains)]
         return StructuredFacts(text_block=f"{base.text_block}\n{table}",
-                               checkable_counts=base.checkable_counts,
+                               checkable_counts=counts,
                                advisory_block=base.advisory_block)
 
     def _resolve_entities(self, query: str) -> StructuredFacts | None:

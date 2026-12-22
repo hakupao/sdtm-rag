@@ -98,6 +98,27 @@ def test_table_does_not_fire(on, query):
     assert facts is None or "variables grouped by" not in facts.text_block
 
 
+# ── 计数闸: 子集计数不能被当成总数纠正 ──
+
+def test_subset_count_is_not_corrected_as_a_wrong_domain_total(on, off):
+    """端到端实测 (h2_08): 回答说「EX 域有 12 个 Timing 变量」, 计数闸只认得 EX 的总数 37,
+    把 12 当成说错的总数, 在答案末尾追加一段「更正」。属性表覆盖的域撤掉这条总数核对。"""
+    from server.grounding import apply_counting_gate
+    q = "Which variables in the EX domain have the Role Timing?"
+    answer = "The EX domain has 12 variables with the Timing role: TAETORD, EPOCH, EXSTDTC."
+    f_on, f_off = on.resolve(q), off.resolve(q)
+    assert ("EX", "variables") in {(c.subject, c.kind) for c in f_off.checkable_counts}     # 旧行为确有这条核对
+    assert ("EX", "variables") not in {(c.subject, c.kind) for c in f_on.checkable_counts}
+    assert apply_counting_gate(answer, f_off)[1] != []       # 关着: 误判为违例
+    out, violations = apply_counting_gate(answer, f_on)
+    assert violations == [] and out == answer
+
+
+def test_total_count_check_stays_when_no_table_fires(on):
+    facts = on.resolve("How many variables does the EX domain contain?")
+    assert ("EX", "variables", 37) in {(c.subject, c.kind, c.value) for c in facts.checkable_counts}
+
+
 # ── 条件 1: 事实段不自相矛盾 ──
 
 def test_named_variable_line_uses_the_asked_domains_values(on, off):

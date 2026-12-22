@@ -1,0 +1,53 @@
+{
+ "id": "h2_02",
+ "kind": "attr_filter",
+ "question": "PR 域里 Core = Exp 的变量有哪些?",
+ "finish_reason": "stop",
+ "prompt_tokens": 17433,
+ "completion_tokens": 452,
+ "cost_usd": 0.00197,
+ "has_facts": true,
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "n_citations": 2,
+ "citations_unmatched": [],
+ "sources": [
+  "VARIABLE_INDEX.md",
+  "domains/AE/spec.md",
+  "domains/CV/assumptions.md",
+  "domains/MH/assumptions.md",
+  "domains/PR/assumptions.md",
+  "domains/PR/examples.md",
+  "domains/PR/spec.md",
+  "domains/RE/assumptions.md"
+ ],
+ "top15": [
+  "domains/PR/assumptions.md#1",
+  "domains/PR/spec.md#31",
+  "domains/PR/spec.md#8",
+  "domains/PR/spec.md#12",
+  "domains/PR/examples.md#0",
+  "domains/PR/assumptions.md#0",
+  "VARIABLE_INDEX.md#60",
+  "VARIABLE_INDEX.md#94",
+  "domains/MH/assumptions.md#1",
+  "VARIABLE_INDEX.md#97",
+  "VARIABLE_INDEX.md#218",
+  "domains/CV/assumptions.md#1",
+  "domains/RE/assumptions.md#1",
+  "domains/PR/spec.md#9",
+  "domains/AE/spec.md#61"
+ ],
+ "expect_n": 1,
+ "said_expected": 1,
+ "missing": [],
+ "extra": [
+  "DOMAIN",
+  "PRSEQ",
+  "PRTRT",
+  "STUDYID",
+  "USUBJID"
+ ],
+ "answer": "PR 域中 Core = Exp 的变量只有一个：**PRSTDTC**。\n\n| 变量 | Label | Type | Role | Core | Controlled Terms |\n|---|---|---|---|---|---|\n| PRSTDTC | Start Date/Time of Procedure | Char | Timing | Exp | ISO 8601 datetime or interval |\n\n该变量的 CDISC Notes 为：程序开始的日期/时间，以 ISO 8601 字符格式表示。 **[Source: domains/PR/spec.md -- PRSTDTC]**\n\nPR 域共 45 个变量，按 Core 分布为：Req 5 个（STUDYID、DOMAIN、USUBJID、PRSEQ、PRTRT）、Exp 1 个（PRSTDTC）、Perm 39 个。 **[Source: domains/PR/spec.md]**",
+ "raw_answer": "PR 域中 Core = Exp 的变量只有一个：**PRSTDTC**。\n\n| 变量 | Label | Type | Role | Core | Controlled Terms |\n|---|---|---|---|---|---|\n| PRSTDTC | Start Date/Time of Procedure | Char | Timing | Exp | ISO 8601 datetime or interval |\n\n该变量的 CDISC Notes 为：程序开始的日期/时间，以 ISO 8601 字符格式表示。 **[Source: domains/PR/spec.md -- PRSTDTC]**\n\nPR 域共 45 个变量，按 Core 分布为：Req 5 个（STUDYID、DOMAIN、USUBJID、PRSEQ、PRTRT）、Exp 1 个（PRSTDTC）、Perm 39 个。 **[Source: domains/PR/spec.md]**"
+}

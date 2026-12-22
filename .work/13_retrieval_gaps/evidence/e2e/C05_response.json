@@ -1,0 +1,49 @@
+{
+ "id": "C05",
+ "kind": "attr_filter",
+ "question": "FA 域里有哪些变量的角色是记录限定词？",
+ "finish_reason": "stop",
+ "prompt_tokens": 22011,
+ "completion_tokens": 1249,
+ "cost_usd": 0.00283,
+ "has_facts": true,
+ "gate_violations": [],
+ "gate_changed_answer": false,
+ "n_citations": 4,
+ "citations_unmatched": [],
+ "sources": [
+  "VARIABLE_INDEX.md",
+  "chapters/ch04_general_assumptions.md",
+  "chapters/ch08_relationships.md",
+  "domains/AE/spec.md",
+  "domains/FA/assumptions.md",
+  "domains/FA/examples.md",
+  "domains/FA/spec.md",
+  "domains/QS/spec.md"
+ ],
+ "top15": [
+  "domains/FA/assumptions.md#1",
+  "domains/FA/spec.md#30",
+  "domains/FA/spec.md#11",
+  "domains/FA/spec.md#8",
+  "domains/FA/assumptions.md#7",
+  "domains/FA/assumptions.md#3",
+  "domains/FA/assumptions.md#0",
+  "domains/FA/assumptions.md#5",
+  "chapters/ch08_relationships.md#10",
+  "VARIABLE_INDEX.md#41",
+  "domains/AE/spec.md#61",
+  "domains/FA/examples.md#5",
+  "domains/FA/assumptions.md#8",
+  "chapters/ch04_general_assumptions.md#42",
+  "domains/QS/spec.md#36"
+ ],
+ "expect_n": 7,
+ "said_expected": 7,
+ "missing": [],
+ "extra": [
+  "FATESTCD"
+ ],
+ "answer": "FA 域中 Role 为 **Record Qualifier** 的变量共 7 个：FAOBJ、FASTAT、FAREASND、FALOC、FALOBXFL、FABLFL、FAEVAL [Source: domains/FA/spec.md]。\n\n| 变量 | Label | Type | Core | Controlled Terms (codelist) |\n|------|-------|------|------|-----------------------------|\n| FAOBJ | Object of the Observation | Char | Req | — |\n| FASTAT | Completion Status | Char | Perm | C66789 (Not Done) |\n| FAREASND | Reason Not Performed | Char | Perm | — |\n| FALOC | Location of the Finding About | Char | Perm | C74456 (Anatomical Location) |\n| FALOBXFL | Last Observation Before Exposure Flag | Char | Perm | C66742 (No Yes Response) |\n| FABLFL | Baseline Flag | Char | Perm | C66742 (No Yes Response) |\n| FAEVAL | Evaluator | Char | Perm | C78735 (Evaluator) |\n\n[Source: domains/FA/spec.md; VARIABLE_INDEX.md — FA 域表; domains/FA/spec.md — Controlled Terminology 段]\n\n补充说明：\n- FAOBJ 描述发现所针对的事件或干预对象，与 FATESTCD 一起构成记录主题，两者对每条记录都必须填写 [Source: domains/FA/assumptions.md — §6.4.3 Variables Unique to Findings About]。若存在父记录，FAOBJ 应与 --TERM 或 --TRT 一致；若父域经过词典编码或受控术语管理，则应与 --DECOD 一致 [Source: domains/FA/assumptions.md — §6.4.3]。\n- 上表只列出了 codelist 代码，未给出各取值的具体代码，取值的具体编码需在术语文件中核对。",
+ "raw_answer": "FA 域中 Role 为 **Record Qualifier** 的变量共 7 个：FAOBJ、FASTAT、FAREASND、FALOC、FALOBXFL、FABLFL、FAEVAL [Source: domains/FA/spec.md]。\n\n| 变量 | Label | Type | Core | Controlled Terms (codelist) |\n|------|-------|------|------|-----------------------------|\n| FAOBJ | Object of the Observation | Char | Req | — |\n| FASTAT | Completion Status | Char | Perm | C66789 (Not Done) |\n| FAREASND | Reason Not Performed | Char | Perm | — |\n| FALOC | Location of the Finding About | Char | Perm | C74456 (Anatomical Location) |\n| FALOBXFL | Last Observation Before Exposure Flag | Char | Perm | C66742 (No Yes Response) |\n| FABLFL | Baseline Flag | Char | Perm | C66742 (No Yes Response) |\n| FAEVAL | Evaluator | Char | Perm | C78735 (Evaluator) |\n\n[Source: domains/FA/spec.md; VARIABLE_INDEX.md — FA 域表; domains/FA/spec.md — Controlled Terminology 段]\n\n补充说明：\n- FAOBJ 描述发现所针对的事件或干预对象，与 FATESTCD 一起构成记录主题，两者对每条记录都必须填写 [Source: domains/FA/assumptions.md — §6.4.3 Variables Unique to Findings About]。若存在父记录，FAOBJ 应与 --TERM 或 --TRT 一致；若父域经过词典编码或受控术语管理，则应与 --DECOD 一致 [Source: domains/FA/assumptions.md — §6.4.3]。\n- 上表只列出了 codelist 代码，未给出各取值的具体代码，取值的具体编码需在术语文件中核对。"
+}
