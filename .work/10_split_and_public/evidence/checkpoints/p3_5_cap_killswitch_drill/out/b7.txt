@@ -1,0 +1,10 @@
+[B7 2026-12-22T09:40:52Z]
+cp 退出码=0
+/opt/sdtm-rag-public/.env|1112|2026-11-29 01:21:50.766528930 +0900|600|root:root|310299
+/opt/sdtm-rag-public/.env.before-killswitch-drill|1112|2026-11-29 01:21:50.766528930 +0900|600|root:root|262242
+与备份逐字节相同
+行数=15 开关键行数=0
+.env.before-killswitch-drill|f|1112|600
+.env|f|1112|600
+cloudflared|d|4096|700
+[end 09:40:53Z]

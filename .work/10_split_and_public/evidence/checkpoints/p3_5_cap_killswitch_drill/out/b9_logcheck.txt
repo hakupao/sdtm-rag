@@ -1,0 +1,9 @@
+[B9 补充只读核对 2026-12-22T09:42:15Z] 公开容器自 B8 重启 (09:41:03Z) 以来的日志, 只计数:
+POST /api/ask_stream 各状态码:       1 200 
+事件 ask_stream: 1
+事件 stream_failed: 0
+事件 stream_refused: 0
+事件 model_fell_back: 0
+事件 retrieve_failed: 0
+事件 stream_retrieve_failed: 0
+Traceback: 0

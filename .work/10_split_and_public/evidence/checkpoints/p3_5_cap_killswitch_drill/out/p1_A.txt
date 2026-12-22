@@ -1,0 +1,6 @@
+== P1 Gitea 最近的运行 (只读; 凭据经标准输入给 curl, 不打印) ==
+312 completed success b31d27af workflow_dispatch 2026-12-18T03:46:45Z
+311 completed success b31d27af workflow_dispatch 2026-12-18T03:23:12Z
+289 completed success f4539e45 workflow_dispatch 2026-12-10T10:38:34Z
+total 36
+origin/main(本地记录)=f93144d 当前分支=fix/retrieval-gaps-f1-f2

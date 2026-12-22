@@ -1,0 +1,14 @@
+== P2/P3/P4 (B 段前) ==
+2026-12-22T09:39:24Z
+2026-12-14 09:47:23
+/sdtm-rag-public-api running healthy 2026-12-18T03:46:37.277582813Z 0 192.168.100.58/bojiang/sdtm-rag:b31d27af7599e5986e2b70c83058fd0c5a1f0fdd
+/sdtm-rag-public-cloudflared running  2026-12-14T00:47:29.558866083Z 0 cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6
+Mem:            7914        3132         860           2        4128        4781
+== P5 STATE 基线 ==
+/opt/sdtm-rag-public/.env|1112|2026-11-29 01:21:50.766528930 +0900|600|root:root|310299
+行数=15 开关键行数=0
+.env|f|1112|600
+cloudflared|d|4096|700
+== 私有站两个容器 (收尾对照用, 只读) ==
+/sdtm-rag-api running healthy 2026-12-18T03:45:29.07160468Z 0
+/sdtm-rag-ui running  2026-12-18T03:45:39.665833865Z 0

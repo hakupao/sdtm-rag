@@ -1,0 +1,33 @@
+{
+ "url": "http://localhost:18103/",
+ "locale": "zh-CN",
+ "before": {
+  "title": "SDTM Pedia 问答",
+  "lang": "zh",
+  "quotaBadge": "今日免费剩余 10/10 次 · 09:00 重置"
+ },
+ "askResponses": [
+  {
+   "status": 429,
+   "ct": "application/json"
+  }
+ ],
+ "after": {
+  "errs": [
+   "⚠ 本站今日的免费总额度已用完，免费提问暂停（09:00 恢复）；填写自己的 API key 仍可使用。"
+  ],
+  "buttons": [
+   {
+    "cls": "retry open-settings",
+    "text": "在设置中填写自己的 API key"
+   }
+  ],
+  "sources": 0,
+  "answerChars": 69,
+  "quotaBadge": "今日免费剩余 10/10 次 · 09:00 重置",
+  "quotaNote": null
+ },
+ "consoleErrs": [
+  "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+ ]
+}

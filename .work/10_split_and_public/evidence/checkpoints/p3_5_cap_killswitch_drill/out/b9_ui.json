@@ -1,0 +1,24 @@
+{
+ "url": "https://sdtm.bojiang.org/",
+ "locale": "zh-CN",
+ "before": {
+  "title": "SDTM Pedia 问答",
+  "lang": "zh",
+  "quotaBadge": "今日免费剩余 10/10 次 · 09:00 重置"
+ },
+ "askResponses": [
+  {
+   "status": 200,
+   "ct": "text/event-stream; charset=utf-8"
+  }
+ ],
+ "after": {
+  "errs": [],
+  "buttons": [],
+  "sources": 15,
+  "answerChars": 5384,
+  "quotaBadge": "今日免费剩余 10/10 次 · 09:00 重置",
+  "quotaNote": null
+ },
+ "consoleErrs": []
+}

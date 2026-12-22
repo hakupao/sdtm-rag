@@ -1,0 +1,12 @@
+[A4a 09:35:23Z] restart ENVLINE=sdtm_rag_free_tier_disabled=true
+health=1
+free_tier_disabled=False
+quota_byok_side_budget_usd=2.0
+quota_site_cap_usd=5.0
+拒绝启动的报错行数=0
+ASK free:
+502 retrieval_unavailable False False
+[A4b 09:35:30Z] restart ENVLINE=SDTM_RAG_FREE_TIER_DISABLED=ture
+health=0
+拒绝启动的报错行数=2
+[end 09:36:32Z]

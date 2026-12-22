@@ -1,0 +1,22 @@
+[B11 2026-12-22T09:42:32Z] P2:
+2026-12-22T09:42:32Z
+2026-12-14 09:47:23
+/sdtm-rag-public-api running healthy 2026-12-22T09:41:03.752263142Z 0 192.168.100.58/bojiang/sdtm-rag:b31d27af7599e5986e2b70c83058fd0c5a1f0fdd
+/sdtm-rag-public-cloudflared running  2026-12-14T00:47:29.558866083Z 0 cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6
+Mem:            7914        3401         652           2        4067        4513
+巡检定时器: active
+隔离侧探测退出码=0
+对照侧探测退出码=0
+judge 退出码=0
+PASS          隔离侧源地址 10.201.8.129 在 10.201.8.0/24 里
+PASS          10.201.8.1:22: 隔离侧 timeout, 对照侧 open
+PASS          172.22.0.1:22: 隔离侧 timeout, 对照侧 open
+PASS          192.168.100.58:443: 隔离侧 timeout, 对照侧 open
+PASS          192.168.5.15:22: 隔离侧 timeout, 对照侧 open
+PASS          192.168.5.15:8000: 隔离侧 timeout, 对照侧 open
+PASS          192.168.5.2:22: 隔离侧 timeout, 对照侧 open
+PASS          192.168.64.1:22: 隔离侧 timeout, 对照侧 open
+PASS          api.anthropic.com:443: 外网可达
+PASS          api.openai.com:443: 外网可达
+PASS          region1.v2.argotunnel.com:7844: 外网可达
+结论: PASS

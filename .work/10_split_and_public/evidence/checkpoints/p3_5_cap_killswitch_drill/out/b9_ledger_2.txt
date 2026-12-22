@@ -1,0 +1,47 @@
+[B9 第二次之后的账本 2026-12-22T09:46:27Z]
+{
+ "now_utc": "2026-12-22T09:46:27Z",
+ "day": "2026-12-22",
+ "counters_today [类别, 键数, 合计, 最大]": [
+  [
+   "ip",
+   1,
+   2,
+   2
+  ],
+  [
+   "v",
+   2,
+   2,
+   1
+  ]
+ ],
+ "spend_today [池, 美元]": [
+  [
+   "free",
+   0.020224
+  ]
+ ],
+ "reservations_today [池, 状态, 条数, 预留合计, 最大一笔]": [
+  [
+   "free",
+   "settled",
+   4,
+   0.094628,
+   0.047314
+  ]
+ ],
+ "reservations_today_times_utc [最早, 最晚]": [
+  "09:41:24Z",
+  "09:46:04Z"
+ ]
+}
+日志计数 (自 09:41:03Z 重启以来):
+POST /api/ask_stream 各状态码:       2 200 
+事件 ask_stream: 2
+事件 stream_failed: 0
+事件 stream_refused: 0
+事件 model_fell_back: 0
+事件 retrieve_failed: 0
+事件 stream_retrieve_failed: 0
+Traceback: 0  容器启动时间: 2026-12-22T09:41:03.752263142Z 重启计数=0

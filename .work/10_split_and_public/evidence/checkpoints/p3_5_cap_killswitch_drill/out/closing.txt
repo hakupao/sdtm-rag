@@ -1,0 +1,15 @@
+[收尾核对 2026-12-22T09:43:42Z]
+/opt/sdtm-rag-public/.env|1112|2026-11-29 01:21:50.766528930 +0900|600|root:root|310299
+行数=15 开关键行数=0
+.env|f|1112|600
+cloudflared|d|4096|700
+名字以 .env 开头的条目数=1
+演练用定时器数=0 演练用单元数=0
+测试副本: 容器 [] 目录 []
+/sdtm-rag-api running healthy started=2026-12-18T03:45:29.07160468Z restarts=0 oom=false
+/sdtm-rag-ui running n/a started=2026-12-18T03:45:39.665833865Z restarts=0 oom=false
+/sdtm-rag-public-api running healthy started=2026-12-22T09:41:03.752263142Z restarts=0 oom=false
+/sdtm-rag-public-cloudflared running n/a started=2026-12-14T00:47:29.558866083Z restarts=0 oom=false
+容器总数=29 运行中=29
+外部: 首页 200 健康 200
+本机: 转发套接字 [] 探测进程 []

@@ -1,0 +1,17 @@
+[A3 09:33:39Z] restart ENVLINE=SDTM_RAG_FREE_TIER_DISABLED=true
+health=1
+free_tier_disabled=True
+quota_byok_side_budget_usd=2.0
+quota_site_cap_usd=5.0
+拒绝启动的报错行数=0
+ASK free:
+503 free_tier_disabled False False
+[A3c] ASK byok:
+502 retrieval_unavailable False False
+演练用配置文件的字节数与十六进制 (不含任何密钥):
+34
+0000000  \n   S   D   T   M   _   R   A   G   _   F   R   E   E   _   T
+0000020   I   E   R   _   D   I   S   A   B   L   E   D   =   t   r   u
+0000040   e  \n
+0000042
+[end 09:33:47Z]

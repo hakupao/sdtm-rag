@@ -1,0 +1,5 @@
+2026-12-22T09:31:33Z
+2026-12-14 09:47:23
+/sdtm-rag-public-api running healthy 2026-12-18T03:46:37.277582813Z 0 192.168.100.58/bojiang/sdtm-rag:b31d27af7599e5986e2b70c83058fd0c5a1f0fdd
+/sdtm-rag-public-cloudflared running  2026-12-14T00:47:29.558866083Z 0 cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6
+Mem:            7914        3107        1180           2        3832        4806

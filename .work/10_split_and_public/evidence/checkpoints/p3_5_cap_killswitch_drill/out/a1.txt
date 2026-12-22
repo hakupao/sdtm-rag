@@ -1,0 +1,7 @@
+[A1 09:31:58Z] SEED 0 3.01
+[('2026-12-22', 'free', 3.01)]
+ASK free:
+429 site_cap_reached True True
+[A1c] ASK byok:
+502 retrieval_unavailable False False
+[end 09:31:59Z]

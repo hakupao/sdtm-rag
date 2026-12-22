@@ -1,0 +1,10 @@
+[B1 T0=2026-12-22T09:40:06Z]
+tee 退出码=0
+/opt/sdtm-rag-public/.env|1146|2026-12-22 18:40:07.089508077 +0900|600|root:root|310299
+/opt/sdtm-rag-public/.env.before-killswitch-drill|1112|2026-11-29 01:21:50.766528930 +0900|600|root:root|262242
+与备份不同
+行数=17 开关键行数=1
+.env.before-killswitch-drill|f|1112|600
+.env|f|1146|600
+cloudflared|d|4096|700
+[end 09:40:07Z]
