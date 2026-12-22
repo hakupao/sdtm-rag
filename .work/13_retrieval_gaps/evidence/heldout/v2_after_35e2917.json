@@ -272,8 +272,8 @@
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/EX/assumptions.md#6",
-     "section": "item_6",
+     "chunk_id": "domains/EX/examples.md#0",
+     "section": "§6.1.3.3 Exposure/Exposure as Collected Examples",
      "via_lookup": false
     }
    ]
@@ -2594,8 +2594,8 @@
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/HO/spec.md#28",
-     "section": "Controlled Terminology",
+     "chunk_id": "domains/HO/spec.md#7",
+     "section": "HOTERM",
      "via_lookup": false
     }
    ]
@@ -2741,13 +2741,13 @@
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/CM/spec.md#9",
-     "section": "CMCAT",
+     "chunk_id": "domains/CM/assumptions.md#3",
+     "section": "item_3",
      "via_lookup": false
     },
     {
-     "chunk_id": "domains/CM/assumptions.md#3",
-     "section": "item_3",
+     "chunk_id": "domains/CM/spec.md#9",
+     "section": "CMCAT",
      "via_lookup": false
     },
     {

@@ -85,6 +85,7 @@ M = [  # (编号, 文件, old, new, 说明)
  ("M59", "server/attribute_filter.py", "(\"必需\", \"必填\", \"必須\", \"必须的\", \"必要的\", \"必要な\")", "(\"必需\", \"必填\", \"必須\", \"必须\", \"必要\")", "「必须 / 必要」不限形态 (日常的 must 也算 Req)"),
  ("M60", "server/structured_lookup.py", "    r\"need|needs|and|or|with|that|where|which|whose)(?![A-Za-z])\"", "    r\"need|needs)(?![A-Za-z])\"", "介词后的域码不认并列 / with / that 收尾"),
  ("M61", "server/structured_lookup.py", "                rf\"(?:{_ATTR_VALUE_WORD}\\s+)?(?i:variables?|vars?)(?![A-Za-z])\"", "                rf\"(?i:variables?|vars?)(?![A-Za-z])\"", "域码与 variables 之间不允许夹属性取值词"),
+ ("M62", "server/structured_lookup.py", "(?:里|中|内|有|和|与|的|で|では|に|には|の|と)", "(?:里|中|内|有|的|で|では|に|には|の|と)", "域码后的并列助词「和 / 与」不算语境"),
 ]
 
 

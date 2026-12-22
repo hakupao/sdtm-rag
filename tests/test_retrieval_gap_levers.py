@@ -80,6 +80,9 @@ def test_attribute_seats_need_domain_context_too(lookup):
     ("Which variables in AE that are Required?", True),
     ("Which AE Timing variables are there?", True),
     ("Which PR pipeline variables are required?", False),           # 夹在中间的不是属性取值词
+    # 只靠并列助词成立的语境: 第二个域码后面不是助词 (独立审查第四轮: 去掉「和 / 与」测试曾全绿)
+    ("LB 和 VS 哪些变量必填?", True),
+    ("LB 与 VS 哪些变量必填?", True),
     ("In the Vital Signs dataset, which variables are Required?", True),
     ("Which env vars are required for the PR pipeline?", False),
     ("What variables are required in the IS department, and what is my role?", False),
