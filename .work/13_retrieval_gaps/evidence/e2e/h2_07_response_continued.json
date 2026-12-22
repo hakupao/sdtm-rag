@@ -1,0 +1,16 @@
+{
+ "id": "h2_07",
+ "what": "续写一轮",
+ "finish_reason_round2": "stop",
+ "expect_n": 12,
+ "missing": [],
+ "extra": [],
+ "n_citations": 11,
+ "citations_unmatched": [],
+ "gate_violations": [],
+ "round2_tokens_in_out": [
+  20096,
+  319
+ ],
+ "answer": "EX 域中 Role 为 **Timing** 的变量共 **12 个**：\n\n| 序号 | 变量 | Label | Type | Core | Controlled Terms | 来源 |\n|---|---|---|---|---|---|---|\n| 1 | TAETORD | Planned Order of Element within Arm | Num | Perm | — | [Source: domains/EX/spec.md] |\n| 2 | EPOCH | Epoch | Char | Perm | (EPOCH) C99079 | [Source: domains/EX/spec.md] |\n| 3 | EXSTDTC | Start Date/Time of Treatment | Char | Exp | ISO 8601 datetime or interval | [Source: domains/EX/spec.md] |\n| 4 | EXENDTC | End Date/Time of Treatment | Char | Exp | ISO 8601 datetime or interval | [Source: VARIABLE_INDEX.md §二 EX] |\n| 5 | EXSTDY | Study Day of Start of Treatment | Num | Perm | — | [Source: VARIABLE_INDEX.md §二 EX] |\n| 6 | EXENDY | Study Day of End of Treatment | Num | Perm | — | [Source: VARIABLE_INDEX.md §二 EX] |\n| 7 | EXDUR | Duration of Treatment | Char | Perm | ISO 8601 duration | [Source: VARIABLE_INDEX.md §二 EX] |\n| 8 | EXTPT | Planned Time Point Name | Char | Perm | — | [Source: VARIABLE_INDEX.md §二 EX] |\n| 9 | EXTPTNUM | Planned Time Point Number | Num | Perm | — | [Source: VARIABLE_INDEX.md| 10 | EXELTM | Planned Elapsed Time from Time Point Ref | Char | Perm | ISO 8601 duration | [Source: domains/EX/spec.md] |\n| 11 | EXTPTREF | Time Point Reference | Char | Perm | — | [Source: VARIABLE_INDEX.md §二 EX] |\n| 12 | EXRFTDTC | Date/Time of Reference Time Point | Char | Perm | ISO 8601 datetime or interval | [Source: VARIABLE_INDEX.md §二 EX] |\n\n以上为 EX 域 Role = Timing 的全部 12 个变量，与结构化事实中的列表一致（TAETORD、EPOCH、EXSTDTC、EXENDTC、EXSTDY、EXENDY、EXDUR、EXTPT、EXTPTNUM、EXELTM、EXTPTREF、EXRFTDTC）。"
+}

@@ -1,0 +1,16 @@
+{
+ "id": "h2_10",
+ "what": "续写一轮",
+ "finish_reason_round2": "stop",
+ "expect_n": 16,
+ "missing": [],
+ "extra": [],
+ "n_citations": 4,
+ "citations_unmatched": [],
+ "gate_violations": [],
+ "round2_tokens_in_out": [
+  23966,
+  429
+ ],
+ "answer": "AE 域中 Core = **Exp** 的变量共 16 个:\n\n| # | 变量 | Label | Role | Controlled Terms |\n|---|------|-------|------|------------------|\n| 1 | AELLT | Lowest Level Term | Variable Qualifier | MedDRA |\n| 2 | AELLTCD | Lowest Level Term Code | Variable Qualifier | MedDRA |\n| 3 | AEPTCD | Preferred Term Code | Variable Qualifier | MedDRA |\n| 4 | AEHLT | High Level Term | Variable Qualifier | MedDRA |\n| 5 | AEHLTCD | High Level Term Code | Variable Qualifier | MedDRA |\n| 6 | AEHLGT | High Level Group Term | Variable Qualifier | MedDRA |\n| 7 | AEHLGTCD | High Level Group Term Code | Variable Qualifier | MedDRA |\n| 8 | AEBODSYS | Body System or Organ Class | Record Qualifier | — |\n| 9 | AEBDSYCD | Body System or Organ Class Code | Variable Qualifier | MedDRA |\n| 10 || 10 | AESOC | Primary System Organ Class | Variable Qualifier | MedDRA |\n| 11 | AESOCCD | Primary System Organ Class Code | Variable Qualifier | MedDRA |\n| 12 | AESER | Serious Event | Record Qualifier | C66742 |\n| 13 | AEACN | Action Taken with Study Treatment | Record Qualifier | C66767 |\n| 14 | AEREL | Causality | Record Qualifier | — |\n| 15 | AESTDTC | Start Date/Time of Adverse Event | Timing | ISO 8601 datetime or interval |\n| 16 | AEENDTC | End Date/Time of Adverse Event | Timing | ISO 8601 datetime or interval |\n\nSources for the table above: [Source: domains/AE/spec.md] (Core attribute of each variable), [Source: VARIABLE_INDEX.md — AE — Adverse Events (Events)] (Role and CT columns), and [Source: terminology/core/ae.md — Severity/Intensity Scale for Adverse Events] is not needed for this list; CT codes for AESER (C66742) and AEACN (C66767) are cited from [Source: domains/AE/spec.md — Controlled Terminology]."
+}

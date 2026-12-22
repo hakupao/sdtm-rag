@@ -1,0 +1,16 @@
+{
+ "id": "C08",
+ "what": "续写一轮",
+ "finish_reason_round2": "stop",
+ "expect_n": 10,
+ "missing": [],
+ "extra": [],
+ "n_citations": 11,
+ "citations_unmatched": [],
+ "gate_violations": [],
+ "round2_tokens_in_out": [
+  24574,
+  210
+ ],
+ "answer": "PCドメインで Type = Num の変数は **10 個**です。\n\n| # | 変数 | Label | Role | Core | 出典 |\n|---|------|-------|------|------|------|\n| 1 | PCSEQ | Sequence Number | Identifier | Req | [Source: domains/PC/spec.md] |\n| 2 | PCSTRESN | Numeric Result/Finding in Standard Units | Result Qualifier | Exp | [Source: domains/PC/spec.md] |\n| 3 | PCLLOQ | Lower Limit of Quantitation | Variable Qualifier | Exp | [Source: domains/PC/spec.md] |\n| 4 | PCULOQ | Upper Limit of Quantitation | Variable Qualifier | Perm | [Source: VARIABLE_INDEX.md, PC — Pharmacokinetics Concentrations (Findings)] |\n| 5 | VISITNUM | (詳細定義は取得したコンテキストに含まれず) | — | — | [Source: domains/PC/spec.md, Structured Facts] |\n| 6 | VISITDY | (詳細定義は取得したコンテキストに含まれず) | — | — | [Source: domains/PC/spec.md, Structured Facts] |\n| 7 | TAETORD | (詳細定義は取得したコンテキストに含まれず) | — | — | [Source: domains/PC/spec.md, Structured Facts] |\n| 8 | PCDY | Actual Study Day of Specimen Collection | Timing | Perm | [Source: VARIABLE_INDEX.md, PC — Pharmacokinetics Concentrations (Findings)] |\n| 9 | PCENDY | Study Day of End of Observation | Timing | Perm | [Source: VARIABLE_INDEX.md, PC — Pharmacokinetics Concentrations (Findings)] |\n| 10 | PCTPTNUM | Planned Time Point Number | Timing | Perm | [Source: VARIABLE_INDEX.md, PC — Pharmacokinetics Concentrations (Findings)] |\n\n補足:\n- 上記 10 変数は、PC ドメインの Structured Facts (Type = Num) の一覧と一致します [Source: domains/PC/spec.md]。\n- VISITNUM、VISITDY、TAETORD については、Type の分類は確認できますが、Label・Role・Core などの詳細はこの検索コンテキストには含まれていません。詳細が必要な場合は domains/PC/spec.md の該当行を参照してください。"
+}
