@@ -430,8 +430,9 @@ def build_config(args: argparse.Namespace, parser: argparse.ArgumentParser) -> C
     except ValueError:
         raise ConfigError(f"--subnet 不是一个网段: {args.subnet!r}") from None
     try:
-        text, script = args.targets.read_text(encoding="utf-8"), args.probe_script.read_bytes()
+        raw, script = args.targets.read_bytes(), args.probe_script.read_bytes()
         own = Path(__file__).resolve().read_bytes()
+        text = raw.decode("utf-8")
     except (OSError, UnicodeDecodeError) as e:
         raise ConfigError(f"读不到清单或探测脚本: {type(e).__name__}: {e}") from None
     lan, egress = parse_targets(text, args.subnet)
@@ -447,7 +448,7 @@ def build_config(args: argparse.Namespace, parser: argparse.ArgumentParser) -> C
     return Config(lan=lan, egress=egress, network=args.network, subnet=args.subnet, docker=args.docker,
                   attempts=args.attempts, interval=args.interval, confirm_wait=args.confirm_wait,
                   connect_timeout=args.connect_timeout, act=act, mode=mode, script=script,
-                  digests={"targets": sha(text.encode("utf-8")), "probe": sha(script), "script": sha(own)})
+                  digests={"targets": sha(raw), "probe": sha(script), "script": sha(own)})
 
 
 def _interrupt(signum, frame):   # noqa: ARG001

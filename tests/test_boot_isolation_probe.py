@@ -105,6 +105,31 @@ def test_targets_file_reads_the_same_from_a_shell(bp):
     assert len(body) == 2 and all(re.fullmatch(r'ISOLATION_(LAN|EGRESS)="[A-Za-z0-9.: \-]+"', ln) for ln in body), body
 
 
+DRILL_SNIPPET = [
+    ". deploy/public-net/isolation_targets.env",
+    'LAN="--lan $(echo "$ISOLATION_LAN" | sed \'s/ / --lan /g\')"',
+    'NET="--egress $(echo "$ISOLATION_EGRESS" | sed \'s/ / --egress /g\')"',
+]
+
+
+@pytest.mark.parametrize("shell", ["/bin/sh", "bash", "zsh"])
+def test_drill_doc_derives_its_targets_from_the_file(shell):
+    """人工探测 (演练方案第 3 步) 的 $LAN / $NET 由文档里那三行从清单文件得到: 把三行原样拿出来跑。
+    zsh 不对未加引号的变量分词, 所以文档用 sed 而不是 `printf ... $ISOLATION_LAN`。"""
+    import shutil
+
+    doc = (ROOT / "docs/plans/P3_4_tunnel_drill.md").read_text()
+    assert "\n".join(DRILL_SNIPPET) in doc
+    # 文档里不再另写一遍目标: 清单里的内网地址只许出现在「网关 / 排查」这类叙述里, 不许再有 --lan <地址> 的字面
+    assert not re.search(r"--lan\s+\d", doc) and not re.search(r"--egress\s+[a-z]", doc)
+    if shutil.which(shell) is None:
+        pytest.skip(f"本机没有 {shell}")
+    r = subprocess.run([shell, "-c", "\n".join(DRILL_SNIPPET) + '\nprintf "%s\\n%s\\n" "$LAN" "$NET"'],
+                       cwd=ROOT, capture_output=True, text=True)
+    assert r.returncode == 0 and r.stderr == "", r.stderr
+    assert r.stdout.splitlines() == [" ".join(f"--lan {t}" for t in LAN), " ".join(f"--egress {t}" for t in EGRESS)]
+
+
 _GOOD = 'ISOLATION_LAN="10.201.8.1:22 192.168.5.2:22"\nISOLATION_EGRESS="api.anthropic.com:443"\n'
 
 
@@ -440,6 +465,20 @@ def test_stop_is_retried_and_a_failed_stop_is_reported(bp, probe):
     code, result, sleeps, docker, _ = _go(bp, probe, [LEAK_OBS, LEAK_OBS], stop_states=("true", "true"))
     assert code == 1 and docker.subcommands().count("stop") == 2
     assert "verdict=FAIL" in result and "action=connector-stop-FAILED" in result
+
+
+def test_interrupt_during_the_control_side_is_not_swallowed(bp, probe):
+    """对照侧那一段包着一个宽泛的 except (对照侧出错只算少了对照)。中断信号不能被它吞掉 —— 吞掉的话收到 SIGTERM 后脚本还会接着跑。
+    子进程那条测试的信号落在 docker run 期间, 走不到这个 except, 所以这里单独钉。"""
+    docker = FakeDocker(bp, [CLEAN_OBS] * 5)
+
+    def control():
+        raise bp.Interrupted("SIGTERM")
+
+    with pytest.raises(bp.Interrupted):
+        bp.run_boot_probe(_cfg(bp), probe, run=docker, sleep=lambda s: None, control=control,
+                          log=bp.Log(lambda s: None, journal=False))
+    assert docker.subcommands() == ONE_OBSERVATION                 # 第一次观测之后就停下了, 没有重试, 没有 stop
 
 
 def test_container_output_cannot_forge_a_result_line(bp, probe):
