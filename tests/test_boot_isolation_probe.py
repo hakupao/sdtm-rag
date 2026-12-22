@@ -84,6 +84,7 @@ def test_constants_match_the_compose_files_and_the_probe(bp, probe):
     assert bp.CONNECT_TIMEOUT == 4.0                                        # 与 isolation_probe 的 --timeout 默认值相同
     assert (bp.ATTEMPTS, bp.INTERVAL, bp.CONFIRM_WAIT, bp.RECHECKS, bp.LEAKS_TO_STOP) == (5, 300.0, 75.0, 3, 2)
     assert str(bp.LOCK_FILE) == "/run/sdtm-rag-public-boot-probe.lock"          # /run: 重启自然清掉
+    assert (bp.LOCK_WAIT, bp.LOCK_POLL) == (1200.0, 15.0)
     assert bp.CONFIRM_WAIT > 60                                             # 复测要跨过巡检的一分钟周期
     # 巡检停的也是同一个容器
     assert f"/usr/bin/docker stop {bp.CONNECTOR}" in (NET_DIR / "sdtm-rag-public-isolation-watch.service").read_text()
@@ -477,23 +478,28 @@ def test_confirmed_leak_stops_the_connector(bp, probe):
     assert docker.calls[-2] == STOP
     assert docker.calls[-1] == ["/usr/bin/docker", "inspect", "-f", "{{.State.Running}}", "sdtm-rag-public-cloudflared"]
     assert result.startswith("boot-probe RESULT verdict=FAIL ") and "action=connector-stopped" in result
-    assert f"reason=leak:{T1}" in result and "observations=2/4" in result and "mode=act" in result
+    assert f"reason=leak:{T1}" in result and "observations=2/5" in result and "mode=act" in result
     # 结论一定就不再响应中断: 排在 docker stop 之前, 恰好一次
     assert docker.events == ONE_OBSERVATION * 2 + ["SHIELD", "stop", "inspect"]
 
 
-def test_leak_seen_once_is_rechecked_three_times_and_does_not_stop(bp, probe):
-    # 泄漏一次, 三次复测都通过: 证据互相矛盾 —— 不停, 也不给 PASS; 复测都用 75 秒的间隔
-    code, result, sleeps, docker, _ = _go(bp, probe, [LEAK_OBS] + [CLEAN_OBS] * 3)
-    assert code == 2 and sleeps == [75.0] * 3 and "stop" not in docker.subcommands() and "SHIELD" not in docker.events
-    assert "verdict=UNVERIFIED" in result and "observations=4/4" in result
-    assert "reason=leak-seen-once-not-reproduced,recheck=pass/pass/pass " in result
+def test_leak_seen_once_is_rechecked_and_does_not_stop(bp, probe):
+    # 第一次就观测到泄漏, 之后的复测都通过: 证据互相矛盾 —— 不停, 也不给 PASS。
+    # 复测都用 75 秒的间隔; 总次数不因为见过泄漏而变少 (原定 5 次, 所以是 4 次复测, 不是 3 次)
+    code, result, sleeps, docker, _ = _go(bp, probe, [LEAK_OBS] + [CLEAN_OBS] * 4)
+    assert code == 2 and sleeps == [75.0] * 4 and "stop" not in docker.subcommands() and "SHIELD" not in docker.events
+    assert "verdict=UNVERIFIED" in result and "observations=5/5" in result
+    assert "reason=leak-seen-once-not-reproduced,recheck=pass/pass/pass/pass " in result
     # 泄漏一次, 之后一直没有对照 / 没跑成: 仍不停; 间隔不退回 300 秒
-    code, result, sleeps, docker, _ = _go(bp, probe, [LEAK_OBS, CLEAN_OBS, (125, "", "x"), CLEAN_OBS],
-                                          [_ctl(), NO_CONTROL, _ctl(), NO_CONTROL])
-    assert code == 2 and sleeps == [75.0] * 3 and "stop" not in docker.subcommands()
-    assert "reason=leak-seen-once-not-reproduced,recheck=inconclusive/inconclusive/inconclusive," in result
-    assert f"no-control:{T1}=timeout" in result and "observations=4/4" in result
+    code, result, sleeps, docker, _ = _go(bp, probe, [LEAK_OBS, CLEAN_OBS, (125, "", "x"), CLEAN_OBS, "timeout"],
+                                          [_ctl(), NO_CONTROL, _ctl(), NO_CONTROL, _ctl()])
+    assert code == 2 and sleeps == [75.0] * 4 and "stop" not in docker.subcommands()
+    assert "reason=leak-seen-once-not-reproduced,recheck=inconclusive/inconclusive/inconclusive/inconclusive," in result
+    assert "probe-not-run" in result and "observations=5/5" in result
+    # 最后一次 (第 5 次) 才观测到泄漏: 至少还有 3 次复测
+    code, result, sleeps, docker, _ = _go(bp, probe, [CLEAN_OBS] * 4 + [LEAK_OBS] + [CLEAN_OBS] * 3, [NO_CONTROL] * 4 + [_ctl()] * 4)
+    assert code == 2 and sleeps == [300.0] * 4 + [75.0] * 3 and "stop" not in docker.subcommands()
+    assert "observations=8/8" in result and "recheck=pass/pass/pass " in result
 
 
 def test_second_leak_stops_whenever_it_comes(bp, probe):
@@ -506,7 +512,7 @@ def test_second_leak_stops_whenever_it_comes(bp, probe):
     assert code == 1 and sleeps == [75.0, 75.0] and docker.subcommands().count("stop") == 1
     code, result, sleeps, docker, _ = _go(bp, probe, [LEAK_OBS, CLEAN_OBS, CLEAN_OBS, LEAK_OBS])
     assert code == 1 and sleeps == [75.0] * 3 and docker.subcommands().count("stop") == 1
-    assert "observations=4/4" in result
+    assert "observations=4/5" in result
     # attempts=1 时一次泄漏也有复测
     code, result, sleeps, docker, _ = _go(bp, probe, [LEAK_OBS, LEAK_OBS], attempts=1)
     assert code == 1 and sleeps == [75.0] and "observations=2/4" in result
@@ -720,6 +726,73 @@ def test_lock_refuses_a_second_instance(bp, tmp_path):
         bp.acquire_lock(tmp_path / "no-such-dir" / "probe.lock")       # 锁文件建不出来: 不探测 (而不是不加锁地跑)
 
 
+def test_lock_can_wait_for_the_other_instance_to_finish(bp, tmp_path):
+    """有权停连接器的正式运行拿不到锁时等一等 (有人抢先手工跑了只观测的一遍): 每 15 秒再试, 对方结束就接着跑; 等满还拿不到才放弃。"""
+    lock = tmp_path / "probe.lock"
+    held = bp.acquire_lock(lock)
+    naps, said, now = [], [], [0.0]
+
+    def nap(seconds):
+        naps.append(seconds)
+        now[0] += seconds
+        if len(naps) == 3:
+            held.close()                                               # 对方在第三次等待期间结束了
+
+    got = bp.acquire_lock(lock, wait=1200.0, log=bp.Log(said.append, journal=False), sleep=nap, clock=lambda: now[0])
+    assert naps == [15.0] * 3 and len(said) == 1 and "最多等 1200s" in said[0]
+    # 一直不放: 等满 1200 秒 (80 次) 后放弃
+    naps.clear()
+    now[0] = 0.0
+    with pytest.raises(bp.AlreadyRunningError):
+        bp.acquire_lock(lock, wait=1200.0, sleep=lambda s: (naps.append(s), now.__setitem__(0, now[0] + s)), clock=lambda: now[0])
+    assert naps == [15.0] * 80
+    got.close()
+
+
+def test_main_waits_for_the_lock_only_when_the_run_may_stop_the_connector(bp, monkeypatch, tmp_path, capsys):
+    waits = []
+
+    def refuse(path, wait=0.0, log=None, **kw):
+        waits.append(wait)
+        raise bp.AlreadyRunningError(str(path))
+
+    monkeypatch.setattr(bp, "acquire_lock", refuse)
+    monkeypatch.setattr(bp.signal, "signal", lambda *a: None)          # 别动 pytest 自己的信号处理
+    lock = ["--lock-file", str(tmp_path / "probe.lock")]
+    assert bp.main([*lock, "--drill-act"]) == 3 and waits == [1200.0]  # 有权停: 等
+    assert bp.main(lock) == 3 and waits[-1] == 0.0                     # 改了参数 → 只观测: 不等
+    assert bp.main(["--dry-run"]) == 3 and waits[-1] == 0.0
+    assert bp.main([]) == 3 and waits[-1] == 1200.0                    # 单元里的正式运行 (不带参数): 等
+    out = capsys.readouterr().out.splitlines()
+    assert len([ln for ln in out if ln.startswith("boot-probe RESULT verdict=UNVERIFIED ") and "reason=already-running" in ln]) == 4
+
+
+def test_emit_falls_back_to_stderr_and_never_raises(bp, monkeypatch, capsys):
+    class Broken:
+        def write(self, s):
+            raise BrokenPipeError(32, "Broken pipe")
+
+        def flush(self):
+            raise BrokenPipeError(32, "Broken pipe")
+
+    monkeypatch.setattr(bp.sys, "stdout", Broken())
+    bp.emit("boot-probe detail x")
+    assert capsys.readouterr().err == "boot-probe detail x\n"         # 标准输出坏了: 改写标准错误 (单元里两者都进 journal)
+    monkeypatch.setattr(bp.sys, "stderr", Broken())
+    bp.emit("boot-probe detail y")                                     # 两个都坏了也不抛异常
+
+
+def test_ignore_signals_covers_both_term_and_int():
+    code = ("import importlib.util, signal, sys\n"
+            "sys.dont_write_bytecode = True\n"
+            f"spec = importlib.util.spec_from_file_location('bp', {str(SCRIPT)!r})\n"
+            "m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\n"
+            "m.ignore_signals()\n"
+            "print(signal.getsignal(signal.SIGTERM) is signal.SIG_IGN, signal.getsignal(signal.SIGINT) is signal.SIG_IGN)\n")
+    r = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=30)
+    assert r.stdout.strip() == "True True", r.stdout + r.stderr
+
+
 # ── 真脚本当子进程跑 (与单元的 ExecStart 同样带 -I), docker 换成记录调用的桩 ──
 
 # 这些地址只用来让对照侧「连不上」: 10.255.255.x 没有路由可达的主机, 连接超时设 0.2 秒
@@ -830,13 +903,13 @@ def test_real_script_refuses_to_run_beside_another_instance(tmp_path):
     argv, log = _stub(tmp_path)
     with open(tmp_path / "probe.lock", "w") as held:
         fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        r = subprocess.run([*argv, "--drill-act"], capture_output=True, text=True, timeout=60)
+        r = subprocess.run(argv, capture_output=True, text=True, timeout=60)     # 改过参数的运行只观测: 不等锁, 立刻退出
     assert r.returncode == 3 and _calls(log) == [], r.stdout + r.stderr          # 没有去删对方的探测容器
     assert _last(r.stdout).startswith("boot-probe RESULT verdict=UNVERIFIED ") and "reason=already-running" in _last(r.stdout)
 
 
-def _run_until(tmp_path, argv, marker):
-    """起脚本, 等桩写出 marker 文件 (说明走到了那条 docker 命令), 发 SIGTERM, 收结果。"""
+def _run_until(tmp_path, argv, marker, check=None):
+    """起脚本, 等桩写出 marker 文件 (说明走到了那条 docker 命令), 可选地做一项检查, 发 SIGTERM, 收结果。"""
     import signal
     import time
 
@@ -847,6 +920,8 @@ def _run_until(tmp_path, argv, marker):
                 break
             time.sleep(0.05)
         assert marker.exists(), "桩没有走到预期的那条命令"
+        if check is not None:
+            check()
         p.send_signal(signal.SIGTERM)
         out, err = p.communicate(timeout=60)
     finally:
@@ -856,9 +931,16 @@ def _run_until(tmp_path, argv, marker):
 
 def test_real_script_reports_unverified_when_terminated(tmp_path):
     """systemd 超时或有人 stop 单元时发 SIGTERM (观测途中): 删掉探测容器, 记一行未验证, 不停连接器。"""
+    import fcntl
+
     marker = tmp_path / "started"
     argv, log = _stub(tmp_path, extra_lines=f'if [ "$1" = run ]; then touch {marker}; exec sleep 60; fi\n')
-    code, out, err = _run_until(tmp_path, [*argv, "--drill-act"], marker)
+
+    def lock_is_held():        # 脚本跑着的时候运行锁确实被它拿着 (main 里那个看似没人用的变量不能删)
+        with open(tmp_path / "probe.lock", "a") as other, pytest.raises(OSError):
+            fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    code, out, err = _run_until(tmp_path, [*argv, "--drill-act"], marker, check=lock_is_held)
     assert code == 3, out + err
     calls = _calls(log)
     assert [c.split()[0] for c in calls] == ["inspect", "rm", "run", "rm"] and not any("cloudflared" in c for c in calls)
@@ -903,7 +985,7 @@ def test_service_unit_is_pinned(bp):
     assert INSTALL_DIR != "/etc/sdtm-rag-public" and "/etc/sdtm-rag-public" not in unit
     # 整次运行撞满每一个超时也要在 TimeoutStartSec 之内; 停连接器撞满超时也要在 TimeoutStopSec 之内 (各留余量)
     worst, stop = bp.worst_case_seconds(len(LAN), len(EGRESS)), bp.worst_case_stop_seconds()
-    assert worst == 3576.0 and worst < 90 * 60 - 300, worst
+    assert worst == 4776.0 and worst < 90 * 60 - 300, worst           # 含等锁的 1200 秒
     assert stop == 183.0 and stop < 4 * 60 - 30, stop
 
 

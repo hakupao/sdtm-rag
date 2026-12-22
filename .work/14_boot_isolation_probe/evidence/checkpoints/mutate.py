@@ -26,8 +26,9 @@ TGT = "deploy/public-net/isolation_targets.env"
 WF = ".gitea/workflows/sdtm-rag.yml"
 TESTS = ["tests/test_boot_isolation_probe.py", "tests/test_workflow_conditions.py"]
 
-# (编号, 拆的是哪道防线, 文件, 原文, 换成)。M01–M25 是审查前就有的 (随代码改动调整了锚点); R 开头的是独立审查者做过、
-# 当时存活的那 12 个 (见 REVIEW_code-reviewer_v1.md 第 5 节); F 开头的对应审查后新加的防线。
+# (编号, 拆的是哪道防线, 文件, 原文, 换成)。M01–M25 是审查前就有的 (随代码改动调整了锚点); R 开头的是独立审查者第一轮
+# 做过的 12 个 (其中 11 个当时存活, R07 当时就是红的; 见 REVIEW_code-reviewer_v1.md 第 5 节); F01–F14 对应第一轮审查后
+# 新加的防线; F15–F20 对应复核 (REVIEW_code-reviewer_v2.md) 之后的改动, 其中 F15–F17 是审查者复核时存活的 Q01、Q02、Q04。
 MUTATIONS = [
     ("M01", "judge 说 FAIL 就当泄漏 (外网不通、源地址不在网段也会停)", BP,
      '    if hit:\n        return LEAK, [f"leak:{token(t)}" for t in hit], lines\n',
@@ -138,7 +139,8 @@ MUTATIONS = [
      "        with contextlib.suppress(Exception):   # 日志写不出去不能决定停不停连接器\n            self.write(line)\n",
      "        self.write(line)\n"),
     ("F08", "运行锁形同虚设", BP,
-     "        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)\n", "        pass\n"),
+     "            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)\n            return handle\n",
+     "            return handle\n"),
     ("F09", "参数允许前缀缩写 (--dril 等于 --drill-act)", BP, "allow_abbrev=False)", "allow_abbrev=True)"),
     ("F10", "参数写错时走 argparse 默认的退出 (退出码 2, 没有结果行)", BP,
      '        raise ConfigError(f"参数不对: {message}")\n', "        super().error(message)\n"),
@@ -149,6 +151,21 @@ MUTATIONS = [
      '        return [f"leaks-seen:{leaks}"] if leaks else []\n', "        return []\n"),
     ("F13", "单元去掉 KillMode=mixed", SVC, "KillMode=mixed\n", ""),
     ("F14", "单元的 TimeoutStopSec 短于停连接器的最坏用时", SVC, "TimeoutStopSec=4min\n", "TimeoutStopSec=90s\n"),
+    # ── 复核之后 ──
+    ("F15", "运行锁的句柄没留住 (拿到就被回收, 锁立刻失效)", BP,
+     "        lock = acquire_lock(args.lock_file, wait=LOCK_WAIT if cfg.act else 0.0, log=log)   # noqa: F841\n",
+     "        acquire_lock(args.lock_file, wait=LOCK_WAIT if cfg.act else 0.0, log=log)\n"),
+    ("F16", "标准输出坏了不改写标准错误", BP,
+     "    for stream in (sys.stdout, sys.stderr):\n", "    for stream in (sys.stdout,):\n"),
+    ("F17", "确认泄漏后只屏蔽 SIGTERM, 不屏蔽 SIGINT", BP,
+     "    for sig in (signal.SIGTERM, signal.SIGINT):\n        signal.signal(sig, signal.SIG_IGN)\n",
+     "    for sig in (signal.SIGTERM,):\n        signal.signal(sig, signal.SIG_IGN)\n"),
+    ("F18", "有权停的正式运行不等锁 (被抢先的只观测运行挤掉)", BP,
+     "wait=LOCK_WAIT if cfg.act else 0.0", "wait=0.0"),
+    ("F19", "只观测的运行也等锁 (人工运行会卡住二十分钟)", BP,
+     "wait=LOCK_WAIT if cfg.act else 0.0", "wait=LOCK_WAIT"),
+    ("F20", "见过泄漏后总观测次数变少", BP,
+     "                budget = max(budget, n + cfg.rechecks)\n", "                budget = n + cfg.rechecks\n"),
 ]
 
 

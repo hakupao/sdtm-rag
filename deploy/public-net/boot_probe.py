@@ -53,7 +53,7 @@ HARDENING = ("--cap-drop", "ALL", "--security-opt", "no-new-privileges")
 ATTEMPTS = 5           # 无结论时一共观测几次
 INTERVAL = 300.0       # 两次之间隔多少秒
 CONFIRM_WAIT = 75.0    # 观测到泄漏后隔多少秒复测 (长过巡检的一分钟周期: 规则只是一时不在的话, 巡检已经装回)
-RECHECKS = 3           # 第一次观测到泄漏之后最多复测几次 (都用 CONFIRM_WAIT 的间隔, 不再用 INTERVAL)
+RECHECKS = 3           # 第一次观测到泄漏之后至少再测几次; 见过泄漏之后的观测都用 CONFIRM_WAIT 的间隔, 不再用 INTERVAL
 LEAKS_TO_STOP = 2      # 同一次运行里观测到几次泄漏才停连接器
 CONNECT_TIMEOUT = 4.0  # 每个目标的连接超时, 与 isolation_probe.py 的默认值相同
 CMD_TIMEOUT = 30.0     # docker inspect / rm 的超时
@@ -61,6 +61,8 @@ STOP_TIMEOUT = 60.0    # docker stop 的超时
 RUN_SLACK = 60.0       # 探测容器在各目标的连接超时之外再给多少秒 (起容器、域名解析)
 
 LOCK_FILE = Path("/run/sdtm-rag-public-boot-probe.lock")   # 同一时刻只许一个实例 (探测容器的名字是固定的)
+LOCK_WAIT = 1200.0     # 有权停连接器的运行拿不到锁时最多等多少秒 (只观测的运行不等, 直接退出)
+LOCK_POLL = 15.0       # 等锁时隔多少秒再试一次
 
 HERE = Path(__file__).resolve().parent
 TARGETS_FILE = HERE / "isolation_targets.env"
@@ -406,7 +408,7 @@ def run_boot_probe(cfg: Config, probe_mod, run=sh, sleep=time.sleep, control=Non
 
     log.detail(f"开始: 内网目标 {len(cfg.lan)} 个, 外网目标 {len(cfg.egress)} 个, 网络 {cfg.network} ({cfg.subnet}), "
                f"无结论时最多观测 {cfg.attempts} 次、间隔 {cfg.interval:g}s; 观测到泄漏后每 {cfg.confirm_wait:g}s 复测、"
-               f"最多 {cfg.rechecks} 次; mode={cfg.mode}")
+               f"至少 {cfg.rechecks} 次; mode={cfg.mode}")
     try:
         while n < budget:
             n += 1
@@ -426,7 +428,8 @@ def run_boot_probe(cfg: Config, probe_mod, run=sh, sleep=time.sleep, control=Non
                 if leaks >= LEAKS_TO_STOP:
                     shield()     # 结论已定 (确认泄漏): 从这里起不再响应 SIGTERM / SIGINT, 把停的动作和结果行做完
                     break
-                budget = n + cfg.rechecks     # 见过泄漏之后只做复测: 最多 rechecks 次, 间隔都用 confirm_wait
+                # 见过泄漏之后: 剩下的观测都用 confirm_wait 的间隔, 且至少还有 rechecks 次 (总次数只增不减)
+                budget = max(budget, n + cfg.rechecks)
             elif leaks:
                 rechecks.append(kind)         # 复测没有再现 (通过、无结论、没跑成): 记下来, 接着把剩下的复测做完
             elif kind == PASS:
@@ -461,9 +464,9 @@ def run_boot_probe(cfg: Config, probe_mod, run=sh, sleep=time.sleep, control=Non
 def worst_case_seconds(lan: int, egress: int, attempts: int = ATTEMPTS, interval: float = INTERVAL,
                        confirm_wait: float = CONFIRM_WAIT, connect_timeout: float = CONNECT_TIMEOUT,
                        rechecks: int = RECHECKS) -> float:
-    """整次运行最长要多久 (每条命令都撞满超时, 最后一次才观测到泄漏)。单元的 TimeoutStartSec 必须比它大 (测试核对)。"""
+    """整次运行最长要多久 (等锁等满, 每条命令都撞满超时, 最后一次才观测到泄漏)。单元的 TimeoutStartSec 必须比它大 (测试核对)。"""
     one = CMD_TIMEOUT * 3 + connect_timeout * (lan + egress) + RUN_SLACK + 2 * connect_timeout * lan
-    return ((attempts + rechecks) * one + (attempts - 1) * interval + rechecks * confirm_wait
+    return (LOCK_WAIT + (attempts + rechecks) * one + (attempts - 1) * interval + rechecks * confirm_wait
             + worst_case_stop_seconds())
 
 
@@ -472,19 +475,29 @@ def worst_case_stop_seconds() -> float:
     return 2 * (STOP_TIMEOUT + CMD_TIMEOUT) + 3
 
 
-def acquire_lock(path: Path):
-    """拿运行锁, 返回打开着的文件 (进程结束时自动释放)。拿不到说明另一个实例在跑: 探测容器的名字是固定的,
-    两个实例会互相删掉对方的容器。锁文件在 /run 下 (只有 root 能写; 重启自然清掉), 以追加方式打开: 没有就建, 有就原样打开。"""
+def acquire_lock(path: Path, wait: float = 0.0, log: Log | None = None, sleep=time.sleep, clock=time.monotonic):
+    """拿运行锁, 返回打开着的文件 —— 调用方要一直留着它, 文件一关锁就没了 (进程结束时自动释放)。
+
+    拿不到说明另一个实例在跑: 探测容器的名字是固定的, 两个实例会互相删掉对方的容器。wait > 0 时隔 LOCK_POLL 秒再试,
+    最多等 wait 秒: 有权停连接器的正式运行用它 —— 开机后有人抢先手工跑了一遍只观测的, 正式运行不该就此放弃这次开机。
+    锁文件在 /run 下 (只有 root 能写; 重启自然清掉), 以追加方式打开: 没有就建, 有就原样打开。"""
     try:
         handle = open(path, "a")   # noqa: SIM115 — 要一直开着到进程结束
     except OSError as e:
         raise ConfigError(f"打不开锁文件 {path}: {type(e).__name__}: {e}") from None
-    try:
-        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError:
-        handle.close()
-        raise AlreadyRunningError(str(path)) from None
-    return handle
+    deadline, told = clock() + wait, False
+    while True:
+        try:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return handle
+        except OSError:
+            if clock() >= deadline:
+                handle.close()
+                raise AlreadyRunningError(str(path)) from None
+        if log is not None and not told:
+            log.detail(f"另一个实例正在跑 (锁 {path}); 最多等 {wait:g}s, 每 {LOCK_POLL:g}s 再试")
+            told = True
+        sleep(LOCK_POLL)
 
 
 def load_module(path: Path):
@@ -572,12 +585,13 @@ def main(argv: list[str] | None = None) -> int:
         args = parser.parse_args(argv)
         cfg = build_config(args, parser)
         probe_mod = load_module(args.probe_script)
-        lock = acquire_lock(args.lock_file)   # noqa: F841 — 一直拿到进程结束
+        # 锁要一直拿到进程结束: 这个变量不能删 (文件对象一被回收, 锁就没了)。只观测的运行不等锁
+        lock = acquire_lock(args.lock_file, wait=LOCK_WAIT if cfg.act else 0.0, log=log)   # noqa: F841
         return run_boot_probe(cfg, probe_mod, log=log)
     except ConfigError as e:
         return unverified("config-error", f"清单或参数有问题, 没有探测: {e}")
     except AlreadyRunningError as e:
-        return unverified("already-running", f"另一个实例正在跑 (锁 {e}), 这一次不探测")
+        return unverified("already-running", f"另一个实例一直在跑 (锁 {e}), 这一次不探测")
     except Interrupted as e:
         return unverified("interrupted", f"被 {e} 中断")
     except Exception as e:   # noqa: BLE001 — 脚本自己出错不等于隔离失效: 记未验证, 不停连接器
