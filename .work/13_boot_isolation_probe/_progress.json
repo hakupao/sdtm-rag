@@ -1,0 +1,21 @@
+{
+  "unit": "13_boot_isolation_probe",
+  "branch": "hakupao/vm-boot-isolation-probe",
+  "started": "2026-12-22",
+  "authorized_by": "主人 2026-12-22 (经协调方待办项转达): 立项，排在演练之后",
+  "stage": "第一段: 设计 + 实现 + 测试 + 审查 (不装机)",
+  "steps": {
+    "S1": "done",
+    "S2": "todo",
+    "S3": "todo",
+    "S4": "todo",
+    "S5": "todo",
+    "S6": "todo",
+    "S7": "todo",
+    "S8": "todo",
+    "S9": "todo",
+    "S10": "blocked (第二段: 装机要主人另行同意)"
+  },
+  "status": "in progress",
+  "next_step": "S2"
+}
