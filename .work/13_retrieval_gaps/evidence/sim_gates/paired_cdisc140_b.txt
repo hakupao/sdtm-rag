@@ -1,0 +1,4 @@
+mode=cdisc scored=140 baseline_recall_avg=0.9917
+[f1_post3x] recall 下降 [] 上升 ['q38'] | top5_sources 变 1 题 | top15 变 7 题: ['q38', 'q20', 'q78', 'q89', 'q93', 'q94', 'q102']
+[f1_dash2_post3x] recall 下降 [] 上升 ['q38'] | top5_sources 变 8 题 | top15 变 13 题: ['q36', 'q38', 'q20', 'q68', 'q71', 'q78', 'q88', 'q89', 'q93', 'q94', 'q102', 'q114', 'q119']
+[f1_dash2_post3] recall 下降 [] 上升 ['q38'] | top5_sources 变 8 题 | top15 变 18 题: ['q36', 'q38', 'q20', 'q68', 'q71', 'q78', 'q88', 'q89', 'q93', 'q94', 'q102', 'q108', 'q109', 'q110', 'q111', 'q112', 'q114', 'q119']

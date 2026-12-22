@@ -1,0 +1,23 @@
+CDISC: 5 趟 recall_avg=[0.9917, 0.9917, 0.9917, 0.9917, 0.9917] | recall 有波动的题=[] | top5_sources 在 5 趟里不全相同的题 1: ['q78'] | 两两之间 top5 不同的题数 min/max=0/1
+STUDY: 5 趟 recall_avg=[0.875, 0.875, 0.875, 0.875, 0.875] | recall 有波动的题=[] | top5_sources 在 5 趟里不全相同的题 6: ['st01_v11_q04', 'st01_v11_q25', 'st01_v2_q01', 'st01_v2_q15', 'st01_v2_q16', 'st01_v2_q23'] | 两两之间 top5 不同的题数 min/max=1/5
+== 固定查询向量 (eval_cached.py) 两趟之间:
+-- study
+n=51 top5 非空题数 old/new=51/51 recall_avg old/new=0.875/0.875 满分题数 old/new=45/45
+recall 下降: []
+recall 上升: []
+top5_sources 有变化的题: 3 -> ['st01_v11_q04', 'st01_v2_q05', 'st01_v2_q23']
+  st01_v11_q04: 变化位次 [2, 3, 4, 5] (集合不同) recall 1.0 -> 1.0
+  st01_v2_q05: 变化位次 [1, 2, 3, 4, 5] (集合不同) recall 1.0 -> 1.0
+  st01_v2_q23: 变化位次 [5] (集合不同) recall 1.0 -> 1.0
+-- study 固定向量 + PYTHONHASHSEED=0
+n=51 top5 非空题数 old/new=51/51 recall_avg old/new=0.875/0.875 满分题数 old/new=45/45
+recall 下降: []
+recall 上升: []
+top5_sources 有变化的题: 1 -> ['st01_v2_q01']
+  st01_v2_q01: 变化位次 [1, 2, 3, 4] (同集合换序) recall 1.0 -> 1.0
+-- CDISC
+n=140 top5 非空题数 old/new=140/140 recall_avg old/new=0.9917/0.9917 满分题数 old/new=138/138
+recall 下降: []
+recall 上升: []
+top5_sources 有变化的题: 1 -> ['q78']
+  q78: 变化位次 [4] (集合不同) recall 1.0 -> 1.0

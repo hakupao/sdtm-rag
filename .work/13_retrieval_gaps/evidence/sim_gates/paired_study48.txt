@@ -1,0 +1,7 @@
+mode=study scored=48 baseline_recall_avg=0.8750
+[f1_pre3] recall 下降 [] 上升 [] | top5_sources 变 6 题 | top15 变 14 题: ['st01_v11_q01', 'st01_v11_q04', 'st01_v11_q08', 'st01_v11_q20', 'st01_v11_q21', 'st01_v2_q01', 'st01_v2_q09', 'st01_v2_q10', 'st01_v2_q12', 'st01_v2_q15', 'st01_v2_q18', 'st01_v2_q20', 'st01_v2_q21', 'st01_v2_q23']
+[f1_post3] recall 下降 [] 上升 [] | top5_sources 变 0 题 | top15 变 0 题: []
+[f1_dash2] recall 下降 [] 上升 [] | top5_sources 变 0 题 | top15 变 0 题: []
+[f2_seats8] recall 下降 [] 上升 [] | top5_sources 变 0 题 | top15 变 0 题: []
+[combo] recall 下降 [] 上升 [] | top5_sources 变 0 题 | top15 变 0 题: []
+[combo_post3] recall 下降 [] 上升 [] | top5_sources 变 0 题 | top15 变 0 题: []

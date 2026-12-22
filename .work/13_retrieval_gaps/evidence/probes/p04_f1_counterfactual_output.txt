@@ -1,0 +1,20 @@
+[原题 zh] --DTC 变量的 ISO 8601 部分日期 (只知道年月) 怎么写?
+   dense=49 bm25=11 fused=24 | top15 里的同族通用变量块: {'--DTC': 7, '--ENDTC': 1, '--STDTC': 1, '--ELTM': 1} | dense 前 30 里通用变量 spec 块 28/30
+   cap=1: 融合后限额 -> fused=11 | 融合前限额 -> dense_pool_rank=10 bm25_pool_rank=8 fused=2
+   cap=2: 融合后限额 -> fused=14 | 融合前限额 -> dense_pool_rank=14 bm25_pool_rank=9 fused=3
+   cap=3: 融合后限额 -> fused=17 | 融合前限额 -> dense_pool_rank=17 bm25_pool_rank=10 fused=4
+[英文同义] How should a partial date (only year and month known) be written in ISO 8601 for a --DTC variable?
+   dense=14 bm25=2 fused=2 | top15 里的同族通用变量块: {'--DTC': 5, '--STDTC': 2} | dense 前 30 里通用变量 spec 块 27/30
+   cap=1: 融合后限额 -> fused=2 | 融合前限额 -> dense_pool_rank=5 bm25_pool_rank=2 fused=2
+   cap=2: 融合后限额 -> fused=2 | 融合前限额 -> dense_pool_rank=7 bm25_pool_rank=2 fused=2
+   cap=3: 融合后限额 -> fused=2 | 融合前限额 -> dense_pool_rank=8 bm25_pool_rank=2 fused=2
+[zh 去掉 --DTC] ISO 8601 部分日期 (只知道年月) 怎么写?
+   dense=2 bm25=9 fused=2 | top15 里的同族通用变量块: {'--DTC': 5, '--ELTM': 3, '--STDTC': 1} | dense 前 30 里通用变量 spec 块 26/30
+   cap=1: 融合后限额 -> fused=2 | 融合前限额 -> dense_pool_rank=2 bm25_pool_rank=6 fused=2
+   cap=2: 融合后限额 -> fused=2 | 融合前限额 -> dense_pool_rank=2 bm25_pool_rank=7 fused=2
+   cap=3: 融合后限额 -> fused=2 | 融合前限额 -> dense_pool_rank=2 bm25_pool_rank=8 fused=2
+[en 去掉 --DTC] How should a partial date (only year and month known) be written in ISO 8601?
+   dense=1 bm25=2 fused=1 | top15 里的同族通用变量块: {'--STDTC': 3, '--DTC': 4, '--ENDTC': 2} | dense 前 30 里通用变量 spec 块 26/30
+   cap=1: 融合后限额 -> fused=1 | 融合前限额 -> dense_pool_rank=1 bm25_pool_rank=2 fused=1
+   cap=2: 融合后限额 -> fused=1 | 融合前限额 -> dense_pool_rank=1 bm25_pool_rank=2 fused=1
+   cap=3: 融合后限额 -> fused=1 | 融合前限额 -> dense_pool_rank=1 bm25_pool_rank=2 fused=1

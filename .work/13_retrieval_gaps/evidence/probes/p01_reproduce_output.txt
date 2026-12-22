@@ -1,0 +1,43 @@
+====================================================================================================
+F-2 (audit Q5) | Which variables are Required (Core = Req) in the DM domain according to SDTMIG v3.4?
+S1 resolve: ['domains/DM/spec.md']
+S1 def targets: ['domains/DM/assumptions.md']
+q_ret: Which variables are Required (Core = Req) in the DM domain according to SDTMIG v3.4? Demographics
+ 1 L domains/DM/assumptions.md#1                             sim=1.000 sec='item_1'
+ 2 L domains/DM/spec.md#31                                   sim=0.556 sec='DMDY'
+ 3 L domains/DM/spec.md#32                                   sim=0.525 sec='Controlled Terminology'
+ 4 L domains/DM/spec.md#30                                   sim=0.505 sec='DMDTC'
+ 5   domains/DM/assumptions.md#0                             sim=0.651 sec='overview'
+ 6   chapters/ch04_general_assumptions.md#10                 sim=0.614 sec='4.2.2 Two-character Domain Identifier'
+ 7   chapters/ch02_fundamentals.md#7                         sim=0.643 sec='2.7 SDTM Variables Not Allowed in the SDTMIG'
+ 8   model/01_concepts_and_terms.md#6                        sim=0.610 sec='2.1 Model Concepts and Terms – Variables'
+ 9   chapters/ch04_general_assumptions.md#4                  sim=0.683 sec='4.1.5 SDTM Core Designations'
+10   domains/DM/assumptions.md#6                             sim=0.621 sec='item_6'
+11   model/03_special_purpose_domains.md#1                   sim=0.609 sec='3.2.1 Demographics'
+12   chapters/ch02_fundamentals.md#1                         sim=0.573 sec='2.1 Observations and Variables'
+13   chapters/ch08_relationships.md#14                       sim=9.009 sec='RELSUB — Examples'
+14   chapters/ch08_relationships.md#4                        sim=8.814 sec='8.4.1 Supplemental Qualifiers (SUPP--)'
+15   chapters/ch01_introduction.md#3                         sim=0.635 sec='1.4 How to Read this Implementation Guide'
+facts: - Domain **DM** — Demographics (Class: Special-Purpose; Structure: One record per subject). Contains exactly **32** variables.
+  Variables: STUDYID, DOMAIN, USUBJID, SUBJID, RFSTDTC, RFENDTC, RFXSTDTC, RFXENDTC, RFCSTDTC, RFCENDTC, RFICDTC, RFPENDTC, DTHDTC, DTHFL, SITEID, INVID, INVNAM, BRTHDTC, AGE, AGEU, SEX, RACE, ETHNIC, ARMCD, ARM, ACTARMCD, ACTARM, ARMNRS, ACTARMUD, COUNTRY, DMDTC, DMDY.
+====================================================================================================
+F-1 (audit Q2) | --DTC 变量的 ISO 8601 部分日期 (只知道年月) 怎么写?
+S1 resolve: []
+S1 def targets: []
+q_ret: --DTC 变量的 ISO 8601 部分日期 (只知道年月) 怎么写?
+ 1   chapters/ch04_general_assumptions.md#25                 sim=0.570 sec='4.4.1 Formats for Date/Time Variables'
+ 2   domains/CP/spec.md#55                                   sim=0.553 sec='CPDTC'
+ 3   domains/DS/spec.md#12                                   sim=0.543 sec='DSDTC'
+ 4   domains/SC/spec.md#22                                   sim=0.529 sec='SCDTC'
+ 5   domains/SS/spec.md#20                                   sim=0.528 sec='SSDTC'
+ 6   domains/SR/spec.md#32                                   sim=0.517 sec='SRDTC'
+ 7   domains/ML/spec.md#22                                   sim=0.518 sec='MLDTC'
+ 8   domains/DD/spec.md#10                                   sim=0.558 sec='DDDTC'
+ 9   model/02_observation_classes.md#6                       sim=6.010 sec='3.1.5 Timing Variables for All Classes'
+10   chapters/ch04_general_assumptions.md#27                 sim=5.986 sec='4.4.3 Intervals of Time and Use of Duration for --DUR Variables'
+11   domains/DV/spec.md#12                                   sim=0.548 sec='DVSTDTC'
+12   VARIABLE_INDEX.md#35                                    sim=4.868 sec='DM — Demographics (Special-Purpose)'
+13   domains/DA/spec.md#25                                   sim=0.548 sec='DADTC'
+14   VARIABLE_INDEX.md#77                                    sim=4.733 sec='TD — Trial Disease Assessments (Trial Design)'
+15   domains/DM/spec.md#30                                   sim=0.546 sec='DMDTC'
+facts: None

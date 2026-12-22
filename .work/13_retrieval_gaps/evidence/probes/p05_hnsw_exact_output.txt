@@ -1,0 +1,16 @@
+# study_st01 第 1 次进程
+collection study_st01 n = 959 metadata {'hnsw:space': 'cosine'} get() 顺序 sha b4d187b6de
+queries=51 HNSW top30 与精确 top30: 集合不同 13 题, 仅顺序不同 0 题; 被 HNSW 漏掉的精确名次分布(前 40 个)=[9, 9, 10, 13, 13, 17, 18, 21, 22, 24, 24, 27, 27, 29, 30, 30] 共漏 16
+本进程 HNSW 结果总 sha: 80ff85dcf201
+# study_st01 第 2 次进程
+collection study_st01 n = 959 metadata {'hnsw:space': 'cosine'} get() 顺序 sha b4d187b6de
+queries=51 HNSW top30 与精确 top30: 集合不同 9 题, 仅顺序不同 0 题; 被 HNSW 漏掉的精确名次分布(前 40 个)=[4, 6, 7, 9, 10, 12, 13, 19, 20, 25, 26, 26, 26, 27, 27] 共漏 15
+本进程 HNSW 结果总 sha: 765e2b78315d
+# sdtm_kb_v1 第 1 次进程
+collection sdtm_kb_v1 n = 4333 metadata {'hnsw:space': 'cosine'} get() 顺序 sha a0a0372355
+queries=140 HNSW top30 与精确 top30: 集合不同 13 题, 仅顺序不同 1 题; 被 HNSW 漏掉的精确名次分布(前 40 个)=[8, 10, 12, 13, 13, 14, 15, 16, 17, 18, 18, 19, 20, 21, 24, 25, 26, 27, 27, 28, 28, 29, 30, 30, 30, 30] 共漏 26
+本进程 HNSW 结果总 sha: 1f61b6ca193f
+# sdtm_kb_v1 第 2 次进程
+collection sdtm_kb_v1 n = 4333 metadata {'hnsw:space': 'cosine'} get() 顺序 sha a0a0372355
+queries=140 HNSW top30 与精确 top30: 集合不同 15 题, 仅顺序不同 1 题; 被 HNSW 漏掉的精确名次分布(前 40 个)=[8, 10, 12, 13, 13, 14, 15, 16, 17, 18, 18, 20, 21, 21, 24, 24, 25, 26, 27, 27, 28, 28, 29, 29, 29, 30, 30, 30, 30] 共漏 29
+本进程 HNSW 结果总 sha: 68b3fca3748c
