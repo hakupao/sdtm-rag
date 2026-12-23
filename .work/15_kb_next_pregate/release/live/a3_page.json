@@ -1,0 +1,26 @@
+{
+ "cards": 15,
+ "src_go": [
+  "KB file ↗ model/05_study_level_data.md",
+  "KB file ↗ terminology/supplementary/supplementary_part6.md",
+  "KB file ↗ model/01_concepts_and_terms.md",
+  "KB file ↗ domains/IS/spec.md",
+  "KB file ↗ model/01_concepts_and_terms.md",
+  "KB file ↗ domains/HO/spec.md",
+  "KB file ↗ domains/RELSPEC/examples.md",
+  "KB file ↗ domains/HO/spec.md",
+  "KB file ↗ model/01_concepts_and_terms.md",
+  "KB file ↗ domains/HO/spec.md",
+  "KB file ↗ model/01_concepts_and_terms.md",
+  "KB file ↗ domains/HO/spec.md",
+  "KB file ↗ model/06_relationship_datasets.md",
+  "KB file ↗ domains/HO/spec.md",
+  "KB file ↗ chapters/ch01_introduction.md"
+ ],
+ "chips": [
+  "Model: Claude Haiku 5.5 ⚠ unverified"
+ ],
+ "bubbles": 2,
+ "answer_text": "结论：用 RELSPEC（Related Specimens Dataset，相关标本数据集）表示标本之间的上下级关系。\n\nRELSPEC 用于表示已采集标本与由其衍生的标本之间的关系。SDTM v2.0 将其列为关系数据集之一：“Related Specimens Dataset, which represents relationships between collected specimens and specimens derived from them”。\n\n关键变量（依据 RELSPEC 示例数据集）：\n\n变量\t填写规则\nSTUDYID、USUBJID\t标准标识符，标识研究与受试者。\nREFID\t标本的唯一标识符，每个标本一行。示例中为 SPC-001、SPC-001-A、SPC-001-B-1 等。\nSPEC\t标本类型，无论该标本是采集的还是衍生的都要填写。示例中为 TISSUE、RNA、DNA 等。\nLEVEL\t层级。采集标本填 1；衍生标本依次为 2、3 等。\nPARENT\t上一级标本的 REFID。采集标本（LEVEL=1）此处留空；衍生标本填其直接母本的 REFID。\n\n规则要点：LEVEL 值为 1 且 PARENT 为空的记录表示采集标本，其余记录均为衍生标本。\n\n按您的场景推演（基于示例模式的推断，非知识库原文）：\n\nREFID\tSPEC\tPARENT\tLEVEL\t说明\n血液标本 ID（如 SPC-001）\t血液的标本类型值\t空\t1\t采集标本\n血浆标本 ID（如 SPC-001-A）\t血浆的标本类型值\tSPC-001\t2\t由血液分离得到\n血浆分装管 ID（如 SPC-001-A-1）\t血浆的标本类型值\tSPC-001-A\t3\t由血浆分装得到\n\n如果分装管之间没有进一步的衍生关系，则它们与血浆的父子关系按同样方式处理，且各管的 PARENT 都指向血浆的 REFID。\n\n局限说明： 当前检索到的上下文只包含 RELSPEC 的示例数据，未包含其变量定义表（Label、Type、Core）及 SPEC 的受控术语列表。SPEC 应使用的具体取值（例如血液、血浆的术语）需要查阅 RELSPEC 的 spec 文件及 Specimen Type 相关的受控术语，我无法在此确认。另外，关于 RELSPEC 的假设与业务规则，可参考 chapters/ch08_relationships.md §8.8。",
+ "errors": []
+}

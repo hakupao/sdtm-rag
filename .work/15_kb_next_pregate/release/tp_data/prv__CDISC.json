@@ -1,0 +1,2254 @@
+{
+ "new": {
+  "recall": {
+   "q01": 1.0,
+   "q02": 1.0,
+   "q03": 1.0,
+   "q04": 1.0,
+   "q05": 1.0,
+   "q21": 1.0,
+   "q22": 1.0,
+   "q23": 1.0,
+   "q24": 1.0,
+   "q25": 1.0,
+   "q26": 1.0,
+   "q27": 1.0,
+   "q06": 1.0,
+   "q07": 1.0,
+   "q08": 1.0,
+   "q09": 1.0,
+   "q10": 1.0,
+   "q28": 1.0,
+   "q29": 1.0,
+   "q30": 1.0,
+   "q31": 1.0,
+   "q32": 1.0,
+   "q33": 1.0,
+   "q34": 1.0,
+   "q11": 1.0,
+   "q12": 1.0,
+   "q13": 1.0,
+   "q14": 1.0,
+   "q15": 1.0,
+   "q35": 1.0,
+   "q36": 1.0,
+   "q37": 1.0,
+   "q38": 0.3333,
+   "q39": 1.0,
+   "q40": 1.0,
+   "q41": 1.0,
+   "q16": 1.0,
+   "q17": 1.0,
+   "q18": 1.0,
+   "q19": 1.0,
+   "q20": 1.0,
+   "q42": 1.0,
+   "q43": 1.0,
+   "q44": 1.0,
+   "q45": 1.0,
+   "q46": 1.0,
+   "q47": 1.0,
+   "q48": 1.0,
+   "s01": 1.0,
+   "s02": 1.0,
+   "s03": 1.0,
+   "s04": 1.0,
+   "s05": 1.0,
+   "q54": 1.0,
+   "q55": 1.0,
+   "q56": 1.0,
+   "q57": 1.0,
+   "q58": 1.0,
+   "q59": 1.0,
+   "q60": 1.0,
+   "q61": 1.0,
+   "q62": 1.0,
+   "q63": 1.0,
+   "q64": 1.0,
+   "q65": 1.0,
+   "q66": 1.0,
+   "q67": 1.0,
+   "q68": 1.0,
+   "q69": 1.0,
+   "q70": 1.0,
+   "q71": 1.0,
+   "q72": 1.0,
+   "q73": 1.0,
+   "q74": 1.0,
+   "q75": 1.0,
+   "q76": 1.0,
+   "q77": 1.0,
+   "q78": 1.0,
+   "q79": 1.0,
+   "q80": 1.0,
+   "q81": 1.0,
+   "q82": 1.0,
+   "q83": 1.0,
+   "q84": 1.0,
+   "q85": 1.0,
+   "q86": 1.0,
+   "q87": 1.0,
+   "q88": 1.0,
+   "q89": 1.0,
+   "q90": 1.0,
+   "q91": 1.0,
+   "q92": 1.0,
+   "q93": 1.0,
+   "q94": 1.0,
+   "q95": 1.0,
+   "q96": 1.0,
+   "q97": 1.0,
+   "q98": 1.0,
+   "q99": 1.0,
+   "q100": 1.0,
+   "q101": 1.0,
+   "q102": 1.0,
+   "q103": 1.0,
+   "q104": 1.0,
+   "q105": 1.0,
+   "q106": 1.0,
+   "q107": 1.0,
+   "q108": 1.0,
+   "q109": 1.0,
+   "q110": 1.0,
+   "q111": 1.0,
+   "q112": 1.0,
+   "q113": 1.0,
+   "q114": 1.0,
+   "q115": 1.0,
+   "q116": 1.0,
+   "q117": 1.0,
+   "q118": 1.0,
+   "q119": 1.0,
+   "q120": 1.0,
+   "q121": 1.0,
+   "q122": 1.0,
+   "q123": 1.0,
+   "q124": 1.0,
+   "q125": 1.0,
+   "q126": 0.5,
+   "q127": 1.0,
+   "q128": 1.0,
+   "q129": 1.0,
+   "q130": 1.0,
+   "q131": 1.0,
+   "q132": 1.0,
+   "q133": 1.0,
+   "q134": 1.0,
+   "q135": 1.0,
+   "q136": 1.0,
+   "q137": 1.0,
+   "q138": 1.0,
+   "q139": 1.0,
+   "q140": 1.0
+  },
+  "top5": {
+   "q01": [
+    "domains/AE/spec.md",
+    "domains/AE/spec.md",
+    "domains/AE/spec.md",
+    "domains/AE/spec.md",
+    "domains/AE/assumptions.md"
+   ],
+   "q02": [
+    "domains/DM/assumptions.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/assumptions.md"
+   ],
+   "q03": [
+    "domains/AE/assumptions.md",
+    "domains/AE/assumptions.md",
+    "domains/FA/examples.md",
+    "domains/AE/assumptions.md",
+    "domains/AE/assumptions.md"
+   ],
+   "q04": [
+    "domains/TV/assumptions.md",
+    "domains/TV/spec.md",
+    "domains/TV/spec.md",
+    "domains/TV/spec.md",
+    "domains/TV/assumptions.md"
+   ],
+   "q05": [
+    "domains/PE/spec.md",
+    "domains/PE/spec.md",
+    "domains/PE/spec.md",
+    "domains/PE/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q21": [
+    "domains/LB/spec.md",
+    "terminology/core/lb_part2.md",
+    "domains/LB/assumptions.md",
+    "domains/LB/spec.md",
+    "domains/LB/assumptions.md"
+   ],
+   "q22": [
+    "domains/VS/spec.md",
+    "terminology/core/vs.md",
+    "domains/VS/spec.md",
+    "VARIABLE_INDEX.md",
+    "domains/VS/assumptions.md"
+   ],
+   "q23": [
+    "domains/CM/spec.md",
+    "domains/CM/spec.md",
+    "domains/CM/spec.md",
+    "domains/CM/spec.md",
+    "domains/CM/assumptions.md"
+   ],
+   "q24": [
+    "domains/EX/spec.md",
+    "domains/EX/spec.md",
+    "domains/EX/spec.md",
+    "domains/EX/spec.md",
+    "domains/EX/assumptions.md"
+   ],
+   "q25": [
+    "domains/MH/spec.md",
+    "domains/MH/spec.md",
+    "domains/MH/spec.md",
+    "domains/MH/spec.md",
+    "domains/MH/assumptions.md"
+   ],
+   "q26": [
+    "domains/EG/spec.md",
+    "terminology/core/eg_part3.md",
+    "terminology/core/eg_part2.md",
+    "domains/EG/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q27": [
+    "domains/IE/spec.md",
+    "domains/IE/spec.md",
+    "domains/IE/spec.md",
+    "domains/IE/spec.md",
+    "domains/TI/spec.md"
+   ],
+   "q06": [
+    "domains/SUPPQUAL/assumptions.md",
+    "domains/SUPPQUAL/spec.md",
+    "domains/SUPPQUAL/spec.md",
+    "domains/SUPPQUAL/spec.md",
+    "chapters/ch08_relationships.md"
+   ],
+   "q07": [
+    "VARIABLE_INDEX.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/TA/assumptions.md",
+    "domains/DI/assumptions.md",
+    "domains/SR/spec.md"
+   ],
+   "q08": [
+    "VARIABLE_INDEX.md",
+    "domains/SUPPQUAL/spec.md",
+    "domains/RELSUB/spec.md",
+    "domains/RELREC/examples.md",
+    "chapters/ch08_relationships.md"
+   ],
+   "q09": [
+    "domains/RELREC/assumptions.md",
+    "domains/CM/assumptions.md",
+    "domains/AE/assumptions.md",
+    "domains/RELREC/spec.md",
+    "domains/CM/spec.md"
+   ],
+   "q10": [
+    "domains/TR/assumptions.md",
+    "domains/RS/assumptions.md",
+    "domains/TR/spec.md",
+    "domains/RS/spec.md",
+    "domains/RS/assumptions.md"
+   ],
+   "q28": [
+    "VARIABLE_INDEX.md",
+    "domains/FA/spec.md",
+    "domains/AE/spec.md",
+    "domains/CM/spec.md",
+    "domains/FA/assumptions.md"
+   ],
+   "q29": [
+    "domains/TA/assumptions.md",
+    "domains/TE/assumptions.md",
+    "domains/TV/assumptions.md",
+    "domains/TA/spec.md",
+    "domains/TE/spec.md"
+   ],
+   "q30": [
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "domains/CO/spec.md",
+    "domains/CO/assumptions.md",
+    "chapters/ch08_relationships.md"
+   ],
+   "q31": [
+    "domains/EC/assumptions.md",
+    "domains/EX/assumptions.md",
+    "domains/EC/spec.md",
+    "domains/EX/spec.md",
+    "domains/EX/assumptions.md"
+   ],
+   "q32": [
+    "domains/SV/assumptions.md",
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "domains/SV/spec.md",
+    "domains/SV/assumptions.md"
+   ],
+   "q33": [
+    "domains/RELSPEC/assumptions.md",
+    "domains/RELREC/assumptions.md",
+    "domains/RELSPEC/spec.md",
+    "domains/RELREC/spec.md",
+    "domains/RELREC/assumptions.md"
+   ],
+   "q34": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/general_part4.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/TM/spec.md"
+   ],
+   "q11": [
+    "model/01_concepts_and_terms.md",
+    "chapters/ch02_fundamentals.md",
+    "model/02_observation_classes.md",
+    "model/02_observation_classes.md",
+    "chapters/ch03_submitting_data.md"
+   ],
+   "q12": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch01_introduction.md",
+    "VARIABLE_INDEX.md",
+    "domains/SUPPQUAL/spec.md",
+    "domains/DM/examples.md"
+   ],
+   "q13": [
+    "chapters/ch02_fundamentals.md",
+    "model/01_concepts_and_terms.md",
+    "VARIABLE_INDEX.md",
+    "model/05_study_level_data.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q14": [
+    "chapters/ch02_fundamentals.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch02_fundamentals.md",
+    "chapters/ch01_introduction.md",
+    "chapters/ch02_fundamentals.md"
+   ],
+   "q15": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch02_fundamentals.md",
+    "chapters/ch01_introduction.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q35": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch08_relationships.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q36": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "model/02_observation_classes.md"
+   ],
+   "q37": [
+    "model/02_observation_classes.md",
+    "model/03_special_purpose_domains.md",
+    "model/01_concepts_and_terms.md",
+    "model/02_observation_classes.md",
+    "chapters/ch02_fundamentals.md"
+   ],
+   "q38": [
+    "domains/TA/spec.md",
+    "domains/SC/spec.md",
+    "domains/TD/spec.md",
+    "domains/CM/spec.md",
+    "domains/IS/spec.md"
+   ],
+   "q39": [
+    "domains/PC/spec.md",
+    "chapters/ch08_relationships.md",
+    "domains/SC/spec.md",
+    "domains/FA/assumptions.md",
+    "domains/BS/spec.md"
+   ],
+   "q40": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch02_fundamentals.md",
+    "domains/FT/assumptions.md",
+    "domains/QS/assumptions.md",
+    "domains/RS/assumptions.md"
+   ],
+   "q41": [
+    "chapters/ch02_fundamentals.md",
+    "model/01_concepts_and_terms.md",
+    "model/05_study_level_data.md",
+    "domains/TA/assumptions.md",
+    "domains/TI/assumptions.md"
+   ],
+   "q16": [
+    "terminology/core/ae.md",
+    "VARIABLE_INDEX.md",
+    "domains/AE/spec.md",
+    "domains/DM/examples.md",
+    "domains/SV/spec.md"
+   ],
+   "q17": [
+    "model/03_special_purpose_domains.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/DS/assumptions.md"
+   ],
+   "q18": [
+    "domains/AE/assumptions.md",
+    "domains/AE/spec.md",
+    "domains/AE/spec.md",
+    "domains/AE/spec.md",
+    "domains/AE/assumptions.md"
+   ],
+   "q19": [
+    "domains/DS/spec.md",
+    "terminology/core/disposition.md",
+    "domains/DS/assumptions.md",
+    "domains/DS/spec.md",
+    "domains/DS/assumptions.md"
+   ],
+   "q20": [
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/assumptions.md"
+   ],
+   "q42": [
+    "domains/LB/spec.md",
+    "domains/LB/spec.md",
+    "domains/LB/spec.md",
+    "domains/LB/spec.md",
+    "domains/LB/assumptions.md"
+   ],
+   "q43": [
+    "domains/DM/spec.md",
+    "terminology/core/dm.md",
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q44": [
+    "domains/VS/spec.md",
+    "terminology/core/vs.md",
+    "domains/VS/spec.md",
+    "domains/VS/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q45": [
+    "domains/DM/spec.md",
+    "terminology/core/dm.md",
+    "domains/DM/assumptions.md",
+    "domains/DM/examples.md",
+    "domains/DM/examples.md"
+   ],
+   "q46": [
+    "domains/AE/spec.md",
+    "terminology/core/ae.md",
+    "domains/AE/spec.md",
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q47": [
+    "VARIABLE_INDEX.md",
+    "domains/QS/spec.md",
+    "domains/QS/assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/SUPPQUAL/examples.md"
+   ],
+   "q48": [
+    "domains/FA/spec.md",
+    "terminology/core/findings_about.md",
+    "domains/FA/assumptions.md",
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "s01": [
+    "domains/DM/spec.md",
+    "terminology/core/dm.md",
+    "VARIABLE_INDEX.md",
+    "domains/DM/assumptions.md",
+    "domains/DM/spec.md"
+   ],
+   "s02": [
+    "domains/SUPPQUAL/spec.md",
+    "domains/SUPPQUAL/spec.md",
+    "domains/SUPPQUAL/spec.md",
+    "domains/SUPPQUAL/spec.md",
+    "chapters/ch08_relationships.md"
+   ],
+   "s03": [
+    "domains/DM/spec.md",
+    "domains/EX/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/assumptions.md",
+    "model/03_special_purpose_domains.md"
+   ],
+   "s04": [
+    "domains/AE/spec.md",
+    "terminology/core/ae.md",
+    "domains/AE/spec.md",
+    "domains/AE/assumptions.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "s05": [
+    "domains/VS/spec.md",
+    "terminology/core/vs.md",
+    "domains/VS/spec.md",
+    "VARIABLE_INDEX.md",
+    "domains/VS/spec.md"
+   ],
+   "q54": [
+    "domains/DV/spec.md",
+    "domains/DV/spec.md",
+    "domains/DV/spec.md",
+    "domains/DV/spec.md",
+    "domains/DV/assumptions.md"
+   ],
+   "q55": [
+    "domains/DS/spec.md",
+    "domains/DS/spec.md",
+    "domains/DS/spec.md",
+    "domains/DS/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q56": [
+    "domains/SU/spec.md",
+    "domains/SU/spec.md",
+    "domains/SU/spec.md",
+    "domains/SU/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q57": [
+    "domains/PR/spec.md",
+    "domains/PR/spec.md",
+    "domains/PR/spec.md",
+    "domains/PR/spec.md",
+    "domains/PR/assumptions.md"
+   ],
+   "q58": [
+    "domains/TS/spec.md",
+    "terminology/core/trial_design.md",
+    "VARIABLE_INDEX.md",
+    "domains/TS/spec.md",
+    "domains/TS/assumptions.md"
+   ],
+   "q59": [
+    "domains/DD/spec.md",
+    "terminology/core/other_part4.md",
+    "domains/DD/spec.md",
+    "VARIABLE_INDEX.md",
+    "domains/DD/spec.md"
+   ],
+   "q60": [
+    "domains/CE/spec.md",
+    "domains/CE/spec.md",
+    "domains/CE/spec.md",
+    "domains/CE/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q61": [
+    "domains/MB/spec.md",
+    "terminology/core/microbiology_part2.md",
+    "domains/MB/assumptions.md",
+    "domains/MB/assumptions.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q62": [
+    "domains/SS/spec.md",
+    "terminology/core/other_part5.md",
+    "domains/SS/spec.md",
+    "VARIABLE_INDEX.md",
+    "terminology/core/other_part5.md"
+   ],
+   "q63": [
+    "domains/SC/assumptions.md",
+    "domains/SC/spec.md",
+    "domains/SC/spec.md",
+    "domains/SC/spec.md",
+    "domains/SC/assumptions.md"
+   ],
+   "q64": [
+    "domains/PC/assumptions.md",
+    "domains/PC/spec.md",
+    "domains/PC/spec.md",
+    "domains/PC/spec.md",
+    "domains/PC/assumptions.md"
+   ],
+   "q65": [
+    "domains/DA/assumptions.md",
+    "domains/DA/spec.md",
+    "domains/DA/spec.md",
+    "domains/DA/spec.md",
+    "domains/DA/assumptions.md"
+   ],
+   "q66": [
+    "VARIABLE_INDEX.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/EX/assumptions.md",
+    "domains/SU/assumptions.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q67": [
+    "domains/AE/assumptions.md",
+    "VARIABLE_INDEX.md",
+    "domains/AE/spec.md",
+    "terminology/core/general_part4.md",
+    "domains/AE/examples.md"
+   ],
+   "q68": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/general_part4.md",
+    "domains/SS/spec.md",
+    "domains/SC/spec.md",
+    "domains/PC/spec.md"
+   ],
+   "q69": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/general_part5.md",
+    "domains/CM/spec.md",
+    "domains/EX/spec.md",
+    "domains/CM/spec.md"
+   ],
+   "q70": [
+    "domains/RELSUB/spec.md",
+    "domains/RELSUB/spec.md",
+    "domains/RELSUB/spec.md",
+    "domains/RELSUB/spec.md",
+    "chapters/ch08_relationships.md"
+   ],
+   "q71": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/general_part2.md",
+    "domains/CO/spec.md",
+    "domains/SUPPQUAL/spec.md",
+    "domains/DD/spec.md"
+   ],
+   "q72": [
+    "domains/PC/assumptions.md",
+    "domains/PP/assumptions.md",
+    "domains/PC/spec.md",
+    "domains/PP/spec.md",
+    "domains/PC/assumptions.md"
+   ],
+   "q73": [
+    "VARIABLE_INDEX.md",
+    "model/06_relationship_datasets.md",
+    "domains/RELREC/spec.md",
+    "VARIABLE_INDEX.md",
+    "domains/RELREC/spec.md"
+   ],
+   "q74": [
+    "domains/AE/assumptions.md",
+    "domains/CM/assumptions.md",
+    "domains/AE/spec.md",
+    "domains/CM/spec.md",
+    "domains/SUPPQUAL/assumptions.md"
+   ],
+   "q75": [
+    "model/02_observation_classes.md",
+    "model/02_observation_classes.md",
+    "model/06_relationship_datasets.md",
+    "VARIABLE_INDEX.md",
+    "model/01_concepts_and_terms.md"
+   ],
+   "q76": [
+    "VARIABLE_INDEX.md",
+    "model/06_relationship_datasets.md",
+    "model/04_associated_persons.md",
+    "chapters/ch08_relationships.md",
+    "domains/RELSUB/assumptions.md"
+   ],
+   "q77": [
+    "VARIABLE_INDEX.md",
+    "domains/TA/assumptions.md",
+    "domains/TE/examples.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/LB/spec.md"
+   ],
+   "q78": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q79": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "terminology/core/other_part4.md",
+    "domains/LB/assumptions.md",
+    "terminology/supplementary/supplementary_part5.md"
+   ],
+   "q80": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q81": [
+    "chapters/ch04_general_assumptions.md",
+    "domains/DM/spec.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/TD/spec.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q82": [
+    "model/02_observation_classes.md",
+    "model/02_observation_classes.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch02_fundamentals.md",
+    "model/02_observation_classes.md"
+   ],
+   "q83": [
+    "VARIABLE_INDEX.md",
+    "domains/RELREC/spec.md",
+    "model/06_relationship_datasets.md",
+    "domains/RELREC/assumptions.md",
+    "chapters/ch08_relationships.md"
+   ],
+   "q84": [
+    "chapters/ch08_relationships.md",
+    "chapters/ch08_relationships.md",
+    "domains/FA/assumptions.md",
+    "domains/FA/assumptions.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q85": [
+    "model/04_associated_persons.md",
+    "chapters/ch01_introduction.md",
+    "model/01_concepts_and_terms.md",
+    "chapters/ch04_general_assumptions.md",
+    "model/06_relationship_datasets.md"
+   ],
+   "q86": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch02_fundamentals.md",
+    "chapters/ch04_general_assumptions.md",
+    "model/01_concepts_and_terms.md",
+    "domains/CM/assumptions.md"
+   ],
+   "q87": [
+    "domains/FA/assumptions.md",
+    "domains/FA/spec.md",
+    "domains/FA/spec.md",
+    "domains/FA/spec.md",
+    "chapters/ch08_relationships.md"
+   ],
+   "q88": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/DM/spec.md",
+    "domains/TA/spec.md"
+   ],
+   "q89": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "model/02_observation_classes.md"
+   ],
+   "q90": [
+    "domains/EX/spec.md",
+    "terminology/core/interventions.md",
+    "domains/EX/assumptions.md",
+    "domains/EX/examples.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q91": [
+    "domains/DS/spec.md",
+    "terminology/core/disposition.md",
+    "domains/DS/assumptions.md",
+    "domains/DS/spec.md",
+    "terminology/core/disposition.md"
+   ],
+   "q92": [
+    "domains/DM/spec.md",
+    "terminology/core/dm.md",
+    "VARIABLE_INDEX.md",
+    "domains/DM/assumptions.md",
+    "domains/DM/spec.md"
+   ],
+   "q93": [
+    "domains/EX/spec.md",
+    "terminology/core/interventions.md",
+    "domains/EC/spec.md",
+    "domains/CM/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q94": [
+    "domains/LB/spec.md",
+    "terminology/core/lb_part4.md",
+    "domains/LB/spec.md",
+    "domains/LB/spec.md",
+    "domains/LB/examples.md"
+   ],
+   "q95": [
+    "domains/DD/spec.md",
+    "terminology/core/other_part4.md",
+    "domains/DD/spec.md",
+    "terminology/core/other_part4.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q96": [
+    "domains/FA/spec.md",
+    "terminology/core/findings_about.md",
+    "domains/FA/assumptions.md",
+    "domains/FA/assumptions.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q97": [
+    "domains/SS/spec.md",
+    "terminology/core/other_part5.md",
+    "domains/SS/spec.md",
+    "terminology/core/other_part5.md",
+    "terminology/core/other_part5.md"
+   ],
+   "q98": [
+    "domains/CM/spec.md",
+    "terminology/core/general_part5.md",
+    "domains/CM/assumptions.md",
+    "VARIABLE_INDEX.md",
+    "domains/CM/assumptions.md"
+   ],
+   "q99": [
+    "domains/QS/spec.md",
+    "terminology/core/qs_part1.md",
+    "VARIABLE_INDEX.md",
+    "domains/SUPPQUAL/examples.md",
+    "domains/QS/assumptions.md"
+   ],
+   "q100": [
+    "domains/TA/spec.md",
+    "domains/TA/spec.md",
+    "domains/TA/spec.md",
+    "domains/TA/spec.md",
+    "domains/DM/assumptions.md"
+   ],
+   "q101": [
+    "domains/TS/spec.md",
+    "terminology/core/trial_design.md",
+    "domains/TS/spec.md",
+    "VARIABLE_INDEX.md",
+    "domains/TS/assumptions.md"
+   ],
+   "q102": [
+    "domains/VS/spec.md",
+    "terminology/core/interventions.md",
+    "domains/VS/spec.md",
+    "VARIABLE_INDEX.md",
+    "domains/VS/assumptions.md"
+   ],
+   "q103": [
+    "VARIABLE_INDEX.md",
+    "domains/SE/assumptions.md",
+    "VARIABLE_INDEX.md",
+    "domains/TE/examples.md",
+    "chapters/ch02_fundamentals.md"
+   ],
+   "q104": [
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "domains/FA/spec.md",
+    "domains/CP/spec.md"
+   ],
+   "q105": [
+    "VARIABLE_INDEX.md",
+    "domains/GF/spec.md",
+    "domains/MS/spec.md",
+    "domains/IS/spec.md",
+    "domains/OI/spec.md"
+   ],
+   "q106": [
+    "VARIABLE_INDEX.md",
+    "domains/OE/assumptions.md",
+    "domains/NV/spec.md",
+    "domains/MB/spec.md",
+    "domains/OE/assumptions.md"
+   ],
+   "q107": [
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "domains/DM/spec.md",
+    "domains/TV/spec.md",
+    "domains/DM/assumptions.md"
+   ],
+   "q108": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/interventions.md",
+    "domains/CM/spec.md",
+    "domains/PR/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q109": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/general_part2.md",
+    "domains/UR/spec.md",
+    "domains/OE/spec.md",
+    "domains/SR/spec.md"
+   ],
+   "q110": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/general_part4.md",
+    "domains/SR/spec.md",
+    "domains/CP/spec.md",
+    "domains/IS/spec.md"
+   ],
+   "q111": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/interventions.md",
+    "domains/CV/spec.md",
+    "domains/RE/spec.md",
+    "domains/EG/spec.md"
+   ],
+   "q112": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/general_part4.md",
+    "domains/IS/spec.md",
+    "domains/CP/spec.md",
+    "domains/LB/spec.md"
+   ],
+   "q113": [
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "domains/DM/spec.md",
+    "chapters/ch08_relationships.md",
+    "domains/SUPPQUAL/assumptions.md"
+   ],
+   "q114": [
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "domains/RELREC/spec.md",
+    "domains/RELREC/assumptions.md",
+    "domains/RELREC/examples.md"
+   ],
+   "q115": [
+    "chapters/ch08_relationships.md",
+    "chapters/ch08_relationships.md",
+    "model/06_relationship_datasets.md",
+    "domains/SUPPQUAL/assumptions.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q116": [
+    "domains/RELSPEC/spec.md",
+    "domains/RELSPEC/spec.md",
+    "domains/RELSPEC/spec.md",
+    "domains/RELSPEC/spec.md",
+    "model/06_relationship_datasets.md"
+   ],
+   "q117": [
+    "chapters/ch04_general_assumptions.md",
+    "domains/SUPPQUAL/examples.md",
+    "domains/AE/assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/DS/examples.md"
+   ],
+   "q118": [
+    "VARIABLE_INDEX.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/TA/assumptions.md",
+    "domains/FA/assumptions.md",
+    "domains/LB/spec.md"
+   ],
+   "q119": [
+    "domains/RELREC/assumptions.md",
+    "domains/TU/assumptions.md",
+    "domains/TR/assumptions.md",
+    "domains/RELREC/spec.md",
+    "domains/TU/spec.md"
+   ],
+   "q120": [
+    "model/04_associated_persons.md",
+    "model/06_relationship_datasets.md",
+    "chapters/ch04_general_assumptions.md",
+    "model/06_relationship_datasets.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q121": [
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/assumptions.md"
+   ],
+   "q122": [
+    "domains/DM/assumptions.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q123": [
+    "domains/TU/assumptions.md",
+    "domains/TR/assumptions.md",
+    "domains/TU/spec.md",
+    "domains/TR/spec.md",
+    "domains/TU/assumptions.md"
+   ],
+   "q124": [
+    "domains/AE/assumptions.md",
+    "domains/DD/assumptions.md",
+    "domains/DS/assumptions.md",
+    "domains/AE/spec.md",
+    "domains/DD/spec.md"
+   ],
+   "q125": [
+    "domains/CE/assumptions.md",
+    "domains/AE/assumptions.md",
+    "domains/CE/spec.md",
+    "domains/AE/spec.md",
+    "domains/CE/assumptions.md"
+   ],
+   "q126": [
+    "domains/SE/assumptions.md",
+    "domains/DM/assumptions.md",
+    "domains/SE/examples.md",
+    "domains/TE/examples.md",
+    "domains/SE/assumptions.md"
+   ],
+   "q127": [
+    "domains/BS/assumptions.md",
+    "domains/BE/examples.md",
+    "terminology/core/other_part1.md",
+    "terminology/core/other_part1.md",
+    "domains/BS/spec.md"
+   ],
+   "q128": [
+    "domains/VS/assumptions.md",
+    "domains/VS/spec.md",
+    "domains/VS/spec.md",
+    "domains/VS/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q129": [
+    "domains/MH/assumptions.md",
+    "domains/MH/spec.md",
+    "domains/MH/spec.md",
+    "domains/MH/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q130": [
+    "domains/LB/assumptions.md",
+    "domains/LB/spec.md",
+    "domains/LB/spec.md",
+    "domains/LB/spec.md",
+    "domains/IS/spec.md"
+   ],
+   "q131": [
+    "domains/CE/assumptions.md",
+    "domains/CE/spec.md",
+    "domains/CE/spec.md",
+    "domains/CE/spec.md",
+    "domains/AE/assumptions.md"
+   ],
+   "q132": [
+    "domains/HO/assumptions.md",
+    "domains/HO/spec.md",
+    "domains/HO/spec.md",
+    "domains/HO/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q133": [
+    "domains/TU/assumptions.md",
+    "domains/TU/spec.md",
+    "domains/TU/spec.md",
+    "domains/TU/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q134": [
+    "domains/CM/assumptions.md",
+    "domains/CM/spec.md",
+    "domains/CM/spec.md",
+    "domains/CM/spec.md",
+    "domains/CM/examples.md"
+   ],
+   "q135": [
+    "domains/DM/assumptions.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "model/01_concepts_and_terms.md"
+   ],
+   "q136": [
+    "domains/DS/assumptions.md",
+    "domains/DS/spec.md",
+    "domains/DS/spec.md",
+    "domains/DS/spec.md",
+    "terminology/core/disposition.md"
+   ],
+   "q137": [
+    "domains/PR/assumptions.md",
+    "domains/PR/spec.md",
+    "domains/PR/spec.md",
+    "domains/PR/spec.md",
+    "domains/CE/examples.md"
+   ],
+   "q138": [
+    "domains/QS/assumptions.md",
+    "domains/QS/spec.md",
+    "domains/QS/spec.md",
+    "domains/QS/spec.md",
+    "chapters/ch02_fundamentals.md"
+   ],
+   "q139": [
+    "domains/EX/assumptions.md",
+    "domains/EX/spec.md",
+    "domains/EX/spec.md",
+    "domains/EX/spec.md",
+    "domains/EX/assumptions.md"
+   ],
+   "q140": [
+    "domains/CO/assumptions.md",
+    "domains/CO/spec.md",
+    "domains/CO/spec.md",
+    "domains/CO/spec.md",
+    "domains/CO/assumptions.md"
+   ]
+  }
+ },
+ "old": {
+  "recall": {
+   "q01": 1.0,
+   "q02": 1.0,
+   "q03": 1.0,
+   "q04": 1.0,
+   "q05": 1.0,
+   "q21": 1.0,
+   "q22": 1.0,
+   "q23": 1.0,
+   "q24": 1.0,
+   "q25": 1.0,
+   "q26": 1.0,
+   "q27": 1.0,
+   "q06": 1.0,
+   "q07": 1.0,
+   "q08": 1.0,
+   "q09": 1.0,
+   "q10": 1.0,
+   "q28": 1.0,
+   "q29": 1.0,
+   "q30": 1.0,
+   "q31": 1.0,
+   "q32": 1.0,
+   "q33": 1.0,
+   "q34": 1.0,
+   "q11": 1.0,
+   "q12": 1.0,
+   "q13": 1.0,
+   "q14": 1.0,
+   "q15": 1.0,
+   "q35": 1.0,
+   "q36": 1.0,
+   "q37": 1.0,
+   "q38": 0.3333,
+   "q39": 1.0,
+   "q40": 1.0,
+   "q41": 1.0,
+   "q16": 1.0,
+   "q17": 1.0,
+   "q18": 1.0,
+   "q19": 1.0,
+   "q20": 1.0,
+   "q42": 1.0,
+   "q43": 1.0,
+   "q44": 1.0,
+   "q45": 1.0,
+   "q46": 1.0,
+   "q47": 1.0,
+   "q48": 1.0,
+   "s01": 1.0,
+   "s02": 1.0,
+   "s03": 1.0,
+   "s04": 1.0,
+   "s05": 1.0,
+   "q54": 1.0,
+   "q55": 1.0,
+   "q56": 1.0,
+   "q57": 1.0,
+   "q58": 1.0,
+   "q59": 1.0,
+   "q60": 1.0,
+   "q61": 1.0,
+   "q62": 1.0,
+   "q63": 1.0,
+   "q64": 1.0,
+   "q65": 1.0,
+   "q66": 1.0,
+   "q67": 1.0,
+   "q68": 1.0,
+   "q69": 1.0,
+   "q70": 1.0,
+   "q71": 1.0,
+   "q72": 1.0,
+   "q73": 1.0,
+   "q74": 1.0,
+   "q75": 1.0,
+   "q76": 1.0,
+   "q77": 1.0,
+   "q78": 1.0,
+   "q79": 1.0,
+   "q80": 1.0,
+   "q81": 1.0,
+   "q82": 1.0,
+   "q83": 1.0,
+   "q84": 1.0,
+   "q85": 1.0,
+   "q86": 1.0,
+   "q87": 1.0,
+   "q88": 1.0,
+   "q89": 1.0,
+   "q90": 1.0,
+   "q91": 1.0,
+   "q92": 1.0,
+   "q93": 1.0,
+   "q94": 1.0,
+   "q95": 1.0,
+   "q96": 1.0,
+   "q97": 1.0,
+   "q98": 1.0,
+   "q99": 1.0,
+   "q100": 1.0,
+   "q101": 1.0,
+   "q102": 1.0,
+   "q103": 1.0,
+   "q104": 1.0,
+   "q105": 1.0,
+   "q106": 1.0,
+   "q107": 1.0,
+   "q108": 1.0,
+   "q109": 1.0,
+   "q110": 1.0,
+   "q111": 1.0,
+   "q112": 1.0,
+   "q113": 1.0,
+   "q114": 1.0,
+   "q115": 1.0,
+   "q116": 1.0,
+   "q117": 1.0,
+   "q118": 1.0,
+   "q119": 1.0,
+   "q120": 1.0,
+   "q121": 1.0,
+   "q122": 1.0,
+   "q123": 1.0,
+   "q124": 1.0,
+   "q125": 1.0,
+   "q126": 0.5,
+   "q127": 1.0,
+   "q128": 1.0,
+   "q129": 1.0,
+   "q130": 1.0,
+   "q131": 1.0,
+   "q132": 1.0,
+   "q133": 1.0,
+   "q134": 1.0,
+   "q135": 1.0,
+   "q136": 1.0,
+   "q137": 1.0,
+   "q138": 1.0,
+   "q139": 1.0,
+   "q140": 1.0
+  },
+  "top5": {
+   "q01": [
+    "domains/AE/spec.md",
+    "domains/AE/spec.md",
+    "domains/AE/spec.md",
+    "domains/AE/spec.md",
+    "domains/AE/assumptions.md"
+   ],
+   "q02": [
+    "domains/DM/assumptions.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/assumptions.md"
+   ],
+   "q03": [
+    "domains/AE/assumptions.md",
+    "domains/AE/assumptions.md",
+    "domains/FA/examples.md",
+    "domains/AE/assumptions.md",
+    "domains/AE/assumptions.md"
+   ],
+   "q04": [
+    "domains/TV/assumptions.md",
+    "domains/TV/spec.md",
+    "domains/TV/spec.md",
+    "domains/TV/spec.md",
+    "domains/TV/assumptions.md"
+   ],
+   "q05": [
+    "domains/PE/spec.md",
+    "domains/PE/spec.md",
+    "domains/PE/spec.md",
+    "domains/PE/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q21": [
+    "domains/LB/spec.md",
+    "terminology/core/lb_part2.md",
+    "domains/LB/assumptions.md",
+    "domains/LB/spec.md",
+    "domains/LB/assumptions.md"
+   ],
+   "q22": [
+    "domains/VS/spec.md",
+    "terminology/core/vs.md",
+    "domains/VS/spec.md",
+    "VARIABLE_INDEX.md",
+    "domains/VS/assumptions.md"
+   ],
+   "q23": [
+    "domains/CM/spec.md",
+    "domains/CM/spec.md",
+    "domains/CM/spec.md",
+    "domains/CM/spec.md",
+    "domains/CM/assumptions.md"
+   ],
+   "q24": [
+    "domains/EX/spec.md",
+    "domains/EX/spec.md",
+    "domains/EX/spec.md",
+    "domains/EX/spec.md",
+    "domains/EX/assumptions.md"
+   ],
+   "q25": [
+    "domains/MH/spec.md",
+    "domains/MH/spec.md",
+    "domains/MH/spec.md",
+    "domains/MH/spec.md",
+    "domains/MH/assumptions.md"
+   ],
+   "q26": [
+    "domains/EG/spec.md",
+    "terminology/core/eg_part3.md",
+    "terminology/core/eg_part2.md",
+    "domains/EG/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q27": [
+    "domains/IE/spec.md",
+    "domains/IE/spec.md",
+    "domains/IE/spec.md",
+    "domains/IE/spec.md",
+    "domains/TI/spec.md"
+   ],
+   "q06": [
+    "domains/SUPPQUAL/assumptions.md",
+    "domains/SUPPQUAL/spec.md",
+    "domains/SUPPQUAL/spec.md",
+    "domains/SUPPQUAL/spec.md",
+    "chapters/ch08_relationships.md"
+   ],
+   "q07": [
+    "VARIABLE_INDEX.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/TA/assumptions.md",
+    "domains/DI/assumptions.md",
+    "domains/SR/spec.md"
+   ],
+   "q08": [
+    "VARIABLE_INDEX.md",
+    "domains/SUPPQUAL/spec.md",
+    "domains/RELSUB/spec.md",
+    "domains/RELREC/examples.md",
+    "chapters/ch08_relationships.md"
+   ],
+   "q09": [
+    "domains/RELREC/assumptions.md",
+    "domains/CM/assumptions.md",
+    "domains/AE/assumptions.md",
+    "domains/RELREC/spec.md",
+    "domains/CM/spec.md"
+   ],
+   "q10": [
+    "domains/TR/assumptions.md",
+    "domains/RS/assumptions.md",
+    "domains/TR/spec.md",
+    "domains/RS/spec.md",
+    "domains/RS/assumptions.md"
+   ],
+   "q28": [
+    "VARIABLE_INDEX.md",
+    "domains/FA/spec.md",
+    "domains/AE/spec.md",
+    "domains/CM/spec.md",
+    "domains/FA/assumptions.md"
+   ],
+   "q29": [
+    "domains/TA/assumptions.md",
+    "domains/TE/assumptions.md",
+    "domains/TV/assumptions.md",
+    "domains/TA/spec.md",
+    "domains/TE/spec.md"
+   ],
+   "q30": [
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "domains/CO/spec.md",
+    "domains/CO/assumptions.md",
+    "chapters/ch08_relationships.md"
+   ],
+   "q31": [
+    "domains/EC/assumptions.md",
+    "domains/EX/assumptions.md",
+    "domains/EC/spec.md",
+    "domains/EX/spec.md",
+    "domains/EX/assumptions.md"
+   ],
+   "q32": [
+    "domains/SV/assumptions.md",
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "domains/SV/spec.md",
+    "domains/SV/assumptions.md"
+   ],
+   "q33": [
+    "domains/RELSPEC/assumptions.md",
+    "domains/RELREC/assumptions.md",
+    "domains/RELSPEC/spec.md",
+    "domains/RELREC/spec.md",
+    "domains/RELREC/assumptions.md"
+   ],
+   "q34": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/general_part4.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/TM/spec.md"
+   ],
+   "q11": [
+    "model/01_concepts_and_terms.md",
+    "chapters/ch02_fundamentals.md",
+    "model/02_observation_classes.md",
+    "model/02_observation_classes.md",
+    "chapters/ch03_submitting_data.md"
+   ],
+   "q12": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch01_introduction.md",
+    "VARIABLE_INDEX.md",
+    "domains/SUPPQUAL/spec.md",
+    "domains/DM/examples.md"
+   ],
+   "q13": [
+    "chapters/ch02_fundamentals.md",
+    "model/01_concepts_and_terms.md",
+    "VARIABLE_INDEX.md",
+    "model/05_study_level_data.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q14": [
+    "chapters/ch02_fundamentals.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch02_fundamentals.md",
+    "chapters/ch01_introduction.md",
+    "chapters/ch02_fundamentals.md"
+   ],
+   "q15": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch02_fundamentals.md",
+    "chapters/ch01_introduction.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q35": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch08_relationships.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q36": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "model/02_observation_classes.md"
+   ],
+   "q37": [
+    "model/02_observation_classes.md",
+    "model/03_special_purpose_domains.md",
+    "model/01_concepts_and_terms.md",
+    "model/02_observation_classes.md",
+    "chapters/ch02_fundamentals.md"
+   ],
+   "q38": [
+    "domains/SC/spec.md",
+    "domains/TA/spec.md",
+    "domains/CM/spec.md",
+    "domains/IS/spec.md",
+    "domains/TD/spec.md"
+   ],
+   "q39": [
+    "domains/IE/spec.md",
+    "chapters/ch08_relationships.md",
+    "domains/PC/spec.md",
+    "domains/FA/assumptions.md",
+    "domains/RP/spec.md"
+   ],
+   "q40": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch02_fundamentals.md",
+    "domains/QS/assumptions.md",
+    "domains/FT/assumptions.md",
+    "chapters/ch02_fundamentals.md"
+   ],
+   "q41": [
+    "chapters/ch02_fundamentals.md",
+    "model/01_concepts_and_terms.md",
+    "model/05_study_level_data.md",
+    "domains/TA/assumptions.md",
+    "domains/TI/assumptions.md"
+   ],
+   "q16": [
+    "terminology/core/ae.md",
+    "VARIABLE_INDEX.md",
+    "domains/AE/spec.md",
+    "domains/DM/examples.md",
+    "domains/SV/spec.md"
+   ],
+   "q17": [
+    "model/03_special_purpose_domains.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/DS/assumptions.md"
+   ],
+   "q18": [
+    "domains/AE/assumptions.md",
+    "domains/AE/spec.md",
+    "domains/AE/spec.md",
+    "domains/AE/spec.md",
+    "domains/AE/assumptions.md"
+   ],
+   "q19": [
+    "domains/DS/spec.md",
+    "terminology/core/disposition.md",
+    "domains/DS/assumptions.md",
+    "domains/DS/spec.md",
+    "domains/DS/assumptions.md"
+   ],
+   "q20": [
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/assumptions.md"
+   ],
+   "q42": [
+    "domains/LB/spec.md",
+    "domains/LB/spec.md",
+    "domains/LB/spec.md",
+    "domains/LB/spec.md",
+    "domains/LB/assumptions.md"
+   ],
+   "q43": [
+    "domains/DM/spec.md",
+    "terminology/core/dm.md",
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q44": [
+    "domains/VS/spec.md",
+    "terminology/core/vs.md",
+    "domains/VS/spec.md",
+    "domains/VS/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q45": [
+    "domains/DM/spec.md",
+    "terminology/core/dm.md",
+    "domains/DM/assumptions.md",
+    "domains/DM/examples.md",
+    "domains/DM/examples.md"
+   ],
+   "q46": [
+    "domains/AE/spec.md",
+    "terminology/core/ae.md",
+    "domains/AE/spec.md",
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q47": [
+    "VARIABLE_INDEX.md",
+    "domains/QS/spec.md",
+    "domains/QS/assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/SUPPQUAL/examples.md"
+   ],
+   "q48": [
+    "domains/FA/spec.md",
+    "terminology/core/findings_about.md",
+    "domains/FA/assumptions.md",
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "s01": [
+    "domains/DM/spec.md",
+    "terminology/core/dm.md",
+    "VARIABLE_INDEX.md",
+    "domains/DM/assumptions.md",
+    "domains/DM/spec.md"
+   ],
+   "s02": [
+    "domains/SUPPQUAL/spec.md",
+    "domains/SUPPQUAL/spec.md",
+    "domains/SUPPQUAL/spec.md",
+    "domains/SUPPQUAL/spec.md",
+    "chapters/ch08_relationships.md"
+   ],
+   "s03": [
+    "domains/DM/spec.md",
+    "domains/EX/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/assumptions.md",
+    "model/03_special_purpose_domains.md"
+   ],
+   "s04": [
+    "domains/AE/spec.md",
+    "terminology/core/ae.md",
+    "domains/AE/spec.md",
+    "VARIABLE_INDEX.md",
+    "domains/AE/assumptions.md"
+   ],
+   "s05": [
+    "domains/VS/spec.md",
+    "terminology/core/vs.md",
+    "domains/VS/spec.md",
+    "VARIABLE_INDEX.md",
+    "domains/VS/spec.md"
+   ],
+   "q54": [
+    "domains/DV/spec.md",
+    "domains/DV/spec.md",
+    "domains/DV/spec.md",
+    "domains/DV/spec.md",
+    "domains/DV/assumptions.md"
+   ],
+   "q55": [
+    "domains/DS/spec.md",
+    "domains/DS/spec.md",
+    "domains/DS/spec.md",
+    "domains/DS/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q56": [
+    "domains/SU/spec.md",
+    "domains/SU/spec.md",
+    "domains/SU/spec.md",
+    "domains/SU/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q57": [
+    "domains/PR/spec.md",
+    "domains/PR/spec.md",
+    "domains/PR/spec.md",
+    "domains/PR/spec.md",
+    "domains/PR/assumptions.md"
+   ],
+   "q58": [
+    "domains/TS/spec.md",
+    "terminology/core/trial_design.md",
+    "domains/TS/spec.md",
+    "VARIABLE_INDEX.md",
+    "domains/TS/assumptions.md"
+   ],
+   "q59": [
+    "domains/DD/spec.md",
+    "terminology/core/other_part4.md",
+    "domains/DD/spec.md",
+    "VARIABLE_INDEX.md",
+    "domains/DD/spec.md"
+   ],
+   "q60": [
+    "domains/CE/spec.md",
+    "domains/CE/spec.md",
+    "domains/CE/spec.md",
+    "domains/CE/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q61": [
+    "domains/MB/spec.md",
+    "terminology/core/microbiology_part2.md",
+    "domains/MB/assumptions.md",
+    "domains/MB/assumptions.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q62": [
+    "domains/SS/spec.md",
+    "terminology/core/other_part5.md",
+    "domains/SS/spec.md",
+    "terminology/core/other_part5.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q63": [
+    "domains/SC/assumptions.md",
+    "domains/SC/spec.md",
+    "domains/SC/spec.md",
+    "domains/SC/spec.md",
+    "domains/SC/assumptions.md"
+   ],
+   "q64": [
+    "domains/PC/assumptions.md",
+    "domains/PC/spec.md",
+    "domains/PC/spec.md",
+    "domains/PC/spec.md",
+    "domains/PC/assumptions.md"
+   ],
+   "q65": [
+    "domains/DA/assumptions.md",
+    "domains/DA/spec.md",
+    "domains/DA/spec.md",
+    "domains/DA/spec.md",
+    "domains/DA/assumptions.md"
+   ],
+   "q66": [
+    "VARIABLE_INDEX.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/EX/assumptions.md",
+    "domains/SU/assumptions.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q67": [
+    "domains/AE/assumptions.md",
+    "VARIABLE_INDEX.md",
+    "domains/AE/spec.md",
+    "terminology/core/general_part4.md",
+    "domains/AE/examples.md"
+   ],
+   "q68": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/general_part4.md",
+    "domains/SS/spec.md",
+    "domains/PC/spec.md",
+    "domains/SC/spec.md"
+   ],
+   "q69": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/general_part5.md",
+    "domains/CM/spec.md",
+    "domains/EX/spec.md",
+    "domains/CM/spec.md"
+   ],
+   "q70": [
+    "domains/RELSUB/spec.md",
+    "domains/RELSUB/spec.md",
+    "domains/RELSUB/spec.md",
+    "domains/RELSUB/spec.md",
+    "chapters/ch08_relationships.md"
+   ],
+   "q71": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/general_part2.md",
+    "domains/CO/spec.md",
+    "domains/SUPPQUAL/spec.md",
+    "domains/DD/spec.md"
+   ],
+   "q72": [
+    "domains/PC/assumptions.md",
+    "domains/PP/assumptions.md",
+    "domains/PC/spec.md",
+    "domains/PP/spec.md",
+    "domains/PC/assumptions.md"
+   ],
+   "q73": [
+    "VARIABLE_INDEX.md",
+    "model/06_relationship_datasets.md",
+    "domains/RELREC/spec.md",
+    "VARIABLE_INDEX.md",
+    "domains/RELREC/spec.md"
+   ],
+   "q74": [
+    "domains/AE/assumptions.md",
+    "domains/CM/assumptions.md",
+    "domains/AE/spec.md",
+    "domains/CM/spec.md",
+    "domains/SUPPQUAL/assumptions.md"
+   ],
+   "q75": [
+    "model/02_observation_classes.md",
+    "model/02_observation_classes.md",
+    "model/06_relationship_datasets.md",
+    "VARIABLE_INDEX.md",
+    "model/01_concepts_and_terms.md"
+   ],
+   "q76": [
+    "VARIABLE_INDEX.md",
+    "model/06_relationship_datasets.md",
+    "model/04_associated_persons.md",
+    "chapters/ch08_relationships.md",
+    "domains/RELSUB/assumptions.md"
+   ],
+   "q77": [
+    "VARIABLE_INDEX.md",
+    "domains/TA/assumptions.md",
+    "domains/TE/examples.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/LB/spec.md"
+   ],
+   "q78": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q79": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "terminology/core/other_part4.md",
+    "domains/LB/assumptions.md",
+    "terminology/supplementary/supplementary_part5.md"
+   ],
+   "q80": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q81": [
+    "chapters/ch04_general_assumptions.md",
+    "domains/DM/spec.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/TD/spec.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q82": [
+    "model/02_observation_classes.md",
+    "model/02_observation_classes.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch02_fundamentals.md",
+    "model/02_observation_classes.md"
+   ],
+   "q83": [
+    "VARIABLE_INDEX.md",
+    "domains/RELREC/spec.md",
+    "model/06_relationship_datasets.md",
+    "domains/RELREC/assumptions.md",
+    "chapters/ch08_relationships.md"
+   ],
+   "q84": [
+    "chapters/ch08_relationships.md",
+    "chapters/ch08_relationships.md",
+    "domains/FA/assumptions.md",
+    "domains/FA/assumptions.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q85": [
+    "model/04_associated_persons.md",
+    "chapters/ch01_introduction.md",
+    "model/01_concepts_and_terms.md",
+    "chapters/ch04_general_assumptions.md",
+    "model/06_relationship_datasets.md"
+   ],
+   "q86": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch02_fundamentals.md",
+    "chapters/ch04_general_assumptions.md",
+    "model/01_concepts_and_terms.md",
+    "domains/CM/assumptions.md"
+   ],
+   "q87": [
+    "domains/FA/assumptions.md",
+    "domains/FA/spec.md",
+    "domains/FA/spec.md",
+    "domains/FA/spec.md",
+    "chapters/ch08_relationships.md"
+   ],
+   "q88": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/DM/spec.md",
+    "domains/TA/spec.md"
+   ],
+   "q89": [
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "model/02_observation_classes.md"
+   ],
+   "q90": [
+    "domains/EX/spec.md",
+    "terminology/core/interventions.md",
+    "domains/EX/assumptions.md",
+    "domains/EX/examples.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q91": [
+    "domains/DS/spec.md",
+    "terminology/core/disposition.md",
+    "domains/DS/assumptions.md",
+    "domains/DS/spec.md",
+    "terminology/core/disposition.md"
+   ],
+   "q92": [
+    "domains/DM/spec.md",
+    "terminology/core/dm.md",
+    "VARIABLE_INDEX.md",
+    "domains/DM/assumptions.md",
+    "domains/DM/spec.md"
+   ],
+   "q93": [
+    "domains/EX/spec.md",
+    "terminology/core/interventions.md",
+    "domains/EC/spec.md",
+    "domains/CM/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q94": [
+    "domains/LB/spec.md",
+    "terminology/core/lb_part4.md",
+    "domains/LB/spec.md",
+    "domains/LB/spec.md",
+    "domains/LB/examples.md"
+   ],
+   "q95": [
+    "domains/DD/spec.md",
+    "terminology/core/other_part4.md",
+    "domains/DD/spec.md",
+    "terminology/core/other_part4.md",
+    "domains/DD/assumptions.md"
+   ],
+   "q96": [
+    "domains/FA/spec.md",
+    "terminology/core/findings_about.md",
+    "domains/FA/assumptions.md",
+    "domains/FA/assumptions.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q97": [
+    "domains/SS/spec.md",
+    "terminology/core/other_part5.md",
+    "domains/SS/spec.md",
+    "terminology/core/other_part5.md",
+    "terminology/core/other_part5.md"
+   ],
+   "q98": [
+    "domains/CM/spec.md",
+    "terminology/core/general_part5.md",
+    "domains/CM/assumptions.md",
+    "domains/CM/assumptions.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q99": [
+    "domains/QS/spec.md",
+    "terminology/core/qs_part1.md",
+    "VARIABLE_INDEX.md",
+    "domains/SUPPQUAL/examples.md",
+    "domains/RS/assumptions.md"
+   ],
+   "q100": [
+    "domains/TA/spec.md",
+    "domains/TA/spec.md",
+    "domains/TA/spec.md",
+    "domains/TA/spec.md",
+    "domains/DM/assumptions.md"
+   ],
+   "q101": [
+    "domains/TS/spec.md",
+    "terminology/core/trial_design.md",
+    "domains/TS/spec.md",
+    "VARIABLE_INDEX.md",
+    "domains/TS/assumptions.md"
+   ],
+   "q102": [
+    "domains/VS/spec.md",
+    "terminology/core/interventions.md",
+    "domains/VS/spec.md",
+    "VARIABLE_INDEX.md",
+    "domains/VS/assumptions.md"
+   ],
+   "q103": [
+    "VARIABLE_INDEX.md",
+    "domains/SE/assumptions.md",
+    "VARIABLE_INDEX.md",
+    "domains/TE/examples.md",
+    "chapters/ch02_fundamentals.md"
+   ],
+   "q104": [
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "domains/FA/spec.md",
+    "domains/CP/spec.md"
+   ],
+   "q105": [
+    "VARIABLE_INDEX.md",
+    "domains/GF/spec.md",
+    "domains/MS/spec.md",
+    "domains/OI/spec.md",
+    "domains/IS/spec.md"
+   ],
+   "q106": [
+    "VARIABLE_INDEX.md",
+    "domains/OE/assumptions.md",
+    "domains/NV/spec.md",
+    "domains/MB/spec.md",
+    "domains/OE/assumptions.md"
+   ],
+   "q107": [
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "domains/DM/spec.md",
+    "domains/TV/spec.md",
+    "domains/DM/assumptions.md"
+   ],
+   "q108": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/interventions.md",
+    "domains/CM/spec.md",
+    "domains/PR/spec.md",
+    "domains/EX/spec.md"
+   ],
+   "q109": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/general_part2.md",
+    "domains/UR/spec.md",
+    "domains/VS/spec.md",
+    "domains/OE/spec.md"
+   ],
+   "q110": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/general_part4.md",
+    "domains/SR/spec.md",
+    "domains/CP/spec.md",
+    "domains/BS/spec.md"
+   ],
+   "q111": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/interventions.md",
+    "domains/RE/spec.md",
+    "domains/CV/spec.md",
+    "domains/EG/spec.md"
+   ],
+   "q112": [
+    "VARIABLE_INDEX.md",
+    "terminology/core/general_part4.md",
+    "domains/IS/spec.md",
+    "domains/CP/spec.md",
+    "domains/LB/spec.md"
+   ],
+   "q113": [
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "domains/DM/spec.md",
+    "chapters/ch08_relationships.md",
+    "domains/SUPPQUAL/assumptions.md"
+   ],
+   "q114": [
+    "VARIABLE_INDEX.md",
+    "VARIABLE_INDEX.md",
+    "domains/RELREC/spec.md",
+    "domains/RELREC/assumptions.md",
+    "domains/RELREC/examples.md"
+   ],
+   "q115": [
+    "chapters/ch08_relationships.md",
+    "chapters/ch08_relationships.md",
+    "model/06_relationship_datasets.md",
+    "domains/SUPPQUAL/assumptions.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q116": [
+    "domains/RELSPEC/spec.md",
+    "domains/RELSPEC/spec.md",
+    "domains/RELSPEC/spec.md",
+    "domains/RELSPEC/spec.md",
+    "model/06_relationship_datasets.md"
+   ],
+   "q117": [
+    "chapters/ch04_general_assumptions.md",
+    "domains/SUPPQUAL/examples.md",
+    "domains/AE/assumptions.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/DS/examples.md"
+   ],
+   "q118": [
+    "VARIABLE_INDEX.md",
+    "chapters/ch04_general_assumptions.md",
+    "domains/TA/assumptions.md",
+    "domains/FA/assumptions.md",
+    "domains/CP/spec.md"
+   ],
+   "q119": [
+    "domains/RELREC/assumptions.md",
+    "domains/TU/assumptions.md",
+    "domains/TR/assumptions.md",
+    "domains/RELREC/spec.md",
+    "domains/TU/spec.md"
+   ],
+   "q120": [
+    "model/04_associated_persons.md",
+    "model/06_relationship_datasets.md",
+    "chapters/ch04_general_assumptions.md",
+    "model/06_relationship_datasets.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q121": [
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/assumptions.md"
+   ],
+   "q122": [
+    "domains/DM/assumptions.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "chapters/ch04_general_assumptions.md"
+   ],
+   "q123": [
+    "domains/TU/assumptions.md",
+    "domains/TR/assumptions.md",
+    "domains/TU/spec.md",
+    "domains/TR/spec.md",
+    "domains/TU/assumptions.md"
+   ],
+   "q124": [
+    "domains/AE/assumptions.md",
+    "domains/DD/assumptions.md",
+    "domains/DS/assumptions.md",
+    "domains/AE/spec.md",
+    "domains/DD/spec.md"
+   ],
+   "q125": [
+    "domains/CE/assumptions.md",
+    "domains/AE/assumptions.md",
+    "domains/CE/spec.md",
+    "domains/AE/spec.md",
+    "domains/CE/examples.md"
+   ],
+   "q126": [
+    "domains/SE/assumptions.md",
+    "domains/DM/assumptions.md",
+    "domains/SE/examples.md",
+    "domains/TE/examples.md",
+    "domains/SE/assumptions.md"
+   ],
+   "q127": [
+    "domains/BS/assumptions.md",
+    "domains/BE/examples.md",
+    "terminology/core/other_part1.md",
+    "terminology/core/other_part1.md",
+    "domains/BS/spec.md"
+   ],
+   "q128": [
+    "domains/VS/assumptions.md",
+    "domains/VS/spec.md",
+    "domains/VS/spec.md",
+    "domains/VS/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q129": [
+    "domains/MH/assumptions.md",
+    "domains/MH/spec.md",
+    "domains/MH/spec.md",
+    "domains/MH/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q130": [
+    "domains/LB/assumptions.md",
+    "domains/LB/spec.md",
+    "domains/LB/spec.md",
+    "domains/LB/spec.md",
+    "domains/IS/spec.md"
+   ],
+   "q131": [
+    "domains/CE/assumptions.md",
+    "domains/CE/spec.md",
+    "domains/CE/spec.md",
+    "domains/CE/spec.md",
+    "domains/AE/assumptions.md"
+   ],
+   "q132": [
+    "domains/HO/assumptions.md",
+    "domains/HO/spec.md",
+    "domains/HO/spec.md",
+    "domains/HO/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q133": [
+    "domains/TU/assumptions.md",
+    "domains/TU/spec.md",
+    "domains/TU/spec.md",
+    "domains/TU/spec.md",
+    "VARIABLE_INDEX.md"
+   ],
+   "q134": [
+    "domains/CM/assumptions.md",
+    "domains/CM/spec.md",
+    "domains/CM/spec.md",
+    "domains/CM/spec.md",
+    "domains/CM/examples.md"
+   ],
+   "q135": [
+    "domains/DM/assumptions.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "domains/DM/spec.md",
+    "model/01_concepts_and_terms.md"
+   ],
+   "q136": [
+    "domains/DS/assumptions.md",
+    "domains/DS/spec.md",
+    "domains/DS/spec.md",
+    "domains/DS/spec.md",
+    "terminology/core/disposition.md"
+   ],
+   "q137": [
+    "domains/PR/assumptions.md",
+    "domains/PR/spec.md",
+    "domains/PR/spec.md",
+    "domains/PR/spec.md",
+    "domains/CE/examples.md"
+   ],
+   "q138": [
+    "domains/QS/assumptions.md",
+    "domains/QS/spec.md",
+    "domains/QS/spec.md",
+    "domains/QS/spec.md",
+    "chapters/ch02_fundamentals.md"
+   ],
+   "q139": [
+    "domains/EX/assumptions.md",
+    "domains/EX/spec.md",
+    "domains/EX/spec.md",
+    "domains/EX/spec.md",
+    "domains/EX/assumptions.md"
+   ],
+   "q140": [
+    "domains/CO/assumptions.md",
+    "domains/CO/spec.md",
+    "domains/CO/spec.md",
+    "domains/CO/spec.md",
+    "domains/CO/assumptions.md"
+   ]
+  }
+ }
+}

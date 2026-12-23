@@ -1,0 +1,330 @@
+2026-12-23T07:01:31.9019095Z mini-deploy(version:v0.6.1) received task 587 of job deploy, be triggered by event: workflow_dispatch
+2026-12-23T07:01:31.9070502Z workflow prepared
+2026-12-23T07:01:31.9091744Z evaluating expression 'always()'
+2026-12-23T07:01:31.9096459Z expression 'always()' evaluated to 'true'
+2026-12-23T07:01:31.9097826Z 🚀  Start image=docker.gitea.com/runner-images:ubuntu-latest
+2026-12-23T07:01:31.9276793Z   🐳  docker pull image=docker.gitea.com/runner-images:ubuntu-latest platform= username= forcePull=false
+2026-12-23T07:01:31.9277304Z   🐳  docker pull docker.gitea.com/runner-images:ubuntu-latest
+2026-12-23T07:01:31.9519994Z Image exists? true
+2026-12-23T07:01:31.9989349Z Cleaning up network for job deploy, and network name is: GITEA-ACTIONS-TASK-587-WORKFLOW-sdtm-rag-JOB-deploy-e76a8971c94439f84838e043d9a84f0c4483441b1b50255459c7445853425df9-deploy-network
+2026-12-23T07:01:32.0302515Z   🐳  docker create image=docker.gitea.com/runner-images:ubuntu-latest platform= entrypoint=["/bin/sleep" "3600"] cmd=[] network="GITEA-ACTIONS-TASK-587-WORKFLOW-sdtm-rag-JOB-deploy-e76a8971c94439f84838e043d9a84f0c4483441b1b50255459c7445853425df9-deploy-network"
+2026-12-23T07:01:32.0794973Z Custom container.Config from options ==> &{Hostname: Domainname: User: AttachStdin:false AttachStdout:true AttachStderr:true ExposedPorts:map[] Tty:false OpenStdin:false StdinOnce:false Env:[] Cmd:[] Healthcheck:<nil> ArgsEscaped:false Image: Volumes:map[] WorkingDir: Entrypoint:[] NetworkDisabled:false MacAddress: OnBuild:[] Labels:map[] StopSignal: StopTimeout:<nil> Shell:[]}
+2026-12-23T07:01:32.0795432Z Merged container.Config ==> &{Hostname: Domainname: User: AttachStdin:false AttachStdout:true AttachStderr:true ExposedPorts:map[] Tty:false OpenStdin:false StdinOnce:false Env:[RUNNER_TOOL_CACHE=/opt/hostedtoolcache RUNNER_OS=Linux RUNNER_ARCH=ARM64 RUNNER_TEMP=/tmp LANG=C.UTF-8] Cmd:[] Healthcheck:<nil> ArgsEscaped:false Image:docker.gitea.com/runner-images:ubuntu-latest Volumes:map[] WorkingDir:/workspace/bojiang/sdtm-rag Entrypoint:[/bin/sleep 3600] NetworkDisabled:false MacAddress: OnBuild:[] Labels:map[] StopSignal: StopTimeout:<nil> Shell:[]}
+2026-12-23T07:01:32.0795973Z Custom container.HostConfig from options ==> &{Binds:[/etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro] ContainerIDFile: LogConfig:{Type: Config:map[]} NetworkMode:GITEA-ACTIONS-TASK-587-WORKFLOW-sdtm-rag-JOB-deploy-e76a8971c94439f84838e043d9a84f0c4483441b1b50255459c7445853425df9-deploy-network PortBindings:map[] RestartPolicy:{Name:no MaximumRetryCount:0} AutoRemove:false VolumeDriver: VolumesFrom:[] ConsoleSize:[0 0] Annotations:map[] CapAdd:[] CapDrop:[] CgroupnsMode: DNS:[] DNSOptions:[] DNSSearch:[] ExtraHosts:[] GroupAdd:[] IpcMode: Cgroup: Links:[] OomScoreAdj:0 PidMode: Privileged:false PublishAllPorts:false ReadonlyRootfs:false SecurityOpt:[] StorageOpt:map[] Tmpfs:map[] UTSMode: UsernsMode: ShmSize:0 Sysctls:map[] Runtime: Isolation: Resources:{CPUShares:0 Memory:2147483648 NanoCPUs:2000000000 CgroupParent: BlkioWeight:0 BlkioWeightDevice:[] BlkioDeviceReadBps:[] BlkioDeviceWriteBps:[] BlkioDeviceReadIOps:[] BlkioDeviceWriteIOps:[] CPUPeriod:0 CPUQuota:0 CPURealtimePeriod:0 CPURealtimeRuntime:0 CpusetCpus: CpusetMems: Devices:[] DeviceCgroupRules:[] DeviceRequests:[] KernelMemory:0 KernelMemoryTCP:0 MemoryReservation:0 MemorySwap:2147483648 MemorySwappiness:0x58c0574ee3c8 OomKillDisable:0x58c0574ee2c3 PidsLimit:0x58c0574ee428 Ulimits:[] CPUCount:0 CPUPercent:0 IOMaximumIOps:0 IOMaximumBandwidth:0} Mounts:[] MaskedPaths:[] ReadonlyPaths:[] Init:<nil>}
+2026-12-23T07:01:32.0796388Z --network and --net in the options will be ignored.
+2026-12-23T07:01:32.0796764Z Merged container.HostConfig ==> &{Binds:[/var/run/docker.sock:/var/run/docker.sock /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro] ContainerIDFile: LogConfig:{Type: Config:map[]} NetworkMode:GITEA-ACTIONS-TASK-587-WORKFLOW-sdtm-rag-JOB-deploy-e76a8971c94439f84838e043d9a84f0c4483441b1b50255459c7445853425df9-deploy-network PortBindings:map[] RestartPolicy:{Name:no MaximumRetryCount:0} AutoRemove:true VolumeDriver: VolumesFrom:[] ConsoleSize:[0 0] Annotations:map[] CapAdd:[] CapDrop:[] CgroupnsMode: DNS:[] DNSOptions:[] DNSSearch:[] ExtraHosts:[] GroupAdd:[] IpcMode: Cgroup: Links:[] OomScoreAdj:0 PidMode: Privileged:false PublishAllPorts:false ReadonlyRootfs:false SecurityOpt:[] StorageOpt:map[] Tmpfs:map[] UTSMode: UsernsMode: ShmSize:0 Sysctls:map[] Runtime: Isolation: Resources:{CPUShares:0 Memory:2147483648 NanoCPUs:2000000000 CgroupParent: BlkioWeight:0 BlkioWeightDevice:[] BlkioDeviceReadBps:[] BlkioDeviceWriteBps:[] BlkioDeviceReadIOps:[] BlkioDeviceWriteIOps:[] CPUPeriod:0 CPUQuota:0 CPURealtimePeriod:0 CPURealtimeRuntime:0 CpusetCpus: CpusetMems: Devices:[] DeviceCgroupRules:[] DeviceRequests:[] KernelMemory:0 KernelMemoryTCP:0 MemoryReservation:0 MemorySwap:2147483648 MemorySwappiness:0x58c0574ee3c8 OomKillDisable:0x58c0574ee2c3 PidsLimit:0x58c0574ee428 Ulimits:[] CPUCount:0 CPUPercent:0 IOMaximumIOps:0 IOMaximumBandwidth:0} Mounts:[{Type:volume Source:act-toolcache Target:/opt/hostedtoolcache ReadOnly:false Consistency: BindOptions:<nil> VolumeOptions:<nil> TmpfsOptions:<nil> ClusterOptions:<nil>} {Type:volume Source:GITEA-ACTIONS-TASK-587-WORKFLOW-sdtm-rag-JOB-deploy-e76a8971c94439f84838e043d9a84f0c4483441b1b50255459c7445853425df9-env Target:/var/run/act ReadOnly:false Consistency: BindOptions:<nil> VolumeOptions:<nil> TmpfsOptions:<nil> ClusterOptions:<nil>} {Type:volume Source:GITEA-ACTIONS-TASK-587-WORKFLOW-sdtm-rag-JOB-deploy-e76a8971c94439f84838e043d9a84f0c4483441b1b50255459c7445853425df9 Target:/workspace/bojiang/sdtm-rag ReadOnly:false Consistency: BindOptions:<nil> VolumeOptions:<nil> TmpfsOptions:<nil> ClusterOptions:<nil>}] MaskedPaths:[] ReadonlyPaths:[] Init:<nil>}
+2026-12-23T07:01:32.1191015Z Created container name=GITEA-ACTIONS-TASK-587-WORKFLOW-sdtm-rag-JOB-deploy-e76a8971c94439f84838e043d9a84f0c4483441b1b50255459c7445853425df9 id=4dce7ab5bb41c9c4fae88832f420a920bdb168e3465a7f7c04723babbb938e42 from image docker.gitea.com/runner-images:ubuntu-latest (platform: )
+2026-12-23T07:01:32.1191480Z ENV ==> [RUNNER_TOOL_CACHE=/opt/hostedtoolcache RUNNER_OS=Linux RUNNER_ARCH=ARM64 RUNNER_TEMP=/tmp LANG=C.UTF-8]
+2026-12-23T07:01:32.1191566Z   🐳  docker run image=docker.gitea.com/runner-images:ubuntu-latest platform= entrypoint=["/bin/sleep" "3600"] cmd=[] network="GITEA-ACTIONS-TASK-587-WORKFLOW-sdtm-rag-JOB-deploy-e76a8971c94439f84838e043d9a84f0c4483441b1b50255459c7445853425df9-deploy-network"
+2026-12-23T07:01:32.1191705Z Starting container: 4dce7ab5bb41c9c4fae88832f420a920bdb168e3465a7f7c04723babbb938e42
+2026-12-23T07:01:32.1889116Z Started container: 4dce7ab5bb41c9c4fae88832f420a920bdb168e3465a7f7c04723babbb938e42
+2026-12-23T07:01:32.2186789Z Writing entry to tarball workflow/event.json len:3220
+2026-12-23T07:01:32.2187277Z Writing entry to tarball workflow/envs.txt len:0
+2026-12-23T07:01:32.2187384Z Extracting content to '/var/run/act/'
+2026-12-23T07:01:32.2290984Z   ☁  git clone 'https://github.com/actions/checkout' # ref=v4
+2026-12-23T07:01:32.2291218Z   cloning https://github.com/actions/checkout to /root/.cache/act/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab
+2026-12-23T07:01:32.9373731Z Unable to pull refs/heads/v4: non-fast-forward update
+2026-12-23T07:01:32.9374009Z Cloned https://github.com/actions/checkout to /root/.cache/act/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab
+2026-12-23T07:01:32.9451064Z Checked out v4
+2026-12-23T07:01:32.9582305Z evaluating expression ''
+2026-12-23T07:01:32.9582604Z expression '' evaluated to 'true'
+2026-12-23T07:01:32.9582661Z ⭐ Run Main actions/checkout@v4
+2026-12-23T07:01:32.9582824Z Writing entry to tarball workflow/outputcmd.txt len:0
+2026-12-23T07:01:32.9582996Z Writing entry to tarball workflow/statecmd.txt len:0
+2026-12-23T07:01:32.9583063Z Writing entry to tarball workflow/pathcmd.txt len:0
+2026-12-23T07:01:32.9583099Z Writing entry to tarball workflow/envs.txt len:0
+2026-12-23T07:01:32.9583131Z Writing entry to tarball workflow/SUMMARY.md len:0
+2026-12-23T07:01:32.9583176Z Extracting content to '/var/run/act'
+2026-12-23T07:01:32.9613267Z ::group::Run actions/checkout@v4
+2026-12-23T07:01:32.9613487Z with:
+2026-12-23T07:01:32.9613563Z   submodules: true
+2026-12-23T07:01:33.4846369Z ::add-matcher::/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/problem-matcher.json
+2026-12-23T07:01:33.4848105Z Syncing repository: bojiang/sdtm-rag
+2026-12-23T07:01:33.4849246Z ::group::Getting Git version info
+2026-12-23T07:01:33.4849353Z Working directory is '/workspace/bojiang/sdtm-rag'
+2026-12-23T07:01:33.4862834Z [command]/usr/bin/git version
+2026-12-23T07:01:33.4929577Z git version 2.56.0
+2026-12-23T07:01:33.4938700Z ::endgroup::
+2026-12-23T07:01:33.4955710Z Temporarily overriding HOME='/tmp/7d321834-abc2-47b2-b5a2-ed69d706616f' before making global git config changes
+2026-12-23T07:01:33.4955903Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T07:01:33.4962027Z [command]/usr/bin/git config --global --add safe.directory /workspace/bojiang/sdtm-rag
+2026-12-23T07:01:33.4979584Z Deleting the contents of '/workspace/bojiang/sdtm-rag'
+2026-12-23T07:01:33.4981875Z ::group::Initializing the repository
+2026-12-23T07:01:33.4983812Z [command]/usr/bin/git init /workspace/bojiang/sdtm-rag
+2026-12-23T07:01:33.5032577Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-23T07:01:33.5032890Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-23T07:01:33.5032949Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-23T07:01:33.5032996Z hint: call:
+2026-12-23T07:01:33.5033037Z hint:
+2026-12-23T07:01:33.5033075Z hint: 	git config --global init.defaultBranch <name>
+2026-12-23T07:01:33.5033114Z hint:
+2026-12-23T07:01:33.5033161Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-23T07:01:33.5033207Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-23T07:01:33.5033250Z hint:
+2026-12-23T07:01:33.5033288Z hint: 	git branch -m <name>
+2026-12-23T07:01:33.5033325Z hint:
+2026-12-23T07:01:33.5033451Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-23T07:01:33.5033497Z Initialized empty Git repository in /workspace/bojiang/sdtm-rag/.git/
+2026-12-23T07:01:33.5036547Z [command]/usr/bin/git remote add origin https://192.168.100.58/bojiang/sdtm-rag
+2026-12-23T07:01:33.5054315Z ::endgroup::
+2026-12-23T07:01:33.5054438Z ::group::Disabling automatic garbage collection
+2026-12-23T07:01:33.5057282Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-23T07:01:33.5070456Z ::endgroup::
+2026-12-23T07:01:33.5070544Z ::group::Setting up auth
+2026-12-23T07:01:33.5074037Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T07:01:33.5087307Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T07:01:33.5282621Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/192\.168\.100\.58\/\.extraheader
+2026-12-23T07:01:33.5297063Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/192\.168\.100\.58\/\.extraheader' && git config --local --unset-all 'http.https://192.168.100.58/.extraheader' || :"
+2026-12-23T07:01:33.5392489Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T07:01:33.5405058Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T07:01:33.5511843Z [command]/usr/bin/git config --local http.https://192.168.100.58/.extraheader AUTHORIZATION: basic ***
+2026-12-23T07:01:33.5529223Z ::endgroup::
+2026-12-23T07:01:33.5529330Z ::group::Fetching the repository
+2026-12-23T07:01:33.5533870Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1be9ee36f45dafcb52216cb2c74210fccecf6d0a:refs/remotes/origin/main
+2026-12-23T07:01:38.4764898Z From https://192.168.100.58/bojiang/sdtm-rag
+2026-12-23T07:01:38.4765707Z  * [new ref]         1be9ee36f45dafcb52216cb2c74210fccecf6d0a -> origin/main
+2026-12-23T07:01:38.4775555Z ::endgroup::
+2026-12-23T07:01:38.4775730Z ::group::Determining the checkout info
+2026-12-23T07:01:38.4775812Z ::endgroup::
+2026-12-23T07:01:38.4775927Z [command]/usr/bin/git sparse-checkout disable
+2026-12-23T07:01:38.4795977Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-23T07:01:38.4807192Z ::group::Checking out the ref
+2026-12-23T07:01:38.4809331Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-23T07:01:38.9020968Z Switched to a new branch 'main'
+2026-12-23T07:01:38.9021847Z branch 'main' set up to track 'origin/main'.
+2026-12-23T07:01:38.9035352Z ::endgroup::
+2026-12-23T07:01:38.9035522Z ::group::Setting up auth for fetching submodules
+2026-12-23T07:01:38.9038693Z [command]/usr/bin/git config --global http.https://192.168.100.58/.extraheader AUTHORIZATION: basic ***
+2026-12-23T07:01:38.9063333Z [command]/usr/bin/git config --global --unset-all url.https://192.168.100.58/.insteadOf
+2026-12-23T07:01:38.9077439Z [command]/usr/bin/git config --global --add url.https://192.168.100.58/.insteadOf git@192.168.100.58:
+2026-12-23T07:01:38.9092539Z [command]/usr/bin/git config --global --add url.https://192.168.100.58/.insteadOf org-3<at>github.com:
+2026-12-23T07:01:38.9104954Z ::endgroup::
+2026-12-23T07:01:38.9105160Z ::group::Fetching submodules
+2026-12-23T07:01:38.9107096Z [command]/usr/bin/git submodule sync
+2026-12-23T07:01:38.9221069Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --depth=1
+2026-12-23T07:01:38.9322815Z Submodule 'vendor/sdtm-pedia' (https://github.com/hakupao/sdtm-pedia.git) registered for path 'vendor/sdtm-pedia'
+2026-12-23T07:01:38.9336158Z Cloning into '/workspace/bojiang/sdtm-rag/vendor/sdtm-pedia'...
+2026-12-23T07:01:46.8753293Z Submodule path 'vendor/sdtm-pedia': checked out 'e2adf5477b9516f875568aea166f5a03076aa7a2'
+2026-12-23T07:01:46.8759310Z [command]/usr/bin/git submodule foreach git config --local gc.auto 0
+2026-12-23T07:01:46.8873321Z Entering 'vendor/sdtm-pedia'
+2026-12-23T07:01:46.8886535Z ::endgroup::
+2026-12-23T07:01:46.8886706Z ::group::Persisting credentials for submodules
+2026-12-23T07:01:46.8888952Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/192\.168\.100\.58\/\.insteadOf' && git config --local --unset-all 'url.https://192.168.100.58/.insteadOf' || :"
+2026-12-23T07:01:46.8982913Z Entering 'vendor/sdtm-pedia'
+2026-12-23T07:01:46.9009854Z [command]/usr/bin/git submodule foreach sh -c "git config --local 'http.https://192.168.100.58/.extraheader' 'AUTHORIZATION: basic ***' && git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-23T07:01:46.9106203Z Entering 'vendor/sdtm-pedia'
+2026-12-23T07:01:46.9121190Z file:/workspace/bojiang/sdtm-rag/.git/modules/vendor/sdtm-pedia/config	remote.origin.url
+2026-12-23T07:01:46.9132746Z [command]/usr/bin/git submodule foreach git config --local --add 'url.https://192.168.100.58/.insteadOf' 'git@192.168.100.58:'
+2026-12-23T07:01:46.9224566Z Entering 'vendor/sdtm-pedia'
+2026-12-23T07:01:46.9237809Z [command]/usr/bin/git submodule foreach git config --local --add 'url.https://192.168.100.58/.insteadOf' 'org-3<at>github.com:'
+2026-12-23T07:01:46.9328933Z Entering 'vendor/sdtm-pedia'
+2026-12-23T07:01:46.9341046Z ::endgroup::
+2026-12-23T07:01:46.9362444Z [command]/usr/bin/git log -1 --format=%H
+2026-12-23T07:01:46.9381123Z 1be9ee36f45dafcb52216cb2c74210fccecf6d0a
+2026-12-23T07:01:46.9386026Z ::remove-matcher owner=checkout-git::
+2026-12-23T07:01:46.9468898Z ::endgroup::
+2026-12-23T07:01:46.9977902Z ::group::Run [ -n "$REGISTRY_TOKEN" ] || { echo "缺少仓库密钥 REGISTRY_TOKEN"; exit 1; }
+2026-12-23T07:01:46.9978170Z [ -n "$REGISTRY_TOKEN" ] || { echo "缺少仓库密钥 REGISTRY_TOKEN"; exit 1; }
+2026-12-23T07:01:46.9978260Z echo "$REGISTRY_TOKEN" | docker login "$REGISTRY" -u "$ACTOR" --password-stdin
+2026-12-23T07:01:46.9978317Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T07:01:46.9978379Z env:
+2026-12-23T07:01:46.9978459Z   REGISTRY_TOKEN: ***
+2026-12-23T07:01:46.9978539Z   ACTOR: bojiang
+2026-12-23T07:01:46.9978569Z ::endgroup::
+2026-12-23T07:01:47.1894924Z Login Succeeded
+2026-12-23T07:01:47.1895997Z 
+2026-12-23T07:01:47.1896247Z WARNING! Your credentials are stored unencrypted in '/root/.docker/config.json'.
+2026-12-23T07:01:47.1896355Z Configure a credential helper to remove this warning. See
+2026-12-23T07:01:47.1896455Z https://docs.docker.com/go/credential-store/
+2026-12-23T07:01:47.1896626Z 
+2026-12-23T07:01:47.2273246Z ::group::Run TAG="$INPUT_TAG"
+2026-12-23T07:01:47.2273523Z TAG="$INPUT_TAG"
+2026-12-23T07:01:47.2273668Z [ -n "$TAG" ] || TAG="$SHA"
+2026-12-23T07:01:47.2273767Z [[ "$TAG" =~ ^[0-9a-f]{40}$ ]] || { echo "标签必须是 40 位小写 commit SHA"; exit 1; }
+2026-12-23T07:01:47.2273892Z echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+2026-12-23T07:01:47.2273950Z echo "部署标签：$TAG"
+2026-12-23T07:01:47.2274000Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T07:01:47.2274062Z env:
+2026-12-23T07:01:47.2274098Z   SHA: 1be9ee36f45dafcb52216cb2c74210fccecf6d0a
+2026-12-23T07:01:47.2274127Z ::endgroup::
+2026-12-23T07:01:47.2473754Z 部署标签：1be9ee36f45dafcb52216cb2c74210fccecf6d0a
+2026-12-23T07:01:47.2875726Z ::group::Run PREV=$(docker inspect sdtm-rag-api --format '{{.Config.Image}}' 2>/dev/null | sed 's/.*://' || true)
+2026-12-23T07:01:47.2875971Z PREV=$(docker inspect sdtm-rag-api --format '{{.Config.Image}}' 2>/dev/null | sed 's/.*://' || true)
+2026-12-23T07:01:47.2876039Z echo "prev=$PREV" >> "$GITHUB_OUTPUT"
+2026-12-23T07:01:47.2876088Z echo "部署前线上镜像标签：${PREV:-无}"
+2026-12-23T07:01:47.2876141Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T07:01:47.2876198Z ::endgroup::
+2026-12-23T07:01:47.3114061Z 部署前线上镜像标签：aa2cc88eaf6a7b9e57fde159d22d0bd55f434386
+2026-12-23T07:01:47.3421228Z ::group::Run IMG="$IMAGE:$TAG"
+2026-12-23T07:01:47.3421493Z IMG="$IMAGE:$TAG"
+2026-12-23T07:01:47.3421552Z docker pull "$IMG"
+2026-12-23T07:01:47.3421594Z FP=$(python3 deploy/kbsync/kbsync.py image-fp --image "$IMG")
+2026-12-23T07:01:47.3421655Z CHROMA_V=$(python3 deploy/kbsync/kbsync.py chromadb-version --image "$IMG")
+2026-12-23T07:01:47.3421713Z OUT=$(python3 deploy/kbsync/kbsync.py --via "$IMG" predeploy-check --data-root "$DATA_ROOT" \
+2026-12-23T07:01:47.3421780Z   --target-fp "$FP" --chromadb-version "$CHROMA_V")
+2026-12-23T07:01:47.3421829Z echo "$OUT"
+2026-12-23T07:01:47.3421870Z DECISION=$(printf '%s' "$OUT" | python3 -c 'import json,sys; print(json.load(sys.stdin)["decision"])')
+2026-12-23T07:01:47.3421915Z case "$DECISION" in
+2026-12-23T07:01:47.3421946Z   journal_pending)
+2026-12-23T07:01:47.3421976Z     # 上次换数据的 job 被取消或超时：数据处于未知的中间状态，任何决定（包括 force）都不可信
+2026-12-23T07:01:47.3422025Z     echo "数据根残留 kbsync_swap.json（上次换数据未完成收尾）；生产未改动。请先停止服务，再人工执行："
+2026-12-23T07:01:47.3422083Z     echo "  python3 deploy/kbsync/kbsync.py --via <镜像> restore --data-root $DATA_ROOT  （或在确认换入已生效后执行 finish）"
+2026-12-23T07:01:47.3422133Z     exit 1 ;;
+2026-12-23T07:01:47.3422170Z   same) echo "镜像 KB 指纹与生产 chroma 一致，不换数据" ;;
+2026-12-23T07:01:47.3422222Z   swap) echo "镜像 KB 指纹 ${FP:0:12} 与生产不同，部署时换入 $(printf '%s' "$OUT" | python3 -c 'import json,sys; print(json.load(sys.stdin)["source_chroma"])')" ;;
+2026-12-23T07:01:47.3422285Z   unknown|missing)
+2026-12-23T07:01:47.3422322Z     if [ "$FORCE" = true ]; then
+2026-12-23T07:01:47.3422361Z       echo "::warning::force_data_mismatch：镜像 KB 指纹 ${FP:0:12} 与生产 chroma 不一致 ($DECISION)，不换数据，照常部署；回答可能基于不匹配的索引"
+2026-12-23T07:01:47.3422424Z       DECISION=forced
+2026-12-23T07:01:47.3422459Z     else
+2026-12-23T07:01:47.3422501Z       echo "镜像 KB 指纹 ${FP:0:12} 与生产 chroma 不同，且没有过闸候选或保留副本 ($DECISION)；生产未改动。"
+2026-12-23T07:01:47.3422549Z       echo "请先对该 KB tag 运行 kb-sync 工作流，通过闸后再部署；如果是回滚旧镜像，且确认可以接受数据不匹配，请勾选 force_data_mismatch"
+2026-12-23T07:01:47.3422591Z       exit 1
+2026-12-23T07:01:47.3422616Z     fi ;;
+2026-12-23T07:01:47.3422641Z   *) echo "未知决定 $DECISION"; exit 1 ;;
+2026-12-23T07:01:47.3422673Z esac
+2026-12-23T07:01:47.3422700Z { echo "decision=$DECISION"; echo "fp=$FP"; echo "chromadb=$CHROMA_V"; } >> "$GITHUB_OUTPUT"
+2026-12-23T07:01:47.3422739Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T07:01:47.3422788Z env:
+2026-12-23T07:01:47.3422838Z   TAG: 1be9ee36f45dafcb52216cb2c74210fccecf6d0a
+2026-12-23T07:01:47.3422883Z   FORCE: false
+2026-12-23T07:01:47.3422930Z ::endgroup::
+2026-12-23T07:01:47.8222813Z 1be9ee36f45dafcb52216cb2c74210fccecf6d0a: Pulling from bojiang/sdtm-rag
+2026-12-23T07:01:47.8936422Z Digest: sha256:2e49697021de9c5f850337ae51008f77900eb681228960ddd7c9366514e42af8
+2026-12-23T07:01:47.8936863Z Status: Image is up to date for 192.168.100.58/bojiang/sdtm-rag:1be9ee36f45dafcb52216cb2c74210fccecf6d0a
+2026-12-23T07:01:47.8940529Z 192.168.100.58/bojiang/sdtm-rag:1be9ee36f45dafcb52216cb2c74210fccecf6d0a
+2026-12-23T07:01:49.9128379Z {"prod_fp12": "477bac3ce565", "target_fp12": "433b329d815a", "decision": "swap", "source_chroma": "chroma_cand_433b329d815a", "source_meta": "meta_cand_433b329d815a"}
+2026-12-23T07:01:49.9330395Z 镜像 KB 指纹 433b329d815a 与生产不同，部署时换入 chroma_cand_433b329d815a
+2026-12-23T07:01:49.9753199Z ::group::Run # 只有本步骤开始后，退回镜像的步骤才有意义（kbcheck 失败说明生产未改动，不应重建容器）
+2026-12-23T07:01:49.9753414Z # 只有本步骤开始后，退回镜像的步骤才有意义（kbcheck 失败说明生产未改动，不应重建容器）
+2026-12-23T07:01:49.9753480Z echo "started=true" >> "$GITHUB_OUTPUT"
+2026-12-23T07:01:49.9753527Z # 挂载目标跟随镜像的 WorkingDir: step 1.5a 前 (monorepo 时代) 的镜像是
+2026-12-23T07:01:49.9753602Z # /Volumes/DevSSD/Project/sdtm-pedia/sdtm-rag, 之后是 /app —— 回滚旧镜像时 data/.env 才挂得对
+2026-12-23T07:01:49.9753663Z APP_DIR=$(docker image inspect -f '{{.Config.WorkingDir}}' "$IMAGE:$TAG")
+2026-12-23T07:01:49.9753717Z [ -n "$APP_DIR" ] || APP_DIR=/app
+2026-12-23T07:01:49.9753762Z export APP_DIR
+2026-12-23T07:01:49.9753802Z echo "挂载目标目录：$APP_DIR"
+2026-12-23T07:01:49.9753846Z if [ "$DECISION" = swap ]; then
+2026-12-23T07:01:49.9753888Z   # 依次停止服务、核对非 KB 集合、通过改名换入 chroma/meta（journal 记在数据根，失败处理步骤按 journal 退回）
+2026-12-23T07:01:49.9753953Z   IMAGE_TAG="$TAG" docker compose -f deploy/container/compose.yml stop
+2026-12-23T07:01:49.9753999Z   IMG="$IMAGE:$TAG"
+2026-12-23T07:01:49.9754049Z   if ! python3 deploy/kbsync/kbsync.py deploy-swap --data-root "$DATA_ROOT" \
+2026-12-23T07:01:49.9754095Z       --image "$IMG" --target-fp "$FP" --chromadb-version "$CHROMA_V"; then
+2026-12-23T07:01:49.9754149Z     # 换到一半失败（journal 存在）时，先退回数据，再启动原容器；如果数据未完全退回或无法判断 journal 状态，则不启动容器，转人工处理
+2026-12-23T07:01:49.9754197Z     JS=0; python3 deploy/kbsync/kbsync.py journal-state --image "$IMG" --data-root "$DATA_ROOT" || JS=$?
+2026-12-23T07:01:49.9754288Z     case "$JS" in
+2026-12-23T07:01:49.9754343Z       0) ;;
+2026-12-23T07:01:49.9754370Z       3) python3 deploy/kbsync/kbsync.py --via "$IMG" restore --data-root "$DATA_ROOT" \
+2026-12-23T07:01:49.9754406Z            || { echo "restore 失败，服务保持停止状态，需要人工处理"; exit 1; } ;;
+2026-12-23T07:01:49.9754447Z       *) echo "无法判断 journal 状态，服务保持停止状态，需要人工处理"; exit 1 ;;
+2026-12-23T07:01:49.9754481Z     esac
+2026-12-23T07:01:49.9754508Z     echo "换数据被拒绝或失败，数据处于部署前状态，重新启动原容器"
+2026-12-23T07:01:49.9754541Z     IMAGE_TAG=x docker compose -f deploy/container/compose.yml start
+2026-12-23T07:01:49.9754593Z     exit 1
+2026-12-23T07:01:49.9754628Z   fi
+2026-12-23T07:01:49.9754654Z fi
+2026-12-23T07:01:49.9754680Z IMAGE_TAG="$TAG" docker compose -f deploy/container/compose.yml up -d
+2026-12-23T07:01:49.9754711Z docker inspect sdtm-rag-api sdtm-rag-ui --format '{{.Name}} 运行镜像：{{.Config.Image}}'
+2026-12-23T07:01:49.9754844Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T07:01:49.9754918Z env:
+2026-12-23T07:01:49.9754965Z   TAG: 1be9ee36f45dafcb52216cb2c74210fccecf6d0a
+2026-12-23T07:01:49.9755005Z   DECISION: swap
+2026-12-23T07:01:49.9755043Z   FP: 433b329d815ab90d2837bc7a1507a9f34d94ad8739cec729f1f9facd75befcc1
+2026-12-23T07:01:49.9755084Z   CHROMA_V: 1.5.9
+2026-12-23T07:01:49.9755119Z ::endgroup::
+2026-12-23T07:01:50.0086642Z 挂载目标目录：/app
+2026-12-23T07:01:50.0752603Z  Container sdtm-rag-ui Stopping 
+2026-12-23T07:01:50.9628514Z  Container sdtm-rag-ui Stopped 
+2026-12-23T07:01:50.9634317Z  Container sdtm-rag-api Stopping 
+2026-12-23T07:01:55.8543335Z  Container sdtm-rag-api Stopped 
+2026-12-23T07:02:01.1556863Z {"swapped": true, "ts": "20261223T070155Z", "target_fp": "433b329d815ab90d2837bc7a1507a9f34d94ad8739cec729f1f9facd75befcc1", "old_fp": "477bac3ce565aa810c38aeb14a35bf22f2c760c13a7e0b5f7d3bcf6ee24e3236", "source_chroma": "chroma_cand_433b329d815a", "source_meta": "meta_cand_433b329d815a", "prev_chroma": "chroma_prev_477bac3ce565_20261223T070155Z", "prev_meta": "meta_prev_477bac3ce565_20261223T070155Z"}
+2026-12-23T07:02:01.2125356Z  Container sdtm-rag-api Recreate 
+2026-12-23T07:02:01.2855605Z  Container sdtm-rag-api Recreated 
+2026-12-23T07:02:01.2855976Z  Container sdtm-rag-ui Recreate 
+2026-12-23T07:02:01.3463233Z  Container sdtm-rag-ui Recreated 
+2026-12-23T07:02:01.3463569Z  Container sdtm-rag-api Starting 
+2026-12-23T07:02:01.4112283Z  Container sdtm-rag-api Started 
+2026-12-23T07:02:01.4112767Z  Container sdtm-rag-api Waiting 
+2026-12-23T07:02:11.9120439Z  Container sdtm-rag-api Healthy 
+2026-12-23T07:02:11.9120676Z  Container sdtm-rag-ui Starting 
+2026-12-23T07:02:11.9993869Z  Container sdtm-rag-ui Started 
+2026-12-23T07:02:12.0147788Z /sdtm-rag-api 运行镜像：192.168.100.58/bojiang/sdtm-rag:1be9ee36f45dafcb52216cb2c74210fccecf6d0a
+2026-12-23T07:02:12.0148288Z /sdtm-rag-ui 运行镜像：192.168.100.58/bojiang/sdtm-rag:1be9ee36f45dafcb52216cb2c74210fccecf6d0a
+2026-12-23T07:02:12.0803581Z ::group::Run GW=$(ip route | awk '/^default/{print $3; exit}')
+2026-12-23T07:02:12.0803779Z GW=$(ip route | awk '/^default/{print $3; exit}')
+2026-12-23T07:02:12.0803874Z for i in $(seq 1 60); do
+2026-12-23T07:02:12.0803956Z   code=$(curl -s -o /dev/null -w '%{http_code}' "http://$GW:8000/api/health" || true)
+2026-12-23T07:02:12.0804058Z   [ "$code" = 200 ] && { echo "健康检查通过（$GW:8000/api/health 返回 200）"; exit 0; }
+2026-12-23T07:02:12.0804157Z   sleep 3
+2026-12-23T07:02:12.0804205Z done
+2026-12-23T07:02:12.0804242Z echo "健康检查失败，最后返回 $code"; docker logs --tail 80 sdtm-rag-api; exit 1
+2026-12-23T07:02:12.0804298Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T07:02:12.0804354Z ::endgroup::
+2026-12-23T07:02:12.1305857Z 健康检查通过（172.18.0.1:8000/api/health 返回 200）
+2026-12-23T07:02:12.2043575Z ::group::Run docker exec sdtm-rag-api python -m scripts.check_index_freshness
+2026-12-23T07:02:12.2043798Z docker exec sdtm-rag-api python -m scripts.check_index_freshness
+2026-12-23T07:02:12.2043951Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T07:02:12.2044033Z ::endgroup::
+2026-12-23T07:02:13.1935615Z [index] OK — in sync with knowledge_base (433b329d815a…), source 路径格式 OK
+2026-12-23T07:02:13.2810720Z ::group::Run python3 deploy/kbsync/kbsync.py --via "$IMG" finish --data-root "$DATA_ROOT"
+2026-12-23T07:02:13.2810956Z python3 deploy/kbsync/kbsync.py --via "$IMG" finish --data-root "$DATA_ROOT"
+2026-12-23T07:02:13.2811037Z # finish 之后不能再让本 job 失败（否则退回镜像时找不到 journal，无法退回数据）
+2026-12-23T07:02:13.2811097Z python3 deploy/kbsync/kbsync.py --via "$IMG" prune --data-root "$DATA_ROOT" --keep 2 \
+2026-12-23T07:02:13.2811184Z   || echo "::warning::prune 失败（不影响本次部署），请人工清理旧的 chroma_prev_*"
+2026-12-23T07:02:13.2811286Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T07:02:13.2811345Z env:
+2026-12-23T07:02:13.2811381Z   IMG: 192.168.100.58/bojiang/sdtm-rag:1be9ee36f45dafcb52216cb2c74210fccecf6d0a
+2026-12-23T07:02:13.2811463Z ::endgroup::
+2026-12-23T07:02:13.6732275Z {"finished": true}
+2026-12-23T07:02:14.0441504Z {"kept": ["chroma_prev_477bac3ce565_20261223T070155Z", "chroma_prev_f863e45445a6_20261127T164455Z"], "removed": []}
+2026-12-23T07:02:14.0981211Z ::group::Run docker logout "$REGISTRY" || true
+2026-12-23T07:02:14.0981421Z docker logout "$REGISTRY" || true
+2026-12-23T07:02:14.0981498Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T07:02:14.0981558Z ::endgroup::
+2026-12-23T07:02:14.1187768Z Removing login credentials for 192.168.100.58
+2026-12-23T07:02:14.1347944Z evaluating expression 'always()'
+2026-12-23T07:02:14.1348240Z expression 'always()' evaluated to 'true'
+2026-12-23T07:02:14.1348294Z ⭐ Run Post actions/checkout@v4
+2026-12-23T07:02:14.1348373Z Writing entry to tarball workflow/outputcmd.txt len:0
+2026-12-23T07:02:14.1348435Z Writing entry to tarball workflow/statecmd.txt len:0
+2026-12-23T07:02:14.1348477Z Writing entry to tarball workflow/pathcmd.txt len:0
+2026-12-23T07:02:14.1348517Z Writing entry to tarball workflow/envs.txt len:0
+2026-12-23T07:02:14.1348551Z Writing entry to tarball workflow/SUMMARY.md len:0
+2026-12-23T07:02:14.1348586Z Extracting content to '/var/run/act'
+2026-12-23T07:02:14.1364371Z run post step for 'actions/checkout@v4'
+2026-12-23T07:02:14.1364823Z executing remote job container: [node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js]
+2026-12-23T07:02:14.1364956Z   🐳  docker exec cmd=[node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js] user= workdir=
+2026-12-23T07:02:14.1365039Z Exec command '[node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js]'
+2026-12-23T07:02:14.1365274Z Working directory '/workspace/bojiang/sdtm-rag'
+2026-12-23T07:02:14.1926698Z [command]/usr/bin/git version
+2026-12-23T07:02:14.1946023Z git version 2.56.0
+2026-12-23T07:02:14.1956157Z ***
+2026-12-23T07:02:14.1964017Z Temporarily overriding HOME='/tmp/fdb2a688-4794-4469-b8c2-c435f545a9ca' before making global git config changes
+2026-12-23T07:02:14.1964190Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T07:02:14.1966259Z [command]/usr/bin/git config --global --add safe.directory /workspace/bojiang/sdtm-rag
+2026-12-23T07:02:14.1984705Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T07:02:14.2000845Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T07:02:14.2107200Z Entering 'vendor/sdtm-pedia'
+2026-12-23T07:02:14.2137608Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/192\.168\.100\.58\/\.extraheader
+2026-12-23T07:02:14.2147461Z http.https://192.168.100.58/.extraheader
+2026-12-23T07:02:14.2152121Z [command]/usr/bin/git config --local --unset-all http.https://192.168.100.58/.extraheader
+2026-12-23T07:02:14.2166232Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/192\.168\.100\.58\/\.extraheader' && git config --local --unset-all 'http.https://192.168.100.58/.extraheader' || :"
+2026-12-23T07:02:14.2259983Z Entering 'vendor/sdtm-pedia'
+2026-12-23T07:02:14.2269475Z http.https://192.168.100.58/.extraheader
+2026-12-23T07:02:14.2295834Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T07:02:14.2305364Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T07:02:14.2398267Z Entering 'vendor/sdtm-pedia'
+2026-12-23T07:02:14.2406564Z file:/workspace/bojiang/sdtm-rag/.git/modules/vendor/sdtm-pedia/config	remote.origin.url
+2026-12-23T07:02:14.2424898Z [command]/usr/bin/git config --file /workspace/bojiang/sdtm-rag/.git/modules/vendor/sdtm-pedia/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T07:02:14.2479011Z   ✅  Success - Post actions/checkout@v4
+2026-12-23T07:02:14.2534904Z Cleaning up container for job deploy
+2026-12-23T07:02:14.3263142Z Removed container: 4dce7ab5bb41c9c4fae88832f420a920bdb168e3465a7f7c04723babbb938e42
+2026-12-23T07:02:14.3269611Z   🐳  docker volume rm GITEA-ACTIONS-TASK-587-WORKFLOW-sdtm-rag-JOB-deploy-e76a8971c94439f84838e043d9a84f0c4483441b1b50255459c7445853425df9
+2026-12-23T07:02:14.5118513Z   🐳  docker volume rm GITEA-ACTIONS-TASK-587-WORKFLOW-sdtm-rag-JOB-deploy-e76a8971c94439f84838e043d9a84f0c4483441b1b50255459c7445853425df9-env
+2026-12-23T07:02:14.5521816Z Cleaning up network for job deploy, and network name is: GITEA-ACTIONS-TASK-587-WORKFLOW-sdtm-rag-JOB-deploy-e76a8971c94439f84838e043d9a84f0c4483441b1b50255459c7445853425df9-deploy-network
+2026-12-23T07:02:14.5881471Z 🏁  Job succeeded
+2026-12-23T07:02:14.5958757Z expression '${{ steps.tag.outputs.tag }}' rewritten to 'format('{0}', steps.tag.outputs.tag)'
+2026-12-23T07:02:14.5958928Z evaluating expression 'format('{0}', steps.tag.outputs.tag)'
+2026-12-23T07:02:14.5959184Z expression 'format('{0}', steps.tag.outputs.tag)' evaluated to '%!t(string=1be9ee36f45dafcb52216cb2c74210fccecf6d0a)'
+
+HTTP 200

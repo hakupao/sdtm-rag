@@ -1,0 +1,73 @@
+== 容器
+sdtm-rag-api sdtm-rag:1be9ee36f45dafcb52216cb2c74210fccecf6d0a Up
+sdtm-rag-public-api sdtm-rag:1be9ee36f45dafcb52216cb2c74210fccecf6d0a Up
+sdtm-rag-public-cloudflared cloudflare/cloudflared:2026.12.2 Up
+sdtm-rag-ui sdtm-rag:1be9ee36f45dafcb52216cb2c74210fccecf6d0a Up
+容器总数=29 运行中=29 非运行: 
+== 私有站
+/sdtm-rag-api id=713d2b676b82994ca63de750548ee20635f73e25ccc24dbf9c552cd50e81ba52 status=running started=2026-12-23T07:02:01.350228575Z restarts=0 image=sdtm-rag:1be9ee36f45dafcb52216cb2c74210fccecf6d0a
+/sdtm-rag-ui id=fbaa07eb6b18d9c4706c8a2c69a479bc426c311066c04a22e1027ad512aaa72f status=running started=2026-12-23T07:02:11.920668624Z restarts=0 image=sdtm-rag:1be9ee36f45dafcb52216cb2c74210fccecf6d0a
+health=healthy http=200
+== 私有数据根
+chroma chroma_failed_c5ef769965fd_20261126T051433Z chroma_prev_477bac3ce565_20261223T070155Z chroma_prev_f863e45445a6_20261127T164455Z meta meta_failed_c5ef769965fd_20261126T051433Z meta_prev_477bac3ce565_20261223T070155Z meta_prev_f863e45445a6_20261127T164455Z 
+STAMP chroma: kb_fingerprint=433b329d815ab90d2837bc7a1507a9f34d94ad8739cec729f1f9facd75befcc1 total_chunks=4333  inode=25314 files=135 names=ff179dbff804
+STAMP chroma_failed_c5ef769965fd_20261126T051433Z: kb_fingerprint=c5ef769965fd99bb67a427ef18548b37bf8ea541fde18cf748f706c78f80f941 total_chunks=4293  inode=11899 files=130 names=765959c01c73
+STAMP chroma_prev_477bac3ce565_20261223T070155Z: kb_fingerprint=477bac3ce565aa810c38aeb14a35bf22f2c760c13a7e0b5f7d3bcf6ee24e3236 total_chunks=4333  inode=1773 files=130 names=c35c8eedbf76
+STAMP chroma_prev_f863e45445a6_20261127T164455Z: kb_fingerprint=f863e45445a65f175c71c750ceafae626afea689eacc97fd796d0ebfacf99606 total_chunks=4329  inode=11894 files=122 names=f4c9224db43b
+META meta: meta.yaml b484d49ef76cc8d5246f68ff2761c49ba70976ca8071fcce78ab922c3078f5c5 implicit_relations.json c3dbe292a00b inode=25472
+META meta_failed_c5ef769965fd_20261126T051433Z: meta.yaml dcc988c2d50f2378e24c7541d741f2fa62c00c0ed8c19b69a6575c41bcb72a14 implicit_relations.json c3dbe292a00b inode=11897
+META meta_prev_477bac3ce565_20261223T070155Z: meta.yaml b484d49ef76cc8d5246f68ff2761c49ba70976ca8071fcce78ab922c3078f5c5 implicit_relations.json c3dbe292a00b inode=1770
+META meta_prev_f863e45445a6_20261127T164455Z: meta.yaml abfa981533a1584c844764f0e5471781409ca2f495272e6e3128465ca616939b implicit_relations.json c3dbe292a00b inode=11898
+STUDY_DIR files=1557
+== 公开容器 (只取具体字段)
+id=96071fdc18dd3ea9dfb3ce2bff5fa42927f421ce9fae5a0f89048d0b0e3d7d08 image=sdtm-rag:1be9ee36f45dafcb52216cb2c74210fccecf6d0a imageid=sha256:2e49697021de9c5f850337ae51008f77900eb681228960ddd7c9366514e42af8 status=running running=true started=2026-12-23T07:03:21.419690688Z finished=0001-01-01T00:00:00Z restarts=0
+公开 / 连接器 / 验收容器: sdtm-rag-public-api sdtm-rag-public-cloudflared 
+== 公开网络与隔离
+id=eff48d9c47226399d993593738ec29ef0e806562024276af56c394c0d813f8f4 subnet=10.201.8.0/24 containers=2
+隔离规则表数=1 drop 规则数=5
+watch.timer=active/enabled isolation.service=active/enabled nftables.service=disabled
+== 公开数据根
+top: data  | data: chroma chroma_prev_477bac3ce565_20261223T070226Z chroma_prev_f863e45445a6_20261128T161813Z meta meta_prev_477bac3ce565_20261223T070226Z meta_prev_f863e45445a6_20261128T161813Z quota.sqlite quota.sqlite-shm quota.sqlite-wal 
+残留: journal=0 guard=0 cand=0 failed=0 prev=4 accept=0
+PUBSTAMP chroma: kb_fingerprint=433b329d815ab90d2837bc7a1507a9f34d94ad8739cec729f1f9facd75befcc1 total_chunks=4333 
+PUBLIVE chroma: inode=25514 files=20 listing_sha=c2e1ef54b7edb5aa content_sha=3729e2fadaa7fdd1
+PUBLIVE meta: inode=25530 files=1 listing_sha=f9cb4c6cfcf25dd2 content_sha=0ace313802a980cb
+PUBFILES (线上 chroma / meta 与 quota 之类的顶层文件; 名字|inode|大小|mtime):
+  8894229e-c3ce-4f74-b057-6b97da87a948/data_level0.bin|25516|25136000|1795698837.0030518600|f
+  8894229e-c3ce-4f74-b057-6b97da87a948/header.bin|25519|100|1795698836.7013264870|f
+  8894229e-c3ce-4f74-b057-6b97da87a948/index_metadata.pickle|25520|298756|1795698837.1746575050|f
+  8894229e-c3ce-4f74-b057-6b97da87a948/length.bin|25517|16000|1795698837.1292175230|f
+  8894229e-c3ce-4f74-b057-6b97da87a948/link_lists.bin|25518|35448|1795698837.1711634390|f
+  8894229e-c3ce-4f74-b057-6b97da87a948|25515|224|1795698831.5223326880|d
+  c785792e-54f2-4565-987d-049fe5529d29/data_level0.bin|25544|25136000|1798007992.7151242010|f
+  c785792e-54f2-4565-987d-049fe5529d29/header.bin|25543|100|1798007992.4614329800|f
+  c785792e-54f2-4565-987d-049fe5529d29/index_metadata.pickle|25547|298574|1798007992.8565328220|f
+  c785792e-54f2-4565-987d-049fe5529d29/length.bin|25545|16000|1798007992.8179373950|f
+  c785792e-54f2-4565-987d-049fe5529d29/link_lists.bin|25546|35448|1798007992.8534887280|f
+  c785792e-54f2-4565-987d-049fe5529d29|25542|224|1798007986.5958329060|d
+  chroma.sqlite3|25521|67100672|1798009408.3825198840|f
+  f192749a-977e-444d-820b-8ee89326c34b/data_level0.bin|25524|25136000|1795848599.9840079640|f
+  f192749a-977e-444d-820b-8ee89326c34b/header.bin|25527|100|1795848599.7001072240|f
+  f192749a-977e-444d-820b-8ee89326c34b/index_metadata.pickle|25528|298574|1795848600.1515352660|f
+  f192749a-977e-444d-820b-8ee89326c34b/length.bin|25525|16000|1795848600.1069826800|f
+  f192749a-977e-444d-820b-8ee89326c34b/link_lists.bin|25526|35448|1795848600.1479988360|f
+  f192749a-977e-444d-820b-8ee89326c34b|25523|224|1795848593.8448235030|d
+  ingested_at_commit.txt|25522|223|1798007993.5667535580|f
+  kbsync_eval/baseline.json|25534|107388|1798007893.5140478140|f
+  kbsync_eval/candidate.json|25568|107364|1798008042.4137456920|f
+  kbsync_eval|25529|128|1798008042.4129216470|d
+  kbsync_gate.json|25570|689|1798008045.2131569890|f
+  meta.yaml|25531|496799|1798007995.4265713180|f
+  |25514|288|1798009408.3826872590|d
+  |25530|96|1795698839.1154384680|d
+  top:quota.sqlite-shm|26514|32768|1798009407.7180861840
+  top:quota.sqlite-wal|26513|0|1798009407.7174652230
+  top:quota.sqlite|4128|40960|1798009397.1380010750
+PUBEXTRA chroma_prev_477bac3ce565_20261223T070226Z: files=15 stamp=kb_fingerprint=477bac3ce565aa810c38aeb14a35bf22f2c760c13a7e0b5f7d3bcf6ee24e3236 total_chunks=4333  size_kb=115828
+PUBEXTRA chroma_prev_f863e45445a6_20261128T161813Z: files=7 stamp=kb_fingerprint=f863e45445a65f175c71c750ceafae626afea689eacc97fd796d0ebfacf99606 total_chunks=4329  size_kb=89468
+PUBEXTRA meta_prev_477bac3ce565_20261223T070226Z: files=1 stamp= size_kb=488
+PUBEXTRA meta_prev_f863e45445a6_20261128T161813Z: files=1 stamp= size_kb=488
+== 镜像
+kbcand 镜像: |
+sdtm-rag 镜像数=4 镜像总数=51
+[T] 2026-12-23T07:03:51Z mem_available_mb=4338 mem_total_mb=7914 swap_used_mb=991 disk_root_avail=34G disk_data_avail=833G

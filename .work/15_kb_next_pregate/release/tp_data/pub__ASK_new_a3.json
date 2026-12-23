@@ -1,0 +1,126 @@
+{
+ "id": "a3",
+ "arm": "new",
+ "header": {
+  "status": 200,
+  "names": [
+   "connection",
+   "content-length",
+   "content-security-policy",
+   "content-type",
+   "date",
+   "referrer-policy",
+   "server",
+   "set-cookie",
+   "strict-transport-security",
+   "x-content-type-options",
+   "x-frame-options"
+  ],
+  "values": {
+   "server": "uvicorn",
+   "content-type": "application/json",
+   "content-security-policy": "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+   "x-content-type-options": "nosniff",
+   "x-frame-options": "DENY",
+   "referrer-policy": "no-referrer",
+   "strict-transport-security": "max-age=31536000",
+   "connection": "close"
+  },
+  "cookies": [
+   [
+    "sdtm_visitor",
+    "httponly",
+    "max-age",
+    "path",
+    "samesite",
+    "secure"
+   ]
+  ]
+ },
+ "answer": "## 答案：用 RELSPEC（Related Specimens）数据集表示\n\nSDTM 中标本之间的上下级（父子）关系由 **RELSPEC** 数据集表示。模型层面，关系数据集包含 \"Related Specimens Dataset，表示已采集标本与由其衍生的标本之间的关系\" **[Source: model/06_relationship_datasets.md -- 6 Datasets for Representing Relationships]**。RELSPEC 的 Class 是 Relationship，不属于 Special-Purpose 域。\n\n### 关键变量及填写规则\n\n示例数据集 relspec.xpt 的变量包括 STUDYID、USUBJID、REFID、SPEC、PARENT、LEVEL **[Source: domains/RELSPEC/examples.md -- Example 1]**。各变量的填写规则如下：\n\n| 变量 | 填写规则 |\n|---|---|\n| **REFID** | 标本的唯一标识符，每条记录对应一个标本。父子关系通过它连接。 |\n| **PARENT** | 上一级标本的 REFID。原始采集标本留空。 |\n| **LEVEL** | 层级。原始采集标本为 \"1\"；每衍生一级递增（子标本为 \"2\"，孙标本为 \"3\"，依此类推）。 |\n| **SPEC** | 标本类型，无论该标本是采集的还是衍生的，都按实际类型填写。 |\n\n判定规则：LEVEL 为 \"1\" 且 PARENT 为空的记录是采集标本；其余记录都是衍生标本 **[Source: domains/RELSPEC/examples.md -- Example 1]**。\n\n### 对应您的场景\n\n按示例的层级逻辑，血样、血浆、血浆分装管的记录可以这样组织（以下为依据该规则做的示意，具体 REFID 和 SPEC 取值需按项目实际情况和受控术语确定）：\n\n| REFID | SPEC | PARENT | LEVEL | 说明 |\n|---|---|---|---|---|\n| BLD-001 | BLOOD | (空) | 1 | 采集的全血 |\n| PLM-001 | PLASMA | BLD-001 | 2 | 由全血分离出的血浆 |\n| PLM-001-A | PLASMA | PLM-001 | 3 | 血浆分装管 A |\n| PLM-001-B | PLASMA | PLM-001 | 3 | 血浆分装管 B |\n\n示例中的 SPC-001-B → SPC-001-B-1（DNA）也是同样的三级结构，可作参照 **[Source: domains/RELSPEC/examples.md -- Example 1]**。\n\n### 注意事项\n\n- 知识库中没有检索到 RELSPEC 的 spec.md、assumptions.md 和 Core/Controlled Terms 定义，因此无法给出 REFID、SPEC、PARENT、LEVEL 的完整 Label/Core/CT 信息。\n- SPEC 的具体取值（如 BLOOD、PLASMA）应以 CDISC 受控术语为准，本知识库未检索到相应 codelist 行，因此这里不给出对应的 NCI 代码，需在术语文件中确认。\n- 如需了解标本关系的更多规则，可参阅 chapters/ch08_relationships.md §8.8。",
+ "model_used": "claude-haiku-5-5",
+ "usage": {
+  "prompt_tokens": 21353,
+  "completion_tokens": 2259,
+  "total_tokens": 23612
+ },
+ "continue_rounds": 0,
+ "truncated": false,
+ "sources": [
+  {
+   "chunk_id": "model/05_study_level_data.md#0",
+   "source": "model/05_study_level_data.md",
+   "section": "5 Study-level Data"
+  },
+  {
+   "chunk_id": "terminology/supplementary/supplementary_part6.md#4",
+   "source": "terminology/supplementary/supplementary_part6.md",
+   "section": "West Haven Hepatic Encephalopathy Grade"
+  },
+  {
+   "chunk_id": "model/01_concepts_and_terms.md#1",
+   "source": "model/01_concepts_and_terms.md",
+   "section": "1.1 Purpose"
+  },
+  {
+   "chunk_id": "domains/IS/spec.md#50",
+   "source": "domains/IS/spec.md",
+   "section": "ISTPTNUM"
+  },
+  {
+   "chunk_id": "model/01_concepts_and_terms.md#6",
+   "source": "model/01_concepts_and_terms.md",
+   "section": "2.1 Model Concepts and Terms – Variables"
+  },
+  {
+   "chunk_id": "domains/HO/spec.md#21",
+   "source": "domains/HO/spec.md",
+   "section": "HOSTDY"
+  },
+  {
+   "chunk_id": "domains/RELSPEC/examples.md#0",
+   "source": "domains/RELSPEC/examples.md",
+   "section": "Example 1"
+  },
+  {
+   "chunk_id": "domains/HO/spec.md#20",
+   "source": "domains/HO/spec.md",
+   "section": "HODY"
+  },
+  {
+   "chunk_id": "model/01_concepts_and_terms.md#2",
+   "source": "model/01_concepts_and_terms.md",
+   "section": "1.2 Implementation Advice for this Model"
+  },
+  {
+   "chunk_id": "domains/HO/spec.md#19",
+   "source": "domains/HO/spec.md",
+   "section": "HOENDTC"
+  },
+  {
+   "chunk_id": "model/01_concepts_and_terms.md#5",
+   "source": "model/01_concepts_and_terms.md",
+   "section": "2 Model Concepts and Terms – Organization of the SDTM"
+  },
+  {
+   "chunk_id": "domains/HO/spec.md#18",
+   "source": "domains/HO/spec.md",
+   "section": "HOSTDTC"
+  },
+  {
+   "chunk_id": "model/06_relationship_datasets.md#0",
+   "source": "model/06_relationship_datasets.md",
+   "section": "6 Datasets for Representing Relationships"
+  },
+  {
+   "chunk_id": "domains/HO/spec.md#17",
+   "source": "domains/HO/spec.md",
+   "section": "HODTC"
+  },
+  {
+   "chunk_id": "chapters/ch01_introduction.md#3",
+   "source": "chapters/ch01_introduction.md",
+   "section": "1.4 How to Read this Implementation Guide"
+  }
+ ]
+}

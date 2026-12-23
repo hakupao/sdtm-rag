@@ -1,0 +1,6 @@
+sdtm-rag-api freshness: [index] OK — in sync with knowledge_base (433b329d815a…), source 路径格式 OK 
+  集合: {'sdtm_kb_v1': 4333, 'study_st01': 959, 'study_st01_docs': 125}
+  开关: {'domain_attribute_facts_enabled': True, 'spec_seat_by_ask_enabled': True, 'generic_var_usage_inject_enabled': True}
+sdtm-rag-public-api freshness: [index] OK — in sync with knowledge_base (433b329d815a…), source 路径格式 OK 
+  集合: {'sdtm_kb_v1': 4333}
+  开关: {'domain_attribute_facts_enabled': True, 'spec_seat_by_ask_enabled': True, 'generic_var_usage_inject_enabled': True}

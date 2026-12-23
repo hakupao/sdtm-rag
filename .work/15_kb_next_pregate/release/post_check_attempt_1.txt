@@ -1,0 +1,11 @@
+第 9 步集合计数脚本的第一次运行 (2026-12-23 约 07:04Z), 输出照抄自终端。原因: 脚本按字段名去猜 chroma 路径, 取到的不是 `settings.chroma_dir`。
+处理: 改用 `s.chroma_dir`, 第二次通过 (`post_check_out.txt`)。以 mode=ro 打开, 没有写线上数据。
+
+sdtm-rag-api freshness: [index] OK — in sync with knowledge_base (433b329d815a…), source 路径格式 OK
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+sqlite3.OperationalError: unable to open database file
+sdtm-rag-public-api freshness: [index] OK — in sync with knowledge_base (433b329d815a…), source 路径格式 OK
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+sqlite3.OperationalError: unable to open database file

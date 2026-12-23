@@ -161,10 +161,11 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
 > **首次开放（2026-11-30）：公开站 `https://sdtm.bojiang.org` 已对所有人开放。** 做法是删除只放行主人的 Cloudflare Access 应用 `sdtm`；
 > 隧道、路由、限速规则、跳转规则都没动。开放前的隧道层验收与开放前后的核对见
 > `.work/10_split_and_public/evidence/checkpoints/p3_tunnel_validation_owner_scope.md`、`p3_public_open.md`（都由协调方记录）。
-> 公开容器 `sdtm-rag-public-api`（镜像与私有站相同，公开线上 chroma 是 `kb-2026.11.28`）和连接器 `sdtm-rag-public-cloudflared` 运行中，
+> 公开容器 `sdtm-rag-public-api`（镜像与私有站相同，公开线上 chroma 是 `kb-2026.12.23`）和连接器 `sdtm-rag-public-cloudflared` 运行中，
 > 两个容器都没有发布端口。之前各步的记录：网络隔离 `p3_stageB_network_isolation.md`，公开候选 `p3_stageC_public_candidate.md`，
 > 第一次公开部署 `p3_stageDE_first_public_deploy.md`、`p3_stageDE_second_attempt.md`，连接器 `p3_step6_connector.md`，
-> 公开实例在运行时的部署路径（run 225 第一次走通，中断 4.3–6.4 秒，连接器没重启）`p3_ui_byok_deploy.md`。
+> 公开实例在运行时的部署路径（run 225 第一次走通，中断 4.3–6.4 秒，连接器没重启）`p3_ui_byok_deploy.md`；
+> 公开实例运行中同时换数据（run 372，2026-12-23 第一次走通，中断 12.2–13.6 秒，同一次部署里私有站中断 14.7–16.8 秒，连接器没重启）`.work/15_kb_next_pregate/release/RELEASE.md`。
 > 两个容器的重启策略都是 `unless-stopped`：虚拟机或 docker 重启后会自己起来，重启之后先读开机探测的结果行，不是 `verdict=PASS` 再人工重跑隔离探测（见本节末尾「网络隔离」一条）。
 > ⚠ 开关开着：头提交不带 `[skip ci]`、又命中部署路径过滤的 main push，以及手动运行 `sdtm-rag` 时没有取消勾选 `deploy`，
 > 都会在私有部署之后带上公开部署。只改文档或测试的提交必须带 `[skip ci]`。私有站要回滚到之前的镜像时先关开关（原因见 `p3_ui_byok_deploy.md` 的「回滚办法」）。
@@ -232,6 +233,7 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
   重启后在虚拟机里读它的结果行：`sudo journalctl -b -u sdtm-rag-public-boot-probe.service -g '^boot-probe RESULT' --no-pager`。
   是 `verdict=PASS` 就不用再人工跑探测，但它不看巡检定时器和 `nftables.service` 的状态，这两样仍要照演练方案第 9 步确认；是 `UNVERIFIED`，或开机 30 分钟后单元已不在跑而没有这一行，就人工再跑；是 `FAIL` 先看 `action=`，处理办法见设计文档第 9 节。没有通知，要有人去读。
   改了 `boot_probe.py`、`isolation_probe.py` 或清单文件之后要重新装到虚拟机（设计文档第 10 节「以后改清单或脚本」），仓库里的改动不会自动过去。
+  现状（2026-12-23）：仓库清单只改过头注释、目标没变，虚拟机上的副本没有重装，所以结果行里 `targets=` 是旧清单的 `17fb9430c044`，仓库里是 `165e6e952a76`，这不是异常；下次改目标时再装。
   它和巡检各管一件事：巡检管「规则在不在、和文件一不一致」，开机探测管「实际挡没挡住」；两者都只会停连接器，谁也不会把它再启动。
   部署之后的探测（部署预检里的那一次，加上部署后人工的那一次）不变。
   要撤掉规则时先停巡检定时器。不要在虚拟机上启用系统自带的 `nftables.service`（它的配置文件第一句就是清空整个规则集；
@@ -241,7 +243,7 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
 ## 回滚
 
 - **自动**：健康检查失败（或换数据后的 freshness 检查失败）时，workflow 先按 journal 退回 chroma/meta，再退回部署前正在运行的镜像（按该镜像的 WorkingDir 挂载）。
-- **数据随镜像回滚**：手动指定 `tag=` 回滚时，同样会比较 KB 指纹；指纹不同时，换入保留的 `chroma_prev_<fp12>_*`。
+- **数据随镜像回滚**：手动指定 `tag=` 回滚时，同样会比较 KB 指纹；指纹不同时，换入保留的 `chroma_prev_<fp12>_*`（部署到两个站的这套流程里，换回旧数据的回滚还没有实际走过）。
   如果没有匹配的副本，或无法确定旧镜像的指纹（旧镜像没有 `scripts.kb_freshness`），默认部署失败；勾选
   `force_data_mismatch` 后不换数据，照常部署（日志中告警，回答可能基于不匹配的索引）。
   ⚠ force 只对 unknown 和 missing 两种决定生效。如果决定已经是 swap（存在匹配副本），但非 KB 集合核对不通过，

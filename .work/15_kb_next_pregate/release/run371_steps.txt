@@ -1,0 +1,3 @@
+07:14:12Z run 371 sdtm-rag.yml@refs/heads/main workflow_dispatch 1be9ee3 completed success
+  job 748 deploy completed success 2026-12-23T06:45:36Z → 2026-12-23T06:53:42Z: Run actions/checkout@v4=success; 测试=success; 登录镜像仓库=success; 确定要部署的标签=success; 构建并推送=success; 记录当前线上镜像 (健康检查失败时退回)=skipped; KB 数据对齐检查=skipped; 部署=skipped; 健康检查=skipped; 检查 KB 索引新鲜度=skipped; 换数据收尾（删除 journal，旧副本保留最新 2 份）=skipped; 失败时退回换过的 chroma/meta=skipped; 健康检查失败 → 退回部署前的镜像=skipped; 退出镜像仓库=success
+  job 749 deploy_public completed skipped 1970-01-01T00:00:00Z → 1970-01-01T00:00:00Z: 

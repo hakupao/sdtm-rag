@@ -1,0 +1,114 @@
+{
+ "id": "h2_11",
+ "arm": "new",
+ "header": {
+  "status": 200,
+  "names": [
+   "connection",
+   "content-length",
+   "content-security-policy",
+   "content-type",
+   "date",
+   "referrer-policy",
+   "server",
+   "x-content-type-options",
+   "x-frame-options"
+  ],
+  "values": {
+   "server": "uvicorn",
+   "content-type": "application/json",
+   "content-security-policy": "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+   "x-content-type-options": "nosniff",
+   "x-frame-options": "DENY",
+   "referrer-policy": "no-referrer",
+   "connection": "close"
+  },
+  "cookies": []
+ },
+ "answer": "SV 域（Subject Visits）共有 4 个 Core = Req 的变量：**STUDYID、DOMAIN、USUBJID、VISITNUM**。以下内容均来自【標準 CDISC】语料。\n\n| Variable | Label | Type | Role | Core | Controlled Terms |\n|---|---|---|---|---|---|\n| STUDYID | Study Identifier | Char | Identifier | Req | （无） |\n| DOMAIN | Domain Abbreviation | Char | Identifier | Req | SV |\n| USUBJID | Unique Subject Identifier | Char | Identifier | Req | （无） |\n| VISITNUM | 检索内容中未显示其 Label、Type、Role 和 CT | — | — | Req | — |\n\n- 这 4 个变量的 Core = Req 分组来自结构化元数据 [Source: domains/SV/spec.md]。\n- STUDYID、DOMAIN、USUBJID 的完整属性见 [Source: domains/SV/spec.md]。\n  - STUDYID 的说明是“Unique identifier for a study”。\n  - DOMAIN 的说明是“Two-character abbreviation for the domain most relevant to the observation”。\n  - USUBJID 的说明是“Identifier used to uniquely identify a subject across all studies for all applications or submissions involving the product”。\n- VISITNUM 虽然在结构化元数据中被归为 Req，但本次检索结果没有包含它在 spec.md 中的条目，所以这里不列出其 Label、Type、Role 和 Controlled Terms。如需这些属性，请查阅 domains/SV/spec.md 中的 VISITNUM 条目。\n\n**Req 的含义**：Required 变量是识别数据记录所必需的变量（关键标识变量和 topic 变量），或是使记录有意义所必需的变量。它们必须始终包含在数据集中，且任何记录都不能为空 [Source: chapters/ch04_general_assumptions.md]。\n\n**对比**：SV 的其余 12 个变量中，4 个是 Exp（SVPRESP、SVOCCUR、SVSTDTC、SVENDTC），8 个是 Perm（VISIT、SVREASOC、SVCNTMOD、SVEPCHGI、VISITDY、SVSTDY、SVENDY、SVUPDES）[Source: domains/SV/spec.md]。",
+ "model_used": "claude-sonnet-5-5",
+ "usage": {
+  "prompt_tokens": 23333,
+  "completion_tokens": 817,
+  "total_tokens": 24150
+ },
+ "continue_rounds": 0,
+ "truncated": false,
+ "sources": [
+  {
+   "chunk_id": "domains/SV/assumptions.md#1",
+   "source": "domains/SV/assumptions.md",
+   "section": "item_1"
+  },
+  {
+   "chunk_id": "domains/SV/spec.md#0",
+   "source": "domains/SV/spec.md",
+   "section": "STUDYID"
+  },
+  {
+   "chunk_id": "domains/SV/spec.md#1",
+   "source": "domains/SV/spec.md",
+   "section": "DOMAIN"
+  },
+  {
+   "chunk_id": "domains/SV/spec.md#2",
+   "source": "domains/SV/spec.md",
+   "section": "USUBJID"
+  },
+  {
+   "chunk_id": "domains/SV/assumptions.md#0",
+   "source": "domains/SV/assumptions.md",
+   "section": "overview"
+  },
+  {
+   "chunk_id": "domains/SV/assumptions.md#6",
+   "source": "domains/SV/assumptions.md",
+   "section": "item_6"
+  },
+  {
+   "chunk_id": "VARIABLE_INDEX.md#75",
+   "source": "VARIABLE_INDEX.md",
+   "section": "SV — Subject Visits (Special-Purpose)"
+  },
+  {
+   "chunk_id": "model/03_special_purpose_domains.md#3",
+   "source": "model/03_special_purpose_domains.md",
+   "section": "3.2.3 Subject Summary Domains"
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#29",
+   "source": "chapters/ch04_general_assumptions.md",
+   "section": "4.4.5 Clinical Encounters and Visits"
+  },
+  {
+   "chunk_id": "domains/SV/assumptions.md#4",
+   "source": "domains/SV/assumptions.md",
+   "section": "item_4"
+  },
+  {
+   "chunk_id": "domains/TV/assumptions.md#6",
+   "source": "domains/TV/assumptions.md",
+   "section": "item_6"
+  },
+  {
+   "chunk_id": "domains/SV/examples.md#0",
+   "source": "domains/SV/examples.md",
+   "section": "Example 1"
+  },
+  {
+   "chunk_id": "VARIABLE_INDEX.md#6",
+   "source": "VARIABLE_INDEX.md",
+   "section": "§一 通用变量: VISITDY"
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#43",
+   "source": "chapters/ch04_general_assumptions.md",
+   "section": "4.5.8 Accounting for Long-term Follow-up"
+  },
+  {
+   "chunk_id": "chapters/ch04_general_assumptions.md#4",
+   "source": "chapters/ch04_general_assumptions.md",
+   "section": "4.1.5 SDTM Core Designations"
+  }
+ ]
+}

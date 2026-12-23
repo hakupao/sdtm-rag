@@ -1,0 +1,39 @@
+NEW id=sha256:2e49697021de9c5f850337ae51008f77900eb681228960ddd7c9366514e42af8 OLD id=sha256:adf244a976a9182638cbd73edd527bbcc9ad654c444d28c39f35eeb087c16315
+候选内容摘要 (前) f8e3c3b00cb32017
+计时: 复制线上 + 候选两份 chroma 0.3 秒; 大小 113 / 138 MB
+计时: 两次集合摘要 2.3 秒
+P 候选集合 {'sdtm_kb_v1': {'count': 4333}}
+P 线上集合 {'sdtm_kb_v1': {'count': 4333}}
+P 非 KB 集合一致: True | 非 KB 集合数 候选/线上: 0 0 | chromadb 镜像/候选标记: 1.5.9 1.5.9 | 镜像指纹 = 候选标记指纹: True 433b329d815a | 标记: {'verdict': 'PASS', 'ref': 'kb-2026.12.23', 'n_questions': 140, 'baseline_full': 138, 'candidate_full': 138, 'candidate_avg': 0.9917, 'regressed_ids': [], 'improved_ids': []}
+new health ok (7 秒内)
+new freshness: [index] OK — in sync with knowledge_base (433b329d815a…), source 路径格式 OK  meta.yaml b484d49ef76c
+old health ok (8 秒内)
+old freshness: [index] OK — in sync with knowledge_base (477bac3ce565…), source 路径格式 OK  meta.yaml b484d49ef76c
+两个测试容器在跑时可用内存 MB 4212
+评测退出码全 0: 是
+留出题退出码全 0: 是
+old q03 200
+new q03 200
+new h2_01 200
+new a3 200
+cdisc 题数 140 满分 new/old 138 138 avg 0.9917 0.9917 | 下降 [] 上升 [] | top5 有变化 17 ['q105', 'q108', 'q109', 'q110', 'q111', 'q118', 'q125', 'q38', 'q39', 'q40', 'q58', 'q62', 'q68', 'q95', 'q98', 'q99', 's04']
+@@CDISC → tp_data
+留出题 v1 new {'control': {'green': 5, 'red': 1}, 'f1': {'green': 20, 'red': 0}, 'f2': {'green': 13, 'red': 0}} | 新旧红绿不同的题 []
+@@HELDOUT_v1 → tp_data
+留出题 v2 new {'v2_f1_ch04': {'green': 10, 'red': 0}, 'v2_f2': {'green': 10, 'red': 0}, 'v2_no_table': {'green': 8, 'red': 0}, 'v2_usage_not_ch04': {'green': 10, 'red': 0}} | 新旧红绿不同的题 []
+@@HELDOUT_v2 → tp_data
+响应头 12 项, 不同的: [] | 状态码 [200, 200, 200, 200, 404, 404, 404, 404, 404, 422, 200, 200] | /api/info 键相同: True 7 | index_fresh / chunk_count new: True None old: True None
+首页 sha 相同: True | 静态文件 27 27 不同的: ['js/site.js']
+ASK new q03 200 claude-haiku-5-5 {'prompt_tokens': 24124, 'completion_tokens': 2052, 'total_tokens': 26176} 续写 0 截断 False 字数 4052 来源 15
+@@ASK_new_q03 → tp_data
+ASK new h2_01 200 claude-haiku-5-5 {'prompt_tokens': 22705, 'completion_tokens': 424, 'total_tokens': 23129} 续写 0 截断 False 字数 627 来源 15
+@@ASK_new_h2_01 → tp_data
+ASK new a3 200 claude-haiku-5-5 {'prompt_tokens': 21353, 'completion_tokens': 2259, 'total_tokens': 23612} 续写 0 截断 False 字数 1488 来源 15
+@@ASK_new_a3 → tp_data
+ASK old q03 200 claude-haiku-5-5 {'prompt_tokens': 24082, 'completion_tokens': 1950, 'total_tokens': 26032} 续写 0 截断 False 字数 3930 来源 15
+@@ASK_old_q03 → tp_data
+new 日志: structured_count_violation 0 llm_failed 0
+old 日志: structured_count_violation 0 llm_failed 0
+候选没有被动过: 是 | 线上四个容器没有变化: 是
+残留: 容器 [] 副本 []
+TPDONE

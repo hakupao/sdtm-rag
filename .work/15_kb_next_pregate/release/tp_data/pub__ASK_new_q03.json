@@ -1,0 +1,126 @@
+{
+ "id": "q03",
+ "arm": "new",
+ "header": {
+  "status": 200,
+  "names": [
+   "connection",
+   "content-length",
+   "content-security-policy",
+   "content-type",
+   "date",
+   "referrer-policy",
+   "server",
+   "set-cookie",
+   "strict-transport-security",
+   "x-content-type-options",
+   "x-frame-options"
+  ],
+  "values": {
+   "server": "uvicorn",
+   "content-type": "application/json",
+   "content-security-policy": "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'",
+   "x-content-type-options": "nosniff",
+   "x-frame-options": "DENY",
+   "referrer-policy": "no-referrer",
+   "strict-transport-security": "max-age=31536000",
+   "connection": "close"
+  },
+  "cookies": [
+   [
+    "sdtm_visitor",
+    "httponly",
+    "max-age",
+    "path",
+    "samesite",
+    "secure"
+   ]
+  ]
+ },
+ "answer": "The retrieved context gives the following key assumptions for AE collection and coding.\n\n**Scope and definition**\n- The AE dataset holds data on \"any untoward medical occurrence in a patient or clinical investigation subject administered a pharmaceutical product,\" which does not have to have a causal relationship with the treatment (ICH E2A). Sponsors may extend or limit scope in consultation with regulators, and the events included should be consistent with the protocol. Events may be captured as free text or from a prespecified list of terms. [Source: domains/AE/assumptions.md -- item_1]\n\n**Verbatim term and coding**\n- AETERM is the topic variable, required, and must have a value. [Source: domains/AE/assumptions.md -- item_2a]\n- AEMODIFY is permissible and should be included if the sponsor's procedures permit modifying the verbatim term before coding. [Source: domains/AE/assumptions.md -- item_2b]\n- AEDECOD is the sponsor-derived preferred term, required, and must have a value. The reported term is expected to be coded with a standard dictionary such as MedDRA. The dictionary name and version go in the Define-XML external codelist element. [Source: domains/AE/assumptions.md -- item_2c]\n- AEBODSYS is the SOC from the coding dictionary assigned by the sponsor. It may differ from the dictionary's primary SOC, and it is expected to be populated. [Source: domains/AE/assumptions.md -- item_2d]\n\n**Prespecified terms and absence of events**\n- AEPRESP=\"Y\" flags events that were prespecified on the CRF. If a study collects both types, AEPRESP is \"Y\" for prespecified events and null for free-text events. It may be omitted if all events were free text. [Source: domains/AE/assumptions.md -- item_4a, item_4c]\n- If the non-occurrence of prespecified terms matters, those data belong in a Findings About dataset with one record per prespecified term. Events that occurred still appear in AE with AEPRESP=\"Y\". [Source: domains/AE/assumptions.md -- item_4b]\n- AE records are included only for events that actually occurred. Subjects with no events get no AE record. [Source: domains/AE/assumptions.md -- item_4d]\n\n**Record structure**\n- The structure is one record per adverse event per subject. Defining an \"event\" is the sponsor's responsibility and is usually described in the protocol. Collection structure may differ from submission structure. Sponsors may collapse multiple reports to the highest severity, causality, and seriousness, or submit changes as separate events. [Source: domains/AE/assumptions.md -- item_7e]\n\n**Seriousness and severity**\n- If seriousness categories are asked only after \"Serious?\" is answered, the category variables (e.g., AESCAN, AESCONG) may be null when the answer is \"No.\" If the answer is \"Yes,\" at least one category should be \"Y.\" [Source: domains/AE/assumptions.md -- item_7a]\n- AESCAN (involves cancer) and AESOD (occurred with overdose) are not part of the ICH serious definition. They are for studies conducted under pre-ICH guidelines. [Source: domains/AE/assumptions.md -- item_7b]\n- \"Other Medically Important Serious Adverse Events\" descriptions go in SUPPAE using QNAM AESOSP. [Source: domains/AE/assumptions.md -- item_7c]\n- With a CTCAE toxicity grade, AETOXGR is used instead of AESEV. Usually only one of the two is populated. [Source: domains/AE/assumptions.md -- item_7d]\n\n**Timing**\n- If EPOCH is included, it reflects the epoch of the AE start (based on AESTDTC, not AEENDTC). TAETORD, if included, also refers to the start. The Define-XML should document assumptions for ambiguous same-day starts. [Source: domains/AE/assumptions.md -- item_8]\n\n**Related domains**\n- CE is for clinical events that are not adverse events. Sponsors should record write-in events on CE CRFs with caution, and must ensure all adverse events are captured in AE. [Source: domains/CE/assumptions.md -- item_3]\n\nThe retrieved context does not cover AESTDTC/AEENDTC derivation rules, AESER/AEOUT controlled terms, or the AEREL/AEACN conventions, so those would need the AE spec.md or terminology files.",
+ "model_used": "claude-haiku-5-5",
+ "usage": {
+  "prompt_tokens": 24124,
+  "completion_tokens": 2052,
+  "total_tokens": 26176
+ },
+ "continue_rounds": 0,
+ "truncated": false,
+ "sources": [
+  {
+   "chunk_id": "domains/AE/assumptions.md#0",
+   "source": "domains/AE/assumptions.md",
+   "section": "overview"
+  },
+  {
+   "chunk_id": "domains/AE/assumptions.md#1",
+   "source": "domains/AE/assumptions.md",
+   "section": "item_1"
+  },
+  {
+   "chunk_id": "domains/FA/examples.md#5",
+   "source": "domains/FA/examples.md",
+   "section": "Example 6"
+  },
+  {
+   "chunk_id": "domains/AE/assumptions.md#2",
+   "source": "domains/AE/assumptions.md",
+   "section": "item_2"
+  },
+  {
+   "chunk_id": "domains/AE/assumptions.md#7",
+   "source": "domains/AE/assumptions.md",
+   "section": "item_7"
+  },
+  {
+   "chunk_id": "domains/AE/assumptions.md#4",
+   "source": "domains/AE/assumptions.md",
+   "section": "item_4"
+  },
+  {
+   "chunk_id": "chapters/ch08_relationships.md#10",
+   "source": "chapters/ch08_relationships.md",
+   "section": "8.6.3 Guidelines for Differentiating Between Interventions, Events, Findings, and Findings About Events or Interventions"
+  },
+  {
+   "chunk_id": "domains/DS/examples.md#3",
+   "source": "domains/DS/examples.md",
+   "section": "Example 4"
+  },
+  {
+   "chunk_id": "domains/AE/assumptions.md#8",
+   "source": "domains/AE/assumptions.md",
+   "section": "item_8"
+  },
+  {
+   "chunk_id": "domains/MH/assumptions.md#2",
+   "source": "domains/MH/assumptions.md",
+   "section": "item_2"
+  },
+  {
+   "chunk_id": "domains/CE/assumptions.md#0",
+   "source": "domains/CE/assumptions.md",
+   "section": "overview"
+  },
+  {
+   "chunk_id": "domains/FA/examples.md#3",
+   "source": "domains/FA/examples.md",
+   "section": "Example 4"
+  },
+  {
+   "chunk_id": "domains/RELREC/assumptions.md#0",
+   "source": "domains/RELREC/assumptions.md",
+   "section": "overview"
+  },
+  {
+   "chunk_id": "domains/SUPPQUAL/examples.md#0",
+   "source": "domains/SUPPQUAL/examples.md",
+   "section": "Example 1"
+  },
+  {
+   "chunk_id": "domains/CE/assumptions.md#3",
+   "source": "domains/CE/assumptions.md",
+   "section": "item_3"
+  }
+ ]
+}

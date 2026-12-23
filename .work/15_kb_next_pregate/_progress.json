@@ -1,7 +1,10 @@
 {
   "unit": "15_kb_next_pregate",
-  "status": "协调方已裁定, 发版进行中 (记录 release/RELEASE.md)",
-  "commits": {"prereg": "cb0470c", "part2_restore": "30552bd", "part2_strict_parse": "47c9128", "part2_review_fixes": "e2a0a33, 2c32566"},
+  "status": "已发版: 两个站 2026-12-23 换成镜像 1be9ee3 + kb-2026.12.23 (记录 release/RELEASE.md)",
+  "commits": {"prereg": "cb0470c", "part2_restore": "30552bd", "part2_strict_parse": "47c9128", "part2_review_fixes": "e2a0a33, 2c32566", "kb_update": "131f5d5", "deployed_image": "1be9ee3"},
   "verdict": {"J1": "PASS", "J2": "CDISC PASS; study 1 题字面不通过 (近似检索波动, 旧库自己也掉); 协调方 2026-12-23 裁定不拦发版, 判据不改 (bot 受托代裁)", "J3": "PASS", "J4": "PASS", "J5": "PASS"},
-  "next_step": "按 release/RELEASE.md 继续: kb-sync → KB 更新提交 → 只构建 → 测试端口 → 协调方放行 → 正式部署"
+  "runs": {"kb_sync": 370, "build_only": 371, "deploy": 372},
+  "outage_seconds": {"private": "14.7-16.8", "public": "12.2-13.6"},
+  "rollback": "手动派发 sdtm-rag, tag=aa2cc88eaf6a7b9e57fde159d22d0bd55f434386, deploy=true (数据换回 chroma_prev_477bac3ce565_*, 两个站一起)",
+  "next_step": "无。本机的 .cache/kbnext 由协调方处理; 虚拟机上的隔离清单副本等下次改目标时再装"
 }

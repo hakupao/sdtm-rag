@@ -1,0 +1,7 @@
+首页 200
+strict-transport-security: max-age=31536000
+健康检查 200
+/openapi.json 404
+export const KB_REF = "kb-2026.12.23";
+export const KB_REF = "kb-2026.12.23";
+私有站健康检查 (局域网) 200
