@@ -1,6 +1,8 @@
 """开机探测的变异验证 (docs/RULES.md 规则 5)。把一道防线拆掉, 确认测试变红, 记下 summary 行与失败信息。
 
-    .venv/bin/python .work/14_boot_isolation_probe/evidence/checkpoints/mutate.py > <输出>.md
+    .venv/bin/python .work/14_boot_isolation_probe/evidence/checkpoints/mutate.py [--shard i/n] > <输出>.md
+
+--shard i/n (i 从 1 起): 只跑第 i 份。各份要在各自的克隆里跑 (变异直接改工作区里的文件, 同一个工作区不能同时跑两份)。
 
 守的几条 (规则 5 记过的栽法):
   - 开跑前工作区必须干净, 基线必须全绿;
@@ -192,6 +194,9 @@ def run_tests() -> tuple[str, list[str], int]:
 
 
 def main() -> int:
+    shard, total = (int(x) for x in sys.argv[sys.argv.index("--shard") + 1].split("/")) if "--shard" in sys.argv else (1, 1)
+    assert 1 <= shard <= total
+    todo = MUTATIONS[shard - 1::total]
     dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     if dirty:
@@ -205,7 +210,7 @@ def main() -> int:
     print(f"# 变异验证结果\n\n基线提交 `{head}`; 基线: `{baseline}`\n")
     print("| # | 拆掉的防线 | 文件 | summary 行 | 变红的测试 (首行信息) |\n|---|---|---|---|---|")
     survived, invalid = [], []
-    for mid, what, path, old, new in MUTATIONS:
+    for mid, what, path, old, new in todo:
         target = ROOT / path
         before = target.read_bytes()
         if sha(before) != sha(originals[path]):
@@ -244,7 +249,7 @@ def main() -> int:
     print(f"\n全部还原后再跑一遍: `{after}`; `git status --porcelain` 输出{'为空' if not clean else ': ' + clean}")
     print(f"\n存活的变异 (没有任何测试变红): {', '.join(survived) or '无'}")
     print(f"\n无效的变异 (collection 期出错): {', '.join(invalid) or '无'}")
-    print(f"\n共 {len(MUTATIONS)} 个变异")
+    print(f"\n本份 {len(todo)} 个变异 (第 {shard}/{total} 份), 清单共 {len(MUTATIONS)} 个")
     return 0 if not survived and not invalid and rc == 0 and not clean else 1
 
 
