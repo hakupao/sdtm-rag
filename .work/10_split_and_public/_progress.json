@@ -947,7 +947,16 @@
         "evidence/failures/p3_5_haiku_third_audit_attempt_1.md",
         "evidence/reaudit3_haiku_20261223/",
         "evidence/audit_matrix.md「结果 2026-12-23」"
-      ]
+      ],
+      "ruling": {
+        "by": "协调方 (bot), 受托代裁",
+        "date": "2026-12-23",
+        "Q3-S21": "带引用·无依据",
+        "Q3-S28": "无依据的自加定性, 从严, 不计为通过; 不记成事实错",
+        "Obs2-S12": "支持 (不计分)",
+        "readings_accepted": "并列两个来源时一处支持整条就算支持; should 与「可能」「必须」的差异算措辞, 仅限于没有改变该怎么做的结论, 改变了的按事实错判; 以后的抽检沿用",
+        "result": "不变: 3 / 5, 不达标, 维持「未验证」"
+      }
     }
   }
 }
