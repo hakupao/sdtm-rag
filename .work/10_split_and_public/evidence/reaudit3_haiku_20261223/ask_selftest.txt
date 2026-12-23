@@ -1,0 +1,35 @@
+== ok
+t1 complete | HTTP 200 {'sources': 1, 'token': 8, 'done': 1} | 请求: 题面相同 True 历史 0 模型 haiku-5-5 | 答题模型 claude-haiku-5-5 截断 False | 回答 104 字, 与页面存档相同 True | 来源 1 | 剩余额度 9 | 页面错误 0
+t2 complete | HTTP 200 {'sources': 1, 'token': 8, 'done': 1} | 请求: 题面相同 True 历史 0 模型 haiku-5-5 | 答题模型 claude-haiku-5-5 截断 False | 回答 104 字, 与页面存档相同 True | 来源 1 | 剩余额度 9 | 页面错误 0
+rc=0
+== 500
+t1 http_error | HTTP 500 {} | 请求: 题面相同 True 历史 0 模型 haiku-5-5 | 答题模型 None 截断 None | 回答 0 字, 与页面存档相同 False | 来源 0 | 剩余额度 None | 页面错误 1
+⛔ t1 没有答完, 后面的题没有问。看过记录再决定: http_error / stream_cut 可以重问一次 (--attempt 2 --only t1); stream_error 先报协调方。
+rc=1
+== cut
+t1 stream_cut | HTTP 200 {'sources': 1, 'token': 4} | 请求: 题面相同 True 历史 0 模型 haiku-5-5 | 答题模型 None 截断 None | 回答 52 字, 与页面存档相同 True | 来源 1 | 剩余额度 None | 页面错误 0
+⛔ t1 没有答完, 后面的题没有问。看过记录再决定: http_error / stream_cut 可以重问一次 (--attempt 2 --only t1); stream_error 先报协调方。
+rc=1
+== err
+t1 stream_error | HTTP 200 {'sources': 1, 'token': 4, 'error': 1} | 请求: 题面相同 True 历史 0 模型 haiku-5-5 | 答题模型 None 截断 None | 回答 52 字, 与页面存档相同 True | 来源 1 | 剩余额度 None | 页面错误 0
+⛔ t1 没有答完, 后面的题没有问。看过记录再决定: http_error / stream_cut 可以重问一次 (--attempt 2 --only t1); stream_error 先报协调方。
+rc=1
+== ok
+已有输出, 不覆盖: ['t1_a1_raw.sse', 't1_a1_page.json', 't1_a1_stream.json', 't1_a1.png', 't2_a1.png', 't2_a1_page.json', 't2_a1_stream.json', 't2_a1_raw.sse']
+rc=1
+提问 访客=e5cf3a1a 新=False 历史=0 题面=--ABC 第一题
+提问 访客=1cc809f5 新=False 历史=0 题面=[slow] 第二题 (慢)
+提问 访客=8381fd9a 新=False 历史=0 题面=[500] x
+提问 访客=0173bf12 新=False 历史=0 题面=[cut] x
+提问 访客=5716260f 新=False 历史=0 题面=[err] x
+
+['out_500', 't1_a1_stream.json'] {'outcome': 'http_error', 'status': 500, 'button_wait': 'ok', 'capture_error': None, 'request_failure': None, 'n_stream_requests': 1}
+['out_cut', 't1_a1_stream.json'] {'outcome': 'stream_cut', 'status': 200, 'button_wait': 'ok', 'capture_error': None, 'request_failure': None, 'n_stream_requests': 1}
+['out_err', 't1_a1_stream.json'] {'outcome': 'stream_error', 'status': 200, 'button_wait': 'ok', 'capture_error': None, 'request_failure': None, 'n_stream_requests': 1}
+['out_ok', 't1_a1_stream.json'] {'outcome': 'complete', 'status': 200, 'button_wait': 'ok', 'capture_error': None, 'request_failure': None, 'n_stream_requests': 1}
+['out_ok', 't2_a1_stream.json'] {'outcome': 'complete', 'status': 200, 'button_wait': 'ok', 'capture_error': None, 'request_failure': None, 'n_stream_requests': 1}
+['out_500', 't1_a1_page.json'] ['console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)']
+['out_cut', 't1_a1_page.json'] []
+['out_err', 't1_a1_page.json'] []
+['out_ok', 't1_a1_page.json'] []
+['out_ok', 't2_a1_page.json'] []

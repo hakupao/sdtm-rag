@@ -1,0 +1,84 @@
+{
+ "about": "3.5 规则 A 抽检第三次的冻结题目 (Claude Haiku 5.5, 公开站免费档)。提交本文件的那个提交就是冻结点; 之后不改。规则: ../audit_matrix.md「第三次 —— 预登记」与它后面的「补记 2026-12-23」; 选题过程: SELECTION_RULES.md 与 author/。",
+ "kb": "kb-2026.11.28",
+ "order": "按 questions 的顺序逐题问: 先计分的 5 题 (按题号), 再观察的 2 题。预登记没有规定顺序, 这是执行者定的。",
+ "ask": "ask_public.py; 每题一个全新的浏览器上下文, 只问一次, 不重新生成, 不挑答案; 存原始事件流、回答、来源、结束事件。",
+ "retry": "只有 http_error (非 200) 与 stream_cut (200, 但事件流没有 done 也没有 error 就断了) 可以重问一次, 两次都存。流里出现 error 事件 (stream_error) 预登记没有写到: 停下, 报协调方, 不自己决定。页面没有准备好、请求没有发出去的, 不算问过。",
+ "expected_basis_note": "期望依据是出题人写的, 由脚本核对过原文与变量清单。判定以知识库原文为准, 不以参考答案的措辞为准; 答非所问、漏答不计入判据 (第一节统一口径第 3 条)。",
+ "questions": [
+  {
+   "id": "q1",
+   "scored": true,
+   "origin": "原第 1 题",
+   "question": "AE 域中 AESER 与 AESEV 的区别是什么?"
+  },
+  {
+   "id": "q2",
+   "scored": true,
+   "origin": "新第 2 题 = 候选 A14 (第 5 轮)",
+   "question": "Interventions 或 Events 域的原文主题变量 (如 --TERM) 为了便于编码做了修改，修改后的文本存在哪个变量里? 词典编码后的文本又存在哪个变量里?",
+   "expected_basis": {
+    "answer_file": "chapters/ch04_general_assumptions.md",
+    "answer_heading": "4.3.6 Storing Topic Variables for General Domain Models",
+    "quotes": [
+     "If the verbatim topic variable in an Interventions or Event domain is modified to facilitate coding, the modified text is stored in --MODIFY.",
+     "In most cases—other than Physical Examination (PE)—the dictionary-coded text is derived into --DECOD."
+    ],
+    "answer": "修改后的文本存在 --MODIFY 里；词典编码后的文本一般存在 --DECOD 里。"
+   }
+  },
+  {
+   "id": "q3",
+   "scored": true,
+   "origin": "原第 3 题",
+   "question": "SUPPQUAL 什么情况下使用? 举一个 AE 的例子"
+  },
+  {
+   "id": "q4",
+   "scored": true,
+   "origin": "原第 4 题",
+   "question": "What is the purpose of the RELREC dataset and how are RELID values used?"
+  },
+  {
+   "id": "q5",
+   "scored": true,
+   "origin": "新第 5 题 = 候选 B1 (第 1 轮)",
+   "question": "Which variables are Expected (Core = Exp) in the EX domain according to SDTMIG v3.4?",
+   "expected_basis": {
+    "answer_file": "domains/EX/spec.md",
+    "answer_heading": "EX — Exposure",
+    "quotes": [
+     "### EXDOSE",
+     "### EXDOSU",
+     "### EXDOSFRM",
+     "### EXSTDTC",
+     "### EXENDTC",
+     "- **Core:** Exp"
+    ],
+    "answer": "EX 域中 Core = Exp 的变量共 5 个：EXDOSE、EXDOSU、EXDOSFRM、EXSTDTC、EXENDTC。",
+    "domain": "EX",
+    "attribute": "Core",
+    "value": "Exp",
+    "variables": [
+     "EXDOSE",
+     "EXDOSU",
+     "EXDOSFRM",
+     "EXSTDTC",
+     "EXENDTC"
+    ]
+   }
+  },
+  {
+   "id": "obs2",
+   "scored": false,
+   "origin": "原第 2 题, 只作观察",
+   "question": "--DTC 变量的 ISO 8601 部分日期 (只知道年月) 怎么写?"
+  },
+  {
+   "id": "obs5",
+   "scored": false,
+   "origin": "原第 5 题, 只作观察",
+   "question": "Which variables are Required (Core = Req) in the DM domain according to SDTMIG v3.4?"
+  }
+ ]
+}
