@@ -1,0 +1,606 @@
+event: sources
+data: {"sources": [{"chunk_id": "domains/AE/spec.md#27", "source": "domains/AE/spec.md", "domain": "AE", "file_type": "spec", "section": "AESER", "similarity": 1.0, "text_preview": "### AESER\n- **Order:** 28\n- **Label:** Serious Event\n- **Type:** Char\n- **Controlled Terms:** (NY) C66742\n- **Role:** Record Qualifier\n- **Core:** Exp\n- **CDISC Notes:** Is this a serious event? Valid values are \"Y\" and \"N\".\n\n", "corpus": null}, {"chunk_id": "domains/AE/spec.md#26", "source": "domains/AE/spec.md", "domain": "AE", "file_type": "spec", "section": "AESEV", "similarity": 1.0, "text_preview": "### AESEV\n- **Order:** 27\n- **Label:** Severity/Intensity\n- **Type:** Char\n- **Controlled Terms:** (AESEV) C66769\n- **Role:** Record Qualifier\n- **Core:** Perm\n- **CDISC Notes:** The severity or intensity of the event. Examples: \"MILD\", \"MODERATE\", \"SEVERE\".\n\n", "corpus": null}, {"chunk_id": "domains/AE/spec.md#19", "source": "domains/AE/spec.md", "domain": "AE", "file_type": "spec", "section": "AESCAT", "similarity": 0.5969, "text_preview": "### AESCAT\n- **Order:** 20\n- **Label:** Subcategory for Adverse Event\n- **Type:** Char\n- **Controlled Terms:** *\n- **Role:** Grouping Qualifier\n- **Core:** Perm\n- **CDISC Notes:** A further categorization of adverse event. Example: \"NEUROLOGIC\".\n\n", "corpus": null}, {"chunk_id": "domains/AE/spec.md#60", "source": "domains/AE/spec.md", "domain": "AE", "file_type": "spec", "section": "Controlled Terminology", "similarity": 0.586, "text_preview": "### Controlled Terminology\n- [Device Events Action Taken with Device (C111110)](../../terminology/core/ae.md) — AEACNDEV\n- [Relation to Reference Period (C66728)](../../terminology/core/general_part4.md) — AEENRF, AEENRTPT\n- [No Yes Response (C66742)](../../terminology/core/general_part4.md) — AEPRE", "corpus": null}, {"chunk_id": "domains/AE/examples.md#0", "source": "domains/AE/examples.md", "domain": "AE", "file_type": "examples", "section": "Example 1", "similarity": 0.58, "text_preview": "## Example 1\n\nThis example illustrates data from an AE CRF that collected AE terms as free text. AEs were coded using MedDRA, and the sponsor’s procedures include the possibility of modifying the reported term to aid in coding. The CRF was structured so that seriousness category variables (e.g., AES", "corpus": null}, {"chunk_id": "VARIABLE_INDEX.md#24", "source": "VARIABLE_INDEX.md", "domain": "AE", "file_type": "variable_index", "section": "AE — Adverse Events (Events)", "similarity": 0.6061, "text_preview": "### AE — Adverse Events (Events)\n\n| Variable | Label | Type | Role | Core | CT |\n|--------|-------|------|------|------|----|\n| AESEQ | Sequence Number | Num | Identifier | Req | — |\n| AEGRPID | Group ID | Char | Identifier | Perm | — |\n| AEREFID | Reference ID | Char | Identifier | Perm | — |\n| AES", "corpus": null}, {"chunk_id": "domains/AE/assumptions.md#1", "source": "domains/AE/assumptions.md", "domain": "AE", "file_type": "assumptions", "section": "item_1", "similarity": 0.6121, "text_preview": "1. The Adverse Events dataset includes clinical data describing \"any untoward medical occurrence in a patient or clinical investigation subject administered a pharmaceutical product and which does not necessarily have to have a causal relationship with this treatment\" (ICH E2A). In consultation with", "corpus": null}, {"chunk_id": "terminology/core/ae.md#3", "source": "terminology/core/ae.md", "domain": null, "file_type": "terminology", "section": "Severity/Intensity Scale for Adverse Events", "similarity": 0.5512, "text_preview": "Used by variable(s): AE.AESEV.\n\n## Severity/Intensity Scale for Adverse Events (C66769)\n\nExtensible: No\n\n| Code | CDISC Submission Value | CDISC Synonym(s) | CDISC Definition |\n|------|----------------------|-------------------|------------------|\n| C41338 | MILD | 1; Grade 1 | A type of adverse eve", "corpus": null}, {"chunk_id": "domains/FA/examples.md#5", "source": "domains/FA/examples.md", "domain": "FA", "file_type": "examples", "section": "Example 6", "similarity": 0.5658, "text_preview": "## Example 6\n\nIn this example, the sponsor's definition of \"event\" meant that 1 record would be created for each adverse event, covering it from start to finish (see Section 6.2.1, Adverse Events, assumption 6.4). The AE module also collected information about severity at each visit.\n\nA paper CRF to", "corpus": null}, {"chunk_id": "domains/AE/examples.md#3", "source": "domains/AE/examples.md", "domain": "AE", "file_type": "examples", "section": "Example 4", "similarity": 0.5443, "text_preview": "## Example 4\n\nIn this example, the investigator was instructed to create a new AE record each time the severity of an adverse event changed. The sponsor used AEGRPID to identify the group of records related to a single event for a subject.\n\n**Row 1:** Shows an adverse event of nausea, for which seve", "corpus": null}, {"chunk_id": "domains/AE/assumptions.md#7", "source": "domains/AE/assumptions.md", "domain": "AE", "file_type": "assumptions", "section": "item_7", "similarity": 0.5398, "text_preview": "7. **Other qualifier variables**\n   a. If categories of serious events are collected secondarily to a leading question the values of the variables that capture reasons an event is considered serious (e.g., AESCAN, AESCONG) may be null:\n\n      For example, if \"Serious?\" is answered \"No\", the values f", "corpus": null}, {"chunk_id": "domains/AE/assumptions.md#10", "source": "domains/AE/assumptions.md", "domain": "AE", "file_type": "assumptions", "section": "item_10", "similarity": 0.5986, "text_preview": "10. The following qualifiers would not be used in AE: --OCCUR, --STAT, and--REASND. They are the only qualifiers from the SDTM Events class not in the AE domain. They are not permitted because the AE domain contains only records for adverse events that actually occurred. See Assumption 4b for inform", "corpus": null}, {"chunk_id": "domains/AE/assumptions.md#0", "source": "domains/AE/assumptions.md", "domain": "AE", "file_type": "assumptions", "section": "overview", "similarity": 0.5524, "text_preview": "# AE — Assumptions\n\n## §6.2 Models for Events Domains\n\nMost subject-level observations collected during the study should be represented according to one of the 3 SDTM general observation classes. The following domains correspond to the Events class:\n\n- Adverse Events (AE)\n- Biospecimen Events (BE)\n-", "corpus": null}, {"chunk_id": "domains/CE/assumptions.md#1", "source": "domains/CE/assumptions.md", "domain": "CE", "file_type": "assumptions", "section": "item_1", "similarity": 0.5472, "text_preview": "1. The determination of events to be considered clinical events versus adverse events should be done carefully and with reference to regulatory guidelines or consultation with a regulatory review division. Events of clinical interest as defined by the protocol that are not considered AEs should be r", "corpus": null}, {"chunk_id": "domains/AE/assumptions.md#4", "source": "domains/AE/assumptions.md", "domain": "AE", "file_type": "assumptions", "section": "item_4", "similarity": 0.5393, "text_preview": "4. **Prespecified terms; presence or absence of events**\n   a. Adverse events are generally collected in 2 different ways, either by recording free text or using a prespecified list of terms. In the latter case, the solicitation of information on specific adverse events may affect the frequency at w", "corpus": null}], "routed_corpus": null, "dossier": null}
+
+event: token
+data: {"text": "## AESER "}
+
+event: token
+data: {"text": "与 AES"}
+
+event: token
+data: {"text": "EV 的"}
+
+event: token
+data: {"text": "区别\n\n两"}
+
+event: token
+data: {"text": "者都是 "}
+
+event: token
+data: {"text": "AE 域"}
+
+event: token
+data: {"text": "中的 Record"}
+
+event: token
+data: {"text": " Qualifier"}
+
+event: token
+data: {"text": "，但回答的"}
+
+event: token
+data: {"text": "问题不同："}
+
+event: token
+data: {"text": "**AESER "}
+
+event: token
+data: {"text": "判断事件是"}
+
+event: token
+data: {"text": "否严重（法"}
+
+event: token
+data: {"text": "规意义上"}
+
+event: token
+data: {"text": "的 seri"}
+
+event: token
+data: {"text": "ousness），A"}
+
+event: token
+data: {"text": "ESEV "}
+
+event: token
+data: {"text": "描述事件"}
+
+event: token
+data: {"text": "的严重程"}
+
+event: token
+data: {"text": "度或强度"}
+
+event: token
+data: {"text": "（severity/"}
+
+event: token
+data: {"text": "intensity）"}
+
+event: token
+data: {"text": "。** 严"}
+
+event: token
+data: {"text": "重不等于"}
+
+event: token
+data: {"text": "严重程度高"}
+
+event: token
+data: {"text": "，两者相互独立"}
+
+event: token
+data: {"text": "。\n\n| 属性 "}
+
+event: token
+data: {"text": "| AESER | AES"}
+
+event: token
+data: {"text": "EV |\n|---|"}
+
+event: token
+data: {"text": "---|---|\n| Label"}
+
+event: token
+data: {"text": " | Serious Event |"}
+
+event: token
+data: {"text": " Severity/Intensity |"}
+
+event: token
+data: {"text": "\n| Type | Char |"}
+
+event: token
+data: {"text": " Char |\n| Role |"}
+
+event: token
+data: {"text": " Record Qualifier |"}
+
+event: token
+data: {"text": " Record Qualifier |"}
+
+event: token
+data: {"text": "\n| Core | Exp"}
+
+event: token
+data: {"text": " | Perm |"}
+
+event: token
+data: {"text": "\n| Controlled"}
+
+event: token
+data: {"text": " Terms | (NY)"}
+
+event: token
+data: {"text": " C66742 | (A"}
+
+event: token
+data: {"text": "ESEV) C66769"}
+
+event: token
+data: {"text": " |\n| 取值"}
+
+event: token
+data: {"text": " | \"Y\" /"}
+
+event: token
+data: {"text": " \"N\" | MILD"}
+
+event: token
+data: {"text": " / MODERATE /"}
+
+event: token
+data: {"text": " SEVERE 等"}
+
+event: token
+data: {"text": " |\n\n[Source:"}
+
+event: token
+data: {"text": " domains/AE/sp"}
+
+event: token
+data: {"text": "ec.md --"}
+
+event: token
+data: {"text": " AESER]"}
+
+event: token
+data: {"text": "\n[Source: dom"}
+
+event: token
+data: {"text": "ains/AE/"}
+
+event: token
+data: {"text": "spec.md -"}
+
+event: token
+data: {"text": "- AESEV"}
+
+event: token
+data: {"text": "]\n\n**1."}
+
+event: token
+data: {"text": " 概念不同"}
+
+event: token
+data: {"text": "**\n- AES"}
+
+event: token
+data: {"text": "ER 是事件"}
+
+event: token
+data: {"text": "是否满足严"}
+
+event: token
+data: {"text": "重不良事件判"}
+
+event: token
+data: {"text": "定标准的 "}
+
+event: token
+data: {"text": "Y/N "}
+
+event: token
+data: {"text": "标志，CD"}
+
+event: token
+data: {"text": "ISC Notes"}
+
+event: token
+data: {"text": " 明确写明"}
+
+event: token
+data: {"text": " \"Is this"}
+
+event: token
+data: {"text": " a serious event?"}
+
+event: token
+data: {"text": " Valid values are \""}
+
+event: token
+data: {"text": "Y\" and \"N"}
+
+event: token
+data: {"text": "\".\" [Source:"}
+
+event: token
+data: {"text": " domains/AE/"}
+
+event: token
+data: {"text": "spec.md --"}
+
+event: token
+data: {"text": " AESER]\n- A"}
+
+event: token
+data: {"text": "ESEV 描述事"}
+
+event: token
+data: {"text": "件的严重程度，"}
+
+event: token
+data: {"text": "示例值为 \"M"}
+
+event: token
+data: {"text": "ILD\"、\"MOD"}
+
+event: token
+data: {"text": "ERATE\"、\"S"}
+
+event: token
+data: {"text": "EVERE\"。["}
+
+event: token
+data: {"text": "Source: domains/A"}
+
+event: token
+data: {"text": "E/spec.md -"}
+
+event: token
+data: {"text": "- AESEV]"}
+
+event: token
+data: {"text": "\n\n**2. 受控术"}
+
+event: token
+data: {"text": "语不同**\n- AES"}
+
+event: token
+data: {"text": "ER 使用"}
+
+event: token
+data: {"text": " Yes"}
+
+event: token
+data: {"text": "/No 响"}
+
+event: token
+data: {"text": "应类 cod"}
+
+event: token
+data: {"text": "elist C66742"}
+
+event: token
+data: {"text": "（No Yes"}
+
+event: token
+data: {"text": " Response）。["}
+
+event: token
+data: {"text": "Source: termin"}
+
+event: token
+data: {"text": "ology/core/"}
+
+event: token
+data: {"text": "ae.md 及"}
+
+event: token
+data: {"text": " domains/A"}
+
+event: token
+data: {"text": "E/spec."}
+
+event: token
+data: {"text": "md Controlled"}
+
+event: token
+data: {"text": " Terminology 段]"}
+
+event: token
+data: {"text": "\n- AESEV"}
+
+event: token
+data: {"text": " 使用 codel"}
+
+event: token
+data: {"text": "ist C66769（"}
+
+event: token
+data: {"text": "Severity/Intens"}
+
+event: token
+data: {"text": "ity Scale for"}
+
+event: token
+data: {"text": " Adverse Events），"}
+
+event: token
+data: {"text": "该 codelist "}
+
+event: token
+data: {"text": "非 extensible。"}
+
+event: token
+data: {"text": "其取值为 M"}
+
+event: token
+data: {"text": "ILD（C41338"}
+
+event: token
+data: {"text": "）、MODERATE"}
+
+event: token
+data: {"text": "（C41339）、S"}
+
+event: token
+data: {"text": "EVERE（C41"}
+
+event: token
+data: {"text": "340）。[Source:"}
+
+event: token
+data: {"text": " terminology/core/"}
+
+event: token
+data: {"text": "ae.md -- Sever"}
+
+event: token
+data: {"text": "ity/Intensity"}
+
+event: token
+data: {"text": " Scale for Adverse"}
+
+event: token
+data: {"text": " Events (C66769)"}
+
+event: token
+data: {"text": "]\n\n**3. 与其"}
+
+event: token
+data: {"text": "他变量的关系**"}
+
+event: token
+data: {"text": "\n- AESER 与各严"}
+
+event: token
+data: {"text": "重性分类"}
+
+event: token
+data: {"text": "变量相关"}
+
+event: token
+data: {"text": "，如 A"}
+
+event: token
+data: {"text": "ESDTH"}
+
+event: token
+data: {"text": "、AESH"}
+
+event: token
+data: {"text": "OSP、"}
+
+event: token
+data: {"text": "AESLIF"}
+
+event: token
+data: {"text": "E 等。若"}
+
+event: token
+data: {"text": " CRF "}
+
+event: token
+data: {"text": "先问 \""}
+
+event: token
+data: {"text": "Serious?\" "}
+
+event: token
+data: {"text": "再逐项"}
+
+event: token
+data: {"text": "勾选，只有"}
+
+event: token
+data: {"text": "回答 \""}
+
+event: token
+data: {"text": "Yes\" 时"}
+
+event: token
+data: {"text": "才需至少有"}
+
+event: token
+data: {"text": "一个分类变"}
+
+event: token
+data: {"text": "量为 \""}
+
+event: token
+data: {"text": "Y\"。["}
+
+event: token
+data: {"text": "Source: domains/"}
+
+event: token
+data: {"text": "AE/assumpt"}
+
+event: token
+data: {"text": "ions.md -- item"}
+
+event: token
+data: {"text": "_7]\n- A"}
+
+event: token
+data: {"text": "ESEV 在使"}
+
+event: token
+data: {"text": "用 CT"}
+
+event: token
+data: {"text": "CAE "}
+
+event: token
+data: {"text": "等标准"}
+
+event: token
+data: {"text": "毒性分级"}
+
+event: token
+data: {"text": "的研究中"}
+
+event: token
+data: {"text": "可能被 "}
+
+event: token
+data: {"text": "AETOX"}
+
+event: token
+data: {"text": "GR 替代"}
+
+event: token
+data: {"text": "。通常 A"}
+
+event: token
+data: {"text": "ESEV 与"}
+
+event: token
+data: {"text": " AETOX"}
+
+event: token
+data: {"text": "GR 二者"}
+
+event: token
+data: {"text": "只填"}
+
+event: token
+data: {"text": "其一"}
+
+event: token
+data: {"text": "，若两"}
+
+event: token
+data: {"text": "者都需"}
+
+event: token
+data: {"text": "要填写"}
+
+event: token
+data: {"text": "，需通"}
+
+event: token
+data: {"text": "过 "}
+
+event: token
+data: {"text": "Define-X"}
+
+event: token
+data: {"text": "ML 的"}
+
+event: token
+data: {"text": " external cod"}
+
+event: token
+data: {"text": "elist "}
+
+event: token
+data: {"text": "说明所"}
+
+event: token
+data: {"text": "用词典及"}
+
+event: token
+data: {"text": "版本。["}
+
+event: token
+data: {"text": "Source: domains/"}
+
+event: token
+data: {"text": "AE/assum"}
+
+event: token
+data: {"text": "ptions.md -"}
+
+event: token
+data: {"text": "- item_7d"}
+
+event: token
+data: {"text": "]\n\n**4."}
+
+event: token
+data: {"text": " 实例说明"}
+
+event: token
+data: {"text": "两者独立**"}
+
+event: token
+data: {"text": "\n在 AE"}
+
+event: token
+data: {"text": " 示例中，"}
+
+event: token
+data: {"text": "第 1 行"}
+
+event: token
+data: {"text": " AESEV"}
+
+event: token
+data: {"text": " 为 SE"}
+
+event: token
+data: {"text": "VERE 而"}
+
+event: token
+data: {"text": " AESER "}
+
+event: token
+data: {"text": "为 \"N\""}
+
+event: token
+data: {"text": "；第 3 "}
+
+event: token
+data: {"text": "行 AESER "}
+
+event: token
+data: {"text": "为 \"Y\""}
+
+event: token
+data: {"text": " 而 AESE"}
+
+event: token
+data: {"text": "V 为 MOD"}
+
+event: token
+data: {"text": "ERATE。这说"}
+
+event: token
+data: {"text": "明严重程度高"}
+
+event: token
+data: {"text": "的事件不一定"}
+
+event: token
+data: {"text": "是严重事件，"}
+
+event: token
+data: {"text": "反之亦然。"}
+
+event: token
+data: {"text": "[Source: domains"}
+
+event: token
+data: {"text": "/AE/examples"}
+
+event: token
+data: {"text": ".md -- Example "}
+
+event: token
+data: {"text": "1]"}
+
+event: done
+data: {"model_used": "claude-haiku-5-5", "models_used": ["claude-haiku-5-5"], "model_id": "haiku-5-5", "verified": false, "fell_back": false, "usage": {"prompt_tokens": 23132, "completion_tokens": 1737, "total_tokens": 24869}, "web_status": "off", "web_searches_ok": 0, "continue_rounds": 0, "truncated": false, "pdf_trigger": null, "pdf_pages": null, "dossier": null, "quota": {"free_remaining": 9, "free_per_day": 10, "reset_at": "2026-12-24T00:00:00Z", "byok": false}}
+

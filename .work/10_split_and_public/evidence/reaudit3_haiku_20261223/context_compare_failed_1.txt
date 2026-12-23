@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Volumes/DevSSD/Project/sdtm-rag/.work/10_split_and_public/evidence/reaudit3_haiku_20261223/rebuild_context.py", line 29, in <module>
+    from server.main import maybe_build_answerer  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/DevSSD/Project/sdtm-rag/server/main.py", line 504, in <module>
+    app = create_app()
+  File "/Volumes/DevSSD/Project/sdtm-rag/server/main.py", line 460, in create_app
+    instance.check_startup(app_settings)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Volumes/DevSSD/Project/sdtm-rag/server/instance.py", line 59, in check_startup
+    raise RuntimeError("SDTM_RAG_INSTANCE=public refuses to start: " + "; ".join(problems))
+RuntimeError: SDTM_RAG_INSTANCE=public refuses to start: study data present: ['/Volumes/DevSSD/Project/sdtm-rag/data/study', '/Volumes/DevSSD/Project/sdtm-rag/data/study/st01/cards', '/Volumes/DevSSD/Project/sdtm-rag/data/study/st01/catalog.json', '/Volumes/DevSSD/Project/sdtm-rag/data/study/st01/docs', '/Volumes/DevSSD/Project/sdtm-rag/data/study/st01/lookup_aliases.yml']

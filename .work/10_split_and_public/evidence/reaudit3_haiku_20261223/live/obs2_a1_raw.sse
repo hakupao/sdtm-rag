@@ -1,0 +1,492 @@
+event: sources
+data: {"sources": [{"chunk_id": "chapters/ch04_general_assumptions.md#26", "source": "chapters/ch04_general_assumptions.md", "domain": null, "file_type": "chapter", "section": "4.4.2 Date/Time Precision", "similarity": 0.4985, "text_preview": "### 4.4.2 Date/Time Precision\n\nThe concept of representing date/time precision is handled through use of the ISO 8601 standard. According to ISO 8601, precision (also referred to by ISO 8601 as \"completeness\" or \"representations with reduced accuracy\") can be inferred from the presence or absence of", "corpus": null}, {"chunk_id": "chapters/ch04_general_assumptions.md#28", "source": "chapters/ch04_general_assumptions.md", "domain": null, "file_type": "chapter", "section": "4.4.4 Use of the Study Day Variables", "similarity": 0.4151, "text_preview": "### 4.4.4 Use of the Study Day Variables\n\nThe permissible study day variables (i.e., --DY, --STDY, --ENDY) describe the relative day of the observation starting with the reference date as day 1.\n\nThey are determined by comparing the date portion of the respective date/time variables (--DTC, --STDTC,", "corpus": null}, {"chunk_id": "chapters/ch04_general_assumptions.md#32", "source": "chapters/ch04_general_assumptions.md", "domain": null, "file_type": "chapter", "section": "4.4.8 Date and Time Reported in a Domain Based on Findings", "similarity": 0.4477, "text_preview": "### 4.4.8 Date and Time Reported in a Domain Based on Findings\n\nWhen the date/time of collection is reported in any domain, the date/time should go into the --DTC field (e.g., EGDTC for Date/Time of ECG). For any domain based on the Findings general observation class (e.g., lab tests based on a spec", "corpus": null}, {"chunk_id": "chapters/ch04_general_assumptions.md#25", "source": "chapters/ch04_general_assumptions.md", "domain": null, "file_type": "chapter", "section": "4.4.1 Formats for Date/Time Variables", "similarity": 0.5696, "text_preview": "### 4.4.1 Formats for Date/Time Variables\n\nAn SDTM DTC variable may include data that is represented in ISO 8601 format as a complete date/time, a partial date/time, or an incomplete date/time.\n\nThe SDTMIG template uses ISO 8601 for calendar dates and times of day, which are expressed as follows:\n\n`", "corpus": null}, {"chunk_id": "domains/CP/spec.md#55", "source": "domains/CP/spec.md", "domain": "CP", "file_type": "spec", "section": "CPDTC", "similarity": 0.5534, "text_preview": "### CPDTC\n- **Order:** 56\n- **Label:** Date/Time of Collection\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Exp\n- **CDISC Notes:** Date/time of specimen collection represented in ISO 8601 character format.\n\n", "corpus": null}, {"chunk_id": "domains/DS/spec.md#12", "source": "domains/DS/spec.md", "domain": "DS", "file_type": "spec", "section": "DSDTC", "similarity": 0.5425, "text_preview": "### DSDTC\n- **Order:** 13\n- **Label:** Date/Time of Collection\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Perm\n- **CDISC Notes:** Collection date and time of the disposition observation represented in ISO 8601 character format.\n\n", "corpus": null}, {"chunk_id": "domains/SC/spec.md#22", "source": "domains/SC/spec.md", "domain": "SC", "file_type": "spec", "section": "SCDTC", "similarity": 0.5292, "text_preview": "### SCDTC\n- **Order:** 23\n- **Label:** Date/Time of Collection\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Perm\n- **CDISC Notes:** Collection date and time of the subject characteristic represented in ISO 8601 character format.\n\n", "corpus": null}, {"chunk_id": "domains/SS/spec.md#20", "source": "domains/SS/spec.md", "domain": "SS", "file_type": "spec", "section": "SSDTC", "similarity": 0.528, "text_preview": "### SSDTC\n- **Order:** 21\n- **Label:** Date/Time of Assessment\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Exp\n- **CDISC Notes:** Date and time of the subject status assessment represented in ISO 8601 character format.\n\n", "corpus": null}, {"chunk_id": "domains/SR/spec.md#32", "source": "domains/SR/spec.md", "domain": "SR", "file_type": "spec", "section": "SRDTC", "similarity": 0.5167, "text_preview": "### SRDTC\n- **Order:** 33\n- **Label:** Date/Time of Collection\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Exp\n- **CDISC Notes:** Collection date and time of an observation represented in ISO 8601.\n\n", "corpus": null}, {"chunk_id": "domains/ML/spec.md#22", "source": "domains/ML/spec.md", "domain": "ML", "file_type": "spec", "section": "MLDTC", "similarity": 0.5176, "text_preview": "### MLDTC\n- **Order:** 23\n- **Label:** Date/Time of Collection\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Perm\n- **CDISC Notes:** Collection date and time of the meal represented in ISO 8601 character format.\n\n", "corpus": null}, {"chunk_id": "domains/DD/spec.md#10", "source": "domains/DD/spec.md", "domain": "DD", "file_type": "spec", "section": "DDDTC", "similarity": 0.5575, "text_preview": "### DDDTC\n- **Order:** 11\n- **Label:** Date/Time of Collection\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Exp\n- **CDISC Notes:** Date/time of collection of the diagnosis or other death assessment data in ISO 8601 format. This is not necessar", "corpus": null}, {"chunk_id": "model/02_observation_classes.md#6", "source": "model/02_observation_classes.md", "domain": null, "file_type": "model", "section": "3.1.5 Timing Variables for All Classes", "similarity": 6.0096, "text_preview": "## 3.1.5 Timing Variables for All Classes\n\nThe following timing variables are available for use in any domain based on one of the 3 general observation classes, except where restricted in the assumptions for the standard domain models in the implementation guides. See Section 3.2, Special-purpose Do", "corpus": null}, {"chunk_id": "chapters/ch04_general_assumptions.md#27", "source": "chapters/ch04_general_assumptions.md", "domain": null, "file_type": "chapter", "section": "4.4.3 Intervals of Time and Use of Duration for --DUR Variables", "similarity": 5.9859, "text_preview": "### 4.4.3 Intervals of Time and Use of Duration for --DUR Variables\n\n#### 4.4.3.1 Intervals of Time and Use of Duration\n\nAs defined by ISO 8601, an interval of time is the part of a time axis, limited by 2 time \"instants\" such as the times represented in SDTM by the variables --STDTC and --ENDTC. Th", "corpus": null}, {"chunk_id": "domains/DV/spec.md#12", "source": "domains/DV/spec.md", "domain": "DV", "file_type": "spec", "section": "DVSTDTC", "similarity": 0.5479, "text_preview": "### DVSTDTC\n- **Order:** 13\n- **Label:** Start Date/Time of Deviation\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Perm\n- **CDISC Notes:** Start date/time of deviation represented in ISO 8601 character format.\n\n", "corpus": null}, {"chunk_id": "VARIABLE_INDEX.md#35", "source": "VARIABLE_INDEX.md", "domain": "DM", "file_type": "variable_index", "section": "DM — Demographics (Special-Purpose)", "similarity": 4.8683, "text_preview": "### DM — Demographics (Special-Purpose)\n\n| Variable | Label | Type | Role | Core | CT |\n|--------|-------|------|------|------|----|\n| SUBJID | Subject Identifier for the Study | Char | Topic | Req | — |\n| RFSTDTC | Subject Reference Start Date/Time | DateTime | Record Qualifier | Exp | ISO 8601 dat", "corpus": null}], "routed_corpus": null, "dossier": null}
+
+event: token
+data: {"text": "对"}
+
+event: token
+data: {"text": "于只知"}
+
+event: token
+data: {"text": "道年和"}
+
+event: token
+data: {"text": "月的情"}
+
+event: token
+data: {"text": "况，--D"}
+
+event: token
+data: {"text": "TC 应"}
+
+event: token
+data: {"text": "写成 **"}
+
+event: token
+data: {"text": "`YYY"}
+
+event: token
+data: {"text": "Y-MM"}
+
+event: token
+data: {"text": "`**，即"}
+
+event: token
+data: {"text": "对缺失"}
+
+event: token
+data: {"text": "的日和时"}
+
+event: token
+data: {"text": "间部分做"}
+
+event: token
+data: {"text": "右截断，"}
+
+event: token
+data: {"text": "不补写日"}
+
+event: token
+data: {"text": "或时间。"}
+
+event: token
+data: {"text": "\n\n**示例"}
+
+event: token
+data: {"text": "**：原始"}
+
+event: token
+data: {"text": "记录为 "}
+
+event: token
+data: {"text": "\"December, "}
+
+event: token
+data: {"text": "2003\"（"}
+
+event: token
+data: {"text": "日和时间"}
+
+event: token
+data: {"text": "均未知），"}
+
+event: token
+data: {"text": "ISO "}
+
+event: token
+data: {"text": "8601 写"}
+
+event: token
+data: {"text": "法为 `2"}
+
+event: token
+data: {"text": "003-12`。["}
+
+event: token
+data: {"text": "Source: chapters"}
+
+event: token
+data: {"text": "/ch04_general"}
+
+event: token
+data: {"text": "_assumptions."}
+
+event: token
+data: {"text": "md -- 4."}
+
+event: token
+data: {"text": "4.2 Date"}
+
+event: token
+data: {"text": "/Time Precision"}
+
+event: token
+data: {"text": "]\n\n**要点**"}
+
+event: token
+data: {"text": "：\n\n1. **右"}
+
+event: token
+data: {"text": "截断规则**："}
+
+event: token
+data: {"text": "缺失的是末"}
+
+event: token
+data: {"text": "尾的"}
+
+event: token
+data: {"text": "组成部"}
+
+event: token
+data: {"text": "分（日"}
+
+event: token
+data: {"text": "、时、"}
+
+event: token
+data: {"text": "分、"}
+
+event: token
+data: {"text": "秒）时，"}
+
+event: token
+data: {"text": "直接省略"}
+
+event: token
+data: {"text": "，不加占"}
+
+event: token
+data: {"text": "位符。年"}
+
+event: token
+data: {"text": "份为 4"}
+
+event: token
+data: {"text": " 位，月"}
+
+event: token
+data: {"text": "份为 2"}
+
+event: token
+data: {"text": " 位，月"}
+
+event: token
+data: {"text": "份不足两"}
+
+event: token
+data: {"text": "位时前补"}
+
+event: token
+data: {"text": " 0（如"}
+
+event: token
+data: {"text": " `2003"}
+
+event: token
+data: {"text": "-03`）"}
+
+event: token
+data: {"text": "。[Source"}
+
+event: token
+data: {"text": ": chapters"}
+
+event: token
+data: {"text": "/ch04"}
+
+event: token
+data: {"text": "_general_ass"}
+
+event: token
+data: {"text": "umptions."}
+
+event: token
+data: {"text": "md -- "}
+
+event: token
+data: {"text": "4.4."}
+
+event: token
+data: {"text": "1 Form"}
+
+event: token
+data: {"text": "ats for Date/"}
+
+event: token
+data: {"text": "Time Variables"}
+
+event: token
+data: {"text": "; 4.4"}
+
+event: token
+data: {"text": ".2 Date"}
+
+event: token
+data: {"text": "/Time Prec"}
+
+event: token
+data: {"text": "ision]\n2."}
+
+event: token
+data: {"text": " **不要写成"}
+
+event: token
+data: {"text": " `2003-"}
+
+event: token
+data: {"text": "12-`、`"}
+
+event: token
+data: {"text": "2003-12-"}
+
+event: token
+data: {"text": "01` "}
+
+event: token
+data: {"text": "或 `"}
+
+event: token
+data: {"text": "2003-"}
+
+event: token
+data: {"text": "12--`"}
+
+event: token
+data: {"text": "**：`"}
+
+event: token
+data: {"text": "2003-"}
+
+event: token
+data: {"text": "12-01"}
+
+event: token
+data: {"text": "` 会被"}
+
+event: token
+data: {"text": "解读为已"}
+
+event: token
+data: {"text": "知具体日"}
+
+event: token
+data: {"text": "期，改变"}
+
+event: token
+data: {"text": "了数据含"}
+
+event: token
+data: {"text": "义。"}
+
+event: token
+data: {"text": "\n3. **"}
+
+event: token
+data: {"text": "连字符"}
+
+event: token
+data: {"text": "（-）"}
+
+event: token
+data: {"text": "仅用"}
+
+event: token
+data: {"text": "于中间"}
+
+event: token
+data: {"text": "缺失"}
+
+event: token
+data: {"text": "的组成"}
+
+event: token
+data: {"text": "部分**："}
+
+event: token
+data: {"text": "例如只知"}
+
+event: token
+data: {"text": "道年和日"}
+
+event: token
+data: {"text": "、不知道"}
+
+event: token
+data: {"text": "月时写 `"}
+
+event: token
+data: {"text": "2003---15`"}
+
+event: token
+data: {"text": "。只知道年"}
+
+event: token
+data: {"text": "和月时无需"}
+
+event: token
+data: {"text": "使用连字符"}
+
+event: token
+data: {"text": "。[Source:"}
+
+event: token
+data: {"text": " chapters/"}
+
+event: token
+data: {"text": "ch04_general_"}
+
+event: token
+data: {"text": "assumptions."}
+
+event: token
+data: {"text": "md -- 4"}
+
+event: token
+data: {"text": ".4.2 "}
+
+event: token
+data: {"text": "Date/Time"}
+
+event: token
+data: {"text": " Precision]"}
+
+event: token
+data: {"text": "\n4."}
+
+event: token
+data: {"text": " **若需"}
+
+event: token
+data: {"text": "表示不"}
+
+event: token
+data: {"text": "确定区间"}
+
+event: token
+data: {"text": "**，可用"}
+
+event: token
+data: {"text": " solidus"}
+
+event: token
+data: {"text": "（/）连"}
+
+event: token
+data: {"text": "接起止时"}
+
+event: token
+data: {"text": "间，例如"}
+
+event: token
+data: {"text": " \"2003"}
+
+event: token
+data: {"text": " 年 1"}
+
+event: token
+data: {"text": " 月至 2003"}
+
+event: token
+data: {"text": " 年 6 月"}
+
+event: token
+data: {"text": "\" 可写为 "}
+
+event: token
+data: {"text": "`2003-01/"}
+
+event: token
+data: {"text": "2003-06`。"}
+
+event: token
+data: {"text": "[Source: chap"}
+
+event: token
+data: {"text": "ters/ch04_"}
+
+event: token
+data: {"text": "general_assumptions"}
+
+event: token
+data: {"text": ".md -- 4"}
+
+event: token
+data: {"text": ".4.2 Date"}
+
+event: token
+data: {"text": "/Time Precision]"}
+
+event: token
+data: {"text": "\n5. **不要据"}
+
+event: token
+data: {"text": "此推导 --D"}
+
+event: token
+data: {"text": "Y**：知识库"}
+
+event: token
+data: {"text": "补充说明指出"}
+
+event: token
+data: {"text": "，不应使用部"}
+
+event: token
+data: {"text": "分日期推导研"}
+
+event: token
+data: {"text": "究日（--DY"}
+
+event: token
+data: {"text": "）。[Source:"}
+
+event: token
+data: {"text": " chapters/ch"}
+
+event: token
+data: {"text": "04_general_assum"}
+
+event: token
+data: {"text": "ptions.md -- "}
+
+event: token
+data: {"text": "4.4.4 "}
+
+event: token
+data: {"text": "Use of the Study Day"}
+
+event: token
+data: {"text": " Variables]\n\n**"}
+
+event: token
+data: {"text": "变量属性参考"}
+
+event: token
+data: {"text": "**：--DTC"}
+
+event: token
+data: {"text": " 的 Label "}
+
+event: token
+data: {"text": "为 Date/"}
+
+event: token
+data: {"text": "Time of Collection，"}
+
+event: token
+data: {"text": "Type 为 Char"}
+
+event: token
+data: {"text": "，Role 为 "}
+
+event: token
+data: {"text": "Timing，Controlled"}
+
+event: token
+data: {"text": " Terms 为 "}
+
+event: token
+data: {"text": "ISO 8601 dat"}
+
+event: token
+data: {"text": "etime or interval。["}
+
+event: token
+data: {"text": "Source: model/02_observ"}
+
+event: token
+data: {"text": "ation_classes.md --"}
+
+event: token
+data: {"text": " 3.1.5 "}
+
+event: token
+data: {"text": "Timing Variables for All"}
+
+event: token
+data: {"text": " Classes]"}
+
+event: done
+data: {"model_used": "claude-haiku-5-5", "models_used": ["claude-haiku-5-5"], "model_id": "haiku-5-5", "verified": false, "fell_back": false, "usage": {"prompt_tokens": 22027, "completion_tokens": 1133, "total_tokens": 23160}, "web_status": "off", "web_searches_ok": 0, "continue_rounds": 0, "truncated": false, "pdf_trigger": null, "pdf_pages": null, "dossier": null, "quota": {"free_remaining": 9, "free_per_day": 10, "reset_at": "2026-12-24T00:00:00Z", "byok": false}}
+

@@ -1,0 +1,9 @@
+冻结提交 c7ba34f5e62bfd30bca69e53d5c1abe532c23f9c 在两个远端的 main 上
+q1 complete | HTTP 200 {'sources': 1, 'token': 200, 'done': 1} | 请求: 题面相同 True 历史 0 模型 haiku-5-5 | 答题模型 claude-haiku-5-5 截断 False | 回答 1647 字, 与页面存档相同 True | 来源 15 | 剩余额度 9 | 页面错误 0
+q2 complete | HTTP 200 {'sources': 1, 'token': 130, 'done': 1} | 请求: 题面相同 True 历史 0 模型 haiku-5-5 | 答题模型 claude-haiku-5-5 截断 False | 回答 1144 字, 与页面存档相同 True | 来源 15 | 剩余额度 9 | 页面错误 0
+q3 complete | HTTP 200 {'sources': 1, 'token': 277, 'done': 1} | 请求: 题面相同 True 历史 0 模型 haiku-5-5 | 答题模型 claude-haiku-5-5 截断 False | 回答 2350 字, 与页面存档相同 True | 来源 15 | 剩余额度 9 | 页面错误 0
+q4 complete | HTTP 200 {'sources': 1, 'token': 189, 'done': 1} | 请求: 题面相同 True 历史 0 模型 haiku-5-5 | 答题模型 claude-haiku-5-5 截断 False | 回答 2800 字, 与页面存档相同 True | 来源 15 | 剩余额度 9 | 页面错误 0
+q5 complete | HTTP 200 {'sources': 1, 'token': 93, 'done': 1} | 请求: 题面相同 True 历史 0 模型 haiku-5-5 | 答题模型 claude-haiku-5-5 截断 False | 回答 1328 字, 与页面存档相同 True | 来源 15 | 剩余额度 9 | 页面错误 0
+obs2 complete | HTTP 200 {'sources': 1, 'token': 162, 'done': 1} | 请求: 题面相同 True 历史 0 模型 haiku-5-5 | 答题模型 claude-haiku-5-5 截断 False | 回答 1150 字, 与页面存档相同 True | 来源 15 | 剩余额度 9 | 页面错误 0
+obs5 complete | HTTP 200 {'sources': 1, 'token': 102, 'done': 1} | 请求: 题面相同 True 历史 0 模型 haiku-5-5 | 答题模型 claude-haiku-5-5 截断 False | 回答 1342 字, 与页面存档相同 True | 来源 15 | 剩余额度 9 | 页面错误 0
+rc=0

@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 FROZEN = HERE / "questions.json"
 ap = argparse.ArgumentParser()
 ap.add_argument("out"); ap.add_argument("--base", required=True); ap.add_argument("--only", default="")
-ap.add_argument("--attempt", type=int, default=1, choices=(1, 2)); ap.add_argument("--live", action="store_true")
+ap.add_argument("--attempt", type=int, default=1, choices=(1, 2)); ap.add_argument("--live", action="store_true"); ap.add_argument("--check-only", action="store_true", help="只跑线上保护的检查, 不打开浏览器")
 ap.add_argument("--timeout", type=int, default=300); ap.add_argument("--questions", default=str(FROZEN))
 a = ap.parse_args()
 base = a.base.rstrip("/") + "/"
@@ -34,14 +34,15 @@ if not local:
     if not a.live: sys.exit("不是本机地址, 要带 --live")
     if Path(a.questions).resolve() != FROZEN: sys.exit("线上只能用冻结文件")
     top = git("rev-parse", "--show-toplevel")[1]; rel = str(FROZEN.relative_to(top))
-    sha = git("log", "-1", "--format=%H", "--", rel)[1]
+    sha = git("log", "-1", "--format=%H", "--", f":/{rel}")[1]
     if not sha or git("diff", "--quiet", "HEAD", "--", f":/{rel}")[0] != 0: sys.exit("冻结文件没有提交, 或与提交的内容不同")
     urls = git("remote", "get-url", "--push", "--all", "origin")[1].split()
     if len(urls) != 2: sys.exit(f"origin 的推送地址应有 2 个, 实有 {len(urls)}")
     for i, u in enumerate(urls, 1):
         head = (git("ls-remote", u, "refs/heads/main")[1].split() or [""])[0]
         if not head or git("merge-base", "--is-ancestor", sha, head)[0] != 0: sys.exit(f"第 {i} 个远端的 main 不含冻结提交 {sha[:7]}, 不提问")
-    print("冻结提交", sha, "在两个远端的 main 上")
+    print("冻结提交", sha, "在两个远端的 main 上", flush=True)
+if a.check_only: sys.exit(0)
 
 qs = json.loads(Path(a.questions).read_text(encoding="utf-8"))["questions"]
 only = [x for x in a.only.split(",") if x]

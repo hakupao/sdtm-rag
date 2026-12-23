@@ -1,0 +1,441 @@
+{
+ "id": "q2",
+ "attempt": 1,
+ "question": "Interventions 或 Events 域的原文主题变量 (如 --TERM) 为了便于编码做了修改，修改后的文本存在哪个变量里? 词典编码后的文本又存在哪个变量里?",
+ "base": "https://sdtm.bojiang.org/",
+ "asked_at": "2026-12-23T03:06:16Z",
+ "info_before": {
+  "top_k": 15,
+  "web_search": false,
+  "selectable_models": [
+   {
+    "id": "haiku-5-5",
+    "label": "Claude Haiku 5.5",
+    "verified": false,
+    "max_output_tokens": 16000
+   }
+  ],
+  "index_fresh": true,
+  "tier": "public",
+  "providers": [
+   {
+    "id": "anthropic",
+    "label": "Anthropic",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-opus-5",
+      "label": "Claude Opus 5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-sonnet-5",
+      "label": "Claude Sonnet 5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     }
+    ]
+   },
+   {
+    "id": "openai",
+    "label": "OpenAI",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "gpt-5.5",
+      "label": "GPT-5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1050000
+      }
+     },
+     {
+      "id": "gpt-5.4-mini",
+      "label": "GPT-5.4 mini",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 272000
+      }
+     }
+    ]
+   },
+   {
+    "id": "gemini",
+    "label": "Google Gemini",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "gemini-3.1-pro-preview",
+      "label": "Gemini 3.1 Pro (preview)",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1048576
+      }
+     },
+     {
+      "id": "gemini-3.5-flash",
+      "label": "Gemini 3.5 Flash",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1048576
+      }
+     }
+    ]
+   },
+   {
+    "id": "deepseek",
+    "label": "DeepSeek",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "deepseek-v4-flash",
+      "label": "DeepSeek V4 Flash",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     }
+    ]
+   },
+   {
+    "id": "qwen",
+    "label": "通义千问 (阿里云百炼)",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "qwen3-max",
+      "label": "Qwen3 Max",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 258048
+      }
+     },
+     {
+      "id": "qwen3.5-plus",
+      "label": "Qwen3.5 Plus",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 991808
+      }
+     }
+    ]
+   },
+   {
+    "id": "kimi",
+    "label": "Kimi (月之暗面)",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "kimi-k3",
+      "label": "Kimi K3",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1048576
+      }
+     }
+    ]
+   },
+   {
+    "id": "glm",
+    "label": "智谱 GLM",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "glm-5.1",
+      "label": "GLM-5.1",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 200000
+      }
+     }
+    ]
+   },
+   {
+    "id": "siliconflow",
+    "label": "硅基流动 SiliconFlow",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "deepseek-ai/DeepSeek-V3.2",
+      "label": "DeepSeek V3.2 (SiliconFlow)",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 163840
+      }
+     }
+    ]
+   }
+  ],
+  "quota": {
+   "free_remaining": 10,
+   "free_per_day": 10,
+   "reset_at": "2026-12-24T00:00:00Z",
+   "byok": false
+  }
+ },
+ "button_wait": "ok",
+ "n_stream_requests": 1,
+ "request_body": {
+  "question": "Interventions 或 Events 域的原文主题变量 (如 --TERM) 为了便于编码做了修改，修改后的文本存在哪个变量里? 词典编码后的文本又存在哪个变量里?",
+  "history": [],
+  "corpus": "auto",
+  "web": false,
+  "dossier": "auto",
+  "model": "haiku-5-5"
+ },
+ "status": 200,
+ "request_failure": null,
+ "finished_at": "2026-12-23T03:06:22Z",
+ "event_counts": {
+  "sources": 1,
+  "token": 130,
+  "done": 1
+ },
+ "answer": "在 Interventions 和 Events 类域中：\n\n- **修改后的文本存放在 `--MODIFY`**。当原始主题变量（Events 为 `--TERM`，Interventions 为 `--TRT`）为便于编码而修改时，修改后的文本放入 `--MODIFY` [Source: chapters/ch04_general_assumptions.md, 4.3.6]。`--MODIFY` 的角色为 Synonym Qualifier（修饰 `--TERM` 或 `--TRT`）[Source: model/02_observation_classes.md, 3.1.2 Events 变量表 #2；3.1.1 Interventions 变量表 #2]。\n- **词典编码后的标准化文本存放在 `--DECOD`**。除 PE 外，大多数情况下词典编码结果都派生到 `--DECOD`[Source: chapters/ch04_general_assumptions.md, 4.3.6]。对 Events 而言，`--DECOD` 相当于 MedDRA 的 Preferred Term（PT）[Source: model/02_observation_classes.md, 3.1.2 #5]。\n\n具体域的对应关系如下：\n\n| 域 | 原始变量 | 修改后文本 | 标准化文本 |\n|----|---------|-----------|-----------|\n| AE | AETERM | AEMODIFY | AEDECOD |\n| CM | CMTRT | CMMODIFY | CMDECOD |\n| MH | MHTERM | MHMODIFY | MHDECOD |\n\n[Source: chapters/ch04_general_assumptions.md, 4.3.6]\n\nMH 域的说明也印证了这一点：MHMODIFY 为 Permissible 变量，在sponsor 流程允许修改术语编码时应包含；若使用标准词典编码，MHDECOD 填入词典派生的 preferred term [Source: domains/MH/assumptions.md, item_2 b–c；domains/MH/spec.md, MHMODIFY]。\n\n注意：PE 是 Findings 类域，不属于本题范围。由于 PE 的修改对象是 PEORRES 而非主题变量，其修改文本存于 PEMODIFY，词典派生文本则存于 PESTRESC [Source: chapters/ch04_general_assumptions.md, 4.3.6]。",
+ "sources": {
+  "sources": [
+   {
+    "chunk_id": "chapters/ch04_general_assumptions.md#3",
+    "source": "chapters/ch04_general_assumptions.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "4.1.4 Order of the Variables",
+    "similarity": 0.387,
+    "text_preview": "### 4.1.4 Order of the Variables\n\nThe order of variables in the Define-XML document must reflect the order of variables in the dataset. The order of variables in CDISC domain models has been chosen to facilitate the review of the models and application of the models. Variables for the 3 general obse",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch04_general_assumptions.md#9",
+    "source": "chapters/ch04_general_assumptions.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "4.2.1 Variable-naming Conventions",
+    "similarity": 0.3844,
+    "text_preview": "### 4.2.1 Variable-naming Conventions\n\nSDTM variables are named according to a set of conventions, using fragment names (see Appendix D, CDISC Variable-naming Fragments). Variables with names ending in \"CD\" are \"short\" versions of associated variables that do not include the \"CD\" suffix (e.g., --TES",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch04_general_assumptions.md#20",
+    "source": "chapters/ch04_general_assumptions.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "4.3.3 Controlled Terminology Values",
+    "similarity": 0.4283,
+    "text_preview": "### 4.3.3 Controlled Terminology Values\n\nThe controlled terminology or a reference to the controlled terminology should be included in the Define-XML document file wherever applicable. All values in the permissible value set for the study should be included, whether or not they are represented in th",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch04_general_assumptions.md#42",
+    "source": "chapters/ch04_general_assumptions.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "4.5.7 Presence or Absence of Prespecified Interventions and Events",
+    "similarity": 0.4655,
+    "text_preview": "### 4.5.7 Presence or Absence of Prespecified Interventions and Events\n\nInterventions (e.g., concomitant medications) and events (e.g., medical history) can generally be collected in 2 different ways, by recording either verbatim free text or the responses to a prespecified list of treatments or ter",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch04_general_assumptions.md#23",
+    "source": "chapters/ch04_general_assumptions.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "4.3.6 Storing Topic Variables for General Domain Models",
+    "similarity": 0.6025,
+    "text_preview": "### 4.3.6 Storing Topic Variables for General Domain Models\n\nThe topic variable for the Interventions and Events general observation-class models is often stored as verbatim text. For an Events domain, the topic variable is --TERM. For an Interventions domain, the topic variable is --TRT. For a Find",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch04_general_assumptions.md#22",
+    "source": "chapters/ch04_general_assumptions.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "4.3.5 Storing Controlled Terminology for Synonym Qualifier Variables",
+    "similarity": 0.4585,
+    "text_preview": "### 4.3.5 Storing Controlled Terminology for Synonym Qualifier Variables\n\n- For events such as adverse events and medical history, populate --DECOD with the dictionary's preferred term and populate --BODSYS with the preferred body system name. If a dictionary is multi-axial, the value in --BODSYS sh",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/FA/assumptions.md#7",
+    "source": "domains/FA/assumptions.md",
+    "domain": "FA",
+    "file_type": "assumptions",
+    "section": "item_4",
+    "similarity": 0.4112,
+    "text_preview": "4. Some variables in the events and interventions domains (e.g., OCCUR, SEV, TOXGR) represent findings about the whole of the event or intervention. When FA is used to represent findings about a part of the event or intervention (i.e., the assessment has different timing from the event as a whole), ",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/MH/assumptions.md#2",
+    "source": "domains/MH/assumptions.md",
+    "domain": "MH",
+    "file_type": "assumptions",
+    "section": "item_2",
+    "similarity": 0.4156,
+    "text_preview": "2. **MH description and coding**\n   a. MHTERM is the topic variable and captures the verbatim term collected for the condition or event or the prespecified term used to collect information about the occurrence of any of a group of conditions or events. MHTERM is a required variable and must have a v",
+    "corpus": null
+   },
+   {
+    "chunk_id": "model/02_observation_classes.md#3",
+    "source": "model/02_observation_classes.md",
+    "domain": null,
+    "file_type": "model",
+    "section": "3.1.2 The Events Observation Class",
+    "similarity": 0.3994,
+    "text_preview": "## 3.1.2 The Events Observation Class\n\n### Topic and Qualifier Variables (56 variables)\n\n**Events—Topic and Qualifier Variables—One Record per Event**\n\n> KB note (not in SDTM v2.0): The Key Notes column is KB-written: most cells quote or condense the PDF Definition, Notes, Examples and Usage Restric",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/FA/assumptions.md#8",
+    "source": "domains/FA/assumptions.md",
+    "domain": "FA",
+    "file_type": "assumptions",
+    "section": "item_5",
+    "similarity": 7.4913,
+    "text_preview": "5. When data collection establishes a relationship between FA records and an events or interventions record, the relationship should be represented in RELREC.\n   a. The FAOBJ variable alone is not sufficient to establish a relationship, because an events or interventions dataset may have multiple re",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/AE/assumptions.md#4",
+    "source": "domains/AE/assumptions.md",
+    "domain": "AE",
+    "file_type": "assumptions",
+    "section": "item_4",
+    "similarity": 6.6884,
+    "text_preview": "4. **Prespecified terms; presence or absence of events**\n   a. Adverse events are generally collected in 2 different ways, either by recording free text or using a prespecified list of terms. In the latter case, the solicitation of information on specific adverse events may affect the frequency at w",
+    "corpus": null
+   },
+   {
+    "chunk_id": "model/02_observation_classes.md#2",
+    "source": "model/02_observation_classes.md",
+    "domain": null,
+    "file_type": "model",
+    "section": "3.1.1 The Interventions Observation Class",
+    "similarity": 0.4528,
+    "text_preview": "## 3.1.1 The Interventions Observation Class\n\n### Topic and Qualifier Variables (43 variables)\n\n**Interventions—Topic and Qualifier Variables—One Record per Constant-dosing Interval or Intervention Episode**\n\n> KB note (not in SDTM v2.0): The Key Notes column is KB-written: most cells quote or conde",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/BE/spec.md#9",
+    "source": "domains/BE/spec.md",
+    "domain": "BE",
+    "file_type": "spec",
+    "section": "BEMODIFY",
+    "similarity": 0.4383,
+    "text_preview": "### BEMODIFY\n- **Order:** 10\n- **Label:** Modified Reported Term\n- **Type:** Char\n- **Controlled Terms:** \n- **Role:** Synonym Qualifier\n- **Core:** Perm\n- **CDISC Notes:** If the value for BETERM is modified for coding purposes, then the modified text is placed here.\n\n",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/AE/examples.md#2",
+    "source": "domains/AE/examples.md",
+    "domain": "AE",
+    "file_type": "examples",
+    "section": "Example 3",
+    "similarity": 6.3986,
+    "text_preview": "## Example 3\n\nIn this example, a CRF module that asked whether or not nausea, vomiting, or diarrhea occurred was included in the study only once. In the context of this study, the conditions that occurred were reportable as adverse events. No additional data about these events was collected. No othe",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/MH/spec.md#8",
+    "source": "domains/MH/spec.md",
+    "domain": "MH",
+    "file_type": "spec",
+    "section": "MHMODIFY",
+    "similarity": 0.4357,
+    "text_preview": "### MHMODIFY\n- **Order:** 9\n- **Label:** Modified Reported Term\n- **Type:** Char\n- **Controlled Terms:** \n- **Role:** Synonym Qualifier\n- **Core:** Perm\n- **CDISC Notes:** If MHTERM is modified to facilitate coding, then MHMODIFY will contain the modified text.\n\n",
+    "corpus": null
+   }
+  ],
+  "routed_corpus": null,
+  "dossier": null
+ },
+ "done": {
+  "model_used": "claude-haiku-5-5",
+  "models_used": [
+   "claude-haiku-5-5"
+  ],
+  "model_id": "haiku-5-5",
+  "verified": false,
+  "fell_back": false,
+  "usage": {
+   "prompt_tokens": 22863,
+   "completion_tokens": 1216,
+   "total_tokens": 24079
+  },
+  "web_status": "off",
+  "web_searches_ok": 0,
+  "continue_rounds": 0,
+  "truncated": false,
+  "pdf_trigger": null,
+  "pdf_pages": null,
+  "dossier": null,
+  "quota": {
+   "free_remaining": 9,
+   "free_per_day": 10,
+   "reset_at": "2026-12-24T00:00:00Z",
+   "byok": false
+  }
+ },
+ "other_events": [],
+ "outcome": "complete"
+}

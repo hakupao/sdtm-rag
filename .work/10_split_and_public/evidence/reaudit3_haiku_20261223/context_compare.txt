@@ -1,0 +1,18 @@
+# .venv/bin/python .work/10_split_and_public/evidence/reaudit3_haiku_20261223/rebuild_context.py .work/10_split_and_public/evidence/reaudit3_haiku_20261223/live .work/10_split_and_public/evidence/reaudit3_haiku_20261223/context <数据根副本: chroma/ + meta/>   (2026-12-23, 第二次运行; 第一次见 context_compare_failed_1.txt)
+开关 {'domain_attribute_facts_enabled': True, 'spec_seat_by_ask_enabled': True, 'generic_var_usage_inject_enabled': True} | 集合 sdtm_kb_v1 4333 条 | top_k 15
+obs2 编号与顺序相同 True | 编号集合相同 True | 本机 15 线上 15 | 前 300 字不同的块 [] | 事实段 无 | 只在本机 [] | 只在线上 []
+obs5 编号与顺序相同 True | 编号集合相同 True | 本机 15 线上 15 | 前 300 字不同的块 [] | 事实段 有 | 只在本机 [] | 只在线上 []
+q1 编号与顺序相同 False | 编号集合相同 True | 本机 15 线上 15 | 前 300 字不同的块 [] | 事实段 无 | 只在本机 [] | 只在线上 []
+q2 编号与顺序相同 True | 编号集合相同 True | 本机 15 线上 15 | 前 300 字不同的块 [] | 事实段 无 | 只在本机 [] | 只在线上 []
+q3 编号与顺序相同 True | 编号集合相同 True | 本机 15 线上 15 | 前 300 字不同的块 [] | 事实段 无 | 只在本机 [] | 只在线上 []
+q4 编号与顺序相同 True | 编号集合相同 True | 本机 15 线上 15 | 前 300 字不同的块 [] | 事实段 无 | 只在本机 [] | 只在线上 []
+q5 编号与顺序相同 True | 编号集合相同 True | 本机 15 线上 15 | 前 300 字不同的块 [] | 事实段 有 | 只在本机 [] | 只在线上 []
+q1 顺序不同的位置 (位置: 线上 / 本机): 10: domains/AE/examples.md#3 / domains/AE/assumptions.md#7; 11: domains/AE/assumptions.md#7 / domains/AE/examples.md#3
+旁证: 线上结束事件里的 prompt_tokens 与本机复原的 messages 字符数之比 (同一套复原若差很多, 比值会跳)
+  q1 字符 50285 | usage {'prompt_tokens': 23132, 'completion_tokens': 1737, 'total_tokens': 24869} | 字符/输入 token 2.17
+  q2 字符 51216 | usage {'prompt_tokens': 22863, 'completion_tokens': 1216, 'total_tokens': 24079} | 字符/输入 token 2.24
+  q3 字符 53302 | usage {'prompt_tokens': 23767, 'completion_tokens': 2158, 'total_tokens': 25925} | 字符/输入 token 2.24
+  q4 字符 53621 | usage {'prompt_tokens': 24375, 'completion_tokens': 1569, 'total_tokens': 25944} | 字符/输入 token 2.2
+  q5 字符 45478 | usage {'prompt_tokens': 21048, 'completion_tokens': 893, 'total_tokens': 21941} | 字符/输入 token 2.16
+  obs2 字符 48293 | usage {'prompt_tokens': 22027, 'completion_tokens': 1133, 'total_tokens': 23160} | 字符/输入 token 2.19
+  obs5 字符 58875 | usage {'prompt_tokens': 25454, 'completion_tokens': 1188, 'total_tokens': 26642} | 字符/输入 token 2.31

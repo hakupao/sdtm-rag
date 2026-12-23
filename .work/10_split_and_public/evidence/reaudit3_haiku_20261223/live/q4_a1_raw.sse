@@ -1,0 +1,573 @@
+event: sources
+data: {"sources": [{"chunk_id": "domains/RELREC/spec.md#6", "source": "domains/RELREC/spec.md", "domain": "RELREC", "file_type": "spec", "section": "RELID", "similarity": 1.0, "text_preview": "### RELID\n- **Order:** 7\n- **Label:** Relationship Identifier\n- **Type:** Char\n- **Controlled Terms:** \n- **Role:** Record Qualifier\n- **Core:** Req\n- **CDISC Notes:** Unique value within USUBJID that identifies the relationship. All records for the same USUBJID that have the same RELID are consider", "corpus": null}, {"chunk_id": "domains/RELREC/spec.md#5", "source": "domains/RELREC/spec.md", "domain": "RELREC", "file_type": "spec", "section": "RELTYPE", "similarity": 0.6199, "text_preview": "### RELTYPE\n- **Order:** 6\n- **Label:** Relationship Type\n- **Type:** Char\n- **Controlled Terms:** (RELTYPE) C78737\n- **Role:** Record Qualifier\n- **Core:** Exp\n- **CDISC Notes:** Identifies the hierarchical level of the records in the relationship. Values should be either \"ONE\" or \"MANY\". Used only", "corpus": null}, {"chunk_id": "domains/RELREC/spec.md#7", "source": "domains/RELREC/spec.md", "domain": "RELREC", "file_type": "spec", "section": "Controlled Terminology", "similarity": 0.5077, "text_preview": "### Controlled Terminology\n- [SDTM Domain Abbreviation (C66734)](../../terminology/core/general_part4.md) — RDOMAIN\n- [Relationship Type (C78737)](../../terminology/core/other_part4.md) — RELTYPE\n\n", "corpus": null}, {"chunk_id": "domains/RELREC/spec.md#8", "source": "domains/RELREC/spec.md", "domain": "RELREC", "file_type": "spec", "section": "Related Domains", "similarity": 0.4736, "text_preview": "### Related Domains\n- **Same class (Relationship):** RELSPEC, RELSUB, SUPPQUAL\n\n", "corpus": null}, {"chunk_id": "chapters/ch08_relationships.md#1", "source": "chapters/ch08_relationships.md", "domain": null, "file_type": "chapter", "section": "8.2.1 Related Records (RELREC)", "similarity": 0.7749, "text_preview": "### 8.2.1 Related Records (RELREC)\n\n**RELREC — Description/Overview**\n\nA dataset used to describe relationships between records for a subject within or across domains, and relationships of records across datasets.\n\n**RELREC — Specification**\n\nrelrec.xpt, Related Records — Relationship. One record pe", "corpus": null}, {"chunk_id": "domains/RELREC/assumptions.md#0", "source": "domains/RELREC/assumptions.md", "domain": "RELREC", "file_type": "assumptions", "section": "overview", "similarity": 0.7641, "text_preview": "# RELREC — Assumptions\n\n> Source text: SDTMIG v3.4 §8 (introduction), §8.2, §8.2.1, §8.3, §8.3.1 (also in chapters/ch08_relationships.md).\n\n> Note: the next paragraph and list are from the SDTMIG v3.4 §8 introduction (p427).\n\nAll relationships make use of the standard domain identifiers STUDYID, DOM", "corpus": null}, {"chunk_id": "model/06_relationship_datasets.md#1", "source": "model/06_relationship_datasets.md", "domain": null, "file_type": "model", "section": "6.1 Related Records Dataset (RELREC)", "similarity": 0.753, "text_preview": "## 6.1 Related Records Dataset (RELREC)\n\n> KB note (not in SDTM v2.0): **Structure:** One record per related record, group of records, or dataset\n>\n> The Related Records dataset describes relationships between records within a domain, between records across domains, or between entire datasets.\n\n### ", "corpus": null}, {"chunk_id": "chapters/ch08_relationships.md#2", "source": "chapters/ch08_relationships.md", "domain": null, "file_type": "chapter", "section": "8.2.2 RELREC Dataset Examples", "similarity": 0.7129, "text_preview": "### 8.2.2 RELREC Dataset Examples\n\n**Example 1**\n\nThis example illustrates the use of the RELREC dataset to relate records stored in separate domains for USUBJID = \"123456\". This example represents a situation in which a single adverse event is part of 2 collected relationships, one with 2 concomita", "corpus": null}, {"chunk_id": "chapters/ch08_relationships.md#0", "source": "chapters/ch08_relationships.md", "domain": null, "file_type": "chapter", "section": "8.1.1 --GRPID Example", "similarity": 0.6951, "text_preview": "### 8.1.1 --GRPID Example\n\nThe following table illustrates --GRPID used in the Concomitant Medications (CM) domain to identify a combination therapy. In this example, both subjects 1234 and 5678 have reported 2 combination therapies, each consisting of 3 separate medications. The components of a com", "corpus": null}, {"chunk_id": "VARIABLE_INDEX.md#63", "source": "VARIABLE_INDEX.md", "domain": "RELREC", "file_type": "variable_index", "section": "RELREC — Related Records (Relationship)", "similarity": 0.7535, "text_preview": "### RELREC — Related Records (Relationship)\n\n| Variable | Label | Type | Role | Core | CT |\n|--------|-------|------|------|------|----|\n| RELTYPE | Relationship Type | Char | Record Qualifier | Exp | C78737 |\n| RELID | Relationship Identifier | Char | Record Qualifier | Req | — |\n\n", "corpus": null}, {"chunk_id": "domains/RELREC/examples.md#1", "source": "domains/RELREC/examples.md", "domain": "RELREC", "file_type": "examples", "section": "Dataset Relationship Example", "similarity": 0.631, "text_preview": "## Dataset Relationship Example\n\n### Example 1\n\nThis example illustrates RELREC records used to represent the relationship between records in 2 datasets that have a one-to-many relationship. Note that because this is a dataset-to-dataset relationship, USUBJID and IDVARVAL are null.\n\n**relrec.xpt**\n\n", "corpus": null}, {"chunk_id": "chapters/ch08_relationships.md#3", "source": "chapters/ch08_relationships.md", "domain": null, "file_type": "chapter", "section": "8.3.1 RELREC Dataset Relationship Example", "similarity": 0.6001, "text_preview": "### 8.3.1 RELREC Dataset Relationship Example\n\n**Example 1**\n\nThis example illustrates RELREC records used to represent the relationship between records in 2 datasets that have a one-to-many relationship. Note that because this is a dataset-to-dataset relationship, USUBJID and IDVARVAL are null.\n\nre", "corpus": null}, {"chunk_id": "domains/TR/assumptions.md#2", "source": "domains/TR/assumptions.md", "domain": "TR", "file_type": "assumptions", "section": "item_2", "similarity": 0.6444, "text_preview": "2. TRLNKGRP is used to relate records in the TR domain to a response assessment record in the RS domain. The organization of data across the TR and RS domains requires a RELREC relationship to link the related data rows. A dataset-to-dataset link would be the most appropriate linking mechanism. Util", "corpus": null}, {"chunk_id": "domains/PC/examples.md#13", "source": "domains/PC/examples.md", "domain": "PC", "file_type": "examples", "section": "Method A (Many to Many, Using PCGRPID and PPGRPID)", "similarity": 0.6067, "text_preview": "#### Method A (Many to Many, Using PCGRPID and PPGRPID)\n\n- Rows 1-4: The relationship with RELID \"1\" includes PC records with PCGRPID values \"DY1DRGX_A\", \"DY1DRGX_C\", and \"DY1DRGX_D\" and the one PP record with PPGRPID = \"TMAX\".\n- Rows 5-8: The relationship with RELID \"2\" includes PC records with PCG", "corpus": null}, {"chunk_id": "domains/TR/assumptions.md#1", "source": "domains/TR/assumptions.md", "domain": "TR", "file_type": "assumptions", "section": "item_1", "similarity": 0.6404, "text_preview": "1. TRLNKID is used to relate records in the TR domain to an identification record in TU domain. The organization of data across the TU and TR domains requires a RELREC relationship to link the related data rows. A dataset-to-dataset link would be the most appropriate linking mechanism. Utilizing 1 o", "corpus": null}], "routed_corpus": null, "dossier": null}
+
+event: token
+data: {"text": "##"}
+
+event: token
+data: {"text": " Purp"}
+
+event: token
+data: {"text": "ose of R"}
+
+event: token
+data: {"text": "ELREC"}
+
+event: token
+data: {"text": "\n\nThe Related"}
+
+event: token
+data: {"text": " Records (REL"}
+
+event: token
+data: {"text": "REC) d"}
+
+event: token
+data: {"text": "ataset describes"}
+
+event: token
+data: {"text": " relationships that"}
+
+event: token
+data: {"text": " the spons"}
+
+event: token
+data: {"text": "or has collected"}
+
+event: token
+data: {"text": " between records. It"}
+
+event: token
+data: {"text": " serves two pur"}
+
+event: token
+data: {"text": "poses:\n\n1"}
+
+event: token
+data: {"text": ". **Peer"}
+
+event: token
+data: {"text": "-record relationships"}
+
+event: token
+data: {"text": ":** It links records"}
+
+event: token
+data: {"text": " for a subject within"}
+
+event: token
+data: {"text": " or across domains, for"}
+
+event: token
+data: {"text": " example an adverse event"}
+
+event: token
+data: {"text": " to the concomitant"}
+
+event: token
+data: {"text": " medications taken to tre"}
+
+event: token
+data: {"text": "at it. Relation"}
+
+event: token
+data: {"text": "ships are \"collected rel"}
+
+event: token
+data: {"text": "ationships,\" captured through"}
+
+event: token
+data: {"text": " explicit CRF"}
+
+event: token
+data: {"text": " references, checkbox"}
+
+event: token
+data: {"text": "es, or CRF"}
+
+event: token
+data: {"text": " design [Source: ch"}
+
+event: token
+data: {"text": "apters/ch08"}
+
+event: token
+data: {"text": "_relationships.md"}
+
+event: token
+data: {"text": " §8.2.1"}
+
+event: token
+data: {"text": "; domains/RELRE"}
+
+event: token
+data: {"text": "C/assumptions."}
+
+event: token
+data: {"text": "md overview].\n2."}
+
+event: token
+data: {"text": " **Dataset-level"}
+
+event: token
+data: {"text": " relationships:** It describ"}
+
+event: token
+data: {"text": "es how whole dat"}
+
+event: token
+data: {"text": "asets relate,"}
+
+event: token
+data: {"text": " such as a one-"}
+
+event: token
+data: {"text": "to-many parent"}
+
+event: token
+data: {"text": "-child link between TU"}
+
+event: token
+data: {"text": " and TR. This should"}
+
+event: token
+data: {"text": " be used only when information has"}
+
+event: token
+data: {"text": " been split across datasets"}
+
+event: token
+data: {"text": " that need to be examined"}
+
+event: token
+data: {"text": " together [Source: ch"}
+
+event: token
+data: {"text": "apters/ch08"}
+
+event: token
+data: {"text": "_relationships.md"}
+
+event: token
+data: {"text": " §8.3;"}
+
+event: token
+data: {"text": " domains/REL"}
+
+event: token
+data: {"text": "REC/examples"}
+
+event: token
+data: {"text": ".md Example "}
+
+event: token
+data: {"text": "1].\n\nREL"}
+
+event: token
+data: {"text": "REC is not need"}
+
+event: token
+data: {"text": "ed to associate S"}
+
+event: token
+data: {"text": "UPP--"}
+
+event: token
+data: {"text": " or CO records with"}
+
+event: token
+data: {"text": " their parent records,"}
+
+event: token
+data: {"text": " because those datasets"}
+
+event: token
+data: {"text": " already carry the par"}
+
+event: token
+data: {"text": "ent keys ["}
+
+event: token
+data: {"text": "Source: chapters"}
+
+event: token
+data: {"text": "/ch08_"}
+
+event: token
+data: {"text": "relationships.md"}
+
+event: token
+data: {"text": " §8.4 "}
+
+event: token
+data: {"text": "/ §8.3"}
+
+event: token
+data: {"text": "].\n\n## How R"}
+
+event: token
+data: {"text": "ELID Is"}
+
+event: token
+data: {"text": " Used\n\n**Definition"}
+
+event: token
+data: {"text": " (domains/REL"}
+
+event: token
+data: {"text": "REC/spec."}
+
+event: token
+data: {"text": "md):**\n- **"}
+
+event: token
+data: {"text": "Label:** Rel"}
+
+event: token
+data: {"text": "ationship Identifier"}
+
+event: token
+data: {"text": "\n- **Type:"}
+
+event: token
+data: {"text": "** Char\n- **"}
+
+event: token
+data: {"text": "Role:** Record"}
+
+event: token
+data: {"text": " Qualifier"}
+
+event: token
+data: {"text": "\n- **Core:**"}
+
+event: token
+data: {"text": " Req\n- **Contro"}
+
+event: token
+data: {"text": "lled Terms:**"}
+
+event: token
+data: {"text": " None\n\n**Rules:"}
+
+event: token
+data: {"text": "**\n- RELID is"}
+
+event: token
+data: {"text": " chosen by the spon"}
+
+event: token
+data: {"text": "sor and must be"}
+
+event: token
+data: {"text": " unique within USU"}
+
+event: token
+data: {"text": "BJID. All"}
+
+event: token
+data: {"text": " RELREC records"}
+
+event: token
+data: {"text": " for the same USU"}
+
+event: token
+data: {"text": "BJID with the"}
+
+event: token
+data: {"text": " same RELID are"}
+
+event: token
+data: {"text": " considered related ["}
+
+event: token
+data: {"text": "Source: domains/R"}
+
+event: token
+data: {"text": "ELREC/spec"}
+
+event: token
+data: {"text": ".md; chapters"}
+
+event: token
+data: {"text": "/ch08_rel"}
+
+event: token
+data: {"text": "ationships.md §8"}
+
+event: token
+data: {"text": ".2.1]."}
+
+event: token
+data: {"text": "\n- It is recommended"}
+
+event: token
+data: {"text": " to use a consistent"}
+
+event: token
+data: {"text": " naming convention, such"}
+
+event: token
+data: {"text": " as all letters, all"}
+
+event: token
+data: {"text": " numbers, or cap"}
+
+event: token
+data: {"text": "italized values ["}
+
+event: token
+data: {"text": "Source: chapters/"}
+
+event: token
+data: {"text": "ch08_relationships"}
+
+event: token
+data: {"text": ".md §8.2]."}
+
+event: token
+data: {"text": "\n- RELID is me"}
+
+event: token
+data: {"text": "aningful only within the"}
+
+event: token
+data: {"text": " RELREC data"}
+
+event: token
+data: {"text": "set [Source: dom"}
+
+event: token
+data: {"text": "ains/RELREC"}
+
+event: token
+data: {"text": "/spec.md]."}
+
+event: token
+data: {"text": "\n- The SDT"}
+
+event: token
+data: {"text": "MIG v2."}
+
+event: token
+data: {"text": "0 model text general"}
+
+event: token
+data: {"text": "izes this uniq"}
+
+event: token
+data: {"text": "ueness to the ID"}
+
+event: token
+data: {"text": " variable that is the sub"}
+
+event: token
+data: {"text": "ject of the relationship ("}
+
+event: token
+data: {"text": "USUBJID,"}
+
+event: token
+data: {"text": " APID, POOL"}
+
+event: token
+data: {"text": "ID, or SPDE"}
+
+event: token
+data: {"text": "VID) [Source:"}
+
+event: token
+data: {"text": " model/06_relationship"}
+
+event: token
+data: {"text": "_datasets.md §"}
+
+event: token
+data: {"text": "6.1].\n- For"}
+
+event: token
+data: {"text": " dataset-level relation"}
+
+event: token
+data: {"text": "ships, USUBJID"}
+
+event: token
+data: {"text": " and IDVARVA"}
+
+event: token
+data: {"text": "L are null. RELID"}
+
+event: token
+data: {"text": " still groups the rows."}
+
+event: token
+data: {"text": " In the TU/"}
+
+event: token
+data: {"text": "TR example, both"}
+
+event: token
+data: {"text": " rows carry R"}
+
+event: token
+data: {"text": "ELID \"1,\""}
+
+event: token
+data: {"text": " with RELTY"}
+
+event: token
+data: {"text": "PE ONE"}
+
+event: token
+data: {"text": " for TU and M"}
+
+event: token
+data: {"text": "ANY for TR"}
+
+event: token
+data: {"text": " [Source: dom"}
+
+event: token
+data: {"text": "ains/RELRE"}
+
+event: token
+data: {"text": "C/examples."}
+
+event: token
+data: {"text": "md Example 1]."}
+
+event: token
+data: {"text": "\n\n**Worked example ("}
+
+event: token
+data: {"text": "chapters/ch08"}
+
+event: token
+data: {"text": "_relationships.md §"}
+
+event: token
+data: {"text": "8.2.2,"}
+
+event: token
+data: {"text": " Example 1):**\n-"}
+
+event: token
+data: {"text": " Rows 1–3"}
+
+event: token
+data: {"text": " use RELID \"1"}
+
+event: token
+data: {"text": "\" to relate AE A"}
+
+event: token
+data: {"text": "ESEQ=5 "}
+
+event: token
+data: {"text": "to CM CMSE"}
+
+event: token
+data: {"text": "Q=11 and "}
+
+event: token
+data: {"text": "12.\n- Rows "}
+
+event: token
+data: {"text": "4–6 use"}
+
+event: token
+data: {"text": " RELID \"2\""}
+
+event: token
+data: {"text": " to relate the same A"}
+
+event: token
+data: {"text": "E record (AESE"}
+
+event: token
+data: {"text": "Q=5) to"}
+
+event: token
+data: {"text": " LB LBSE"}
+
+event: token
+data: {"text": "Q=47 and"}
+
+event: token
+data: {"text": " 48.\n-"}
+
+event: token
+data: {"text": " Because the two relationships"}
+
+event: token
+data: {"text": " have different RELID"}
+
+event: token
+data: {"text": "s, the AE record"}
+
+event: token
+data: {"text": " participates in two distin"}
+
+event: token
+data: {"text": "ct relationships"}
+
+event: token
+data: {"text": ". The CM"}
+
+event: token
+data: {"text": " and LB records"}
+
+event: token
+data: {"text": " are not linked"}
+
+event: token
+data: {"text": " to each other."}
+
+event: token
+data: {"text": "\n\nExample "}
+
+event: token
+data: {"text": "2 places all"}
+
+event: token
+data: {"text": " five records under one"}
+
+event: token
+data: {"text": " RELID,"}
+
+event: token
+data: {"text": " showing that the"}
+
+event: token
+data: {"text": " same records can be"}
+
+event: token
+data: {"text": " grouped differ"}
+
+event: token
+data: {"text": "ently depending on how the data"}
+
+event: token
+data: {"text": " were collected. Example "}
+
+event: token
+data: {"text": "3 uses CMG"}
+
+event: token
+data: {"text": "RPID to reduce"}
+
+event: token
+data: {"text": " the number of rows ["}
+
+event: token
+data: {"text": "Source: chapters/"}
+
+event: token
+data: {"text": "ch08_relationships.md"}
+
+event: token
+data: {"text": " §8.2.2]."}
+
+event: done
+data: {"model_used": "claude-haiku-5-5", "models_used": ["claude-haiku-5-5"], "model_id": "haiku-5-5", "verified": false, "fell_back": false, "usage": {"prompt_tokens": 24375, "completion_tokens": 1569, "total_tokens": 25944}, "web_status": "off", "web_searches_ok": 0, "continue_rounds": 0, "truncated": false, "pdf_trigger": null, "pdf_pages": null, "dossier": null, "quota": {"free_remaining": 9, "free_per_day": 10, "reset_at": "2026-12-24T00:00:00Z", "byok": false}}
+

@@ -1,0 +1,441 @@
+{
+ "id": "obs5",
+ "attempt": 1,
+ "question": "Which variables are Required (Core = Req) in the DM domain according to SDTMIG v3.4?",
+ "base": "https://sdtm.bojiang.org/",
+ "asked_at": "2026-12-23T03:07:51Z",
+ "info_before": {
+  "top_k": 15,
+  "web_search": false,
+  "selectable_models": [
+   {
+    "id": "haiku-5-5",
+    "label": "Claude Haiku 5.5",
+    "verified": false,
+    "max_output_tokens": 16000
+   }
+  ],
+  "index_fresh": true,
+  "tier": "public",
+  "providers": [
+   {
+    "id": "anthropic",
+    "label": "Anthropic",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-opus-5",
+      "label": "Claude Opus 5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-sonnet-5",
+      "label": "Claude Sonnet 5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     }
+    ]
+   },
+   {
+    "id": "openai",
+    "label": "OpenAI",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "gpt-5.5",
+      "label": "GPT-5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1050000
+      }
+     },
+     {
+      "id": "gpt-5.4-mini",
+      "label": "GPT-5.4 mini",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 272000
+      }
+     }
+    ]
+   },
+   {
+    "id": "gemini",
+    "label": "Google Gemini",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "gemini-3.1-pro-preview",
+      "label": "Gemini 3.1 Pro (preview)",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1048576
+      }
+     },
+     {
+      "id": "gemini-3.5-flash",
+      "label": "Gemini 3.5 Flash",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1048576
+      }
+     }
+    ]
+   },
+   {
+    "id": "deepseek",
+    "label": "DeepSeek",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "deepseek-v4-flash",
+      "label": "DeepSeek V4 Flash",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     }
+    ]
+   },
+   {
+    "id": "qwen",
+    "label": "通义千问 (阿里云百炼)",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "qwen3-max",
+      "label": "Qwen3 Max",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 258048
+      }
+     },
+     {
+      "id": "qwen3.5-plus",
+      "label": "Qwen3.5 Plus",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 991808
+      }
+     }
+    ]
+   },
+   {
+    "id": "kimi",
+    "label": "Kimi (月之暗面)",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "kimi-k3",
+      "label": "Kimi K3",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1048576
+      }
+     }
+    ]
+   },
+   {
+    "id": "glm",
+    "label": "智谱 GLM",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "glm-5.1",
+      "label": "GLM-5.1",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 200000
+      }
+     }
+    ]
+   },
+   {
+    "id": "siliconflow",
+    "label": "硅基流动 SiliconFlow",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "deepseek-ai/DeepSeek-V3.2",
+      "label": "DeepSeek V3.2 (SiliconFlow)",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 163840
+      }
+     }
+    ]
+   }
+  ],
+  "quota": {
+   "free_remaining": 10,
+   "free_per_day": 10,
+   "reset_at": "2026-12-24T00:00:00Z",
+   "byok": false
+  }
+ },
+ "button_wait": "ok",
+ "n_stream_requests": 1,
+ "request_body": {
+  "question": "Which variables are Required (Core = Req) in the DM domain according to SDTMIG v3.4?",
+  "history": [],
+  "corpus": "auto",
+  "web": false,
+  "dossier": "auto",
+  "model": "haiku-5-5"
+ },
+ "status": 200,
+ "request_failure": null,
+ "finished_at": "2026-12-23T03:07:57Z",
+ "event_counts": {
+  "sources": 1,
+  "token": 102,
+  "done": 1
+ },
+ "answer": "According to SDTMIG v3.4, the DM domain has **7 Required (Core = Req) variables**:\n\n| Variable | Label | Type | Role | Core |\n|---|---|---|---|---|\n| STUDYID | Study Identifier | Char | Identifier | Req |\n| DOMAIN | Domain Abbreviation | Char | Identifier | Req |\n| USUBJID | Unique Subject Identifier | Char | Identifier | Req |\n| SUBJID | Subject Identifier for the Study | Char | Topic | Req |\n| SITEID | Study Site Identifier | Char | Record Qualifier | Req |\n| SEX | Sex | Char | Record Qualifier | Req |\n| COUNTRY | — | — | — | Req |\n\nSources: the Core grouping in [Source: domains/DM/spec.md] lists these seven as Req. The Label, Type, and Role values for STUDYID, DOMAIN, and USUBJID are from [Source: domains/DM/spec.md]. For SUBJID, SITEID, and SEX, the Label and Role come from the v2.0 model table in [Source: model/03_special_purpose_domains.md §3.2.1], which is a different source from the SDTMIG spec, so treat those values as indicative. The retrieved context does not include the COUNTRY definition, so its Label, Type, Role, and Controlled Terms are not shown.\n\nFor comparison, the Expected (Exp) variables are RFSTDTC, RFENDTC, RFXSTDTC, RFXENDTC, RFICDTC, RFPENDTC, DTHDTC, DTHFL, AGE, AGEU, RACE, ARMCD, ARM, ACTARMCD, ACTARM, ARMNRS, and ACTARMUD. The remaining eight are Permissible (Perm). [Source: domains/DM/spec.md]",
+ "sources": {
+  "sources": [
+   {
+    "chunk_id": "domains/DM/assumptions.md#1",
+    "source": "domains/DM/assumptions.md",
+    "domain": "DM",
+    "file_type": "assumptions",
+    "section": "item_1",
+    "similarity": 1.0,
+    "text_preview": "1. Investigator and site identification: Companies use different methods to distinguish sites and investigators. CDISC assumes that SITEID will always be present, with INVID and INVNAM used as necessary. This should be done consistently and the meaning of the variable made clear in the Define-XML do",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/DM/spec.md#0",
+    "source": "domains/DM/spec.md",
+    "domain": "DM",
+    "file_type": "spec",
+    "section": "STUDYID",
+    "similarity": 1.0,
+    "text_preview": "### STUDYID\n- **Order:** 1\n- **Label:** Study Identifier\n- **Type:** Char\n- **Controlled Terms:** \n- **Role:** Identifier\n- **Core:** Req\n- **CDISC Notes:** Unique identifier for a study.\n\n",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/DM/spec.md#1",
+    "source": "domains/DM/spec.md",
+    "domain": "DM",
+    "file_type": "spec",
+    "section": "DOMAIN",
+    "similarity": 1.0,
+    "text_preview": "### DOMAIN\n- **Order:** 2\n- **Label:** Domain Abbreviation\n- **Type:** Char\n- **Controlled Terms:** DM\n- **Role:** Identifier\n- **Core:** Req\n- **CDISC Notes:** Two-character abbreviation for the domain.\n\n",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/DM/spec.md#2",
+    "source": "domains/DM/spec.md",
+    "domain": "DM",
+    "file_type": "spec",
+    "section": "USUBJID",
+    "similarity": 1.0,
+    "text_preview": "### USUBJID\n- **Order:** 3\n- **Label:** Unique Subject Identifier\n- **Type:** Char\n- **Controlled Terms:** \n- **Role:** Identifier\n- **Core:** Req\n- **CDISC Notes:** Identifier used to uniquely identify a subject across all studies for all applications or submissions involving the product. This must",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/DM/assumptions.md#0",
+    "source": "domains/DM/assumptions.md",
+    "domain": "DM",
+    "file_type": "assumptions",
+    "section": "overview",
+    "similarity": 0.6507,
+    "text_preview": "# DM — Assumptions\n\n## DM – Description/Overview\n\nA special-purpose domain that includes a set of essential standard variables that describe each subject in a clinical study. It is the parent domain for all other observations for human clinical subjects.\n\n## DM – Specification\n\ndm.xpt, Demographics ",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch04_general_assumptions.md#10",
+    "source": "chapters/ch04_general_assumptions.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "4.2.2 Two-character Domain Identifier",
+    "similarity": 0.6135,
+    "text_preview": "### 4.2.2 Two-character Domain Identifier\n\nIn order to minimize the risk of difficulty when merging/joining domains for reporting purposes, the 2-character domain identifier is used as a prefix in most variable names.\n\nVariables in domain specification tables (see Section 5, Models for Special-purpo",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch02_fundamentals.md#7",
+    "source": "chapters/ch02_fundamentals.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "2.7 SDTM Variables Not Allowed in the SDTMIG",
+    "similarity": 0.6432,
+    "text_preview": "## 2.7 SDTM Variables Not Allowed in the SDTMIG\n\nThis section identifies those SDTM variables that either (1) should not be used in SDTM-compliant data tabulations of clinical trials data or (2) have not yet been evaluated for use in human clinical trials.\n\n### Must NEVER be used in human clinical t",
+    "corpus": null
+   },
+   {
+    "chunk_id": "model/01_concepts_and_terms.md#6",
+    "source": "model/01_concepts_and_terms.md",
+    "domain": null,
+    "file_type": "model",
+    "section": "2.1 Model Concepts and Terms – Variables",
+    "similarity": 0.6096,
+    "text_preview": "## 2.1 Model Concepts and Terms – Variables\n\n### Variable Roles\n\nAll datasets are structured as flat files with rows representing observations and columns representing variables; each dataset is described by metadata definitions that provide information about the variables used in the dataset. Metad",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch04_general_assumptions.md#4",
+    "source": "chapters/ch04_general_assumptions.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "4.1.5 SDTM Core Designations",
+    "similarity": 0.6827,
+    "text_preview": "### 4.1.5 SDTM Core Designations\n\nThree categories are specified in the Core column in the domain models:\n\n- A Required variable is any variable that is basic to the identification of a data record (i.e., essential key variables and a topic variable) or is necessary to make the record meaningful. Re",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/DM/assumptions.md#6",
+    "source": "domains/DM/assumptions.md",
+    "domain": "DM",
+    "file_type": "assumptions",
+    "section": "item_6",
+    "similarity": 0.6207,
+    "text_preview": "6. Submission of multiple race responses should be represented in the Demographics (DM) domain and Supplemental Qualifiers (SUPPDM) dataset as described in Section 4.2.8.3, Multiple Values for a Non-result Qualifier Variable. If multiple races are collected, then the value of RACE should be “MULTIPL",
+    "corpus": null
+   },
+   {
+    "chunk_id": "model/03_special_purpose_domains.md#1",
+    "source": "model/03_special_purpose_domains.md",
+    "domain": null,
+    "file_type": "model",
+    "section": "3.2.1 Demographics",
+    "similarity": 0.6094,
+    "text_preview": "## 3.2.1 Demographics\n\nEach study must include 1 standardized set of observations in a specific structure; this is the Demographics domain described here. Demographics is the parent domain for all other observations for subjects and should be identified with the domain code of \"DM\". The DM domain de",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch02_fundamentals.md#1",
+    "source": "chapters/ch02_fundamentals.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "2.1 Observations and Variables",
+    "similarity": 0.5725,
+    "text_preview": "## 2.1 Observations and Variables\n\nThe SDTMIG for Human Clinical Trials is based on the SDTM’s general framework for organizing clinical trial information that is to be submitted to regulatory authorities. The SDTM is built around the concept of **observations** collected about subjects who particip",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch08_relationships.md#14",
+    "source": "chapters/ch08_relationships.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "RELSUB — Examples",
+    "similarity": 9.0091,
+    "text_preview": "### RELSUB — Examples\n\n**Example 1**\n\nThe following data are from a hemophilia study (HEM021) in which the study subjects are a pair of fraternal (dizygotic) twins and their mother.\n\nSome expected and required variables not needed to illustrate the example are not shown.\n\n**Row 1:** Subject is the m",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch08_relationships.md#4",
+    "source": "chapters/ch08_relationships.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "8.4.1 Supplemental Qualifiers (SUPP--)",
+    "similarity": 8.8138,
+    "text_preview": "### 8.4.1 Supplemental Qualifiers (SUPP--)\n\nsupp--.xpt, Supplemental Qualifiers for [domain name] — Relationship. One record per supplemental qualifier per related parent domain record(s), Tabulation.\n\n| Variable Name | Variable Label | Type | Controlled Terms, Codelist or Format | Role | CDISC Note",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch01_introduction.md#3",
+    "source": "chapters/ch01_introduction.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "1.4 How to Read this Implementation Guide",
+    "similarity": 0.6346,
+    "text_preview": "## 1.4 How to Read this Implementation Guide\n\nThe SDTMIG is best read online, so the reader can benefit from the many hyperlinks to internal and external references. The following guidelines may be helpful in reading this document:\n\n1. First, read the SDTM to gain a general understanding of SDTM con",
+    "corpus": null
+   }
+  ],
+  "routed_corpus": null,
+  "dossier": null
+ },
+ "done": {
+  "model_used": "claude-haiku-5-5",
+  "models_used": [
+   "claude-haiku-5-5"
+  ],
+  "model_id": "haiku-5-5",
+  "verified": false,
+  "fell_back": false,
+  "usage": {
+   "prompt_tokens": 25454,
+   "completion_tokens": 1188,
+   "total_tokens": 26642
+  },
+  "web_status": "off",
+  "web_searches_ok": 0,
+  "continue_rounds": 0,
+  "truncated": false,
+  "pdf_trigger": null,
+  "pdf_pages": null,
+  "dossier": null,
+  "quota": {
+   "free_remaining": 9,
+   "free_per_day": 10,
+   "reset_at": "2026-12-24T00:00:00Z",
+   "byok": false
+  }
+ },
+ "other_events": [],
+ "outcome": "complete"
+}

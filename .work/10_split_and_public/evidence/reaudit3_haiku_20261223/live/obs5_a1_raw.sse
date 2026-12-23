@@ -1,0 +1,312 @@
+event: sources
+data: {"sources": [{"chunk_id": "domains/DM/assumptions.md#1", "source": "domains/DM/assumptions.md", "domain": "DM", "file_type": "assumptions", "section": "item_1", "similarity": 1.0, "text_preview": "1. Investigator and site identification: Companies use different methods to distinguish sites and investigators. CDISC assumes that SITEID will always be present, with INVID and INVNAM used as necessary. This should be done consistently and the meaning of the variable made clear in the Define-XML do", "corpus": null}, {"chunk_id": "domains/DM/spec.md#0", "source": "domains/DM/spec.md", "domain": "DM", "file_type": "spec", "section": "STUDYID", "similarity": 1.0, "text_preview": "### STUDYID\n- **Order:** 1\n- **Label:** Study Identifier\n- **Type:** Char\n- **Controlled Terms:** \n- **Role:** Identifier\n- **Core:** Req\n- **CDISC Notes:** Unique identifier for a study.\n\n", "corpus": null}, {"chunk_id": "domains/DM/spec.md#1", "source": "domains/DM/spec.md", "domain": "DM", "file_type": "spec", "section": "DOMAIN", "similarity": 1.0, "text_preview": "### DOMAIN\n- **Order:** 2\n- **Label:** Domain Abbreviation\n- **Type:** Char\n- **Controlled Terms:** DM\n- **Role:** Identifier\n- **Core:** Req\n- **CDISC Notes:** Two-character abbreviation for the domain.\n\n", "corpus": null}, {"chunk_id": "domains/DM/spec.md#2", "source": "domains/DM/spec.md", "domain": "DM", "file_type": "spec", "section": "USUBJID", "similarity": 1.0, "text_preview": "### USUBJID\n- **Order:** 3\n- **Label:** Unique Subject Identifier\n- **Type:** Char\n- **Controlled Terms:** \n- **Role:** Identifier\n- **Core:** Req\n- **CDISC Notes:** Identifier used to uniquely identify a subject across all studies for all applications or submissions involving the product. This must", "corpus": null}, {"chunk_id": "domains/DM/assumptions.md#0", "source": "domains/DM/assumptions.md", "domain": "DM", "file_type": "assumptions", "section": "overview", "similarity": 0.6507, "text_preview": "# DM — Assumptions\n\n## DM – Description/Overview\n\nA special-purpose domain that includes a set of essential standard variables that describe each subject in a clinical study. It is the parent domain for all other observations for human clinical subjects.\n\n## DM – Specification\n\ndm.xpt, Demographics ", "corpus": null}, {"chunk_id": "chapters/ch04_general_assumptions.md#10", "source": "chapters/ch04_general_assumptions.md", "domain": null, "file_type": "chapter", "section": "4.2.2 Two-character Domain Identifier", "similarity": 0.6135, "text_preview": "### 4.2.2 Two-character Domain Identifier\n\nIn order to minimize the risk of difficulty when merging/joining domains for reporting purposes, the 2-character domain identifier is used as a prefix in most variable names.\n\nVariables in domain specification tables (see Section 5, Models for Special-purpo", "corpus": null}, {"chunk_id": "chapters/ch02_fundamentals.md#7", "source": "chapters/ch02_fundamentals.md", "domain": null, "file_type": "chapter", "section": "2.7 SDTM Variables Not Allowed in the SDTMIG", "similarity": 0.6432, "text_preview": "## 2.7 SDTM Variables Not Allowed in the SDTMIG\n\nThis section identifies those SDTM variables that either (1) should not be used in SDTM-compliant data tabulations of clinical trials data or (2) have not yet been evaluated for use in human clinical trials.\n\n### Must NEVER be used in human clinical t", "corpus": null}, {"chunk_id": "model/01_concepts_and_terms.md#6", "source": "model/01_concepts_and_terms.md", "domain": null, "file_type": "model", "section": "2.1 Model Concepts and Terms – Variables", "similarity": 0.6096, "text_preview": "## 2.1 Model Concepts and Terms – Variables\n\n### Variable Roles\n\nAll datasets are structured as flat files with rows representing observations and columns representing variables; each dataset is described by metadata definitions that provide information about the variables used in the dataset. Metad", "corpus": null}, {"chunk_id": "chapters/ch04_general_assumptions.md#4", "source": "chapters/ch04_general_assumptions.md", "domain": null, "file_type": "chapter", "section": "4.1.5 SDTM Core Designations", "similarity": 0.6827, "text_preview": "### 4.1.5 SDTM Core Designations\n\nThree categories are specified in the Core column in the domain models:\n\n- A Required variable is any variable that is basic to the identification of a data record (i.e., essential key variables and a topic variable) or is necessary to make the record meaningful. Re", "corpus": null}, {"chunk_id": "domains/DM/assumptions.md#6", "source": "domains/DM/assumptions.md", "domain": "DM", "file_type": "assumptions", "section": "item_6", "similarity": 0.6207, "text_preview": "6. Submission of multiple race responses should be represented in the Demographics (DM) domain and Supplemental Qualifiers (SUPPDM) dataset as described in Section 4.2.8.3, Multiple Values for a Non-result Qualifier Variable. If multiple races are collected, then the value of RACE should be “MULTIPL", "corpus": null}, {"chunk_id": "model/03_special_purpose_domains.md#1", "source": "model/03_special_purpose_domains.md", "domain": null, "file_type": "model", "section": "3.2.1 Demographics", "similarity": 0.6094, "text_preview": "## 3.2.1 Demographics\n\nEach study must include 1 standardized set of observations in a specific structure; this is the Demographics domain described here. Demographics is the parent domain for all other observations for subjects and should be identified with the domain code of \"DM\". The DM domain de", "corpus": null}, {"chunk_id": "chapters/ch02_fundamentals.md#1", "source": "chapters/ch02_fundamentals.md", "domain": null, "file_type": "chapter", "section": "2.1 Observations and Variables", "similarity": 0.5725, "text_preview": "## 2.1 Observations and Variables\n\nThe SDTMIG for Human Clinical Trials is based on the SDTM’s general framework for organizing clinical trial information that is to be submitted to regulatory authorities. The SDTM is built around the concept of **observations** collected about subjects who particip", "corpus": null}, {"chunk_id": "chapters/ch08_relationships.md#14", "source": "chapters/ch08_relationships.md", "domain": null, "file_type": "chapter", "section": "RELSUB — Examples", "similarity": 9.0091, "text_preview": "### RELSUB — Examples\n\n**Example 1**\n\nThe following data are from a hemophilia study (HEM021) in which the study subjects are a pair of fraternal (dizygotic) twins and their mother.\n\nSome expected and required variables not needed to illustrate the example are not shown.\n\n**Row 1:** Subject is the m", "corpus": null}, {"chunk_id": "chapters/ch08_relationships.md#4", "source": "chapters/ch08_relationships.md", "domain": null, "file_type": "chapter", "section": "8.4.1 Supplemental Qualifiers (SUPP--)", "similarity": 8.8138, "text_preview": "### 8.4.1 Supplemental Qualifiers (SUPP--)\n\nsupp--.xpt, Supplemental Qualifiers for [domain name] — Relationship. One record per supplemental qualifier per related parent domain record(s), Tabulation.\n\n| Variable Name | Variable Label | Type | Controlled Terms, Codelist or Format | Role | CDISC Note", "corpus": null}, {"chunk_id": "chapters/ch01_introduction.md#3", "source": "chapters/ch01_introduction.md", "domain": null, "file_type": "chapter", "section": "1.4 How to Read this Implementation Guide", "similarity": 0.6346, "text_preview": "## 1.4 How to Read this Implementation Guide\n\nThe SDTMIG is best read online, so the reader can benefit from the many hyperlinks to internal and external references. The following guidelines may be helpful in reading this document:\n\n1. First, read the SDTM to gain a general understanding of SDTM con", "corpus": null}], "routed_corpus": null, "dossier": null}
+
+event: token
+data: {"text": "According"}
+
+event: token
+data: {"text": " to SDTMI"}
+
+event: token
+data: {"text": "G v3.4,"}
+
+event: token
+data: {"text": " the DM domain has"}
+
+event: token
+data: {"text": " **7 Required ("}
+
+event: token
+data: {"text": "Core = Req)"}
+
+event: token
+data: {"text": " variables**:\n\n|"}
+
+event: token
+data: {"text": " Variable | Label"}
+
+event: token
+data: {"text": " | Type | Role"}
+
+event: token
+data: {"text": " | Core |\n|"}
+
+event: token
+data: {"text": "---|---|---|"}
+
+event: token
+data: {"text": "---|---|\n| ST"}
+
+event: token
+data: {"text": "UDYID | Study"}
+
+event: token
+data: {"text": " Identifier | Char |"}
+
+event: token
+data: {"text": " Identifier | Req |"}
+
+event: token
+data: {"text": "\n| DOMAIN"}
+
+event: token
+data: {"text": " | Domain Abbre"}
+
+event: token
+data: {"text": "viation | Char | Ident"}
+
+event: token
+data: {"text": "ifier | Req |\n|"}
+
+event: token
+data: {"text": " USUBJID | Un"}
+
+event: token
+data: {"text": "ique Subject Identifier"}
+
+event: token
+data: {"text": " | Char | Identifier"}
+
+event: token
+data: {"text": " | Req |\n| SU"}
+
+event: token
+data: {"text": "BJID | Subject"}
+
+event: token
+data: {"text": " Identifier for the Study |"}
+
+event: token
+data: {"text": " Char | Topic |"}
+
+event: token
+data: {"text": " Req |\n| SIT"}
+
+event: token
+data: {"text": "EID | Study Site"}
+
+event: token
+data: {"text": " Identifier | Char"}
+
+event: token
+data: {"text": " | Record Qualif"}
+
+event: token
+data: {"text": "ier | Req |\n|"}
+
+event: token
+data: {"text": " SEX | Sex"}
+
+event: token
+data: {"text": " | Char | Record"}
+
+event: token
+data: {"text": " Qualifier | Req"}
+
+event: token
+data: {"text": " |\n| COUNT"}
+
+event: token
+data: {"text": "RY | — | — |"}
+
+event: token
+data: {"text": " — | Req |"}
+
+event: token
+data: {"text": "\n\nSources: the"}
+
+event: token
+data: {"text": " Core grou"}
+
+event: token
+data: {"text": "ping in [Source"}
+
+event: token
+data: {"text": ": domains/D"}
+
+event: token
+data: {"text": "M/spec."}
+
+event: token
+data: {"text": "md] lists these"}
+
+event: token
+data: {"text": " seven as Req"}
+
+event: token
+data: {"text": ". The Label,"}
+
+event: token
+data: {"text": " Type, and"}
+
+event: token
+data: {"text": " Role values for STU"}
+
+event: token
+data: {"text": "DYID, D"}
+
+event: token
+data: {"text": "OMAIN"}
+
+event: token
+data: {"text": ", and USUB"}
+
+event: token
+data: {"text": "JID are from ["}
+
+event: token
+data: {"text": "Source: domains"}
+
+event: token
+data: {"text": "/DM/sp"}
+
+event: token
+data: {"text": "ec.md]."}
+
+event: token
+data: {"text": " For SUBJ"}
+
+event: token
+data: {"text": "ID, SITE"}
+
+event: token
+data: {"text": "ID, and SEX"}
+
+event: token
+data: {"text": ", the Label and"}
+
+event: token
+data: {"text": " Role come from the v2"}
+
+event: token
+data: {"text": ".0 model table in"}
+
+event: token
+data: {"text": " [Source: model/"}
+
+event: token
+data: {"text": "03_special_"}
+
+event: token
+data: {"text": "purpose_"}
+
+event: token
+data: {"text": "domains.md"}
+
+event: token
+data: {"text": " §3.2"}
+
+event: token
+data: {"text": ".1], which"}
+
+event: token
+data: {"text": " is a different source"}
+
+event: token
+data: {"text": " from the SD"}
+
+event: token
+data: {"text": "TMIG"}
+
+event: token
+data: {"text": " spec, so"}
+
+event: token
+data: {"text": " treat those values"}
+
+event: token
+data: {"text": " as indicative."}
+
+event: token
+data: {"text": " The retrieved"}
+
+event: token
+data: {"text": " context does not include the CO"}
+
+event: token
+data: {"text": "UNTRY defin"}
+
+event: token
+data: {"text": "ition, so its Label"}
+
+event: token
+data: {"text": ", Type, Role"}
+
+event: token
+data: {"text": ", and Controlled"}
+
+event: token
+data: {"text": " Terms are not sh"}
+
+event: token
+data: {"text": "own.\n\nFor compar"}
+
+event: token
+data: {"text": "ison, the Expected"}
+
+event: token
+data: {"text": " (Exp) vari"}
+
+event: token
+data: {"text": "ables are RFSTD"}
+
+event: token
+data: {"text": "TC, RFEND"}
+
+event: token
+data: {"text": "TC, RFXS"}
+
+event: token
+data: {"text": "TDTC, RF"}
+
+event: token
+data: {"text": "XENDTC, R"}
+
+event: token
+data: {"text": "FICDTC, RF"}
+
+event: token
+data: {"text": "PENDTC, DT"}
+
+event: token
+data: {"text": "HDTC, DTH"}
+
+event: token
+data: {"text": "FL, AGE, A"}
+
+event: token
+data: {"text": "GEU, RACE,"}
+
+event: token
+data: {"text": " ARMCD, AR"}
+
+event: token
+data: {"text": "M, ACTARMC"}
+
+event: token
+data: {"text": "D, ACTARM,"}
+
+event: token
+data: {"text": " ARMNRS, and"}
+
+event: token
+data: {"text": " ACTARMUD."}
+
+event: token
+data: {"text": " The remaining eight"}
+
+event: token
+data: {"text": " are Permissible ("}
+
+event: token
+data: {"text": "Perm). ["}
+
+event: token
+data: {"text": "Source: domains/DM"}
+
+event: token
+data: {"text": "/spec.md]"}
+
+event: done
+data: {"model_used": "claude-haiku-5-5", "models_used": ["claude-haiku-5-5"], "model_id": "haiku-5-5", "verified": false, "fell_back": false, "usage": {"prompt_tokens": 25454, "completion_tokens": 1188, "total_tokens": 26642}, "web_status": "off", "web_searches_ok": 0, "continue_rounds": 0, "truncated": false, "pdf_trigger": null, "pdf_pages": null, "dossier": null, "quota": {"free_remaining": 9, "free_per_day": 10, "reset_at": "2026-12-24T00:00:00Z", "byok": false}}
+

@@ -1,0 +1,837 @@
+event: sources
+data: {"sources": [{"chunk_id": "domains/SUPPQUAL/assumptions.md#0", "source": "domains/SUPPQUAL/assumptions.md", "domain": "SUPPQUAL", "file_type": "assumptions", "section": "overview", "similarity": 1.0, "text_preview": "# SUPPQUAL — Assumptions\n\n> Source text: SDTMIG v3.4 §8.4, §8.4.1, §8.4.2, §8.4.4 (also in chapters/ch08_relationships.md).\n\nThe SDTM does not allow the addition of new variables. Therefore, the Supplemental Qualifiers special-purpose dataset model is used to capture non-standard variables (NSVs) an", "corpus": null}, {"chunk_id": "domains/AE/assumptions.md#1", "source": "domains/AE/assumptions.md", "domain": "AE", "file_type": "assumptions", "section": "item_1", "similarity": 1.0, "text_preview": "1. The Adverse Events dataset includes clinical data describing \"any untoward medical occurrence in a patient or clinical investigation subject administered a pharmaceutical product and which does not necessarily have to have a causal relationship with this treatment\" (ICH E2A). In consultation with", "corpus": null}, {"chunk_id": "domains/SUPPQUAL/spec.md#7", "source": "domains/SUPPQUAL/spec.md", "domain": "SUPPQUAL", "file_type": "spec", "section": "QVAL", "similarity": 0.5234, "text_preview": "### QVAL\n- **Order:** 8\n- **Label:** Data Value\n- **Type:** Char\n- **Controlled Terms:** \n- **Role:** Result Qualifier\n- **Core:** Req\n- **CDISC Notes:** Result of, response to, or value associated with QNAM. A value for this column is required; no records can be in SUPP-- with a null value for QVAL", "corpus": null}, {"chunk_id": "domains/AE/spec.md#20", "source": "domains/AE/spec.md", "domain": "AE", "file_type": "spec", "section": "AEPRESP", "similarity": 0.5461, "text_preview": "### AEPRESP\n- **Order:** 21\n- **Label:** Pre-Specified Adverse Event\n- **Type:** Char\n- **Controlled Terms:** (NY) C66742\n- **Role:** Variable Qualifier\n- **Core:** Perm\n- **CDISC Notes:** A value of \"Y\" indicates that this adverse event was prespecified on the CRF. Values are null for spontaneously", "corpus": null}, {"chunk_id": "chapters/ch04_general_assumptions.md#39", "source": "chapters/ch04_general_assumptions.md", "domain": null, "file_type": "chapter", "section": "4.5.4 Evaluators in the Interventions and Events Observation Classes", "similarity": 0.6316, "text_preview": "### 4.5.4 Evaluators in the Interventions and Events Observation Classes\n\nBecause observations may originate from more than 1 source (e.g., investigator, independent assessor), observations recorded in the Findings class include the --EVAL qualifier. For the Interventions and Events observation clas", "corpus": null}, {"chunk_id": "chapters/ch08_relationships.md#5", "source": "chapters/ch08_relationships.md", "domain": null, "file_type": "chapter", "section": "8.4.2 Submitting Supplemental Qualifiers in Separate Datasets", "similarity": 0.615, "text_preview": "### 8.4.2 Submitting Supplemental Qualifiers in Separate Datasets\n\nThere is a one-to-one correspondence between a domain dataset and its Supplemental Qualifier dataset. The single SUPPQUAL dataset option that was introduced in SDTMIG v3.1 was deprecated. The set of supplemental qualifiers for each d", "corpus": null}, {"chunk_id": "VARIABLE_INDEX.md#74", "source": "VARIABLE_INDEX.md", "domain": "SUPPQUAL", "file_type": "variable_index", "section": "SUPPQUAL — Supplemental Qualifiers for [domain name] (Relationship)", "similarity": 0.6583, "text_preview": "### SUPPQUAL — Supplemental Qualifiers for [domain name] (Relationship)\n\n| Variable | Label | Type | Role | Core | CT |\n|--------|-------|------|------|------|----|\n| QNAM | Qualifier Variable Name | Char | Topic | Req | — |\n| QLABEL | Qualifier Variable Label | Char | Synonym Qualifier | Req | — |\n", "corpus": null}, {"chunk_id": "domains/AE/assumptions.md#10", "source": "domains/AE/assumptions.md", "domain": "AE", "file_type": "assumptions", "section": "item_10", "similarity": 0.6135, "text_preview": "10. The following qualifiers would not be used in AE: --OCCUR, --STAT, and--REASND. They are the only qualifiers from the SDTM Events class not in the AE domain. They are not permitted because the AE domain contains only records for adverse events that actually occurred. See Assumption 4b for inform", "corpus": null}, {"chunk_id": "domains/AE/assumptions.md#7", "source": "domains/AE/assumptions.md", "domain": "AE", "file_type": "assumptions", "section": "item_7", "similarity": 0.5596, "text_preview": "7. **Other qualifier variables**\n   a. If categories of serious events are collected secondarily to a leading question the values of the variables that capture reasons an event is considered serious (e.g., AESCAN, AESCONG) may be null:\n\n      For example, if \"Serious?\" is answered \"No\", the values f", "corpus": null}, {"chunk_id": "domains/SUPPQUAL/examples.md#0", "source": "domains/SUPPQUAL/examples.md", "domain": "SUPPQUAL", "file_type": "examples", "section": "Example 1", "similarity": 0.6411, "text_preview": "## Example 1\n\nThe 2 rows of suppae.xpt add qualifying information to adverse event data (RDOMAIN = \"AE\"). IDVAR defines the key variable used to link this information to the AE data (AESEQ). IDVARVAL specifies the value of the key variable within the parent AE record to which the SUPPAE record appli", "corpus": null}, {"chunk_id": "domains/AE/assumptions.md#0", "source": "domains/AE/assumptions.md", "domain": "AE", "file_type": "assumptions", "section": "overview", "similarity": 0.5542, "text_preview": "# AE — Assumptions\n\n## §6.2 Models for Events Domains\n\nMost subject-level observations collected during the study should be represented according to one of the 3 SDTM general observation classes. The following domains correspond to the Events class:\n\n- Adverse Events (AE)\n- Biospecimen Events (BE)\n-", "corpus": null}, {"chunk_id": "chapters/ch08_relationships.md#6", "source": "chapters/ch08_relationships.md", "domain": null, "file_type": "chapter", "section": "8.4.3 SUPP-- Examples", "similarity": 0.6385, "text_preview": "### 8.4.3 SUPP-- Examples\n\nThese examples illustrate how a set of SUPP-- datasets could be used to relate non-standard information to a parent domain.\n\n**Example 1**\n\nThe 2 rows of suppae.xpt add qualifying information to adverse event data (RDOMAIN = \"AE\"). IDVAR defines the key variable used to li", "corpus": null}, {"chunk_id": "chapters/ch08_relationships.md#3", "source": "chapters/ch08_relationships.md", "domain": null, "file_type": "chapter", "section": "8.3.1 RELREC Dataset Relationship Example", "similarity": 0.5559, "text_preview": "### 8.3.1 RELREC Dataset Relationship Example\n\n**Example 1**\n\nThis example illustrates RELREC records used to represent the relationship between records in 2 datasets that have a one-to-many relationship. Note that because this is a dataset-to-dataset relationship, USUBJID and IDVARVAL are null.\n\nre", "corpus": null}, {"chunk_id": "domains/AE/examples.md#2", "source": "domains/AE/examples.md", "domain": "AE", "file_type": "examples", "section": "Example 3", "similarity": 0.5375, "text_preview": "## Example 3\n\nIn this example, a CRF module that asked whether or not nausea, vomiting, or diarrhea occurred was included in the study only once. In the context of this study, the conditions that occurred were reportable as adverse events. No additional data about these events was collected. No othe", "corpus": null}, {"chunk_id": "domains/FA/examples.md#3", "source": "domains/FA/examples.md", "domain": "FA", "file_type": "examples", "section": "Example 4", "similarity": 0.5277, "text_preview": "## Example 4\n\nIn this example, the occurrence of prespecified adverse events was solicited at every visit and the visit date was used as the date of collection. The data collected meet criterion 3 in Section 6.4.1, When to Use Findings About Events or Interventions; that is, data that indicate the o", "corpus": null}], "routed_corpus": null, "dossier": null}
+
+event: token
+data: {"text": "## S"}
+
+event: token
+data: {"text": "UPPQ"}
+
+event: token
+data: {"text": "UAL "}
+
+event: token
+data: {"text": "的使用场"}
+
+event: token
+data: {"text": "景\n\nSD"}
+
+event: token
+data: {"text": "TM 不"}
+
+event: token
+data: {"text": "允许新增"}
+
+event: token
+data: {"text": "变量。当"}
+
+event: token
+data: {"text": " SDTM"}
+
+event: token
+data: {"text": "IG 标准"}
+
+event: token
+data: {"text": "变量无法容"}
+
+event: token
+data: {"text": "纳研究方"}
+
+event: token
+data: {"text": "自定义的非"}
+
+event: token
+data: {"text": "标准变量"}
+
+event: token
+data: {"text": "（NSV"}
+
+event: token
+data: {"text": "）时，就"}
+
+event: token
+data: {"text": "用 Sup"}
+
+event: token
+data: {"text": "plemental"}
+
+event: token
+data: {"text": " Qualifi"}
+
+event: token
+data: {"text": "ers 特殊"}
+
+event: token
+data: {"text": "用途数据集"}
+
+event: token
+data: {"text": "（SUPP"}
+
+event: token
+data: {"text": "--）来记录"}
+
+event: token
+data: {"text": "这些值，并"}
+
+event: token
+data: {"text": "通过关键变"}
+
+event: token
+data: {"text": "量与父"}
+
+event: token
+data: {"text": "记录关"}
+
+event: token
+data: {"text": "联。适"}
+
+event: token
+data: {"text": "用的父域"}
+
+event: token
+data: {"text": "包括 "}
+
+event: token
+data: {"text": "Events、Find"}
+
+event: token
+data: {"text": "ings、Inter"}
+
+event: token
+data: {"text": "ventions 类"}
+
+event: token
+data: {"text": "的通用观"}
+
+event: token
+data: {"text": "察类数据"}
+
+event: token
+data: {"text": "集，以及"}
+
+event: token
+data: {"text": " DM "}
+
+event: token
+data: {"text": "和 SV ["}
+
+event: token
+data: {"text": "Source: domains/S"}
+
+event: token
+data: {"text": "UPPQUA"}
+
+event: token
+data: {"text": "L/assumptions"}
+
+event: token
+data: {"text": ".md -- overview]"}
+
+event: token
+data: {"text": " [Source: chapters"}
+
+event: token
+data: {"text": "/ch08_relation"}
+
+event: token
+data: {"text": "ships.md -- 8"}
+
+event: token
+data: {"text": ".4 Relating"}
+
+event: token
+data: {"text": " Non-standard Variable"}
+
+event: token
+data: {"text": " Values to a Parent"}
+
+event: token
+data: {"text": " Domain]。\n\n主"}
+
+event: token
+data: {"text": "要用途和"}
+
+event: token
+data: {"text": "规则："}
+
+event: token
+data: {"text": "\n\n- **一一对"}
+
+event: token
+data: {"text": "应**：每个"}
+
+event: token
+data: {"text": "含 NSV"}
+
+event: token
+data: {"text": " 的域数据"}
+
+event: token
+data: {"text": "集对应一个"}
+
+event: token
+data: {"text": "单独的 S"}
+
+event: token
+data: {"text": "UPP--"}
+
+event: token
+data: {"text": " 数据集，"}
+
+event: token
+data: {"text": "例如 AE"}
+
+event: token
+data: {"text": " 对应 su"}
+
+event: token
+data: {"text": "ppae.xp"}
+
+event: token
+data: {"text": "t。单一 "}
+
+event: token
+data: {"text": "SUPPQ"}
+
+event: token
+data: {"text": "UAL 数"}
+
+event: token
+data: {"text": "据集的做法"}
+
+event: token
+data: {"text": "已在 SD"}
+
+event: token
+data: {"text": "TMIG v"}
+
+event: token
+data: {"text": "3.1 中"}
+
+event: token
+data: {"text": "废弃 ["}
+
+event: token
+data: {"text": "Source: chapters/"}
+
+event: token
+data: {"text": "ch08_relation"}
+
+event: token
+data: {"text": "ships.md -- "}
+
+event: token
+data: {"text": "8.4.2 "}
+
+event: token
+data: {"text": "Submitting Supplem"}
+
+event: token
+data: {"text": "ental Qualifiers"}
+
+event: token
+data: {"text": " in Separate Datas"}
+
+event: token
+data: {"text": "ets]。\n- **记"}
+
+event: token
+data: {"text": "录结构**：每条"}
+
+event: token
+data: {"text": "记录对应一个 "}
+
+event: token
+data: {"text": "NSV/值组合，"}
+
+event: token
+data: {"text": "包含 QNAM、"}
+
+event: token
+data: {"text": "QLABEL、QV"}
+
+event: token
+data: {"text": "AL、QORIG、"}
+
+event: token
+data: {"text": "QEVAL 等列"}
+
+event: token
+data: {"text": "。QVAL "}
+
+event: token
+data: {"text": "为必填，不允"}
+
+event: token
+data: {"text": "许为空 ["}
+
+event: token
+data: {"text": "Source: domains/S"}
+
+event: token
+data: {"text": "UPPQUA"}
+
+event: token
+data: {"text": "L/spec.md"}
+
+event: token
+data: {"text": " -- QVAL]"}
+
+event: token
+data: {"text": "。\n- **记录"}
+
+event: token
+data: {"text": "唯一性**：前六"}
+
+event: token
+data: {"text": "列（STUDYID"}
+
+event: token
+data: {"text": "…QNAM）组"}
+
+event: token
+data: {"text": "合必须唯一。"}
+
+event: token
+data: {"text": "同一事件若"}
+
+event: token
+data: {"text": "有多个评估"}
+
+event: token
+data: {"text": "者的判断，"}
+
+event: token
+data: {"text": "应使用不同"}
+
+event: token
+data: {"text": "的 QNA"}
+
+event: token
+data: {"text": "M，如 \""}
+
+event: token
+data: {"text": "AETRTE"}
+
+event: token
+data: {"text": "MI\" 与"}
+
+event: token
+data: {"text": " \"AETR"}
+
+event: token
+data: {"text": "TEMA\""}
+
+event: token
+data: {"text": " [Source: domains"}
+
+event: token
+data: {"text": "/SUPPQ"}
+
+event: token
+data: {"text": "UAL/"}
+
+event: token
+data: {"text": "assumptions."}
+
+event: token
+data: {"text": "md -- overview"}
+
+event: token
+data: {"text": "]。\n- **"}
+
+event: token
+data: {"text": "主次评估**"}
+
+event: token
+data: {"text": "：主评估放"}
+
+event: token
+data: {"text": "在标准域中"}
+
+event: token
+data: {"text": "，次评估放"}
+
+event: token
+data: {"text": "入 SUP"}
+
+event: token
+data: {"text": "P--，QN"}
+
+event: token
+data: {"text": "AM 在标"}
+
+event: token
+data: {"text": "准变量名后"}
+
+event: token
+data: {"text": "追加 \""}
+
+event: token
+data: {"text": "1\"；若"}
+
+event: token
+data: {"text": "标准变量"}
+
+event: token
+data: {"text": "名已是 "}
+
+event: token
+data: {"text": "8 个字"}
+
+event: token
+data: {"text": "符，则替换"}
+
+event: token
+data: {"text": "最后一个字"}
+
+event: token
+data: {"text": "符为 \"1"}
+
+event: token
+data: {"text": "\"。例如 "}
+
+event: token
+data: {"text": "AERELNS"}
+
+event: token
+data: {"text": " 因已满 "}
+
+event: token
+data: {"text": "8 位，次"}
+
+event: token
+data: {"text": "评估使用 A"}
+
+event: token
+data: {"text": "ERELNS1 "}
+
+event: token
+data: {"text": "[Source: chap"}
+
+event: token
+data: {"text": "ters/ch04_general"}
+
+event: token
+data: {"text": "_assumptions.md"}
+
+event: token
+data: {"text": " -- 4.5."}
+
+event: token
+data: {"text": "4 Evaluators"}
+
+event: token
+data: {"text": " in the Interventions and"}
+
+event: token
+data: {"text": " Events Observation Class"}
+
+event: token
+data: {"text": "es]。\n- **归"}
+
+event: token
+data: {"text": "因数据**：QE"}
+
+event: token
+data: {"text": "VAL 用于标"}
+
+event: token
+data: {"text": "识主观归因的评"}
+
+event: token
+data: {"text": "估者（如 \"S"}
+
+event: token
+data: {"text": "PONSOR\"、"}
+
+event: token
+data: {"text": "\"ADJUDIC"}
+
+event: token
+data: {"text": "ATION COMMITTE"}
+
+event: token
+data: {"text": "E\"）。客观数据"}
+
+event: token
+data: {"text": "的 QEVAL "}
+
+event: token
+data: {"text": "为空 [Source: dom"}
+
+event: token
+data: {"text": "ains/SUPPQU"}
+
+event: token
+data: {"text": "AL/assumptions."}
+
+event: token
+data: {"text": "md -- overview]。"}
+
+event: token
+data: {"text": "\n\n## AE 示例\n\n研"}
+
+event: token
+data: {"text": "究方在 "}
+
+event: token
+data: {"text": "CRF "}
+
+event: token
+data: {"text": "中收集了\""}
+
+event: token
+data: {"text": "其他具有医"}
+
+event: token
+data: {"text": "学重要性的"}
+
+event: token
+data: {"text": "严重不良事"}
+
+event: token
+data: {"text": "件\"，这类"}
+
+event: token
+data: {"text": "分类不在标"}
+
+event: token
+data: {"text": "准 AE "}
+
+event: token
+data: {"text": "变量中，因"}
+
+event: token
+data: {"text": "此放入 S"}
+
+event: token
+data: {"text": "UPPAE"}
+
+event: token
+data: {"text": "。同时"}
+
+event: token
+data: {"text": "，研究"}
+
+event: token
+data: {"text": "方根据"}
+
+event: token
+data: {"text": " AE"}
+
+event: token
+data: {"text": " 数据"}
+
+event: token
+data: {"text": "派生了"}
+
+event: token
+data: {"text": "治疗期"}
+
+event: token
+data: {"text": "突发标志"}
+
+event: token
+data: {"text": "（AETR"}
+
+event: token
+data: {"text": "TEM）"}
+
+event: token
+data: {"text": "。示例数"}
+
+event: token
+data: {"text": "据如下 "}
+
+event: token
+data: {"text": "[Source: domains/"}
+
+event: token
+data: {"text": "SUPPQUA"}
+
+event: token
+data: {"text": "L/examples.md -"}
+
+event: token
+data: {"text": "- Example 1] ["}
+
+event: token
+data: {"text": "Source: chapters/"}
+
+event: token
+data: {"text": "ch08_relationships"}
+
+event: token
+data: {"text": ".md -- 8."}
+
+event: token
+data: {"text": "4.3 SUP"}
+
+event: token
+data: {"text": "P-- Examples]："}
+
+event: token
+data: {"text": "\n\n**suppae.xp"}
+
+event: token
+data: {"text": "t**\n\n| Row | ST"}
+
+event: token
+data: {"text": "UDYID | RDO"}
+
+event: token
+data: {"text": "MAIN | USUB"}
+
+event: token
+data: {"text": "JID | IDVAR"}
+
+event: token
+data: {"text": " | IDVARVAL"}
+
+event: token
+data: {"text": " | QNAM | QL"}
+
+event: token
+data: {"text": "ABEL | QVAL"}
+
+event: token
+data: {"text": " | QORIG | QE"}
+
+event: token
+data: {"text": "VAL |\n|-----"}
+
+event: token
+data: {"text": "|---------|---------|---"}
+
+event: token
+data: {"text": "------|-------|----------|"}
+
+event: token
+data: {"text": "------|--------|------|-"}
+
+event: token
+data: {"text": "------|-------|\n| "}
+
+event: token
+data: {"text": "1 | 1996001 "}
+
+event: token
+data: {"text": "| AE | 99-401"}
+
+event: token
+data: {"text": " | AESEQ |"}
+
+event: token
+data: {"text": " 1 | AESOS"}
+
+event: token
+data: {"text": "P | Other Medically"}
+
+event: token
+data: {"text": " Important SAE | Spont"}
+
+event: token
+data: {"text": "aneous Abortion |"}
+
+event: token
+data: {"text": " CRF | |\n| "}
+
+event: token
+data: {"text": "2 | 1996001 "}
+
+event: token
+data: {"text": "| AE | 99-401"}
+
+event: token
+data: {"text": " | AESEQ |"}
+
+event: token
+data: {"text": " 1 | AETRT"}
+
+event: token
+data: {"text": "EM | Treatment"}
+
+event: token
+data: {"text": " Emergent Flag"}
+
+event: token
+data: {"text": " | N | Derived"}
+
+event: token
+data: {"text": " | SPONSO"}
+
+event: token
+data: {"text": "R |\n\n解读："}
+
+event: token
+data: {"text": "\n\n- Row 1"}
+
+event: token
+data: {"text": "：AESOSP"}
+
+event: token
+data: {"text": " 是 Append"}
+
+event: token
+data: {"text": "ix C1 中的"}
+
+event: token
+data: {"text": "标准 QNA"}
+
+event: token
+data: {"text": "M 代码，用"}
+
+event: token
+data: {"text": "于记录 \""}
+
+event: token
+data: {"text": "Other Medically Important"}
+
+event: token
+data: {"text": " SAE\" 的"}
+
+event: token
+data: {"text": "描述。该记录"}
+
+event: token
+data: {"text": "来自 CRF"}
+
+event: token
+data: {"text": "，是客观数据"}
+
+event: token
+data: {"text": "，因此 QE"}
+
+event: token
+data: {"text": "VAL 为空"}
+
+event: token
+data: {"text": " [Source: dom"}
+
+event: token
+data: {"text": "ains/AE/ass"}
+
+event: token
+data: {"text": "umptions.md -"}
+
+event: token
+data: {"text": "- item_7]。"}
+
+event: token
+data: {"text": "\n- Row 2：A"}
+
+event: token
+data: {"text": "ETRTEM 的"}
+
+event: token
+data: {"text": "值由研究"}
+
+event: token
+data: {"text": "方派生，"}
+
+event: token
+data: {"text": "QEVA"}
+
+event: token
+data: {"text": "L 为 "}
+
+event: token
+data: {"text": "\"SPON"}
+
+event: token
+data: {"text": "SOR\""}
+
+event: token
+data: {"text": "，属于主"}
+
+event: token
+data: {"text": "观归因。"}
+
+event: token
+data: {"text": "\n\n另一个"}
+
+event: token
+data: {"text": "类似场景是"}
+
+event: token
+data: {"text": "采用裁定"}
+
+event: token
+data: {"text": "委员会（ad"}
+
+event: token
+data: {"text": "judication committee"}
+
+event: token
+data: {"text": "）的情况："}
+
+event: token
+data: {"text": "AE 的 "}
+
+event: token
+data: {"text": "AESEV、"}
+
+event: token
+data: {"text": "AEREL "}
+
+event: token
+data: {"text": "由研究者记"}
+
+event: token
+data: {"text": "录在 ae"}
+
+event: token
+data: {"text": ".xpt "}
+
+event: token
+data: {"text": "中，裁定委"}
+
+event: token
+data: {"text": "员会的 AES"}
+
+event: token
+data: {"text": "EV1、AE"}
+
+event: token
+data: {"text": "REL1 则记"}
+
+event: token
+data: {"text": "录在 suppae."}
+
+event: token
+data: {"text": "xpt 中，Q"}
+
+event: token
+data: {"text": "EVAL 为 "}
+
+event: token
+data: {"text": "\"ADJUDIC"}
+
+event: token
+data: {"text": "ATION COMMITT"}
+
+event: token
+data: {"text": "EE\" [Source: ch"}
+
+event: token
+data: {"text": "apters/ch04_general"}
+
+event: token
+data: {"text": "_assumptions.md -"}
+
+event: token
+data: {"text": "- 4.5.4 "}
+
+event: token
+data: {"text": "Evaluators in the"}
+
+event: token
+data: {"text": " Interventions and Events Observ"}
+
+event: token
+data: {"text": "ation Classes]。"}
+
+event: done
+data: {"model_used": "claude-haiku-5-5", "models_used": ["claude-haiku-5-5"], "model_id": "haiku-5-5", "verified": false, "fell_back": false, "usage": {"prompt_tokens": 23767, "completion_tokens": 2158, "total_tokens": 25925}, "web_status": "off", "web_searches_ok": 0, "continue_rounds": 0, "truncated": false, "pdf_trigger": null, "pdf_pages": null, "dossier": null, "quota": {"free_remaining": 9, "free_per_day": 10, "reset_at": "2026-12-24T00:00:00Z", "byok": false}}
+

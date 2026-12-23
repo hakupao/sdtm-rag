@@ -1,0 +1,441 @@
+{
+ "id": "q3",
+ "attempt": 1,
+ "question": "SUPPQUAL 什么情况下使用? 举一个 AE 的例子",
+ "base": "https://sdtm.bojiang.org/",
+ "asked_at": "2026-12-23T03:06:34Z",
+ "info_before": {
+  "top_k": 15,
+  "web_search": false,
+  "selectable_models": [
+   {
+    "id": "haiku-5-5",
+    "label": "Claude Haiku 5.5",
+    "verified": false,
+    "max_output_tokens": 16000
+   }
+  ],
+  "index_fresh": true,
+  "tier": "public",
+  "providers": [
+   {
+    "id": "anthropic",
+    "label": "Anthropic",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-opus-5",
+      "label": "Claude Opus 5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-sonnet-5",
+      "label": "Claude Sonnet 5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     }
+    ]
+   },
+   {
+    "id": "openai",
+    "label": "OpenAI",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "gpt-5.5",
+      "label": "GPT-5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1050000
+      }
+     },
+     {
+      "id": "gpt-5.4-mini",
+      "label": "GPT-5.4 mini",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 272000
+      }
+     }
+    ]
+   },
+   {
+    "id": "gemini",
+    "label": "Google Gemini",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "gemini-3.1-pro-preview",
+      "label": "Gemini 3.1 Pro (preview)",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1048576
+      }
+     },
+     {
+      "id": "gemini-3.5-flash",
+      "label": "Gemini 3.5 Flash",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1048576
+      }
+     }
+    ]
+   },
+   {
+    "id": "deepseek",
+    "label": "DeepSeek",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "deepseek-v4-flash",
+      "label": "DeepSeek V4 Flash",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     }
+    ]
+   },
+   {
+    "id": "qwen",
+    "label": "通义千问 (阿里云百炼)",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "qwen3-max",
+      "label": "Qwen3 Max",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 258048
+      }
+     },
+     {
+      "id": "qwen3.5-plus",
+      "label": "Qwen3.5 Plus",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 991808
+      }
+     }
+    ]
+   },
+   {
+    "id": "kimi",
+    "label": "Kimi (月之暗面)",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "kimi-k3",
+      "label": "Kimi K3",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1048576
+      }
+     }
+    ]
+   },
+   {
+    "id": "glm",
+    "label": "智谱 GLM",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "glm-5.1",
+      "label": "GLM-5.1",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 200000
+      }
+     }
+    ]
+   },
+   {
+    "id": "siliconflow",
+    "label": "硅基流动 SiliconFlow",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "deepseek-ai/DeepSeek-V3.2",
+      "label": "DeepSeek V3.2 (SiliconFlow)",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 163840
+      }
+     }
+    ]
+   }
+  ],
+  "quota": {
+   "free_remaining": 10,
+   "free_per_day": 10,
+   "reset_at": "2026-12-24T00:00:00Z",
+   "byok": false
+  }
+ },
+ "button_wait": "ok",
+ "n_stream_requests": 1,
+ "request_body": {
+  "question": "SUPPQUAL 什么情况下使用? 举一个 AE 的例子",
+  "history": [],
+  "corpus": "auto",
+  "web": false,
+  "dossier": "auto",
+  "model": "haiku-5-5"
+ },
+ "status": 200,
+ "request_failure": null,
+ "finished_at": "2026-12-23T03:06:44Z",
+ "event_counts": {
+  "sources": 1,
+  "token": 277,
+  "done": 1
+ },
+ "answer": "## SUPPQUAL 的使用场景\n\nSDTM 不允许新增变量。当 SDTMIG 标准变量无法容纳研究方自定义的非标准变量（NSV）时，就用 Supplemental Qualifiers 特殊用途数据集（SUPP--）来记录这些值，并通过关键变量与父记录关联。适用的父域包括 Events、Findings、Interventions 类的通用观察类数据集，以及 DM 和 SV [Source: domains/SUPPQUAL/assumptions.md -- overview] [Source: chapters/ch08_relationships.md -- 8.4 Relating Non-standard Variable Values to a Parent Domain]。\n\n主要用途和规则：\n\n- **一一对应**：每个含 NSV 的域数据集对应一个单独的 SUPP-- 数据集，例如 AE 对应 suppae.xpt。单一 SUPPQUAL 数据集的做法已在 SDTMIG v3.1 中废弃 [Source: chapters/ch08_relationships.md -- 8.4.2 Submitting Supplemental Qualifiers in Separate Datasets]。\n- **记录结构**：每条记录对应一个 NSV/值组合，包含 QNAM、QLABEL、QVAL、QORIG、QEVAL 等列。QVAL 为必填，不允许为空 [Source: domains/SUPPQUAL/spec.md -- QVAL]。\n- **记录唯一性**：前六列（STUDYID…QNAM）组合必须唯一。同一事件若有多个评估者的判断，应使用不同的 QNAM，如 \"AETRTEMI\" 与 \"AETRTEMA\" [Source: domains/SUPPQUAL/assumptions.md -- overview]。\n- **主次评估**：主评估放在标准域中，次评估放入 SUPP--，QNAM 在标准变量名后追加 \"1\"；若标准变量名已是 8 个字符，则替换最后一个字符为 \"1\"。例如 AERELNS 因已满 8 位，次评估使用 AERELNS1 [Source: chapters/ch04_general_assumptions.md -- 4.5.4 Evaluators in the Interventions and Events Observation Classes]。\n- **归因数据**：QEVAL 用于标识主观归因的评估者（如 \"SPONSOR\"、\"ADJUDICATION COMMITTEE\"）。客观数据的 QEVAL 为空 [Source: domains/SUPPQUAL/assumptions.md -- overview]。\n\n## AE 示例\n\n研究方在 CRF 中收集了\"其他具有医学重要性的严重不良事件\"，这类分类不在标准 AE 变量中，因此放入 SUPPAE。同时，研究方根据 AE 数据派生了治疗期突发标志（AETRTEM）。示例数据如下 [Source: domains/SUPPQUAL/examples.md -- Example 1] [Source: chapters/ch08_relationships.md -- 8.4.3 SUPP-- Examples]：\n\n**suppae.xpt**\n\n| Row | STUDYID | RDOMAIN | USUBJID | IDVAR | IDVARVAL | QNAM | QLABEL | QVAL | QORIG | QEVAL |\n|-----|---------|---------|---------|-------|----------|------|--------|------|-------|-------|\n| 1 | 1996001 | AE | 99-401 | AESEQ | 1 | AESOSP | Other Medically Important SAE | Spontaneous Abortion | CRF | |\n| 2 | 1996001 | AE | 99-401 | AESEQ | 1 | AETRTEM | Treatment Emergent Flag | N | Derived | SPONSOR |\n\n解读：\n\n- Row 1：AESOSP 是 Appendix C1 中的标准 QNAM 代码，用于记录 \"Other Medically Important SAE\" 的描述。该记录来自 CRF，是客观数据，因此 QEVAL 为空 [Source: domains/AE/assumptions.md -- item_7]。\n- Row 2：AETRTEM 的值由研究方派生，QEVAL 为 \"SPONSOR\"，属于主观归因。\n\n另一个类似场景是采用裁定委员会（adjudication committee）的情况：AE 的 AESEV、AEREL 由研究者记录在 ae.xpt 中，裁定委员会的 AESEV1、AEREL1 则记录在 suppae.xpt 中，QEVAL 为 \"ADJUDICATION COMMITTEE\" [Source: chapters/ch04_general_assumptions.md -- 4.5.4 Evaluators in the Interventions and Events Observation Classes]。",
+ "sources": {
+  "sources": [
+   {
+    "chunk_id": "domains/SUPPQUAL/assumptions.md#0",
+    "source": "domains/SUPPQUAL/assumptions.md",
+    "domain": "SUPPQUAL",
+    "file_type": "assumptions",
+    "section": "overview",
+    "similarity": 1.0,
+    "text_preview": "# SUPPQUAL — Assumptions\n\n> Source text: SDTMIG v3.4 §8.4, §8.4.1, §8.4.2, §8.4.4 (also in chapters/ch08_relationships.md).\n\nThe SDTM does not allow the addition of new variables. Therefore, the Supplemental Qualifiers special-purpose dataset model is used to capture non-standard variables (NSVs) an",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/AE/assumptions.md#1",
+    "source": "domains/AE/assumptions.md",
+    "domain": "AE",
+    "file_type": "assumptions",
+    "section": "item_1",
+    "similarity": 1.0,
+    "text_preview": "1. The Adverse Events dataset includes clinical data describing \"any untoward medical occurrence in a patient or clinical investigation subject administered a pharmaceutical product and which does not necessarily have to have a causal relationship with this treatment\" (ICH E2A). In consultation with",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/SUPPQUAL/spec.md#7",
+    "source": "domains/SUPPQUAL/spec.md",
+    "domain": "SUPPQUAL",
+    "file_type": "spec",
+    "section": "QVAL",
+    "similarity": 0.5234,
+    "text_preview": "### QVAL\n- **Order:** 8\n- **Label:** Data Value\n- **Type:** Char\n- **Controlled Terms:** \n- **Role:** Result Qualifier\n- **Core:** Req\n- **CDISC Notes:** Result of, response to, or value associated with QNAM. A value for this column is required; no records can be in SUPP-- with a null value for QVAL",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/AE/spec.md#20",
+    "source": "domains/AE/spec.md",
+    "domain": "AE",
+    "file_type": "spec",
+    "section": "AEPRESP",
+    "similarity": 0.5461,
+    "text_preview": "### AEPRESP\n- **Order:** 21\n- **Label:** Pre-Specified Adverse Event\n- **Type:** Char\n- **Controlled Terms:** (NY) C66742\n- **Role:** Variable Qualifier\n- **Core:** Perm\n- **CDISC Notes:** A value of \"Y\" indicates that this adverse event was prespecified on the CRF. Values are null for spontaneously",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch04_general_assumptions.md#39",
+    "source": "chapters/ch04_general_assumptions.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "4.5.4 Evaluators in the Interventions and Events Observation Classes",
+    "similarity": 0.6316,
+    "text_preview": "### 4.5.4 Evaluators in the Interventions and Events Observation Classes\n\nBecause observations may originate from more than 1 source (e.g., investigator, independent assessor), observations recorded in the Findings class include the --EVAL qualifier. For the Interventions and Events observation clas",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch08_relationships.md#5",
+    "source": "chapters/ch08_relationships.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "8.4.2 Submitting Supplemental Qualifiers in Separate Datasets",
+    "similarity": 0.615,
+    "text_preview": "### 8.4.2 Submitting Supplemental Qualifiers in Separate Datasets\n\nThere is a one-to-one correspondence between a domain dataset and its Supplemental Qualifier dataset. The single SUPPQUAL dataset option that was introduced in SDTMIG v3.1 was deprecated. The set of supplemental qualifiers for each d",
+    "corpus": null
+   },
+   {
+    "chunk_id": "VARIABLE_INDEX.md#74",
+    "source": "VARIABLE_INDEX.md",
+    "domain": "SUPPQUAL",
+    "file_type": "variable_index",
+    "section": "SUPPQUAL — Supplemental Qualifiers for [domain name] (Relationship)",
+    "similarity": 0.6583,
+    "text_preview": "### SUPPQUAL — Supplemental Qualifiers for [domain name] (Relationship)\n\n| Variable | Label | Type | Role | Core | CT |\n|--------|-------|------|------|------|----|\n| QNAM | Qualifier Variable Name | Char | Topic | Req | — |\n| QLABEL | Qualifier Variable Label | Char | Synonym Qualifier | Req | — |\n",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/AE/assumptions.md#10",
+    "source": "domains/AE/assumptions.md",
+    "domain": "AE",
+    "file_type": "assumptions",
+    "section": "item_10",
+    "similarity": 0.6135,
+    "text_preview": "10. The following qualifiers would not be used in AE: --OCCUR, --STAT, and--REASND. They are the only qualifiers from the SDTM Events class not in the AE domain. They are not permitted because the AE domain contains only records for adverse events that actually occurred. See Assumption 4b for inform",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/AE/assumptions.md#7",
+    "source": "domains/AE/assumptions.md",
+    "domain": "AE",
+    "file_type": "assumptions",
+    "section": "item_7",
+    "similarity": 0.5596,
+    "text_preview": "7. **Other qualifier variables**\n   a. If categories of serious events are collected secondarily to a leading question the values of the variables that capture reasons an event is considered serious (e.g., AESCAN, AESCONG) may be null:\n\n      For example, if \"Serious?\" is answered \"No\", the values f",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/SUPPQUAL/examples.md#0",
+    "source": "domains/SUPPQUAL/examples.md",
+    "domain": "SUPPQUAL",
+    "file_type": "examples",
+    "section": "Example 1",
+    "similarity": 0.6411,
+    "text_preview": "## Example 1\n\nThe 2 rows of suppae.xpt add qualifying information to adverse event data (RDOMAIN = \"AE\"). IDVAR defines the key variable used to link this information to the AE data (AESEQ). IDVARVAL specifies the value of the key variable within the parent AE record to which the SUPPAE record appli",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/AE/assumptions.md#0",
+    "source": "domains/AE/assumptions.md",
+    "domain": "AE",
+    "file_type": "assumptions",
+    "section": "overview",
+    "similarity": 0.5542,
+    "text_preview": "# AE — Assumptions\n\n## §6.2 Models for Events Domains\n\nMost subject-level observations collected during the study should be represented according to one of the 3 SDTM general observation classes. The following domains correspond to the Events class:\n\n- Adverse Events (AE)\n- Biospecimen Events (BE)\n-",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch08_relationships.md#6",
+    "source": "chapters/ch08_relationships.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "8.4.3 SUPP-- Examples",
+    "similarity": 0.6385,
+    "text_preview": "### 8.4.3 SUPP-- Examples\n\nThese examples illustrate how a set of SUPP-- datasets could be used to relate non-standard information to a parent domain.\n\n**Example 1**\n\nThe 2 rows of suppae.xpt add qualifying information to adverse event data (RDOMAIN = \"AE\"). IDVAR defines the key variable used to li",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch08_relationships.md#3",
+    "source": "chapters/ch08_relationships.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "8.3.1 RELREC Dataset Relationship Example",
+    "similarity": 0.5559,
+    "text_preview": "### 8.3.1 RELREC Dataset Relationship Example\n\n**Example 1**\n\nThis example illustrates RELREC records used to represent the relationship between records in 2 datasets that have a one-to-many relationship. Note that because this is a dataset-to-dataset relationship, USUBJID and IDVARVAL are null.\n\nre",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/AE/examples.md#2",
+    "source": "domains/AE/examples.md",
+    "domain": "AE",
+    "file_type": "examples",
+    "section": "Example 3",
+    "similarity": 0.5375,
+    "text_preview": "## Example 3\n\nIn this example, a CRF module that asked whether or not nausea, vomiting, or diarrhea occurred was included in the study only once. In the context of this study, the conditions that occurred were reportable as adverse events. No additional data about these events was collected. No othe",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/FA/examples.md#3",
+    "source": "domains/FA/examples.md",
+    "domain": "FA",
+    "file_type": "examples",
+    "section": "Example 4",
+    "similarity": 0.5277,
+    "text_preview": "## Example 4\n\nIn this example, the occurrence of prespecified adverse events was solicited at every visit and the visit date was used as the date of collection. The data collected meet criterion 3 in Section 6.4.1, When to Use Findings About Events or Interventions; that is, data that indicate the o",
+    "corpus": null
+   }
+  ],
+  "routed_corpus": null,
+  "dossier": null
+ },
+ "done": {
+  "model_used": "claude-haiku-5-5",
+  "models_used": [
+   "claude-haiku-5-5"
+  ],
+  "model_id": "haiku-5-5",
+  "verified": false,
+  "fell_back": false,
+  "usage": {
+   "prompt_tokens": 23767,
+   "completion_tokens": 2158,
+   "total_tokens": 25925
+  },
+  "web_status": "off",
+  "web_searches_ok": 0,
+  "continue_rounds": 0,
+  "truncated": false,
+  "pdf_trigger": null,
+  "pdf_pages": null,
+  "dossier": null,
+  "quota": {
+   "free_remaining": 9,
+   "free_per_day": 10,
+   "reset_at": "2026-12-24T00:00:00Z",
+   "byok": false
+  }
+ },
+ "other_events": [],
+ "outcome": "complete"
+}

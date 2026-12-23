@@ -1,0 +1,441 @@
+{
+ "id": "obs2",
+ "attempt": 1,
+ "question": "--DTC 变量的 ISO 8601 部分日期 (只知道年月) 怎么写?",
+ "base": "https://sdtm.bojiang.org/",
+ "asked_at": "2026-12-23T03:07:33Z",
+ "info_before": {
+  "top_k": 15,
+  "web_search": false,
+  "selectable_models": [
+   {
+    "id": "haiku-5-5",
+    "label": "Claude Haiku 5.5",
+    "verified": false,
+    "max_output_tokens": 16000
+   }
+  ],
+  "index_fresh": true,
+  "tier": "public",
+  "providers": [
+   {
+    "id": "anthropic",
+    "label": "Anthropic",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-opus-5",
+      "label": "Claude Opus 5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "claude-sonnet-5",
+      "label": "Claude Sonnet 5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     }
+    ]
+   },
+   {
+    "id": "openai",
+    "label": "OpenAI",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "gpt-5.5",
+      "label": "GPT-5.5",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1050000
+      }
+     },
+     {
+      "id": "gpt-5.4-mini",
+      "label": "GPT-5.4 mini",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 272000
+      }
+     }
+    ]
+   },
+   {
+    "id": "gemini",
+    "label": "Google Gemini",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "gemini-3.1-pro-preview",
+      "label": "Gemini 3.1 Pro (preview)",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1048576
+      }
+     },
+     {
+      "id": "gemini-3.5-flash",
+      "label": "Gemini 3.5 Flash",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1048576
+      }
+     }
+    ]
+   },
+   {
+    "id": "deepseek",
+    "label": "DeepSeek",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 1000000
+      }
+     },
+     {
+      "id": "deepseek-v4-flash",
+      "label": "DeepSeek V4 Flash",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1000000
+      }
+     }
+    ]
+   },
+   {
+    "id": "qwen",
+    "label": "通义千问 (阿里云百炼)",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "qwen3-max",
+      "label": "Qwen3 Max",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 258048
+      }
+     },
+     {
+      "id": "qwen3.5-plus",
+      "label": "Qwen3.5 Plus",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 991808
+      }
+     }
+    ]
+   },
+   {
+    "id": "kimi",
+    "label": "Kimi (月之暗面)",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "kimi-k3",
+      "label": "Kimi K3",
+      "capabilities": {
+       "tools": true,
+       "vision": true,
+       "context_tokens": 1048576
+      }
+     }
+    ]
+   },
+   {
+    "id": "glm",
+    "label": "智谱 GLM",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "glm-5.1",
+      "label": "GLM-5.1",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 200000
+      }
+     }
+    ]
+   },
+   {
+    "id": "siliconflow",
+    "label": "硅基流动 SiliconFlow",
+    "byok": true,
+    "base_fixed": true,
+    "models": [
+     {
+      "id": "deepseek-ai/DeepSeek-V3.2",
+      "label": "DeepSeek V3.2 (SiliconFlow)",
+      "capabilities": {
+       "tools": true,
+       "vision": false,
+       "context_tokens": 163840
+      }
+     }
+    ]
+   }
+  ],
+  "quota": {
+   "free_remaining": 10,
+   "free_per_day": 10,
+   "reset_at": "2026-12-24T00:00:00Z",
+   "byok": false
+  }
+ },
+ "button_wait": "ok",
+ "n_stream_requests": 1,
+ "request_body": {
+  "question": "--DTC 变量的 ISO 8601 部分日期 (只知道年月) 怎么写?",
+  "history": [],
+  "corpus": "auto",
+  "web": false,
+  "dossier": "auto",
+  "model": "haiku-5-5"
+ },
+ "status": 200,
+ "request_failure": null,
+ "finished_at": "2026-12-23T03:07:40Z",
+ "event_counts": {
+  "sources": 1,
+  "token": 162,
+  "done": 1
+ },
+ "answer": "对于只知道年和月的情况，--DTC 应写成 **`YYYY-MM`**，即对缺失的日和时间部分做右截断，不补写日或时间。\n\n**示例**：原始记录为 \"December, 2003\"（日和时间均未知），ISO 8601 写法为 `2003-12`。[Source: chapters/ch04_general_assumptions.md -- 4.4.2 Date/Time Precision]\n\n**要点**：\n\n1. **右截断规则**：缺失的是末尾的组成部分（日、时、分、秒）时，直接省略，不加占位符。年份为 4 位，月份为 2 位，月份不足两位时前补 0（如 `2003-03`）。[Source: chapters/ch04_general_assumptions.md -- 4.4.1 Formats for Date/Time Variables; 4.4.2 Date/Time Precision]\n2. **不要写成 `2003-12-`、`2003-12-01` 或 `2003-12--`**：`2003-12-01` 会被解读为已知具体日期，改变了数据含义。\n3. **连字符（-）仅用于中间缺失的组成部分**：例如只知道年和日、不知道月时写 `2003---15`。只知道年和月时无需使用连字符。[Source: chapters/ch04_general_assumptions.md -- 4.4.2 Date/Time Precision]\n4. **若需表示不确定区间**，可用 solidus（/）连接起止时间，例如 \"2003 年 1 月至 2003 年 6 月\" 可写为 `2003-01/2003-06`。[Source: chapters/ch04_general_assumptions.md -- 4.4.2 Date/Time Precision]\n5. **不要据此推导 --DY**：知识库补充说明指出，不应使用部分日期推导研究日（--DY）。[Source: chapters/ch04_general_assumptions.md -- 4.4.4 Use of the Study Day Variables]\n\n**变量属性参考**：--DTC 的 Label 为 Date/Time of Collection，Type 为 Char，Role 为 Timing，Controlled Terms 为 ISO 8601 datetime or interval。[Source: model/02_observation_classes.md -- 3.1.5 Timing Variables for All Classes]",
+ "sources": {
+  "sources": [
+   {
+    "chunk_id": "chapters/ch04_general_assumptions.md#26",
+    "source": "chapters/ch04_general_assumptions.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "4.4.2 Date/Time Precision",
+    "similarity": 0.4985,
+    "text_preview": "### 4.4.2 Date/Time Precision\n\nThe concept of representing date/time precision is handled through use of the ISO 8601 standard. According to ISO 8601, precision (also referred to by ISO 8601 as \"completeness\" or \"representations with reduced accuracy\") can be inferred from the presence or absence of",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch04_general_assumptions.md#28",
+    "source": "chapters/ch04_general_assumptions.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "4.4.4 Use of the Study Day Variables",
+    "similarity": 0.4151,
+    "text_preview": "### 4.4.4 Use of the Study Day Variables\n\nThe permissible study day variables (i.e., --DY, --STDY, --ENDY) describe the relative day of the observation starting with the reference date as day 1.\n\nThey are determined by comparing the date portion of the respective date/time variables (--DTC, --STDTC,",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch04_general_assumptions.md#32",
+    "source": "chapters/ch04_general_assumptions.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "4.4.8 Date and Time Reported in a Domain Based on Findings",
+    "similarity": 0.4477,
+    "text_preview": "### 4.4.8 Date and Time Reported in a Domain Based on Findings\n\nWhen the date/time of collection is reported in any domain, the date/time should go into the --DTC field (e.g., EGDTC for Date/Time of ECG). For any domain based on the Findings general observation class (e.g., lab tests based on a spec",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch04_general_assumptions.md#25",
+    "source": "chapters/ch04_general_assumptions.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "4.4.1 Formats for Date/Time Variables",
+    "similarity": 0.5696,
+    "text_preview": "### 4.4.1 Formats for Date/Time Variables\n\nAn SDTM DTC variable may include data that is represented in ISO 8601 format as a complete date/time, a partial date/time, or an incomplete date/time.\n\nThe SDTMIG template uses ISO 8601 for calendar dates and times of day, which are expressed as follows:\n\n`",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/CP/spec.md#55",
+    "source": "domains/CP/spec.md",
+    "domain": "CP",
+    "file_type": "spec",
+    "section": "CPDTC",
+    "similarity": 0.5534,
+    "text_preview": "### CPDTC\n- **Order:** 56\n- **Label:** Date/Time of Collection\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Exp\n- **CDISC Notes:** Date/time of specimen collection represented in ISO 8601 character format.\n\n",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/DS/spec.md#12",
+    "source": "domains/DS/spec.md",
+    "domain": "DS",
+    "file_type": "spec",
+    "section": "DSDTC",
+    "similarity": 0.5425,
+    "text_preview": "### DSDTC\n- **Order:** 13\n- **Label:** Date/Time of Collection\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Perm\n- **CDISC Notes:** Collection date and time of the disposition observation represented in ISO 8601 character format.\n\n",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/SC/spec.md#22",
+    "source": "domains/SC/spec.md",
+    "domain": "SC",
+    "file_type": "spec",
+    "section": "SCDTC",
+    "similarity": 0.5292,
+    "text_preview": "### SCDTC\n- **Order:** 23\n- **Label:** Date/Time of Collection\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Perm\n- **CDISC Notes:** Collection date and time of the subject characteristic represented in ISO 8601 character format.\n\n",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/SS/spec.md#20",
+    "source": "domains/SS/spec.md",
+    "domain": "SS",
+    "file_type": "spec",
+    "section": "SSDTC",
+    "similarity": 0.528,
+    "text_preview": "### SSDTC\n- **Order:** 21\n- **Label:** Date/Time of Assessment\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Exp\n- **CDISC Notes:** Date and time of the subject status assessment represented in ISO 8601 character format.\n\n",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/SR/spec.md#32",
+    "source": "domains/SR/spec.md",
+    "domain": "SR",
+    "file_type": "spec",
+    "section": "SRDTC",
+    "similarity": 0.5167,
+    "text_preview": "### SRDTC\n- **Order:** 33\n- **Label:** Date/Time of Collection\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Exp\n- **CDISC Notes:** Collection date and time of an observation represented in ISO 8601.\n\n",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/ML/spec.md#22",
+    "source": "domains/ML/spec.md",
+    "domain": "ML",
+    "file_type": "spec",
+    "section": "MLDTC",
+    "similarity": 0.5176,
+    "text_preview": "### MLDTC\n- **Order:** 23\n- **Label:** Date/Time of Collection\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Perm\n- **CDISC Notes:** Collection date and time of the meal represented in ISO 8601 character format.\n\n",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/DD/spec.md#10",
+    "source": "domains/DD/spec.md",
+    "domain": "DD",
+    "file_type": "spec",
+    "section": "DDDTC",
+    "similarity": 0.5575,
+    "text_preview": "### DDDTC\n- **Order:** 11\n- **Label:** Date/Time of Collection\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Exp\n- **CDISC Notes:** Date/time of collection of the diagnosis or other death assessment data in ISO 8601 format. This is not necessar",
+    "corpus": null
+   },
+   {
+    "chunk_id": "model/02_observation_classes.md#6",
+    "source": "model/02_observation_classes.md",
+    "domain": null,
+    "file_type": "model",
+    "section": "3.1.5 Timing Variables for All Classes",
+    "similarity": 6.0096,
+    "text_preview": "## 3.1.5 Timing Variables for All Classes\n\nThe following timing variables are available for use in any domain based on one of the 3 general observation classes, except where restricted in the assumptions for the standard domain models in the implementation guides. See Section 3.2, Special-purpose Do",
+    "corpus": null
+   },
+   {
+    "chunk_id": "chapters/ch04_general_assumptions.md#27",
+    "source": "chapters/ch04_general_assumptions.md",
+    "domain": null,
+    "file_type": "chapter",
+    "section": "4.4.3 Intervals of Time and Use of Duration for --DUR Variables",
+    "similarity": 5.9859,
+    "text_preview": "### 4.4.3 Intervals of Time and Use of Duration for --DUR Variables\n\n#### 4.4.3.1 Intervals of Time and Use of Duration\n\nAs defined by ISO 8601, an interval of time is the part of a time axis, limited by 2 time \"instants\" such as the times represented in SDTM by the variables --STDTC and --ENDTC. Th",
+    "corpus": null
+   },
+   {
+    "chunk_id": "domains/DV/spec.md#12",
+    "source": "domains/DV/spec.md",
+    "domain": "DV",
+    "file_type": "spec",
+    "section": "DVSTDTC",
+    "similarity": 0.5479,
+    "text_preview": "### DVSTDTC\n- **Order:** 13\n- **Label:** Start Date/Time of Deviation\n- **Type:** Char\n- **Controlled Terms:** ISO 8601 datetime or interval\n- **Role:** Timing\n- **Core:** Perm\n- **CDISC Notes:** Start date/time of deviation represented in ISO 8601 character format.\n\n",
+    "corpus": null
+   },
+   {
+    "chunk_id": "VARIABLE_INDEX.md#35",
+    "source": "VARIABLE_INDEX.md",
+    "domain": "DM",
+    "file_type": "variable_index",
+    "section": "DM — Demographics (Special-Purpose)",
+    "similarity": 4.8683,
+    "text_preview": "### DM — Demographics (Special-Purpose)\n\n| Variable | Label | Type | Role | Core | CT |\n|--------|-------|------|------|------|----|\n| SUBJID | Subject Identifier for the Study | Char | Topic | Req | — |\n| RFSTDTC | Subject Reference Start Date/Time | DateTime | Record Qualifier | Exp | ISO 8601 dat",
+    "corpus": null
+   }
+  ],
+  "routed_corpus": null,
+  "dossier": null
+ },
+ "done": {
+  "model_used": "claude-haiku-5-5",
+  "models_used": [
+   "claude-haiku-5-5"
+  ],
+  "model_id": "haiku-5-5",
+  "verified": false,
+  "fell_back": false,
+  "usage": {
+   "prompt_tokens": 22027,
+   "completion_tokens": 1133,
+   "total_tokens": 23160
+  },
+  "web_status": "off",
+  "web_searches_ok": 0,
+  "continue_rounds": 0,
+  "truncated": false,
+  "pdf_trigger": null,
+  "pdf_pages": null,
+  "dossier": null,
+  "quota": {
+   "free_remaining": 9,
+   "free_per_day": 10,
+   "reset_at": "2026-12-24T00:00:00Z",
+   "byok": false
+  }
+ },
+ "other_events": [],
+ "outcome": "complete"
+}

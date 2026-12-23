@@ -1,0 +1,199 @@
+{
+ "title": "SDTM Pedia 问答",
+ "lang": "zh",
+ "turns": 2,
+ "cards": 15,
+ "chips": [
+  "模型：Claude Haiku 5.5 ⚠未验证"
+ ],
+ "answer_text": "AESER 与 AESEV 的区别\n\n两者都是 AE 域中的 Record Qualifier，但回答的问题不同：AESER 判断事件是否严重（法规意义上的 seriousness），AESEV 描述事件的严重程度或强度（severity/intensity）。 严重不等于严重程度高，两者相互独立。\n\n属性\tAESER\tAESEV\nLabel\tSerious Event\tSeverity/Intensity\nType\tChar\tChar\nRole\tRecord Qualifier\tRecord Qualifier\nCore\tExp\tPerm\nControlled Terms\t(NY) C66742\t(AESEV) C66769\n取值\t\"Y\" / \"N\"\tMILD / MODERATE / SEVERE 等\n\n1. 概念不同\n\nAESER 是事件是否满足严重不良事件判定标准的 Y/N 标志，CDISC Notes 明确写明 \"Is this a serious event? Valid values are \"Y\" and \"N\".\"\nAESEV 描述事件的严重程度，示例值为 \"MILD\"、\"MODERATE\"、\"SEVERE\"。\n\n2. 受控术语不同\n\nAESER 使用 Yes/No 响应类 codelist C66742（No Yes Response）。\nAESEV 使用 codelist C66769（Severity/Intensity Scale for Adverse Events），该 codelist 非 extensible。其取值为 MILD（C41338）、MODERATE（C41339）、SEVERE（C41340）。\n\n3. 与其他变量的关系\n\nAESER 与各严重性分类变量相关，如 AESDTH、AESHOSP、AESLIFE 等。若 CRF 先问 \"Serious?\" 再逐项勾选，只有回答 \"Yes\" 时才需至少有一个分类变量为 \"Y\"。\nAESEV 在使用 CTCAE 等标准毒性分级的研究中可能被 AETOXGR 替代。通常 AESEV 与 AETOXGR 二者只填其一，若两者都需要填写，需通过 Define-XML 的 external codelist 说明所用词典及版本。\n\n4. 实例说明两者独立 在 AE 示例中，第 1 行 AESEV 为 SEVERE 而 AESER 为 \"N\"；第 3 行 AESER 为 \"Y\" 而 AESEV 为 MODERATE。这说明严重程度高的事件不一定是严重事件，反之亦然。",
+ "stored": {
+  "conversations": [
+   {
+    "id": "mxzjw2oomfdjdd",
+    "title": "AE 域中 AESER 与 AESEV 的区别是什么?",
+    "createdAt": 1797995152536,
+    "messages": [
+     {
+      "role": "user",
+      "content": "AE 域中 AESER 与 AESEV 的区别是什么?"
+     },
+     {
+      "role": "assistant",
+      "content": "## AESER 与 AESEV 的区别\n\n两者都是 AE 域中的 Record Qualifier，但回答的问题不同：**AESER 判断事件是否严重（法规意义上的 seriousness），AESEV 描述事件的严重程度或强度（severity/intensity）。** 严重不等于严重程度高，两者相互独立。\n\n| 属性 | AESER | AESEV |\n|---|---|---|\n| Label | Serious Event | Severity/Intensity |\n| Type | Char | Char |\n| Role | Record Qualifier | Record Qualifier |\n| Core | Exp | Perm |\n| Controlled Terms | (NY) C66742 | (AESEV) C66769 |\n| 取值 | \"Y\" / \"N\" | MILD / MODERATE / SEVERE 等 |\n\n[Source: domains/AE/spec.md -- AESER]\n[Source: domains/AE/spec.md -- AESEV]\n\n**1. 概念不同**\n- AESER 是事件是否满足严重不良事件判定标准的 Y/N 标志，CDISC Notes 明确写明 \"Is this a serious event? Valid values are \"Y\" and \"N\".\" [Source: domains/AE/spec.md -- AESER]\n- AESEV 描述事件的严重程度，示例值为 \"MILD\"、\"MODERATE\"、\"SEVERE\"。[Source: domains/AE/spec.md -- AESEV]\n\n**2. 受控术语不同**\n- AESER 使用 Yes/No 响应类 codelist C66742（No Yes Response）。[Source: terminology/core/ae.md 及 domains/AE/spec.md Controlled Terminology 段]\n- AESEV 使用 codelist C66769（Severity/Intensity Scale for Adverse Events），该 codelist 非 extensible。其取值为 MILD（C41338）、MODERATE（C41339）、SEVERE（C41340）。[Source: terminology/core/ae.md -- Severity/Intensity Scale for Adverse Events (C66769)]\n\n**3. 与其他变量的关系**\n- AESER 与各严重性分类变量相关，如 AESDTH、AESHOSP、AESLIFE 等。若 CRF 先问 \"Serious?\" 再逐项勾选，只有回答 \"Yes\" 时才需至少有一个分类变量为 \"Y\"。[Source: domains/AE/assumptions.md -- item_7]\n- AESEV 在使用 CTCAE 等标准毒性分级的研究中可能被 AETOXGR 替代。通常 AESEV 与 AETOXGR 二者只填其一，若两者都需要填写，需通过 Define-XML 的 external codelist 说明所用词典及版本。[Source: domains/AE/assumptions.md -- item_7d]\n\n**4. 实例说明两者独立**\n在 AE 示例中，第 1 行 AESEV 为 SEVERE 而 AESER 为 \"N\"；第 3 行 AESER 为 \"Y\" 而 AESEV 为 MODERATE。这说明严重程度高的事件不一定是严重事件，反之亦然。[Source: domains/AE/examples.md -- Example 1]",
+      "sources": [
+       {
+        "chunk_id": "domains/AE/spec.md#27",
+        "source": "domains/AE/spec.md",
+        "domain": "AE",
+        "file_type": "spec",
+        "section": "AESER",
+        "similarity": 1,
+        "text_preview": "### AESER\n- **Order:** 28\n- **Label:** Serious Event\n- **Type:** Char\n- **Controlled Terms:** (NY) C66742\n- **Role:** Record Qualifier\n- **Core:** Exp\n- **CDISC Notes:** Is this a serious event? Valid values are \"Y\" and \"N\".\n\n",
+        "corpus": null
+       },
+       {
+        "chunk_id": "domains/AE/spec.md#26",
+        "source": "domains/AE/spec.md",
+        "domain": "AE",
+        "file_type": "spec",
+        "section": "AESEV",
+        "similarity": 1,
+        "text_preview": "### AESEV\n- **Order:** 27\n- **Label:** Severity/Intensity\n- **Type:** Char\n- **Controlled Terms:** (AESEV) C66769\n- **Role:** Record Qualifier\n- **Core:** Perm\n- **CDISC Notes:** The severity or intensity of the event. Examples: \"MILD\", \"MODERATE\", \"SEVERE\".\n\n",
+        "corpus": null
+       },
+       {
+        "chunk_id": "domains/AE/spec.md#19",
+        "source": "domains/AE/spec.md",
+        "domain": "AE",
+        "file_type": "spec",
+        "section": "AESCAT",
+        "similarity": 0.5969,
+        "text_preview": "### AESCAT\n- **Order:** 20\n- **Label:** Subcategory for Adverse Event\n- **Type:** Char\n- **Controlled Terms:** *\n- **Role:** Grouping Qualifier\n- **Core:** Perm\n- **CDISC Notes:** A further categorization of adverse event. Example: \"NEUROLOGIC\".\n\n",
+        "corpus": null
+       },
+       {
+        "chunk_id": "domains/AE/spec.md#60",
+        "source": "domains/AE/spec.md",
+        "domain": "AE",
+        "file_type": "spec",
+        "section": "Controlled Terminology",
+        "similarity": 0.586,
+        "text_preview": "### Controlled Terminology\n- [Device Events Action Taken with Device (C111110)](../../terminology/core/ae.md) — AEACNDEV\n- [Relation to Reference Period (C66728)](../../terminology/core/general_part4.md) — AEENRF, AEENRTPT\n- [No Yes Response (C66742)](../../terminology/core/general_part4.md) — AEPRE",
+        "corpus": null
+       },
+       {
+        "chunk_id": "domains/AE/examples.md#0",
+        "source": "domains/AE/examples.md",
+        "domain": "AE",
+        "file_type": "examples",
+        "section": "Example 1",
+        "similarity": 0.58,
+        "text_preview": "## Example 1\n\nThis example illustrates data from an AE CRF that collected AE terms as free text. AEs were coded using MedDRA, and the sponsor’s procedures include the possibility of modifying the reported term to aid in coding. The CRF was structured so that seriousness category variables (e.g., AES",
+        "corpus": null
+       },
+       {
+        "chunk_id": "VARIABLE_INDEX.md#24",
+        "source": "VARIABLE_INDEX.md",
+        "domain": "AE",
+        "file_type": "variable_index",
+        "section": "AE — Adverse Events (Events)",
+        "similarity": 0.6061,
+        "text_preview": "### AE — Adverse Events (Events)\n\n| Variable | Label | Type | Role | Core | CT |\n|--------|-------|------|------|------|----|\n| AESEQ | Sequence Number | Num | Identifier | Req | — |\n| AEGRPID | Group ID | Char | Identifier | Perm | — |\n| AEREFID | Reference ID | Char | Identifier | Perm | — |\n| AES",
+        "corpus": null
+       },
+       {
+        "chunk_id": "domains/AE/assumptions.md#1",
+        "source": "domains/AE/assumptions.md",
+        "domain": "AE",
+        "file_type": "assumptions",
+        "section": "item_1",
+        "similarity": 0.6121,
+        "text_preview": "1. The Adverse Events dataset includes clinical data describing \"any untoward medical occurrence in a patient or clinical investigation subject administered a pharmaceutical product and which does not necessarily have to have a causal relationship with this treatment\" (ICH E2A). In consultation with",
+        "corpus": null
+       },
+       {
+        "chunk_id": "terminology/core/ae.md#3",
+        "source": "terminology/core/ae.md",
+        "domain": null,
+        "file_type": "terminology",
+        "section": "Severity/Intensity Scale for Adverse Events",
+        "similarity": 0.5512,
+        "text_preview": "Used by variable(s): AE.AESEV.\n\n## Severity/Intensity Scale for Adverse Events (C66769)\n\nExtensible: No\n\n| Code | CDISC Submission Value | CDISC Synonym(s) | CDISC Definition |\n|------|----------------------|-------------------|------------------|\n| C41338 | MILD | 1; Grade 1 | A type of adverse eve",
+        "corpus": null
+       },
+       {
+        "chunk_id": "domains/FA/examples.md#5",
+        "source": "domains/FA/examples.md",
+        "domain": "FA",
+        "file_type": "examples",
+        "section": "Example 6",
+        "similarity": 0.5658,
+        "text_preview": "## Example 6\n\nIn this example, the sponsor's definition of \"event\" meant that 1 record would be created for each adverse event, covering it from start to finish (see Section 6.2.1, Adverse Events, assumption 6.4). The AE module also collected information about severity at each visit.\n\nA paper CRF to",
+        "corpus": null
+       },
+       {
+        "chunk_id": "domains/AE/examples.md#3",
+        "source": "domains/AE/examples.md",
+        "domain": "AE",
+        "file_type": "examples",
+        "section": "Example 4",
+        "similarity": 0.5443,
+        "text_preview": "## Example 4\n\nIn this example, the investigator was instructed to create a new AE record each time the severity of an adverse event changed. The sponsor used AEGRPID to identify the group of records related to a single event for a subject.\n\n**Row 1:** Shows an adverse event of nausea, for which seve",
+        "corpus": null
+       },
+       {
+        "chunk_id": "domains/AE/assumptions.md#7",
+        "source": "domains/AE/assumptions.md",
+        "domain": "AE",
+        "file_type": "assumptions",
+        "section": "item_7",
+        "similarity": 0.5398,
+        "text_preview": "7. **Other qualifier variables**\n   a. If categories of serious events are collected secondarily to a leading question the values of the variables that capture reasons an event is considered serious (e.g., AESCAN, AESCONG) may be null:\n\n      For example, if \"Serious?\" is answered \"No\", the values f",
+        "corpus": null
+       },
+       {
+        "chunk_id": "domains/AE/assumptions.md#10",
+        "source": "domains/AE/assumptions.md",
+        "domain": "AE",
+        "file_type": "assumptions",
+        "section": "item_10",
+        "similarity": 0.5986,
+        "text_preview": "10. The following qualifiers would not be used in AE: --OCCUR, --STAT, and--REASND. They are the only qualifiers from the SDTM Events class not in the AE domain. They are not permitted because the AE domain contains only records for adverse events that actually occurred. See Assumption 4b for inform",
+        "corpus": null
+       },
+       {
+        "chunk_id": "domains/AE/assumptions.md#0",
+        "source": "domains/AE/assumptions.md",
+        "domain": "AE",
+        "file_type": "assumptions",
+        "section": "overview",
+        "similarity": 0.5524,
+        "text_preview": "# AE — Assumptions\n\n## §6.2 Models for Events Domains\n\nMost subject-level observations collected during the study should be represented according to one of the 3 SDTM general observation classes. The following domains correspond to the Events class:\n\n- Adverse Events (AE)\n- Biospecimen Events (BE)\n-",
+        "corpus": null
+       },
+       {
+        "chunk_id": "domains/CE/assumptions.md#1",
+        "source": "domains/CE/assumptions.md",
+        "domain": "CE",
+        "file_type": "assumptions",
+        "section": "item_1",
+        "similarity": 0.5472,
+        "text_preview": "1. The determination of events to be considered clinical events versus adverse events should be done carefully and with reference to regulatory guidelines or consultation with a regulatory review division. Events of clinical interest as defined by the protocol that are not considered AEs should be r",
+        "corpus": null
+       },
+       {
+        "chunk_id": "domains/AE/assumptions.md#4",
+        "source": "domains/AE/assumptions.md",
+        "domain": "AE",
+        "file_type": "assumptions",
+        "section": "item_4",
+        "similarity": 0.5393,
+        "text_preview": "4. **Prespecified terms; presence or absence of events**\n   a. Adverse events are generally collected in 2 different ways, either by recording free text or using a prespecified list of terms. In the latter case, the solicitation of information on specific adverse events may affect the frequency at w",
+        "corpus": null
+       }
+      ],
+      "routedCorpus": null,
+      "webStatus": "off",
+      "webSearchesOk": 0,
+      "modelId": "haiku-5-5",
+      "verified": false,
+      "modelsUsed": [
+       "claude-haiku-5-5"
+      ],
+      "fellBack": false,
+      "continueRounds": 0,
+      "truncated": false,
+      "pdfPages": null,
+      "pdfTrigger": null,
+      "dossier": null,
+      "grounding": null,
+      "firstAnswer": null
+     }
+    ]
+   }
+  ],
+  "currentId": "mxzjw2oomfdjdd"
+ },
+ "errors": []
+}
