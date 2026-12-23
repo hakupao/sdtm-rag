@@ -105,8 +105,9 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
      HSTS 只是这个级别包含的几项之一，各项见下文「公开实例与隧道」）；
      公开网络 `sdtm-rag-public` 的子网必须是 compose 里写定的那个（不是就先做网络重建，见
      `docs/plans/P3_4_tunnel_drill.md` 第 2 步）；网络隔离核对（公开网络里的一次性容器连不上内网、默认网桥上的对照容器
-     连得上，由 `deploy/public-net/isolation_probe.py judge` 判定；目标清单只有一份，在
-     `deploy/public-net/isolation_targets.env`，workflow 在步骤里读它，演练第 3 步和开机探测读的也是它）。
+     连得上，由 `deploy/public-net/isolation_probe.py judge` 判定；目标清单在 `sdtm-rag.yml` 的
+     `ISOLATION_LAN` / `ISOLATION_EGRESS`，演练第 3 步和开机探测读的 `deploy/public-net/isolation_targets.env` 是同样的两行值；
+     改目标时两处一起改，不一致时 `tests/test_workflow_conditions.py` 会变红）。
    - 再用新镜像起一个**临时容器**验收：数据是公开数据根的副本（放在数据根的上一级 `kbsync_accept_<ts>/`，只含 chroma 和
      meta，不含 `quota.sqlite`；有过闸候选要换入时用候选的副本），另一个 compose 项目，**没有网络**（`network_mode: none`，
      不加入公开网络）、无端口；环境变量照抄 compose。验收项：健康、档位 = public、内部接口关闭、`check_index_freshness`、
@@ -184,7 +185,7 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
 | 全局限流 | 每个访客 IP 每分钟 60 个请求、突发 20；不计 `/`、`/static/*`、`/api/health`。三个 `SDTM_RAG_RATE_LIMIT_*` 键写在公开实例的 `environment` | `container/compose.public.yml` |
 | 隧道 token | 虚拟机内 `/opt/sdtm-rag-public/cloudflared/tunnel-token`（属主 `65532:65532`，权限 `400`；所在目录 `root` `700`） | 手工放置（2026-11-29 由协调方代主人经管道写入） |
 | 隔离规则 | nft 表 `inet sdtm_rag_public_isolation`，由 systemd 单元在 docker 之前装入；另有每分钟一次的巡检 | `public-net/isolation.nft`、`public-net/sdtm-rag-public-isolation*.{service,timer}` |
-| 隔离探测的目标 | 内网目标 7 个、外网目标 3 个；部署预检、开机探测、人工探测共用这一份 | `public-net/isolation_targets.env` |
+| 隔离探测的目标 | 内网目标 7 个、外网目标 3 个；开机探测和人工探测读这个文件，部署预检用 `sdtm-rag.yml` 里同样的两行值（测试钉住两处相同） | `public-net/isolation_targets.env` |
 | 开机探测（**尚未装到虚拟机**） | 每次开机 2 分钟后自动跑一次效果探测，结果是 journal 里的一行；确认泄漏时停连接器，无结论只记「未验证」 | `public-net/boot_probe.py`、`public-net/sdtm-rag-public-boot-probe.{service,timer}`；`docs/design/DESIGN_boot_isolation_probe.md` |
 
 子网、连接器地址、可信代理、规则里的网段和网桥名是同一组事实，改一处必须同时改其余几处（`tests/test_deploy_public_tunnel.py` 逐处核对）。

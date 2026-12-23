@@ -131,8 +131,8 @@ VM "docker ps -a --filter name=sdtm-rag-public-api --format '{{.Names}} {{.Statu
 这一步的顺序是有意的：先在**没装规则**时跑一遍，证明公开网络里的容器确实连得上内网（探测本身有效），
 再装规则跑一遍，证明连不上了。只跑后一遍的话，「连不上」也可能是目标本来就没在听。
 
-探测目标（都是只做一次 TCP 连接）只有一份清单：`deploy/public-net/isolation_targets.env`。部署预检（`sdtm-rag.yml` 的 `deploy_public`）
-和开机探测（`deploy/public-net/boot_probe.py`）读的也是它。在仓库根目录执行下面三行，得到本文各步用的 `$LAN` 和 `$NET`
+探测目标（都是只做一次 TCP 连接）的清单在 `deploy/public-net/isolation_targets.env`，开机探测（`deploy/public-net/boot_probe.py`）读的也是它；
+部署预检（`sdtm-rag.yml` 的 `deploy_public`）用工作流里同样的两行值，两处由测试钉住逐字相同。在仓库根目录执行下面三行，得到本文各步用的 `$LAN` 和 `$NET`
 （bash、zsh、sh 都可以；2026-12-22 之前这里直接写着两行目标，现在不再另写一遍）：
 
 ```bash
@@ -158,7 +158,7 @@ python3 deploy/public-net/isolation_probe.py judge --isolated $OUT/before.json -
 并且有一行「隔离侧源地址 10.201.8.x 在 10.201.8.0/24 里」。如果 3b 不是 FAIL，说明探测没有测到东西，先查原因，不要往下装规则。
 
 看一眼 `before.json`：哪个内网目标在这时就是 `timeout`（比如被 docker 自己的跨网络规则挡了），就把它从清单文件的 `ISOLATION_LAN` 里去掉
-（改的是那一份清单，部署预检随之变化；开机探测装在虚拟机上的副本要重装，见 `docs/design/DESIGN_boot_isolation_probe.md`），
+（同时改 `sdtm-rag.yml` 里 `ISOLATION_LAN` 那一行，两处不一致时测试会变红；开机探测装在虚拟机上的副本要重装，见 `docs/design/DESIGN_boot_isolation_probe.md`），
 重新取 `$LAN`，重跑 3a 和 3b。留着它的话，3d 会因为它判「无结论」—— 装之前就连不上的目标，证明不了是这套规则挡的。
 
 ```bash

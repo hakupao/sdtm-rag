@@ -29,7 +29,7 @@ SERVICE = NET_DIR / "sdtm-rag-public-boot-probe.service"
 TIMER = NET_DIR / "sdtm-rag-public-boot-probe.timer"
 INSTALL_DIR = "/usr/local/lib/sdtm-rag-public-boot-probe"
 
-# 清单的绝对值 (原先钉在 workflow 的 ISOLATION_LAN / ISOLATION_EGRESS 上, 2026-12-22 随清单搬到这里)
+# 清单的绝对值 (workflow 里那两行字面值与清单文件相等, 由 tests/test_workflow_conditions.py 钉住)
 LAN = ["10.201.8.1:22", "192.168.5.15:22", "192.168.5.15:8000", "192.168.5.2:22", "192.168.64.1:22",
        "192.168.100.58:443", "172.22.0.1:22"]
 EGRESS = ["api.anthropic.com:443", "api.openai.com:443", "region1.v2.argotunnel.com:7844"]
@@ -98,7 +98,7 @@ def test_targets_file_holds_the_pinned_lists(bp):
 
 
 def test_targets_file_reads_the_same_from_a_shell(bp):
-    """workflow 和演练文档用 sh 的 `.` 读它: 必须与 Python 读到的逐字相同。"""
+    """演练文档用 sh 的 `.` 读它: 必须与 Python 读到的逐字相同。"""
     r = subprocess.run(["/bin/sh", "-c", f'. "{TARGETS}"; printf "%s\\n%s\\n" "$ISOLATION_LAN" "$ISOLATION_EGRESS"'],
                        capture_output=True, text=True, env={"PATH": "/usr/bin:/bin"})
     assert r.returncode == 0 and r.stderr == "", r.stderr
