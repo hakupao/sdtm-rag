@@ -1,0 +1,20 @@
+# 2c32566 (最终), 旧知识库: rc [0,0,0,0] 4204 passed / 60 skipped / 3 deselected, 89s; node 166 pass / 0 fail
+
+# e2a0a33 (最终), 旧知识库: rc [0,0,0,0] 4203 passed / 60 skipped / 3 deselected, 85s
+1098 passed, 13 skipped
+891 passed, 21 skipped
+1025 passed, 25 skipped
+1189 passed, 1 skipped
+
+# 干净克隆 (47c9128), CI 同款 pytest 分 4 片: python3 shard_pytest.py <克隆> <日志目录> 4
+rc [0,0,0,0] 4200 passed / 60 skipped / 3 deselected
+1146 passed, 1 deselected, 7 warnings in 27.53s
+871 passed, 14 skipped, 1 deselected, 12 warnings in 87.96s (0:01:27)
+1070 passed, 36 skipped, 8 warnings in 46.13s
+1113 passed, 10 skipped, 1 deselected, 12 warnings in 69.00s (0:01:09)
+# 同一份克隆换成新知识库
+1146 passed, 1 deselected, 7 warnings in 32.47s
+871 passed, 14 skipped, 1 deselected, 12 warnings in 91.89s (0:01:31)
+1070 passed, 36 skipped, 8 warnings in 55.74s
+1113 passed, 10 skipped, 1 deselected, 12 warnings in 71.73s (0:01:11)
+# node --test webchat/tests/*.test.mjs: 166 pass / 0 fail

@@ -21,6 +21,7 @@ from server.rag import RAGEngine
 W, prof, mode, qset, out, cache_p = Path(sys.argv[1]), *sys.argv[2:5], Path(sys.argv[5]), Path(sys.argv[6])
 assert (prof == "pub") == (s.instance == "public")
 cache = json.loads(cache_p.read_text()) if cache_p.exists() else {}
+n_cached = len(cache)
 _orig = RAGEngine._embed_query
 
 
@@ -36,7 +37,7 @@ RAGEngine._embed_query = _emb
 
 class Exact:
     """collection 的替身: 只换 query, 其余原样转发。"""
-    def __init__(self, col):
+    def __init__(self, col, base=None):
         self._c, self._w = col, {}
         g = col.get(include=["embeddings", "documents", "metadatas"])
         order = np.argsort(np.array(g["ids"]))
@@ -44,6 +45,11 @@ class Exact:
         self.docs, self.metas = [g["documents"][i] for i in order], [g["metadatas"][i] for i in order]
         e = np.asarray(g["embeddings"], dtype=np.float64)[order]
         self.e = e / np.linalg.norm(e, axis=1, keepdims=True)
+        if base is not None:  # 正文没变的块换回旧库的向量, 去掉「同一段正文重新算向量」的波动, 只留内容改动的作用
+            at = {x: i for i, x in enumerate(base.ids)}
+            same = [(i, at[x]) for i, x in enumerate(self.ids) if x in at and base.docs[at[x]] == self.docs[i]]
+            self.e[[i for i, _ in same]] = base.e[[j for _, j in same]]
+            print("沿用旧向量的块", len(same), "/", len(self.ids))
 
     def __getattr__(self, a):
         return getattr(self._c, a)
@@ -73,7 +79,7 @@ if (W / "D_ctl/chroma/.ctl_done").exists():
 assert len(metas) == 1 and hashlib.sha256(s.meta_path.read_bytes()).hexdigest() in metas, "meta.yaml 不同, 不能同进程比"
 
 
-def engine(chroma, kb):
+def engine(chroma, kb, base=None):
     kb = kb / "knowledge_base"
     exp = build_expander(SimpleNamespace(kb_root=kb, meta_path=s.meta_path)) if s.domain_expand_enabled else None
     common = dict(chroma_dir=chroma, embedding_model=s.embedding_model, top_k=s.top_k, domain_definition_seat=s.domain_definition_seat_enabled,
@@ -89,11 +95,17 @@ def engine(chroma, kb):
                       prompt_guardrail_enabled=s.prompt_guardrail_enabled, web_search_enabled=s.web_search_enabled, **common)
         assert r.spec_seat_by_ask and r.generic_var_usage_inject and r._structured_lookup is not None
     if mode == "exact":
-        r.collection = Exact(r.collection)
+        r.collection = Exact(r.collection, base)
     return r
 
 
 R = {a: engine(*v) for a, v in arms.items()}
+if mode == "exact" and qset != "study":
+    arms["pure"] = arms["new"]
+    R["pure"] = engine(*arms["new"], base=R["old"].collection)
+    if (W / "D_rev/.done").exists():     # 变量索引还原成旧版、其余 5 个文件是新版, 同样沿用旧向量
+        arms["purerev"] = (W / "D_rev/chroma", W / "kb_rev")
+        R["purerev"] = engine(*arms["purerev"], base=R["old"].collection)
 if qset != "study":
     prompts = {a: r.system_prompt for a, r in R.items()}
     assert prompts["old"] != prompts["new"], "系统提示词相同: 两臂读了同一份知识库"
@@ -118,7 +130,8 @@ for q in qs:
                                                     retrieved_sections=[c.section for c in ch])[0], 4)
         row["arms"][a] = x
     rows[q["id"]] = row
-cache_p.write_text(json.dumps(cache))
+if len(cache) > n_cached:  # 缓存已满的趟次不写, 可以并行
+    cache_p.write_text(json.dumps(cache))
 out.write_text(json.dumps({"profile": prof, "mode": mode, "qset": qset, "rows": rows}, ensure_ascii=False))
 ids = lambda k, a, n: [t[0] for t in rows[k]["arms"][a]["top"][:n]]  # noqa: E731
 for b in [a for a in arms if a != "old"]:

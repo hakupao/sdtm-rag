@@ -1,0 +1,7 @@
+{
+  "unit": "15_kb_next_pregate",
+  "status": "本地完成, 等协调方裁定; 没有推送、合并或部署",
+  "commits": {"prereg": "cb0470c", "part2_restore": "30552bd", "part2_strict_parse": "47c9128", "part2_review_fixes": "e2a0a33, 2c32566"},
+  "verdict": {"J1": "PASS", "J2": "CDISC PASS; study 1 题字面不通过 (近似检索波动, 旧库自己也掉)", "J3": "PASS", "J4": "PASS", "J5": "PASS"},
+  "next_step": "协调方: 裁定 J2 的 study 一条; 定要不要带第 2 部分的四个提交; 知识库打 tag 后按 REPORT.md 第 7 节发版"
+}

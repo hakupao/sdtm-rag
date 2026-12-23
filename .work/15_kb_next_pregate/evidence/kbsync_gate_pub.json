@@ -1,0 +1,1 @@
+{"fingerprint": "433b329d815ab90d2837bc7a1507a9f34d94ad8739cec729f1f9facd75befcc1", "timestamp": "20261223T051839Z", "max_regressions": 1, "min_questions": 140, "min_avg": 0.95, "ref": "local-pregate", "n_questions": 140, "baseline_full": 138, "candidate_full": 138, "candidate_avg": 0.9917, "regressed_ids": [], "improved_ids": [], "verdict": "PASS", "reason": null}
