@@ -819,6 +819,8 @@ def test_ignore_signals_covers_both_term_and_int():
             "sys.dont_write_bytecode = True\n"
             f"spec = importlib.util.spec_from_file_location('bp', {str(SCRIPT)!r})\n"
             "m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\n"
+            # 先复位: 从后台 (sh 的 &) 或 nohup 里跑测试时, SIGINT 继承来就是「忽略」, 不复位的话漏屏蔽它也是绿的
+            "for s in (signal.SIGTERM, signal.SIGINT): signal.signal(s, signal.SIG_DFL)\n"
             "m.ignore_signals()\n"
             "print(signal.getsignal(signal.SIGTERM) is signal.SIG_IGN, signal.getsignal(signal.SIGINT) is signal.SIG_IGN)\n")
     r = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=30)
