@@ -11,7 +11,7 @@
 
 [![Q&A site](https://img.shields.io/badge/Q%26A_site-sdtm.bojiang.org-4f46e5?style=flat-square)](https://sdtm.bojiang.org)
 [![Knowledge base site](https://img.shields.io/badge/Knowledge_base-sdtm.bojiangz.com-0891b2?style=flat-square)](https://sdtm.bojiangz.com)
-[![KB release](https://img.shields.io/badge/KB-kb--2026.11.28-0891b2?style=flat-square)](https://github.com/hakupao/sdtm-pedia/tree/kb-2026.11.28)
+[![KB release](https://img.shields.io/badge/KB-kb--2026.12.23-0891b2?style=flat-square)](https://github.com/hakupao/sdtm-pedia/tree/kb-2026.12.23)
 [![Python](https://img.shields.io/badge/Python-%E2%89%A53.11-0f172a?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![Stack](https://img.shields.io/badge/Stack-FastAPI_%C2%B7_Chroma_%C2%B7_BM25-0f172a?style=flat-square&logo=fastapi&logoColor=white)](docs/architecture.md)
 [![UI](https://img.shields.io/badge/UI-%E4%B8%AD%E6%96%87_%7C_English_%7C_%E6%97%A5%E6%9C%AC%E8%AA%9E-0f172a?style=flat-square)](https://sdtm.bojiang.org)
@@ -27,7 +27,7 @@
 
 **sdtm-rag** is a retrieval-augmented question-answering service for CDISC SDTM (Study Data Tabulation Model). Questions may be asked in any language; answers are given in the same language, and every answer lists the knowledge-base sources it retrieved, each linked to the corresponding knowledge-base file.
 
-Its corpus is [SDTM Pedia](https://github.com/hakupao/sdtm-pedia), a structured Markdown knowledge base built from SDTM v2.0, SDTMIG v3.4 and CDISC Controlled Terminology. This repository pins that knowledge base as the git submodule `vendor/sdtm-pedia` at a release tag (currently `kb-2026.11.28`), so every deployment maps to a named knowledge-base version.
+Its corpus is [SDTM Pedia](https://github.com/hakupao/sdtm-pedia), a structured Markdown knowledge base built from SDTM v2.0, SDTMIG v3.4 and CDISC Controlled Terminology. This repository pins that knowledge base as the git submodule `vendor/sdtm-pedia` at a release tag (currently `kb-2026.12.23`), so every deployment maps to a named knowledge-base version.
 
 ## The problem
 
@@ -68,7 +68,7 @@ flowchart TB
     U["Web chat<br/>(zh / en / ja)"] -->|SSE| API["FastAPI<br/>server/router.py"]
     API --> RET["Hybrid retrieval<br/>Chroma + BM25, RRF"]
     API --> KG["Structured lookup<br/>knowledge graph (meta.yaml)"]
-    KB[("SDTM Pedia<br/>kb-2026.11.28")] -.->|ingest| RET
+    KB[("SDTM Pedia<br/>kb-2026.12.23")] -.->|ingest| RET
     KB -.->|build_meta| KG
     RET --> CTX["Context assembly"]
     KG --> CTX

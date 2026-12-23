@@ -12,5 +12,5 @@ export const HOME_URL = "https://sdtm.bojiangz.com";
 
 // 来源卡片「原文 ↗」链到 GitHub 上这个 tag 的 knowledge_base/ 文件。
 // ⚠ 「KB 更新」升级 submodule 时这里要一起改成新 tag (tests/test_webchat_site_config.py 钉住与 submodule 一致)。
-export const KB_REF = "kb-2026.11.28";
+export const KB_REF = "kb-2026.12.23";
 export const KB_BLOB = "https://github.com/hakupao/sdtm-pedia/blob";

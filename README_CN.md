@@ -11,7 +11,7 @@
 
 [![Q&A site](https://img.shields.io/badge/Q%26A_site-sdtm.bojiang.org-4f46e5?style=flat-square)](https://sdtm.bojiang.org)
 [![Knowledge base site](https://img.shields.io/badge/Knowledge_base-sdtm.bojiangz.com-0891b2?style=flat-square)](https://sdtm.bojiangz.com)
-[![KB release](https://img.shields.io/badge/KB-kb--2026.11.28-0891b2?style=flat-square)](https://github.com/hakupao/sdtm-pedia/tree/kb-2026.11.28)
+[![KB release](https://img.shields.io/badge/KB-kb--2026.12.23-0891b2?style=flat-square)](https://github.com/hakupao/sdtm-pedia/tree/kb-2026.12.23)
 [![Python](https://img.shields.io/badge/Python-%E2%89%A53.11-0f172a?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![Stack](https://img.shields.io/badge/Stack-FastAPI_%C2%B7_Chroma_%C2%B7_BM25-0f172a?style=flat-square&logo=fastapi&logoColor=white)](docs/architecture.md)
 [![UI](https://img.shields.io/badge/UI-%E4%B8%AD%E6%96%87_%7C_English_%7C_%E6%97%A5%E6%9C%AC%E8%AA%9E-0f172a?style=flat-square)](https://sdtm.bojiang.org)
@@ -27,7 +27,7 @@
 
 **sdtm-rag** 是面向 CDISC SDTM（Study Data Tabulation Model，研究数据制表模型）的检索增强问答（RAG）服务。提问语言不限，回答使用与提问相同的语言；每条回答均列出所检索的知识库来源，并可打开对应的知识库文件。
 
-语料为 [SDTM Pedia](https://github.com/hakupao/sdtm-pedia)：依据 SDTM v2.0、SDTMIG v3.4 与 CDISC 受控术语整理的结构化 Markdown 知识库。本仓库以 git submodule `vendor/sdtm-pedia` 固定引用该知识库的发布 tag（当前为 `kb-2026.11.28`），每次部署均对应一个明确的知识库版本。
+语料为 [SDTM Pedia](https://github.com/hakupao/sdtm-pedia)：依据 SDTM v2.0、SDTMIG v3.4 与 CDISC 受控术语整理的结构化 Markdown 知识库。本仓库以 git submodule `vendor/sdtm-pedia` 固定引用该知识库的发布 tag（当前为 `kb-2026.12.23`），每次部署均对应一个明确的知识库版本。
 
 ## 解决的问题
 
@@ -68,7 +68,7 @@ flowchart TB
     U["聊天界面<br/>(中 / 英 / 日)"] -->|SSE| API["FastAPI<br/>server/router.py"]
     API --> RET["混合检索<br/>Chroma + BM25, RRF"]
     API --> KG["结构化直查<br/>知识图谱 (meta.yaml)"]
-    KB[("SDTM Pedia<br/>kb-2026.11.28")] -.->|ingest| RET
+    KB[("SDTM Pedia<br/>kb-2026.12.23")] -.->|ingest| RET
     KB -.->|build_meta| KG
     RET --> CTX["组装上下文"]
     KG --> CTX
