@@ -1,0 +1,7 @@
+# 「KB 更新」提交的测试 (2026-12-23; 改动 = 提交前的工作区改动, 干净克隆 = 624b85b + 同一份改动 + 子模块 kb-2026.12.23)
+干净克隆 (没有 data/study、data/chroma、.env), CI 同款分 4 片: rc [0, 0, 0, 0] 合计 {'passed': 4205, 'deselected': 3, 'skipped': 59} 132s 文件 160
+带数据 (本工作区: 候选库的克隆 + 主仓研究数据的软链 + 只给 OpenAI key), 分 4 片: rc [1, 1, 1, 0] 合计 {'failed': 3, 'passed': 4245, 'deselected': 3, 'errors': 16} 163s 文件 160
+  红的 3 条 + 16 个 setup 错误都来自 4 个文件, 原因是 data/study 在这个工作区是软链 (路径检查解析到主仓; git check-ignore 不认软链里的路径)。
+  把软链临时换成真实目录复跑这 4 个文件 (test_catalog_workflow_pools / test_parse_workflow_sheets / test_study_paths / test_u3_gold_redline): 见下一行; 之后换回软链。
+前端 node --test webchat/tests/*.test.mjs: 166 pass / 0 fail
+  真实目录复跑: 38 passed

@@ -1,0 +1,485 @@
+2026-12-23T06:31:53.1781750Z mini-deploy(version:v0.6.1) received task 584 of job private, be triggered by event: workflow_dispatch
+2026-12-23T06:31:53.1795245Z workflow prepared
+2026-12-23T06:31:53.1801952Z evaluating expression 'always()'
+2026-12-23T06:31:53.1806422Z expression 'always()' evaluated to 'true'
+2026-12-23T06:31:53.1807429Z 🚀  Start image=docker.gitea.com/runner-images:ubuntu-latest
+2026-12-23T06:31:53.1964894Z   🐳  docker pull image=docker.gitea.com/runner-images:ubuntu-latest platform= username= forcePull=false
+2026-12-23T06:31:53.1965483Z   🐳  docker pull docker.gitea.com/runner-images:ubuntu-latest
+2026-12-23T06:31:53.2165576Z Image exists? true
+2026-12-23T06:31:53.2885949Z Cleaning up network for job private, and network name is: GITEA-ACTIONS-TASK-584-WORKFLOW-kb-sync-JOB-private-da2b9be4d9aa2b9e1c8b7a255b28e68b588e93d4eb5e34815af0d1614db704e7-private-network
+2026-12-23T06:31:53.3418387Z   🐳  docker create image=docker.gitea.com/runner-images:ubuntu-latest platform= entrypoint=["/bin/sleep" "3600"] cmd=[] network="GITEA-ACTIONS-TASK-584-WORKFLOW-kb-sync-JOB-private-da2b9be4d9aa2b9e1c8b7a255b28e68b588e93d4eb5e34815af0d1614db704e7-private-network"
+2026-12-23T06:31:53.4264937Z Custom container.Config from options ==> &{Hostname: Domainname: User: AttachStdin:false AttachStdout:true AttachStderr:true ExposedPorts:map[] Tty:false OpenStdin:false StdinOnce:false Env:[] Cmd:[] Healthcheck:<nil> ArgsEscaped:false Image: Volumes:map[] WorkingDir: Entrypoint:[] NetworkDisabled:false MacAddress: OnBuild:[] Labels:map[] StopSignal: StopTimeout:<nil> Shell:[]}
+2026-12-23T06:31:53.4265411Z Merged container.Config ==> &{Hostname: Domainname: User: AttachStdin:false AttachStdout:true AttachStderr:true ExposedPorts:map[] Tty:false OpenStdin:false StdinOnce:false Env:[RUNNER_TOOL_CACHE=/opt/hostedtoolcache RUNNER_OS=Linux RUNNER_ARCH=ARM64 RUNNER_TEMP=/tmp LANG=C.UTF-8] Cmd:[] Healthcheck:<nil> ArgsEscaped:false Image:docker.gitea.com/runner-images:ubuntu-latest Volumes:map[] WorkingDir:/workspace/bojiang/sdtm-rag Entrypoint:[/bin/sleep 3600] NetworkDisabled:false MacAddress: OnBuild:[] Labels:map[] StopSignal: StopTimeout:<nil> Shell:[]}
+2026-12-23T06:31:53.4266039Z Custom container.HostConfig from options ==> &{Binds:[/etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro] ContainerIDFile: LogConfig:{Type: Config:map[]} NetworkMode:GITEA-ACTIONS-TASK-584-WORKFLOW-kb-sync-JOB-private-da2b9be4d9aa2b9e1c8b7a255b28e68b588e93d4eb5e34815af0d1614db704e7-private-network PortBindings:map[] RestartPolicy:{Name:no MaximumRetryCount:0} AutoRemove:false VolumeDriver: VolumesFrom:[] ConsoleSize:[0 0] Annotations:map[] CapAdd:[] CapDrop:[] CgroupnsMode: DNS:[] DNSOptions:[] DNSSearch:[] ExtraHosts:[] GroupAdd:[] IpcMode: Cgroup: Links:[] OomScoreAdj:0 PidMode: Privileged:false PublishAllPorts:false ReadonlyRootfs:false SecurityOpt:[] StorageOpt:map[] Tmpfs:map[] UTSMode: UsernsMode: ShmSize:0 Sysctls:map[] Runtime: Isolation: Resources:{CPUShares:0 Memory:2147483648 NanoCPUs:2000000000 CgroupParent: BlkioWeight:0 BlkioWeightDevice:[] BlkioDeviceReadBps:[] BlkioDeviceWriteBps:[] BlkioDeviceReadIOps:[] BlkioDeviceWriteIOps:[] CPUPeriod:0 CPUQuota:0 CPURealtimePeriod:0 CPURealtimeRuntime:0 CpusetCpus: CpusetMems: Devices:[] DeviceCgroupRules:[] DeviceRequests:[] KernelMemory:0 KernelMemoryTCP:0 MemoryReservation:0 MemorySwap:2147483648 MemorySwappiness:0x58c057781448 OomKillDisable:0x58c057781343 PidsLimit:0x58c0577814a8 Ulimits:[] CPUCount:0 CPUPercent:0 IOMaximumIOps:0 IOMaximumBandwidth:0} Mounts:[] MaskedPaths:[] ReadonlyPaths:[] Init:<nil>}
+2026-12-23T06:31:53.4266559Z --network and --net in the options will be ignored.
+2026-12-23T06:31:53.4266806Z Merged container.HostConfig ==> &{Binds:[/var/run/docker.sock:/var/run/docker.sock /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro] ContainerIDFile: LogConfig:{Type: Config:map[]} NetworkMode:GITEA-ACTIONS-TASK-584-WORKFLOW-kb-sync-JOB-private-da2b9be4d9aa2b9e1c8b7a255b28e68b588e93d4eb5e34815af0d1614db704e7-private-network PortBindings:map[] RestartPolicy:{Name:no MaximumRetryCount:0} AutoRemove:true VolumeDriver: VolumesFrom:[] ConsoleSize:[0 0] Annotations:map[] CapAdd:[] CapDrop:[] CgroupnsMode: DNS:[] DNSOptions:[] DNSSearch:[] ExtraHosts:[] GroupAdd:[] IpcMode: Cgroup: Links:[] OomScoreAdj:0 PidMode: Privileged:false PublishAllPorts:false ReadonlyRootfs:false SecurityOpt:[] StorageOpt:map[] Tmpfs:map[] UTSMode: UsernsMode: ShmSize:0 Sysctls:map[] Runtime: Isolation: Resources:{CPUShares:0 Memory:2147483648 NanoCPUs:2000000000 CgroupParent: BlkioWeight:0 BlkioWeightDevice:[] BlkioDeviceReadBps:[] BlkioDeviceWriteBps:[] BlkioDeviceReadIOps:[] BlkioDeviceWriteIOps:[] CPUPeriod:0 CPUQuota:0 CPURealtimePeriod:0 CPURealtimeRuntime:0 CpusetCpus: CpusetMems: Devices:[] DeviceCgroupRules:[] DeviceRequests:[] KernelMemory:0 KernelMemoryTCP:0 MemoryReservation:0 MemorySwap:2147483648 MemorySwappiness:0x58c057781448 OomKillDisable:0x58c057781343 PidsLimit:0x58c0577814a8 Ulimits:[] CPUCount:0 CPUPercent:0 IOMaximumIOps:0 IOMaximumBandwidth:0} Mounts:[{Type:volume Source:act-toolcache Target:/opt/hostedtoolcache ReadOnly:false Consistency: BindOptions:<nil> VolumeOptions:<nil> TmpfsOptions:<nil> ClusterOptions:<nil>} {Type:volume Source:GITEA-ACTIONS-TASK-584-WORKFLOW-kb-sync-JOB-private-da2b9be4d9aa2b9e1c8b7a255b28e68b588e93d4eb5e34815af0d1614db704e7-env Target:/var/run/act ReadOnly:false Consistency: BindOptions:<nil> VolumeOptions:<nil> TmpfsOptions:<nil> ClusterOptions:<nil>} {Type:volume Source:GITEA-ACTIONS-TASK-584-WORKFLOW-kb-sync-JOB-private-da2b9be4d9aa2b9e1c8b7a255b28e68b588e93d4eb5e34815af0d1614db704e7 Target:/workspace/bojiang/sdtm-rag ReadOnly:false Consistency: BindOptions:<nil> VolumeOptions:<nil> TmpfsOptions:<nil> ClusterOptions:<nil>}] MaskedPaths:[] ReadonlyPaths:[] Init:<nil>}
+2026-12-23T06:31:53.4725406Z Created container name=GITEA-ACTIONS-TASK-584-WORKFLOW-kb-sync-JOB-private-da2b9be4d9aa2b9e1c8b7a255b28e68b588e93d4eb5e34815af0d1614db704e7 id=62e41f3a329f7f19c7c7f4082fbec9bcf3723e1c6d33646d7451ca3ef1f415cd from image docker.gitea.com/runner-images:ubuntu-latest (platform: )
+2026-12-23T06:31:53.4725807Z ENV ==> [RUNNER_TOOL_CACHE=/opt/hostedtoolcache RUNNER_OS=Linux RUNNER_ARCH=ARM64 RUNNER_TEMP=/tmp LANG=C.UTF-8]
+2026-12-23T06:31:53.4725975Z   🐳  docker run image=docker.gitea.com/runner-images:ubuntu-latest platform= entrypoint=["/bin/sleep" "3600"] cmd=[] network="GITEA-ACTIONS-TASK-584-WORKFLOW-kb-sync-JOB-private-da2b9be4d9aa2b9e1c8b7a255b28e68b588e93d4eb5e34815af0d1614db704e7-private-network"
+2026-12-23T06:31:53.4726155Z Starting container: 62e41f3a329f7f19c7c7f4082fbec9bcf3723e1c6d33646d7451ca3ef1f415cd
+2026-12-23T06:31:53.5559703Z Started container: 62e41f3a329f7f19c7c7f4082fbec9bcf3723e1c6d33646d7451ca3ef1f415cd
+2026-12-23T06:31:53.5894779Z Writing entry to tarball workflow/event.json len:3173
+2026-12-23T06:31:53.5895366Z Writing entry to tarball workflow/envs.txt len:0
+2026-12-23T06:31:53.5895461Z Extracting content to '/var/run/act/'
+2026-12-23T06:31:53.6004851Z   ☁  git clone 'https://github.com/actions/checkout' # ref=v4
+2026-12-23T06:31:53.6005125Z   cloning https://github.com/actions/checkout to /root/.cache/act/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab
+2026-12-23T06:31:54.2163362Z Unable to pull refs/heads/v4: non-fast-forward update
+2026-12-23T06:31:54.2163725Z Cloned https://github.com/actions/checkout to /root/.cache/act/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab
+2026-12-23T06:31:54.2223244Z Checked out v4
+2026-12-23T06:31:54.2424949Z evaluating expression ''
+2026-12-23T06:31:54.2425792Z expression '' evaluated to 'true'
+2026-12-23T06:31:54.2426063Z ⭐ Run Main actions/checkout@v4
+2026-12-23T06:31:54.2426327Z Writing entry to tarball workflow/outputcmd.txt len:0
+2026-12-23T06:31:54.2426740Z Writing entry to tarball workflow/statecmd.txt len:0
+2026-12-23T06:31:54.2426875Z Writing entry to tarball workflow/pathcmd.txt len:0
+2026-12-23T06:31:54.2426956Z Writing entry to tarball workflow/envs.txt len:0
+2026-12-23T06:31:54.2427025Z Writing entry to tarball workflow/SUMMARY.md len:0
+2026-12-23T06:31:54.2427114Z Extracting content to '/var/run/act'
+2026-12-23T06:31:54.2493135Z ::group::Run actions/checkout@v4
+2026-12-23T06:31:54.2493812Z with:
+2026-12-23T06:31:54.2494111Z   submodules: true
+2026-12-23T06:31:54.7776617Z ::add-matcher::/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/problem-matcher.json
+2026-12-23T06:31:54.7778498Z Syncing repository: bojiang/sdtm-rag
+2026-12-23T06:31:54.7780002Z ::group::Getting Git version info
+2026-12-23T06:31:54.7780064Z Working directory is '/workspace/bojiang/sdtm-rag'
+2026-12-23T06:31:54.7793451Z [command]/usr/bin/git version
+2026-12-23T06:31:54.7825285Z git version 2.56.0
+2026-12-23T06:31:54.7835178Z ::endgroup::
+2026-12-23T06:31:54.7844830Z Temporarily overriding HOME='/tmp/6dd392b7-cea3-42be-9a8b-81d2610905f4' before making global git config changes
+2026-12-23T06:31:54.7845037Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T06:31:54.7847869Z [command]/usr/bin/git config --global --add safe.directory /workspace/bojiang/sdtm-rag
+2026-12-23T06:31:54.7868753Z Deleting the contents of '/workspace/bojiang/sdtm-rag'
+2026-12-23T06:31:54.7870820Z ::group::Initializing the repository
+2026-12-23T06:31:54.7873034Z [command]/usr/bin/git init /workspace/bojiang/sdtm-rag
+2026-12-23T06:31:54.7905272Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-23T06:31:54.7905670Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-23T06:31:54.7905748Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-23T06:31:54.7905803Z hint: call:
+2026-12-23T06:31:54.7905847Z hint:
+2026-12-23T06:31:54.7905909Z hint: 	git config --global init.defaultBranch <name>
+2026-12-23T06:31:54.7905974Z hint:
+2026-12-23T06:31:54.7906015Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-23T06:31:54.7906076Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-23T06:31:54.7906133Z hint:
+2026-12-23T06:31:54.7906169Z hint: 	git branch -m <name>
+2026-12-23T06:31:54.7906238Z hint:
+2026-12-23T06:31:54.7906345Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-23T06:31:54.7907397Z Initialized empty Git repository in /workspace/bojiang/sdtm-rag/.git/
+2026-12-23T06:31:54.7912028Z [command]/usr/bin/git remote add origin https://192.168.100.58/bojiang/sdtm-rag
+2026-12-23T06:31:54.7930189Z ::endgroup::
+2026-12-23T06:31:54.7930300Z ::group::Disabling automatic garbage collection
+2026-12-23T06:31:54.7932200Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-23T06:31:54.7945219Z ::endgroup::
+2026-12-23T06:31:54.7945306Z ::group::Setting up auth
+2026-12-23T06:31:54.7948661Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T06:31:54.7961857Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T06:31:54.8137705Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/192\.168\.100\.58\/\.extraheader
+2026-12-23T06:31:54.8156146Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/192\.168\.100\.58\/\.extraheader' && git config --local --unset-all 'http.https://192.168.100.58/.extraheader' || :"
+2026-12-23T06:31:54.8264063Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T06:31:54.8280717Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T06:31:54.8385754Z [command]/usr/bin/git config --local http.https://192.168.100.58/.extraheader AUTHORIZATION: basic ***
+2026-12-23T06:31:54.8405769Z ::endgroup::
+2026-12-23T06:31:54.8405891Z ::group::Fetching the repository
+2026-12-23T06:31:54.8409432Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +624b85bc2afb1a44540e2a5bcf264d57b59a07d7:refs/remotes/origin/main
+2026-12-23T06:32:03.1941325Z From https://192.168.100.58/bojiang/sdtm-rag
+2026-12-23T06:32:03.1941972Z  * [new ref]         624b85bc2afb1a44540e2a5bcf264d57b59a07d7 -> origin/main
+2026-12-23T06:32:03.1959884Z ::endgroup::
+2026-12-23T06:32:03.1960043Z ::group::Determining the checkout info
+2026-12-23T06:32:03.1960280Z ::endgroup::
+2026-12-23T06:32:03.1961036Z [command]/usr/bin/git sparse-checkout disable
+2026-12-23T06:32:03.1995023Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-23T06:32:03.2010893Z ::group::Checking out the ref
+2026-12-23T06:32:03.2014485Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-23T06:32:03.7168382Z Switched to a new branch 'main'
+2026-12-23T06:32:03.7170023Z branch 'main' set up to track 'origin/main'.
+2026-12-23T06:32:03.7189299Z ::endgroup::
+2026-12-23T06:32:03.7189619Z ::group::Setting up auth for fetching submodules
+2026-12-23T06:32:03.7197128Z [command]/usr/bin/git config --global http.https://192.168.100.58/.extraheader AUTHORIZATION: basic ***
+2026-12-23T06:32:03.7225271Z [command]/usr/bin/git config --global --unset-all url.https://192.168.100.58/.insteadOf
+2026-12-23T06:32:03.7238966Z [command]/usr/bin/git config --global --add url.https://192.168.100.58/.insteadOf git@192.168.100.58:
+2026-12-23T06:32:03.7254446Z [command]/usr/bin/git config --global --add url.https://192.168.100.58/.insteadOf org-3<at>github.com:
+2026-12-23T06:32:03.7268585Z ::endgroup::
+2026-12-23T06:32:03.7268795Z ::group::Fetching submodules
+2026-12-23T06:32:03.7271797Z [command]/usr/bin/git submodule sync
+2026-12-23T06:32:03.7416453Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --depth=1
+2026-12-23T06:32:03.7522375Z Submodule 'vendor/sdtm-pedia' (https://github.com/hakupao/sdtm-pedia.git) registered for path 'vendor/sdtm-pedia'
+2026-12-23T06:32:03.7534283Z Cloning into '/workspace/bojiang/sdtm-rag/vendor/sdtm-pedia'...
+2026-12-23T06:32:12.2068620Z From https://github.com/hakupao/sdtm-pedia
+2026-12-23T06:32:12.2069151Z  * branch            b2bd8376e51e4d9e751fc49834a87a103a722b2e -> FETCH_HEAD
+2026-12-23T06:32:12.9635567Z Submodule path 'vendor/sdtm-pedia': checked out 'b2bd8376e51e4d9e751fc49834a87a103a722b2e'
+2026-12-23T06:32:12.9644276Z [command]/usr/bin/git submodule foreach git config --local gc.auto 0
+2026-12-23T06:32:12.9750310Z Entering 'vendor/sdtm-pedia'
+2026-12-23T06:32:12.9763357Z ::endgroup::
+2026-12-23T06:32:12.9763453Z ::group::Persisting credentials for submodules
+2026-12-23T06:32:12.9767132Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/192\.168\.100\.58\/\.insteadOf' && git config --local --unset-all 'url.https://192.168.100.58/.insteadOf' || :"
+2026-12-23T06:32:12.9870422Z Entering 'vendor/sdtm-pedia'
+2026-12-23T06:32:12.9895559Z [command]/usr/bin/git submodule foreach sh -c "git config --local 'http.https://192.168.100.58/.extraheader' 'AUTHORIZATION: basic ***' && git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-23T06:32:12.9987935Z Entering 'vendor/sdtm-pedia'
+2026-12-23T06:32:13.0003106Z file:/workspace/bojiang/sdtm-rag/.git/modules/vendor/sdtm-pedia/config	remote.origin.url
+2026-12-23T06:32:13.0016266Z [command]/usr/bin/git submodule foreach git config --local --add 'url.https://192.168.100.58/.insteadOf' 'git@192.168.100.58:'
+2026-12-23T06:32:13.0111382Z Entering 'vendor/sdtm-pedia'
+2026-12-23T06:32:13.0125828Z [command]/usr/bin/git submodule foreach git config --local --add 'url.https://192.168.100.58/.insteadOf' 'org-3<at>github.com:'
+2026-12-23T06:32:13.0218253Z Entering 'vendor/sdtm-pedia'
+2026-12-23T06:32:13.0230626Z ::endgroup::
+2026-12-23T06:32:13.0251209Z [command]/usr/bin/git log -1 --format=%H
+2026-12-23T06:32:13.0259763Z 624b85bc2afb1a44540e2a5bcf264d57b59a07d7
+2026-12-23T06:32:13.0269183Z ::remove-matcher owner=checkout-git::
+2026-12-23T06:32:13.0376544Z ::endgroup::
+2026-12-23T06:32:13.0787929Z ::group::Run REF="$INPUT_REF"
+2026-12-23T06:32:13.0788107Z REF="$INPUT_REF"
+2026-12-23T06:32:13.0788160Z if [ -z "$REF" ]; then
+2026-12-23T06:32:13.0788198Z   REF=$(git ls-remote --tags --refs "$KB_REPO" 'kb-*' | sed 's#.*refs/tags/##' | sort -V | tail -1)
+2026-12-23T06:32:13.0788408Z fi
+2026-12-23T06:32:13.0788468Z # 整串匹配（grep -x 是逐行匹配，多行输入里有一行合法就会放行）
+2026-12-23T06:32:13.0788629Z [[ "$REF" =~ ^(kb-[0-9]{4}\.[0-9]{2}\.[0-9]{2}(\.[0-9]+)?|[0-9a-f]{40})$ ]] \
+2026-12-23T06:32:13.0788736Z   || { echo "ref 格式错误（应为 kb-YYYY.MM.DD 或 40 位 commit）"; exit 1; }
+2026-12-23T06:32:13.0788816Z echo "ref=$REF" >> "$GITHUB_OUTPUT"
+2026-12-23T06:32:13.0788851Z echo "KB ref：$REF"
+2026-12-23T06:32:13.0788886Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T06:32:13.0788980Z ::endgroup::
+2026-12-23T06:32:13.0941885Z KB ref：kb-2026.12.23
+2026-12-23T06:32:13.1287873Z ::group::Run if printf '%s' "$REF" | grep -Eqx '[0-9a-f]{40}'; then
+2026-12-23T06:32:13.1288011Z if printf '%s' "$REF" | grep -Eqx '[0-9a-f]{40}'; then
+2026-12-23T06:32:13.1288067Z   git -C vendor/sdtm-pedia fetch --depth 1 origin "$REF"
+2026-12-23T06:32:13.1288220Z else
+2026-12-23T06:32:13.1288259Z   git -C vendor/sdtm-pedia fetch --depth 1 origin tag "$REF"
+2026-12-23T06:32:13.1288301Z fi
+2026-12-23T06:32:13.1288345Z git -C vendor/sdtm-pedia checkout --detach FETCH_HEAD
+2026-12-23T06:32:13.1288387Z A_COMMIT=$(git -C vendor/sdtm-pedia rev-parse HEAD)
+2026-12-23T06:32:13.1288437Z FP=$(python3 deploy/kbsync/kbsync.py fingerprint --kb-root vendor/sdtm-pedia/knowledge_base)
+2026-12-23T06:32:13.1288479Z printf '%s' "$FP" | grep -Eqx '[0-9a-f]{64}' || { echo "指纹计算失败"; exit 1; }
+2026-12-23T06:32:13.1288523Z PROD_IMAGE=$(docker inspect sdtm-rag-api --format '{{.Config.Image}}')
+2026-12-23T06:32:13.1288557Z [ -n "$PROD_IMAGE" ] || { echo "未找到线上容器 sdtm-rag-api"; exit 1; }
+2026-12-23T06:32:13.1288594Z { echo "a_commit=$A_COMMIT"; echo "fp=$FP"; echo "prod_image=$PROD_IMAGE"; } >> "$GITHUB_OUTPUT"
+2026-12-23T06:32:13.1288720Z echo "A 仓 commit：$A_COMMIT；KB 指纹：${FP:0:12}；线上镜像：$PROD_IMAGE"
+2026-12-23T06:32:13.1288831Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T06:32:13.1288897Z env:
+2026-12-23T06:32:13.1291257Z   REF: kb-2026.12.23
+2026-12-23T06:32:13.1291530Z ::endgroup::
+2026-12-23T06:32:14.3636299Z From https://github.com/hakupao/sdtm-pedia
+2026-12-23T06:32:14.3636892Z  * [new tag]         kb-2026.11.28 -> kb-2026.11.28
+2026-12-23T06:32:15.2631433Z Previous HEAD position was b2bd837 docs(tier-b): pre-push check — final run recorded (no blocking item) (local)
+2026-12-23T06:32:15.2633395Z HEAD is now at e2adf54 release(kb): kb-2026.12.23 — README badges and current-version lines, status docs; knowledge_base unchanged since f545031; platform bundles not regenerated (owner decision)
+2026-12-23T06:32:15.3720052Z A 仓 commit：e2adf5477b9516f875568aea166f5a03076aa7a2；KB 指纹：433b329d815a；线上镜像：192.168.100.58/bojiang/sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386
+2026-12-23T06:32:15.4205605Z ::group::Run OUT=$(python3 deploy/kbsync/kbsync.py --via "$PROD_IMAGE" detect --data-root "$DATA_ROOT" --fp "$FP")
+2026-12-23T06:32:15.4206171Z OUT=$(python3 deploy/kbsync/kbsync.py --via "$PROD_IMAGE" detect --data-root "$DATA_ROOT" --fp "$FP")
+2026-12-23T06:32:15.4206342Z echo "$OUT"
+2026-12-23T06:32:15.4206464Z RESULT=$(printf '%s' "$OUT" | python3 -c 'import json,sys; print(json.load(sys.stdin)["result"])')
+2026-12-23T06:32:15.4206615Z echo "result=$RESULT" >> "$GITHUB_OUTPUT"
+2026-12-23T06:32:15.4206730Z case "$RESULT" in
+2026-12-23T06:32:15.4206849Z   journal_pending) echo "数据根残留 kbsync_swap.json（上次部署的换数据未完成收尾），不构建候选；请先人工执行 restore 或 finish"; exit 1 ;;
+2026-12-23T06:32:15.4207009Z   same) echo "no-op：生产 chroma 已是该 KB 指纹" ;;
+2026-12-23T06:32:15.4207143Z   gated) echo "no-op：该指纹已有过闸候选（chroma_cand_${FP:0:12}），等待「KB 更新」部署时换入" ;;
+2026-12-23T06:32:15.4207276Z   changed) echo "KB 指纹与生产不同，开始构建候选并运行闸" ;;
+2026-12-23T06:32:15.4207422Z   *) echo "未知检测结果 $RESULT"; exit 1 ;;
+2026-12-23T06:32:15.4207537Z esac
+2026-12-23T06:32:15.4207681Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T06:32:15.4207826Z env:
+2026-12-23T06:32:15.4208027Z   FP: 433b329d815ab90d2837bc7a1507a9f34d94ad8739cec729f1f9facd75befcc1
+2026-12-23T06:32:15.4208194Z   PROD_IMAGE: 192.168.100.58/bojiang/sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386
+2026-12-23T06:32:15.4208384Z ::endgroup::
+2026-12-23T06:32:16.1064303Z {"result": "changed", "prod_fp12": "477bac3ce565"}
+2026-12-23T06:32:16.1169469Z KB 指纹与生产不同，开始构建候选并运行闸
+2026-12-23T06:32:16.1589612Z ::group::Run docker build -f deploy/container/Dockerfile -t "sdtm-rag-kbcand:${FP:0:12}" .
+2026-12-23T06:32:16.1589889Z docker build -f deploy/container/Dockerfile -t "sdtm-rag-kbcand:${FP:0:12}" .
+2026-12-23T06:32:16.1589967Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T06:32:16.1590218Z env:
+2026-12-23T06:32:16.1590275Z   FP: 433b329d815ab90d2837bc7a1507a9f34d94ad8739cec729f1f9facd75befcc1
+2026-12-23T06:32:16.1590333Z ::endgroup::
+2026-12-23T06:32:16.4374213Z #0 building with "default" instance using docker driver
+2026-12-23T06:32:16.4375666Z 
+2026-12-23T06:32:16.4375808Z #1 [internal] load build definition from Dockerfile
+2026-12-23T06:32:16.4376015Z #1 transferring dockerfile: 2.05kB done
+2026-12-23T06:32:16.4376113Z #1 DONE 0.0s
+2026-12-23T06:32:16.4376191Z 
+2026-12-23T06:32:16.4376282Z #2 [internal] load metadata for ghcr.io/astral-sh/uv:0.11.17
+2026-12-23T06:32:16.9165618Z #2 DONE 0.6s
+2026-12-23T06:32:16.9166725Z 
+2026-12-23T06:32:16.9166916Z #3 [internal] load metadata for docker.io/library/python:3.14.4-slim
+2026-12-23T06:32:17.2887880Z #3 DONE 1.0s
+2026-12-23T06:32:17.4231398Z 
+2026-12-23T06:32:17.4232742Z #4 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.11.17@sha256:03bdc89bb9798628846e60c3a9ad19006c8c3c724ccd2985a33145c039a0577b
+2026-12-23T06:32:17.4232860Z #4 resolve ghcr.io/astral-sh/uv:0.11.17@sha256:03bdc89bb9798628846e60c3a9ad19006c8c3c724ccd2985a33145c039a0577b 0.0s done
+2026-12-23T06:32:17.4232992Z #4 DONE 0.0s
+2026-12-23T06:32:17.4233043Z 
+2026-12-23T06:32:17.4233093Z #5 [stage-1  1/11] FROM docker.io/library/python:3.14.4-slim@sha256:2ca02f32b4d9d893863367ce07ec1972819f476dd38d8612f2a9cb6a41cbb727
+2026-12-23T06:32:17.4234057Z #5 resolve docker.io/library/python:3.14.4-slim@sha256:2ca02f32b4d9d893863367ce07ec1972819f476dd38d8612f2a9cb6a41cbb727 0.0s done
+2026-12-23T06:32:17.4234247Z #5 DONE 0.0s
+2026-12-23T06:32:17.4234293Z 
+2026-12-23T06:32:17.4234335Z #6 [internal] load build context
+2026-12-23T06:32:17.4234387Z #6 transferring context: 6.57MB 0.1s
+2026-12-23T06:32:17.5780481Z #6 transferring context: 13.26MB 0.1s done
+2026-12-23T06:32:17.5780977Z #6 DONE 0.2s
+2026-12-23T06:32:17.5781034Z 
+2026-12-23T06:32:17.5781075Z #7 [stage-1  2/11] COPY --from=uv /uv /usr/local/bin/uv
+2026-12-23T06:32:17.5781187Z #7 CACHED
+2026-12-23T06:32:17.5781236Z 
+2026-12-23T06:32:17.5781282Z #8 [stage-1  3/11] WORKDIR /app
+2026-12-23T06:32:17.5781338Z #8 CACHED
+2026-12-23T06:32:17.5781448Z 
+2026-12-23T06:32:17.5781495Z #9 [stage-1  4/11] COPY pyproject.toml uv.lock README.md ./
+2026-12-23T06:32:17.5781540Z #9 DONE 0.1s
+2026-12-23T06:32:17.7311764Z 
+2026-12-23T06:32:17.7312187Z #10 [stage-1  5/11] RUN uv sync --frozen --no-install-project
+2026-12-23T06:32:17.9048567Z #10 0.324 Using CPython 3.14.4 interpreter at: /usr/local/bin/python3
+2026-12-23T06:32:17.9048978Z #10 0.324 Creating virtual environment at: /opt/venv
+2026-12-23T06:32:18.0685888Z #10 0.488 Downloading pygments (1.2MiB)
+2026-12-23T06:32:18.2238961Z #10 0.488 Downloading chromadb (21.6MiB)
+2026-12-23T06:32:18.2239385Z #10 0.489 Downloading tokenizers (3.2MiB)
+2026-12-23T06:32:18.2239535Z #10 0.490 Downloading pillow (6.1MiB)
+2026-12-23T06:32:18.2239603Z #10 0.490 Downloading pandas (10.0MiB)
+2026-12-23T06:32:18.2239678Z #10 0.490 Downloading pydantic-core (1.9MiB)
+2026-12-23T06:32:18.2239742Z #10 0.490 Downloading aiohttp (1.8MiB)
+2026-12-23T06:32:18.2239785Z #10 0.491 Downloading uvloop (4.1MiB)
+2026-12-23T06:32:18.2239825Z #10 0.491 Downloading hf-xet (4.1MiB)
+2026-12-23T06:32:18.2239867Z #10 0.491 Downloading litellm (14.6MiB)
+2026-12-23T06:32:18.2239905Z #10 0.491 Downloading openai (1.3MiB)
+2026-12-23T06:32:18.2239955Z #10 0.491 Downloading pyarrow (43.6MiB)
+2026-12-23T06:32:18.2240027Z #10 0.492 Downloading grpcio (6.3MiB)
+2026-12-23T06:32:18.2240198Z #10 0.492 Downloading numpy (15.0MiB)
+2026-12-23T06:32:18.2240275Z #10 0.492 Downloading pydeck (10.8MiB)
+2026-12-23T06:32:18.2240326Z #10 0.492 Downloading streamlit (8.8MiB)
+2026-12-23T06:32:18.2240425Z #10 0.493 Downloading tiktoken (1.1MiB)
+2026-12-23T06:32:18.2240537Z #10 0.493 Downloading kubernetes (4.4MiB)
+2026-12-23T06:32:18.2840043Z #10 0.703 Downloading onnxruntime (15.3MiB)
+2026-12-23T06:32:18.4126937Z #10 0.832 Downloading pyreadstat (2.4MiB)
+2026-12-23T06:32:20.4794179Z #10 2.899  Downloaded tiktoken
+2026-12-23T06:32:20.8357692Z #10 3.255  Downloaded pygments
+2026-12-23T06:32:21.0135826Z #10 3.282  Downloaded openai
+2026-12-23T06:32:21.9059847Z #10 4.325  Downloaded aiohttp
+2026-12-23T06:32:22.1381612Z #10 4.406  Downloaded pydantic-core
+2026-12-23T06:32:23.7172233Z #10 6.136  Downloaded pyreadstat
+2026-12-23T06:32:25.0016547Z #10 7.420  Downloaded tokenizers
+2026-12-23T06:32:26.2824647Z #10 8.701  Downloaded hf-xet
+2026-12-23T06:32:26.4706190Z #10 8.739  Downloaded uvloop
+2026-12-23T06:32:26.5795754Z #10 8.999  Downloaded kubernetes
+2026-12-23T06:32:31.5643231Z #10 13.98  Downloaded pillow
+2026-12-23T06:32:32.2509963Z #10 14.67  Downloaded grpcio
+2026-12-23T06:32:34.4704142Z #10 16.89  Downloaded streamlit
+2026-12-23T06:32:35.4940597Z #10 17.91  Downloaded pandas
+2026-12-23T06:32:36.1812263Z #10 18.60  Downloaded pydeck
+2026-12-23T06:32:39.4774846Z #10 21.90  Downloaded litellm
+2026-12-23T06:32:39.6336257Z #10 22.05  Downloaded numpy
+2026-12-23T06:32:39.8388156Z #10 22.11  Downloaded onnxruntime
+2026-12-23T06:32:40.9167835Z #10 23.33  Downloaded chromadb
+2026-12-23T06:32:43.4019701Z #10 25.82  Downloaded pyarrow
+2026-12-23T06:32:43.5563998Z #10 25.82 Prepared 116 packages in 25.48s
+2026-12-23T06:32:45.0010870Z #10 27.42 Installed 116 packages in 1.59s
+2026-12-23T06:32:49.2227692Z #10 31.64 Bytecode compiled 11656 files in 4.22s
+2026-12-23T06:32:49.3749770Z #10 31.64  + aiohappyeyeballs==2.6.2
+2026-12-23T06:32:49.3751166Z #10 31.64  + aiohttp==3.14.5
+2026-12-23T06:32:49.3751271Z #10 31.64  + aiosignal==1.4.0
+2026-12-23T06:32:49.3751321Z #10 31.64  + altair==6.2.1
+2026-12-23T06:32:49.3751627Z #10 31.64  + annotated-doc==0.0.4
+2026-12-23T06:32:49.3751792Z #10 31.64  + annotated-types==0.7.0
+2026-12-23T06:32:49.3751849Z #10 31.64  + anthropic==0.107.1
+2026-12-23T06:32:49.3751888Z #10 31.64  + anyio==4.16.0
+2026-12-23T06:32:49.3752128Z #10 31.64  + attrs==26.1.0
+2026-12-23T06:32:49.3752179Z #10 31.64  + bcrypt==5.0.0
+2026-12-23T06:32:49.3752210Z #10 31.64  + blinker==1.9.0
+2026-12-23T06:32:49.3752242Z #10 31.64  + bm25s==0.3.9
+2026-12-23T06:32:49.3752289Z #10 31.64  + build==1.5.0
+2026-12-23T06:32:49.3752326Z #10 31.64  + cachetools==7.1.4
+2026-12-23T06:32:49.3752390Z #10 31.64  + certifi==2026.11.20
+2026-12-23T06:32:49.3765235Z #10 31.64  + charset-normalizer==3.4.7
+2026-12-23T06:32:49.3765925Z #10 31.64  + chromadb==1.5.9
+2026-12-23T06:32:49.3766635Z #10 31.64  + click==8.4.1
+2026-12-23T06:32:49.3766788Z #10 31.64  + distro==1.9.0
+2026-12-23T06:32:49.3766897Z #10 31.64  + docstring-parser==0.18.0
+2026-12-23T06:32:49.3767036Z #10 31.64  + durationpy==0.10
+2026-12-23T06:32:49.3767140Z #10 31.64  + et-xmlfile==2.0.0
+2026-12-23T06:32:49.3767307Z #10 31.64  + fastapi==0.136.3
+2026-12-23T06:32:49.3767419Z #10 31.64  + fastuuid==0.14.0
+2026-12-23T06:32:49.3767514Z #10 31.64  + filelock==3.29.1
+2026-12-23T06:32:49.3767600Z #10 31.64  + flatbuffers==25.12.19
+2026-12-23T06:32:49.3767937Z #10 31.64  + frozenlist==1.8.0
+2026-12-23T06:32:49.3768022Z #10 31.64  + fsspec==2026.4.0
+2026-12-23T06:32:49.3768117Z #10 31.64  + gitdb==4.0.12
+2026-12-23T06:32:49.3768687Z #10 31.64  + gitpython==3.1.50
+2026-12-23T06:32:49.3768817Z #10 31.64  + googleapis-common-protos==1.75.0
+2026-12-23T06:32:49.3768986Z #10 31.64  + grpcio==1.81.0
+2026-12-23T06:32:49.3769150Z #10 31.64  + h11==0.16.0
+2026-12-23T06:32:49.3769500Z #10 31.64  + hf-xet==1.5.1
+2026-12-23T06:32:49.3769612Z #10 31.64  + httpcore==1.0.9
+2026-12-23T06:32:49.3769701Z #10 31.64  + httptools==0.8.0
+2026-12-23T06:32:49.3769846Z #10 31.64  + httpx==0.28.1
+2026-12-23T06:32:49.3769933Z #10 31.64  + huggingface-hub==1.16.1
+2026-12-23T06:32:49.3769995Z #10 31.64  + idna==3.18
+2026-12-23T06:32:49.3770068Z #10 31.64  + importlib-metadata==8.9.0
+2026-12-23T06:32:49.3770205Z #10 31.64  + importlib-resources==7.1.0
+2026-12-23T06:32:49.3770313Z #10 31.64  + itsdangerous==2.2.0
+2026-12-23T06:32:49.3770395Z #10 31.64  + jinja2==3.1.6
+2026-12-23T06:32:49.3770492Z #10 31.64  + jiter==0.15.0
+2026-12-23T06:32:49.3770667Z #10 31.64  + jsonschema==4.26.0
+2026-12-23T06:32:49.3770791Z #10 31.64  + jsonschema-specifications==2025.9.1
+2026-12-23T06:32:49.3770852Z #10 31.64  + kubernetes==36.0.2
+2026-12-23T06:32:49.3770957Z #10 31.64  + litellm==1.88.6
+2026-12-23T06:32:49.3771040Z #10 31.64  + markdown-it-py==4.2.0
+2026-12-23T06:32:49.3771129Z #10 31.64  + markupsafe==3.0.3
+2026-12-23T06:32:49.3771282Z #10 31.64  + mdurl==0.1.2
+2026-12-23T06:32:49.3771361Z #10 31.64  + mmh3==5.2.1
+2026-12-23T06:32:49.3771439Z #10 31.64  + multidict==6.9.1
+2026-12-23T06:32:49.3771690Z #10 31.64  + narwhals==2.22.1
+2026-12-23T06:32:49.3771803Z #10 31.64  + numpy==2.4.6
+2026-12-23T06:32:49.3771880Z #10 31.64  + oauthlib==3.3.1
+2026-12-23T06:32:49.3771941Z #10 31.64  + onnxruntime==1.26.0
+2026-12-23T06:32:49.3772020Z #10 31.64  + openai==2.41.0
+2026-12-23T06:32:49.3772138Z #10 31.64  + openpyxl==3.1.5
+2026-12-23T06:32:49.3772223Z #10 31.64  + opentelemetry-api==1.42.1
+2026-12-23T06:32:49.3772285Z #10 31.64  + opentelemetry-exporter-otlp-proto-common==1.42.1
+2026-12-23T06:32:49.3772384Z #10 31.64  + opentelemetry-exporter-otlp-proto-grpc==1.42.1
+2026-12-23T06:32:49.3772450Z #10 31.64  + opentelemetry-proto==1.42.1
+2026-12-23T06:32:49.3772510Z #10 31.64  + opentelemetry-sdk==1.42.1
+2026-12-23T06:32:49.3772719Z #10 31.64  + opentelemetry-semantic-conventions==0.63b1
+2026-12-23T06:32:49.3772825Z #10 31.64  + orjson==3.11.9
+2026-12-23T06:32:49.3772938Z #10 31.64  + overrides==7.7.0
+2026-12-23T06:32:49.3773110Z #10 31.64  + packaging==26.2
+2026-12-23T06:32:49.3773312Z #10 31.64  + pandas==3.0.3
+2026-12-23T06:32:49.3773423Z #10 31.64  + pillow==12.2.0
+2026-12-23T06:32:49.3773521Z #10 31.64  + propcache==0.5.2
+2026-12-23T06:32:49.3773742Z #10 31.64  + protobuf==6.33.6
+2026-12-23T06:32:49.3774053Z #10 31.64  + pyarrow==24.0.0
+2026-12-23T06:32:49.3781048Z #10 31.64  + pybase64==1.4.3
+2026-12-23T06:32:49.3781273Z #10 31.64  + pydantic==2.13.4
+2026-12-23T06:32:49.3781410Z #10 31.64  + pydantic-core==2.46.4
+2026-12-23T06:32:49.3781521Z #10 31.64  + pydantic-settings==2.16.3
+2026-12-23T06:32:49.3781685Z #10 31.64  + pydeck==0.9.2
+2026-12-23T06:32:49.3781801Z #10 31.64  + pygments==2.20.0
+2026-12-23T06:32:49.3781897Z #10 31.64  + pypika==0.51.1
+2026-12-23T06:32:49.3781996Z #10 31.64  + pyproject-hooks==1.2.0
+2026-12-23T06:32:49.3782190Z #10 31.64  + pyreadstat==1.3.5
+2026-12-23T06:32:49.3782293Z #10 31.64  + python-dateutil==2.9.0.post0
+2026-12-23T06:32:49.3782408Z #10 31.64  + python-dotenv==1.2.2
+2026-12-23T06:32:49.3782586Z #10 31.64  + python-multipart==0.0.32
+2026-12-23T06:32:49.3782710Z #10 31.64  + pyyaml==6.0.3
+2026-12-23T06:32:49.3782833Z #10 31.64  + referencing==0.37.0
+2026-12-23T06:32:49.3782915Z #10 31.64  + regex==2026.5.9
+2026-12-23T06:32:49.3783083Z #10 31.64  + requests==2.34.2
+2026-12-23T06:32:49.3783167Z #10 31.64  + requests-oauthlib==2.0.0
+2026-12-23T06:32:49.3783260Z #10 31.64  + rich==15.0.0
+2026-12-23T06:32:49.3783405Z #10 31.64  + rpds-py==2026.5.1
+2026-12-23T06:32:49.3783574Z #10 31.64  + shellingham==1.5.4
+2026-12-23T06:32:49.3783709Z #10 31.64  + six==1.17.0
+2026-12-23T06:32:49.3783828Z #10 31.64  + smmap==5.0.3
+2026-12-23T06:32:49.3784011Z #10 31.64  + sniffio==1.3.1
+2026-12-23T06:32:49.3784098Z #10 31.64  + starlette==1.3.1
+2026-12-23T06:32:49.3784194Z #10 31.64  + streamlit==1.58.0
+2026-12-23T06:32:49.3784338Z #10 31.64  + structlog==26.1.0
+2026-12-23T06:32:49.3784440Z #10 31.64  + tenacity==9.1.4
+2026-12-23T06:32:49.3784528Z #10 31.64  + tiktoken==0.13.0
+2026-12-23T06:32:49.3784642Z #10 31.64  + tokenizers==0.23.1
+2026-12-23T06:32:49.3784771Z #10 31.64  + toml==0.10.2
+2026-12-23T06:32:49.3784897Z #10 31.64  + tqdm==4.68.1
+2026-12-23T06:32:49.3785144Z #10 31.64  + typer==0.26.7
+2026-12-23T06:32:49.3785455Z #10 31.64  + typing-extensions==4.16.0
+2026-12-23T06:32:49.3785582Z #10 31.64  + typing-inspection==0.4.2
+2026-12-23T06:32:49.3785708Z #10 31.64  + urllib3==2.8.0
+2026-12-23T06:32:49.3786037Z #10 31.64  + uvicorn==0.49.0
+2026-12-23T06:32:49.3786111Z #10 31.64  + uvloop==0.22.1
+2026-12-23T06:32:49.3786183Z #10 31.64  + watchdog==6.0.0
+2026-12-23T06:32:49.3786240Z #10 31.64  + watchfiles==1.2.0
+2026-12-23T06:32:49.3786318Z #10 31.64  + websocket-client==1.9.0
+2026-12-23T06:32:49.3786382Z #10 31.64  + websockets==16.0
+2026-12-23T06:32:49.3786473Z #10 31.64  + yarl==1.25.1
+2026-12-23T06:32:49.3786545Z #10 31.64  + zipp==4.1.0
+2026-12-23T06:32:49.7138668Z #10 DONE 32.1s
+2026-12-23T06:32:49.8662659Z 
+2026-12-23T06:32:49.8663604Z #11 [stage-1  6/11] COPY vendor/sdtm-pedia/knowledge_base ./vendor/sdtm-pedia/knowledge_base
+2026-12-23T06:32:49.9345573Z #11 DONE 0.2s
+2026-12-23T06:32:50.1670450Z 
+2026-12-23T06:32:50.1670847Z #12 [stage-1  7/11] COPY server ./server
+2026-12-23T06:32:50.1670921Z #12 DONE 0.0s
+2026-12-23T06:32:50.1670958Z 
+2026-12-23T06:32:50.1671053Z #13 [stage-1  8/11] COPY ui ./ui
+2026-12-23T06:32:50.1671119Z #13 DONE 0.0s
+2026-12-23T06:32:50.1671155Z 
+2026-12-23T06:32:50.1671187Z #14 [stage-1  9/11] COPY webchat ./webchat
+2026-12-23T06:32:50.1671262Z #14 DONE 0.0s
+2026-12-23T06:32:50.1671303Z 
+2026-12-23T06:32:50.1671335Z #15 [stage-1 10/11] COPY scripts ./scripts
+2026-12-23T06:32:50.1671367Z #15 DONE 0.0s
+2026-12-23T06:32:50.1671400Z 
+2026-12-23T06:32:50.1671429Z #16 [stage-1 11/11] COPY eval ./eval
+2026-12-23T06:32:50.1671461Z #16 DONE 0.0s
+2026-12-23T06:32:50.1672214Z 
+2026-12-23T06:32:50.1672912Z #17 exporting to image
+2026-12-23T06:32:50.1672966Z #17 exporting layers
+2026-12-23T06:33:17.7920870Z #17 exporting layers 27.8s done
+2026-12-23T06:33:17.7925696Z #17 exporting manifest sha256:deb3e103ad93b2ba58b5807c8d96afdf555442eba05f5d4772b673bdbd4325fb
+2026-12-23T06:33:17.9875335Z #17 exporting manifest sha256:deb3e103ad93b2ba58b5807c8d96afdf555442eba05f5d4772b673bdbd4325fb 0.0s done
+2026-12-23T06:33:17.9878446Z #17 exporting config sha256:7f12f86e890cc0c8d27a47780300016a25412f7aa3c9c8da443021ff5a445184 done
+2026-12-23T06:33:17.9878969Z #17 exporting attestation manifest sha256:4ff556bc368f87f1d01cf2974d667688919cb8293e976c558e7dfaa0cec44dba 0.0s done
+2026-12-23T06:33:17.9879106Z #17 exporting manifest list sha256:ee1bd6cd147fec35a18450fa0ee8c2f39b8096c2d47336981ca02face5129d91 done
+2026-12-23T06:33:17.9879555Z #17 naming to docker.io/library/sdtm-rag-kbcand:433b329d815a done
+2026-12-23T06:33:17.9879855Z #17 unpacking to docker.io/library/sdtm-rag-kbcand:433b329d815a
+2026-12-23T06:33:25.3637219Z #17 unpacking to docker.io/library/sdtm-rag-kbcand:433b329d815a 7.5s done
+2026-12-23T06:33:25.4679881Z #17 DONE 35.4s
+2026-12-23T06:33:25.5523108Z ::group::Run python3 deploy/kbsync/kbsync.py candidate --data-root "$DATA_ROOT" --fp "$FP" \
+2026-12-23T06:33:25.5524368Z python3 deploy/kbsync/kbsync.py candidate --data-root "$DATA_ROOT" --fp "$FP" \
+2026-12-23T06:33:25.5524472Z   --ref "$REF" --a-commit "$A_COMMIT" --prod-image "$PROD_IMAGE" \
+2026-12-23T06:33:25.5524559Z   --cand-image "sdtm-rag-kbcand:${FP:0:12}" --env-file "$ENV_FILE" --max-regressions 1
+2026-12-23T06:33:25.5524601Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T06:33:25.5524769Z env:
+2026-12-23T06:33:25.5524860Z   FP: 433b329d815ab90d2837bc7a1507a9f34d94ad8739cec729f1f9facd75befcc1
+2026-12-23T06:33:25.5525031Z   REF: kb-2026.12.23
+2026-12-23T06:33:25.5525265Z   A_COMMIT: e2adf5477b9516f875568aea166f5a03076aa7a2
+2026-12-23T06:33:25.5525325Z   PROD_IMAGE: 192.168.100.58/bojiang/sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386
+2026-12-23T06:33:25.5525423Z ::endgroup::
+2026-12-23T06:36:48.6594158Z [kbsync] prepare chroma_cand_433b329d815a
+2026-12-23T06:36:48.6596787Z {"candidate": "chroma_cand_433b329d815a", "meta": "meta_cand_433b329d815a", "archived_stale": []}
+2026-12-23T06:36:48.6597040Z [kbsync] baseline_eval (192.168.100.58/bojiang/sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386)
+2026-12-23T06:36:48.6597097Z [kbsync] ingest (sdtm-rag-kbcand:433b329d815a)
+2026-12-23T06:36:48.6597176Z [kbsync] build_meta (sdtm-rag-kbcand:433b329d815a)
+2026-12-23T06:36:48.6597227Z [kbsync] candidate_eval (sdtm-rag-kbcand:433b329d815a)
+2026-12-23T06:36:48.6597693Z [kbsync] gate {"verdict": "PASS", "reason": null, "n_questions": 140, "baseline_full": 138, "candidate_full": 138, "candidate_avg": 0.9917, "regressed_ids": [], "improved_ids": [], "chromadb": "1.5.9", "archived": null}
+2026-12-23T06:36:48.7315698Z ::group::Run docker rmi "sdtm-rag-kbcand:${FP:0:12}" || true
+2026-12-23T06:36:48.7315911Z docker rmi "sdtm-rag-kbcand:${FP:0:12}" || true
+2026-12-23T06:36:48.7316058Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T06:36:48.7316123Z env:
+2026-12-23T06:36:48.7316192Z   FP: 433b329d815ab90d2837bc7a1507a9f34d94ad8739cec729f1f9facd75befcc1
+2026-12-23T06:36:48.7316354Z ::endgroup::
+2026-12-23T06:36:49.6510147Z Untagged: sdtm-rag-kbcand:433b329d815a
+2026-12-23T06:36:49.6512803Z Deleted: sha256:ee1bd6cd147fec35a18450fa0ee8c2f39b8096c2d47336981ca02face5129d91
+2026-12-23T06:36:49.6802582Z evaluating expression 'always()'
+2026-12-23T06:36:49.6803809Z expression 'always()' evaluated to 'true'
+2026-12-23T06:36:49.6804097Z ⭐ Run Post actions/checkout@v4
+2026-12-23T06:36:49.6804568Z Writing entry to tarball workflow/outputcmd.txt len:0
+2026-12-23T06:36:49.6804933Z Writing entry to tarball workflow/statecmd.txt len:0
+2026-12-23T06:36:49.6805145Z Writing entry to tarball workflow/pathcmd.txt len:0
+2026-12-23T06:36:49.6805216Z Writing entry to tarball workflow/envs.txt len:0
+2026-12-23T06:36:49.6805248Z Writing entry to tarball workflow/SUMMARY.md len:0
+2026-12-23T06:36:49.6805353Z Extracting content to '/var/run/act'
+2026-12-23T06:36:49.6839674Z run post step for 'actions/checkout@v4'
+2026-12-23T06:36:49.6840881Z executing remote job container: [node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js]
+2026-12-23T06:36:49.6841118Z   🐳  docker exec cmd=[node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js] user= workdir=
+2026-12-23T06:36:49.6841207Z Exec command '[node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js]'
+2026-12-23T06:36:49.6851350Z Working directory '/workspace/bojiang/sdtm-rag'
+2026-12-23T06:36:49.8420298Z [command]/usr/bin/git version
+2026-12-23T06:36:49.8555366Z git version 2.56.0
+2026-12-23T06:36:49.8574950Z ***
+2026-12-23T06:36:49.8597777Z Temporarily overriding HOME='/tmp/611217bf-7868-4323-a85f-9a027f68d744' before making global git config changes
+2026-12-23T06:36:49.8598252Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T06:36:49.8602510Z [command]/usr/bin/git config --global --add safe.directory /workspace/bojiang/sdtm-rag
+2026-12-23T06:36:49.8624400Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T06:36:49.8643872Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T06:36:49.8923899Z Entering 'vendor/sdtm-pedia'
+2026-12-23T06:36:49.8987987Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/192\.168\.100\.58\/\.extraheader
+2026-12-23T06:36:49.9001744Z http.https://192.168.100.58/.extraheader
+2026-12-23T06:36:49.9007733Z [command]/usr/bin/git config --local --unset-all http.https://192.168.100.58/.extraheader
+2026-12-23T06:36:49.9024909Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/192\.168\.100\.58\/\.extraheader' && git config --local --unset-all 'http.https://192.168.100.58/.extraheader' || :"
+2026-12-23T06:36:49.9121988Z Entering 'vendor/sdtm-pedia'
+2026-12-23T06:36:49.9135562Z http.https://192.168.100.58/.extraheader
+2026-12-23T06:36:49.9167893Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T06:36:49.9182191Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T06:36:49.9273879Z Entering 'vendor/sdtm-pedia'
+2026-12-23T06:36:49.9282477Z file:/workspace/bojiang/sdtm-rag/.git/modules/vendor/sdtm-pedia/config	remote.origin.url
+2026-12-23T06:36:49.9302917Z [command]/usr/bin/git config --file /workspace/bojiang/sdtm-rag/.git/modules/vendor/sdtm-pedia/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T06:36:49.9474960Z   ✅  Success - Post actions/checkout@v4
+2026-12-23T06:36:49.9630525Z Cleaning up container for job private
+2026-12-23T06:36:50.1045664Z Removed container: 62e41f3a329f7f19c7c7f4082fbec9bcf3723e1c6d33646d7451ca3ef1f415cd
+2026-12-23T06:36:50.1068015Z   🐳  docker volume rm GITEA-ACTIONS-TASK-584-WORKFLOW-kb-sync-JOB-private-da2b9be4d9aa2b9e1c8b7a255b28e68b588e93d4eb5e34815af0d1614db704e7
+2026-12-23T06:36:50.2451841Z   🐳  docker volume rm GITEA-ACTIONS-TASK-584-WORKFLOW-kb-sync-JOB-private-da2b9be4d9aa2b9e1c8b7a255b28e68b588e93d4eb5e34815af0d1614db704e7-env
+2026-12-23T06:36:50.2838064Z Cleaning up network for job private, and network name is: GITEA-ACTIONS-TASK-584-WORKFLOW-kb-sync-JOB-private-da2b9be4d9aa2b9e1c8b7a255b28e68b588e93d4eb5e34815af0d1614db704e7-private-network
+2026-12-23T06:36:50.3288950Z 🏁  Job succeeded
+
+HTTP 200

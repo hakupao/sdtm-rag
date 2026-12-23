@@ -1,0 +1,5 @@
+连接器: id=5f30a3a8523c image=cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4 status=running started=2026-12-23T02:16:17.136983841Z restarts=0
+公开站: health=healthy http=200 restarts=0
+私有 ui: http=200
+两份 meta.yaml sha256: 私有 b484d49ef76cc8d5246f68ff2761c49ba70976ca8071fcce78ab922c3078f5c5 公开 b484d49ef76cc8d5246f68ff2761c49ba70976ca8071fcce78ab922c3078f5c5
+[T] 2026-12-23T06:40:58Z
