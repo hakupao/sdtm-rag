@@ -708,6 +708,23 @@ def test_deploy_public_network_prechecks_are_wired():
     assert IMAGE_FLOOR in pre and pre.index("docker pull") < pre.index(IMAGE_FLOOR)
 
 
+def test_deploy_public_isolation_targets_equal_the_targets_file():
+    """隔离探测的目标现在写在两处: workflow 的两行字面值 (部署预检用) 和 deploy/public-net/isolation_targets.env
+    (开机探测、人工探测用)。两处必须逐字相同, 改一处就要改另一处。清单文件的绝对值钉在 tests/test_boot_isolation_probe.py。"""
+    env = _job("sdtm-rag", "deploy_public")["env"]
+    body = (ROOT / "deploy/public-net/isolation_targets.env").read_text()
+    raw = (ROOT / WF_FILES["sdtm-rag"]).read_text()
+    for key in ("ISOLATION_LAN", "ISOLATION_EGRESS"):
+        in_file = re.findall(rf'^{key}="([^"]*)"$', body, re.M)
+        assert len(in_file) == 1 and in_file[0], (key, in_file)
+        assert env[key] == in_file[0], f"{key}: workflow 与清单文件不一致"
+        # 这个名字在 workflow 全文件里恰好出现两次 (定义一次、传给 kbsync 一次), 参数恰好一次: 步骤级 env、脚本里另行赋值
+        # (KEY=、read、printf -v、写 $GITHUB_ENV)、命令行末尾再给一次同名参数, 都会盖掉上面核对过的值
+        assert len(re.findall(rf"\b{key}\b", raw)) == 2, f"{key} 在 workflow 里除了定义和使用还有别处"
+        flag = "--" + key.lower().replace("_", "-")
+        assert raw.count(flag) == 1, f"{flag} 在 workflow 里不止一处"
+
+
 IMAGE_FLOOR = ('out=$(docker run --rm -i --entrypoint python "$IMG" - < deploy/public-net/image_floor_check.py) \\\n'
                '  && [ "$out" = "image-floor: ok" ] || { echo "镜像下限预检未通过"; exit 1; }')
 

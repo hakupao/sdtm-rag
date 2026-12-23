@@ -133,14 +133,17 @@ VM "docker ps -a --filter name=sdtm-rag-public-api --format '{{.Names}} {{.Statu
 这一步的顺序是有意的：先在**没装规则**时跑一遍，证明公开网络里的容器确实连得上内网（探测本身有效），
 再装规则跑一遍，证明连不上了。只跑后一遍的话，「连不上」也可能是目标本来就没在听。
 
-内网目标（都是只做一次 TCP 连接）：
+探测目标（都是只做一次 TCP 连接）的清单在 `deploy/public-net/isolation_targets.env`，开机探测（`deploy/public-net/boot_probe.py`）读的也是它；
+部署预检（`sdtm-rag.yml` 的 `deploy_public`）用工作流里同样的两行值，两处由测试钉住逐字相同。在仓库根目录执行下面三行，得到本文各步用的 `$LAN` 和 `$NET`
+（bash、zsh、sh 都可以；2026-12-22 之前这里直接写着两行目标，现在不再另写一遍）：
 
 ```bash
-LAN="--lan 10.201.8.1:22 --lan 192.168.5.15:22 --lan 192.168.5.15:8000 --lan 192.168.5.2:22 --lan 192.168.64.1:22 --lan 192.168.100.58:443 --lan 172.22.0.1:22"
-NET="--egress api.anthropic.com:443 --egress api.openai.com:443 --egress region1.v2.argotunnel.com:7844"
+. deploy/public-net/isolation_targets.env
+LAN="--lan $(echo "$ISOLATION_LAN" | sed 's/ / --lan /g')"
+NET="--egress $(echo "$ISOLATION_EGRESS" | sed 's/ / --egress /g')"
 ```
 
-依次是：公开网桥的网关、虚拟机网卡（ssh / 私有站发布的端口）、Lima 宿主网关（通到 mini 本机）、mini 在虚拟机网桥上的地址、
+内网目标依次是：公开网桥的网关、虚拟机网卡（ssh / 私有站发布的端口）、Lima 宿主网关（通到 mini 本机）、mini 在虚拟机网桥上的地址、
 局域网里的镜像仓库、私有站 docker 网络的网关。外网目标是两家模型服务商和 Cloudflare 隧道接入点。
 
 ```bash
@@ -156,8 +159,9 @@ python3 deploy/public-net/isolation_probe.py judge --isolated $OUT/before.json -
 预期：对照侧每个内网目标都是 `open` 或 `refused`；3b 的结论是 **FAIL**（规则没装，容器连得上内网），
 并且有一行「隔离侧源地址 10.201.8.x 在 10.201.8.0/24 里」。如果 3b 不是 FAIL，说明探测没有测到东西，先查原因，不要往下装规则。
 
-看一眼 `before.json`：哪个内网目标在这时就是 `timeout`（比如被 docker 自己的跨网络规则挡了），就把它从 `LAN` 里去掉，
-重跑 3a 和 3b。留着它的话，3d 会因为它判「无结论」—— 装之前就连不上的目标，证明不了是这套规则挡的。
+看一眼 `before.json`：哪个内网目标在这时就是 `timeout`（比如被 docker 自己的跨网络规则挡了），就把它从清单文件的 `ISOLATION_LAN` 里去掉
+（同时改 `sdtm-rag.yml` 里 `ISOLATION_LAN` 那一行，两处不一致时 `tests/test_workflow_conditions.py` 会变红，改完在本机跑一遍，只改清单文件的推送不触发 CI；开机探测装在虚拟机上的副本要重装，见 `docs/design/DESIGN_boot_isolation_probe.md`），
+重新取 `$LAN`，重跑 3a 和 3b。留着它的话，3d 会因为它判「无结论」—— 装之前就连不上的目标，证明不了是这套规则挡的。
 
 ```bash
 # 3c 装规则 (先只做语法检查, 再装)
@@ -529,6 +533,11 @@ Cloudflare 那一层（操作说明第 5 步的规则：10 秒 50 次，挡 10 �
   同时确认巡检还开着（两行都应是肯定的：`active`、`enabled`），以及系统自带的防火墙服务没有被启用（应是 `disabled`）：
   `VM "sh -c 'systemctl is-active sdtm-rag-public-isolation-watch.timer; systemctl is-enabled sdtm-rag-public-isolation-watch.timer; systemctl is-enabled nftables.service'"`
   `INCONCLUSIVE` 不算通过：通常是某个对照目标没在听了，换一个仍在听的内网目标再跑。
+  「虚拟机重启之后」这一半有一个自动的版本：开机探测（`deploy/public-net/boot_probe.py` + `sdtm-rag-public-boot-probe.{service,timer}`，
+  设计与装机步骤见 `docs/design/DESIGN_boot_isolation_probe.md`）。**它装到虚拟机上之前，重启后仍照上面人工重跑。**
+  装上之后：重启后先读它的结果行（`VM "sudo journalctl -b -u sdtm-rag-public-boot-probe.service -g '^boot-probe RESULT' --no-pager"`）；
+  是 `verdict=PASS` 就不用再人工跑；是 `UNVERIFIED`、或者开机 30 分钟后单元已经不在跑而没有这一行，照上面人工重跑；是 `FAIL` 说明它确认了泄漏并去停了连接器：先看 `action=`，是 `connector-stop-FAILED` 就立刻人工 `VM "docker stop sdtm-rag-public-cloudflared"` 并核对已停，然后再查规则。
+  部署之后的那一半不变。
 - 升级 cloudflared：同时改 `compose.tunnel.yml` 里的版本标签和摘要，然后重做第 6 步。
 
 ## 回退总表
