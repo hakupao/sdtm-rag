@@ -289,7 +289,7 @@ jobs:
       COMPOSE_PRIVATE: deploy/container/compose.yml
       TAG: ${{ needs.deploy.outputs.tag }}
       # 网络隔离核对用的目标只有一份: deploy/public-net/isolation_targets.env (开机探测和人工探测读的也是它)。
-      # 这里不再另写一遍; 下面的步骤里用 `.` 读出 ISOLATION_LAN / ISOLATION_EGRESS 再传给 kbsync。
+      # 这里不再另写一遍; 下面的步骤用 read_targets.py 严格解析后传给 kbsync。读的是本 job 检出的提交里的那一份 (不随 tag 输入变)。
       ISOLATION_PROBE: deploy/public-net/isolation_probe.py
       ISOLATION_TARGETS: deploy/public-net/isolation_targets.env
     steps:
@@ -329,12 +329,13 @@ jobs:
       - name: 临时容器验收，通过后才换正式容器
         id: deploy
         run: |
-          # 清单文件读不到 → 这一步在这里失败 (公开实例还没动); 读出来是空的或格式不对 → kbsync 的网络预检拒绝, 同样什么都不动
-          if ! . "$ISOLATION_TARGETS"; then echo "读不到隔离探测的目标清单 $ISOLATION_TARGETS"; exit 1; fi
+          # 清单读不到、为空、格式不对或夹带别的内容 → 这一步在这里失败, 公开实例还没动 (原因由脚本打到标准错误)
+          if ! LAN=$(python3 deploy/public-net/read_targets.py "$ISOLATION_TARGETS" lan); then exit 1; fi
+          if ! EGRESS=$(python3 deploy/public-net/read_targets.py "$ISOLATION_TARGETS" egress); then exit 1; fi
           python3 deploy/kbsync/kbsync.py deploy-public --data-root "$PUBLIC_DATA_ROOT" --env-file "$PUBLIC_ENV_FILE" \
             --compose-file "$COMPOSE_PUBLIC" --private-compose-file "$COMPOSE_PRIVATE" \
             --image "$IMAGE:$TAG" --tag "$TAG" --touched-file .public_touched \
-            --isolation-probe "$ISOLATION_PROBE" --isolation-lan "$ISOLATION_LAN" --isolation-egress "$ISOLATION_EGRESS"
+            --isolation-probe "$ISOLATION_PROBE" --isolation-lan "$LAN" --isolation-egress "$EGRESS"
 
       # 兜底 (job 被取消 / 超时, 或上一步异常退出): 正式容器已被动过才停, 只停机不碰数据; 残留 journal 由下次预检拦住。
       # 必须排在清理步骤之前: 清理失败不应该导致停机。

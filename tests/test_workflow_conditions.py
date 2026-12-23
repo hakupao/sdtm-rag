@@ -11,6 +11,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -694,16 +695,21 @@ def test_deploy_public_network_prechecks_are_wired():
     job = _job("sdtm-rag", "deploy_public")
     env = job["env"]
     main = _step("sdtm-rag", "deploy_public", "临时容器验收，通过后才换正式容器")["run"]
-    for flag in ('--isolation-probe "$ISOLATION_PROBE"', '--isolation-lan "$ISOLATION_LAN"', '--isolation-egress "$ISOLATION_EGRESS"'):
+    for flag in ('--isolation-probe "$ISOLATION_PROBE"', '--isolation-lan "$LAN"', '--isolation-egress "$EGRESS"'):
         assert flag in main, flag
     assert env["ISOLATION_PROBE"] == "deploy/public-net/isolation_probe.py"  # 隧道那条线的文件 (本分支上还没有)
     # 目标清单只有一份 (2026-12-22 起): workflow 不再自己写一遍, 步骤里从文件读出来再传给 kbsync。
     # 清单内容的绝对值钉在 tests/test_boot_isolation_probe.py (test_targets_file_holds_the_pinned_lists)。
     assert env["ISOLATION_TARGETS"] == "deploy/public-net/isolation_targets.env"
-    assert "ISOLATION_LAN" not in env and "ISOLATION_EGRESS" not in env
-    assert not re.search(r"ISOLATION_(LAN|EGRESS)\s*[:=]", (ROOT / WF_FILES["sdtm-rag"]).read_text())   # 全文件没有第二份
-    read = 'if ! . "$ISOLATION_TARGETS"; then echo "读不到隔离探测的目标清单 $ISOLATION_TARGETS"; exit 1; fi'
-    assert read in main and main.index(read) < main.index("python3 deploy/kbsync/kbsync.py deploy-public")
+    raw = (ROOT / WF_FILES["sdtm-rag"]).read_text()
+    assert not re.search(r"ISOLATION_(LAN|EGRESS)", raw)   # 全文件没有第二份
+    # 参数各恰好一次, 两个变量各恰好「赋值一次、使用一次」: 之后再赋值或命令行末尾再给一次同名参数, 都会盖掉读出来的值
+    for flag in ("--isolation-lan", "--isolation-egress"):
+        assert raw.count(flag) == 1, flag
+    for var, which in (("LAN", "lan"), ("EGRESS", "egress")):
+        read = f'if ! {var}=$(python3 deploy/public-net/read_targets.py "$ISOLATION_TARGETS" {which}); then exit 1; fi'
+        assert main.count(read) == 1 and main.index(read) < main.index("python3 deploy/kbsync/kbsync.py deploy-public")
+        assert len(re.findall(rf"\b{var}\b", main)) == 2, var
     # 镜像下限: 照抄隧道那条线给的写法 (脚本经标准输入送进待部署的镜像; 退出码与输出两样都核对), 排在拉镜像之后
     pre = _step("sdtm-rag", "deploy_public", "pre")["run"]
     assert IMAGE_FLOOR in pre and pre.index("docker pull") < pre.index(IMAGE_FLOOR)
@@ -715,13 +721,15 @@ ISOLATION_EGRESS = "api.anthropic.com:443 api.openai.com:443 region1.v2.argotunn
 
 
 def _run_deploy_public_step(tmp_path, targets: str):
-    """把 deploy_public 那一步的脚本原样拿出来跑 (bash 的参数与 runner 默认的相同), python3 换成只记录参数的桩。"""
+    """把 deploy_public 那一步的脚本原样拿出来跑 (bash 的参数与 runner 默认的相同), python3 换成桩:
+    读清单的脚本照常真跑, 其余 (kbsync) 只记录参数。"""
     job = _job("sdtm-rag", "deploy_public")
     main = _step("sdtm-rag", "deploy_public", "临时容器验收，通过后才换正式容器")["run"]
     argv = tmp_path / "argv"
     stub = tmp_path / "bin" / "python3"
     stub.parent.mkdir()
-    stub.write_text(f'#!/bin/sh\nfor a in "$@"; do printf "%s\\n" "$a"; done > {argv}\n')
+    stub.write_text(f'#!/bin/sh\ncase "$1" in */read_targets.py) exec "{sys.executable}" "$@";; esac\n'
+                    f'for a in "$@"; do printf "%s\\n" "$a"; done > "{argv}"\n')
     stub.chmod(0o755)
     env = {k: str(v) for k, v in {**WF["sdtm-rag"]["env"], **job["env"]}.items() if "${{" not in str(v)}
     env.update(TAG="0" * 40, ISOLATION_TARGETS=targets, PATH=f"{stub.parent}:/usr/bin:/bin")
@@ -741,20 +749,43 @@ def test_deploy_public_step_hands_kbsync_the_targets_from_the_single_file(tmp_pa
     assert len(ISOLATION_LAN.split()) == 7 and "10.201.8.1:22" in ISOLATION_LAN.split()   # 公开网桥的网关在清单里
 
 
-def test_deploy_public_step_fails_before_kbsync_when_the_targets_file_is_missing(tmp_path):
-    r, argv = _run_deploy_public_step(tmp_path, str(tmp_path / "no-such-file.env"))
-    assert r.returncode != 0 and argv is None, (r.returncode, argv)          # kbsync 没有被调用: 公开实例没人动
+_GOOD_TARGETS = 'ISOLATION_LAN="10.201.8.1:22 192.168.5.2:22"\nISOLATION_EGRESS="api.anthropic.com:443"\n'
 
 
-def test_deploy_public_step_passes_empty_lists_through_for_kbsync_to_reject(tmp_path):
-    """清单文件在、但两行赋值被删空: 步骤照常调用 kbsync, 传的是空串 —— 由 kbsync 的 isolation_check 拒绝
-    (tests/test_kbsync_deploy_public.py 的 test_isolation_check_failure_stops_the_deploy 钉着空清单被拒)。"""
-    empty = tmp_path / "empty.env"
-    empty.write_text("# 只有注释\n")
-    r, argv = _run_deploy_public_step(tmp_path, str(empty))
-    assert r.returncode == 0 and argv is not None
-    got = {argv[i]: argv[i + 1] for i in range(2, len(argv) - 1) if argv[i].startswith("--")}
-    assert got["--isolation-lan"] == "" and got["--isolation-egress"] == ""
+def test_deploy_public_step_accepts_a_minimal_good_targets_file(tmp_path):
+    """下面那组坏清单的对照: 它们都是从这一份改坏的, 这一份必须能过。"""
+    f = tmp_path / "t.env"
+    f.write_text("# 注释\n\n" + _GOOD_TARGETS)
+    r, argv = _run_deploy_public_step(tmp_path, str(f))
+    assert r.returncode == 0 and argv is not None, r.stderr
+    assert argv[argv.index("--isolation-lan") + 1] == "10.201.8.1:22 192.168.5.2:22"
+    assert argv[argv.index("--isolation-egress") + 1] == "api.anthropic.com:443"
+    assert argv[argv.index("--tag") + 1] == "0" * 40
+
+
+@pytest.mark.parametrize("body", [
+    None,                                                                     # 文件不存在
+    b"", "# 只有注释\n".encode(),
+    _GOOD_TARGETS.splitlines()[0].encode(), _GOOD_TARGETS.splitlines()[1].encode(),   # 只有一组
+    _GOOD_TARGETS.replace('"10.201.8.1:22 192.168.5.2:22"', '""').encode(),   # 有这一行但是空的
+    _GOOD_TARGETS.replace('"api.anthropic.com:443"', '""').encode(),
+    (_GOOD_TARGETS + 'ISOLATION_LAN="10.201.8.1:22"\n').encode(),             # 重复: shell 里后一行会盖掉前一行
+    (_GOOD_TARGETS + "TAG=" + "f" * 40 + "\n").encode(),                      # 夹带别的变量: shell 里会换掉要部署的镜像
+    ("echo hi\n" + _GOOD_TARGETS).encode(),                                   # 夹带命令
+    _GOOD_TARGETS.replace('"', "").encode(),                                  # 没有引号
+    _GOOD_TARGETS.replace('192.168.5.2:22"', "192.168.5.2:22").encode(),      # 引号没闭合
+    _GOOD_TARGETS.replace("192.168.5.2:22", "192.168.5.2").encode(),          # 没有端口
+    _GOOD_TARGETS.replace("192.168.5.2:22", "8.8.8.8:53").encode(),           # 内网一栏里是公网地址
+    _GOOD_TARGETS.encode() + b"\xff\n",                                       # 不是 UTF-8
+])
+def test_deploy_public_step_fails_before_kbsync_when_the_targets_file_is_unusable(tmp_path, body):
+    """读不到、为空、格式不对或夹带别的内容: 步骤失败, kbsync 没有被调用 (公开实例没人动), 日志里有原因。"""
+    f = tmp_path / "t.env"
+    if body is not None:
+        f.write_bytes(body)
+    r, argv = _run_deploy_public_step(tmp_path, str(f))
+    assert r.returncode != 0 and argv is None, (r.returncode, argv)
+    assert "目标清单" in r.stderr and "不能用" in r.stderr, r.stderr
 
 
 IMAGE_FLOOR = ('out=$(docker run --rm -i --entrypoint python "$IMG" - < deploy/public-net/image_floor_check.py) \\\n'

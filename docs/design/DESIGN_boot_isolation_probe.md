@@ -157,16 +157,17 @@
 
 | 消费方 | 怎么读 |
 |---|---|
-| 部署预检（`.gitea/workflows/sdtm-rag.yml` 的 `deploy_public`） | 从自己检出的提交里读，再经 `--isolation-lan` / `--isolation-egress` 传给 `kbsync` |
+| 部署预检（`.gitea/workflows/sdtm-rag.yml` 的 `deploy_public`） | 从自己检出的提交里读：`deploy/public-net/read_targets.py` 用开机探测的同一个解析函数（`boot_probe.parse_targets`）严格解析，再经 `--isolation-lan` / `--isolation-egress` 传给 `kbsync` |
 | 人工探测（`docs/plans/P3_4_tunnel_drill.md` 第 3 步） | 文档里三行命令从清单文件得到 `$LAN` / `$NET` |
 | 开机探测 | 脚本解析装在虚拟机上的副本 |
 
 - 部署预检读的是哪个提交：`deploy_public` 的检出没有写 `ref`，所以是这次运行自己的提交 —— 推送触发时是被推的头提交，
   手动派发时是派发所选分支的头提交。`tag` 输入只决定部署哪个镜像，**不影响清单**：回滚旧镜像时用的仍是当前 main 的清单和 `kbsync.py`。
-- 读不到、为空或格式不对：那一步失败，发生在动正式容器之前，公开站保持旧版；但私有站已经先部署完了，两站会暂时不同版，修好后重跑。
+- 读不到、为空、缺一组、重复、夹带别的内容或格式不对：那一步在调用 `kbsync` 之前失败，正式容器没有动过，公开站保持旧版；但私有站已经先部署完了，两站会暂时不同版，修好后重跑。
 - 只改清单文件的推送不触发 CI（路径过滤里没有 `deploy/public-net/**` 和 `tests/`），改完要在本机跑 `tests/test_boot_isolation_probe.py`
   （清单的绝对值钉在那里）和 `tests/test_workflow_conditions.py`（接线与失败行为）。另有测试把演练文档那三行原样拿出来在 sh / bash / zsh 下跑。
-- 来历：这个写法 2026-12-22 在 `a05451c` 实现，2026-12-23 由 `982cb13` 撤掉、没有带进当时的 main（第 12 节 Q3），之后为下一次计划内的部署恢复。
+- 来历：读文件的写法 2026-12-22 在 `a05451c` 实现，2026-12-23 由 `982cb13` 撤掉、没有带进当时的 main（第 12 节 Q3），之后为下一次计划内的部署恢复。
+  恢复时把 shell 的 `.` 换成了严格解析：`.` 会执行文件里的任何命令，也会放过重复赋值和夹带的变量（`TAG=…` 会换掉要部署的镜像）。
   中间那段时间工作流里另有同样的两行字面值，由一条相等性测试钉着；那条测试已随恢复删掉。`.work/14_boot_isolation_probe/evidence/checkpoints/mutate.py`
   的 M23–M27 打的是那两行字面值，现在找不到锚点，属于留档。
 - 清单文件的头注释一改，它的 sha256 就变：这次恢复改了头注释，虚拟机上的副本要重做装机步骤的第 2 步，否则结果行里的 `targets=` 与仓库对不上
