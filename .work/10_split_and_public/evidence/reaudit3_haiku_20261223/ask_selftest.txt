@@ -17,11 +17,11 @@ rc=1
 == ok
 已有输出, 不覆盖: ['t1_a1_raw.sse', 't1_a1_page.json', 't1_a1_stream.json', 't1_a1.png', 't2_a1.png', 't2_a1_page.json', 't2_a1_stream.json', 't2_a1_raw.sse']
 rc=1
-提问 访客=e5cf3a1a 新=False 历史=0 题面=--ABC 第一题
-提问 访客=1cc809f5 新=False 历史=0 题面=[slow] 第二题 (慢)
-提问 访客=8381fd9a 新=False 历史=0 题面=[500] x
-提问 访客=0173bf12 新=False 历史=0 题面=[cut] x
-提问 访客=5716260f 新=False 历史=0 题面=[err] x
+提问 访客=dedb6874 新=False 历史=0 题面=--ABC 第一题
+提问 访客=a9f1c655 新=False 历史=0 题面=[slow] 第二题 (慢)
+提问 访客=c03ed3c4 新=False 历史=0 题面=[500] x
+提问 访客=4be5ae8a 新=False 历史=0 题面=[cut] x
+提问 访客=38cdb868 新=False 历史=0 题面=[err] x
 
 ['out_500', 't1_a1_stream.json'] {'outcome': 'http_error', 'status': 500, 'button_wait': 'ok', 'capture_error': None, 'request_failure': None, 'n_stream_requests': 1}
 ['out_cut', 't1_a1_stream.json'] {'outcome': 'stream_cut', 'status': 200, 'button_wait': 'ok', 'capture_error': None, 'request_failure': None, 'n_stream_requests': 1}

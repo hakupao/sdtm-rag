@@ -6,7 +6,7 @@ import json, secrets, sys, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-WEB = Path("webchat"); TYPES = {".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".html": "text/html; charset=utf-8"}
+WEB = Path("webchat").resolve(); TYPES = {".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".html": "text/html; charset=utf-8"}
 INFO = {"tier": "public", "default_model": "claude-haiku-5-5", "web_search": False, "federation": False, "providers": [],
         "selectable_models": [{"id": "haiku-5-5", "label": "Claude Haiku 5.5", "verified": False}],
         "quota": {"free_remaining": 10, "free_per_day": 10, "reset_at": "2026-12-24T00:00:00Z", "byok": False}}
@@ -24,16 +24,22 @@ class H(BaseHTTPRequestHandler):
         if vid: self.send_header("Set-Cookie", f"v={vid}; Path=/; HttpOnly")
         self.send_header("Connection", "close"); self.end_headers()
 
+    def local(self):        # 只认本机名, 挡住别的网页借 DNS 重绑定来访问
+        return (self.headers.get("Host") or "").rsplit(":", 1)[0] in ("127.0.0.1", "localhost")
+
     def do_GET(self):
+        if not self.local(): return self.head(403, "text/plain")
         path = self.path.split("?")[0]
         if path == "/api/info":
             v, new = self.visitor(); self.head(200, "application/json", v if new else None)
             return self.wfile.write(json.dumps(INFO).encode())
-        f = WEB / ("index.html" if path == "/" else path.removeprefix("/static/"))
-        if not f.is_file(): return self.head(404, "text/plain")
+        if path != "/" and not path.startswith("/static/"): return self.head(404, "text/plain")
+        f = (WEB / ("index.html" if path == "/" else path.removeprefix("/static/").lstrip("/"))).resolve()
+        if not (f.is_relative_to(WEB) and f.is_file()): return self.head(404, "text/plain")     # 只发 webchat/ 里的文件
         self.head(200, TYPES.get(f.suffix, "application/octet-stream")); self.wfile.write(f.read_bytes())
 
     def do_POST(self):
+        if not self.local(): return self.head(403, "text/plain")
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); q = body["question"]
         v, new = self.visitor()
         print(f"提问 访客={v} 新={new} 历史={len(body['history'])} 题面={q}", flush=True)
