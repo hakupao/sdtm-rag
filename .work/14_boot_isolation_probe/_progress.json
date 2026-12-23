@@ -20,6 +20,6 @@
   "next_step": "下一次开机后读结果行 (设计文档第 9 节)",
   "base": "f93144d (origin/main, 2026-12-22)",
   "open_decisions": "无: 设计文档第 12 节 Q1–Q8 都已裁定或已做",
-  "workflow_reads_file": "a05451c 由 982cb13 撤掉, 没有带进 main; 留到下一次计划内的部署之前再合入 (设计文档第 12 节 Q3)",
+  "workflow_reads_file": "a05451c 由 982cb13 撤掉, 没有带进 main; 留到下一次计划内的部署之前再合入 (设计文档第 12 节 Q3)。2026-12-23: 已在分支 hakupao/kb-retrieval-gate-prerun 恢复 (30552bd) 并改成严格解析 (47c9128), 等合入",
   "installed_commit": "cf48fe2c4698f8623f08f72672f334dfd1f668fa"
 }

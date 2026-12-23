@@ -251,6 +251,7 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
 - **.env**: ⚑ 记录默认写 `data/dogfood_failures.md` (挂载卷内), 无需 `SDTM_RAG_DOGFOOD_LOG_OVERRIDE`; 旧 `.env` 里若有指向旧绝对路径的该键, 注释掉即可 (新旧镜像都不受影响)。
 
 Actions 页面手动运行 `sdtm-rag` 工作流, `tag` 填已有镜像的完整 commit SHA → 跳过测试与构建, 直接部署该版本。
+因为跳过测试，派发前先在本机的当前 main 上跑 `tests/test_boot_isolation_probe.py` 和 `tests/test_workflow_conditions.py`：公开部署用的是 main 上的隔离目标清单，清单坏了会变成私有站已回滚、公开站没动。
 
 跨 step 1.5a 边界: 之前 (monorepo 时代) 的镜像 WorkingDir = `/Volumes/DevSSD/Project/sdtm-pedia/sdtm-rag`, 代码按
 `__file__` 找 `data/` `.env`, KB 打在镜像内同一绝对路径下。部署步骤 pull 后取

@@ -329,7 +329,8 @@ jobs:
       - name: 临时容器验收，通过后才换正式容器
         id: deploy
         run: |
-          # 清单读不到、为空、格式不对或夹带别的内容 → 这一步在这里失败, 公开实例还没动 (原因由脚本打到标准错误)
+          # 清单读不到、为空、格式不对或夹带别的内容 → 这一步在这里失败, 公开实例还没动 (原因由脚本打到标准错误)。
+          # 这时 kbsync 里的红线检查也不会跑: 修好清单后要重跑
           if ! LAN=$(python3 deploy/public-net/read_targets.py "$ISOLATION_TARGETS" lan); then exit 1; fi
           if ! EGRESS=$(python3 deploy/public-net/read_targets.py "$ISOLATION_TARGETS" egress); then exit 1; fi
           python3 deploy/kbsync/kbsync.py deploy-public --data-root "$PUBLIC_DATA_ROOT" --env-file "$PUBLIC_ENV_FILE" \

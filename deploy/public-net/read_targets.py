@@ -1,7 +1,7 @@
 """给部署预检 (.gitea/workflows/sdtm-rag.yml 的 deploy_public) 读隔离探测的目标清单, 解析与开机探测是同一个函数 (boot_probe.parse_targets)。
 
 用法: python3 read_targets.py <清单文件> lan|egress  → 标准输出一行, 目标之间一个空格。
-读不到、为空、缺一组、重复、夹带别的内容、目标格式不对 → 标准输出什么都不写, 退出码 1。
+读不到、为空、缺一组、重复、夹带别的内容、目标格式不对、有控制字符或特殊换行符 → 标准输出什么都不写, 退出码 1。
 不用 shell 的 `.` 读: 那会执行文件里的任何命令, 也会放过重复赋值和夹带的变量 (比如 TAG=…)。
 只在 job 容器里用, 不装到虚拟机。"""
 from __future__ import annotations
@@ -18,7 +18,11 @@ def main(argv: list[str]) -> int:
         print("用法: read_targets.py <清单文件> lan|egress", file=sys.stderr)
         return 1
     try:
-        lan, egress = parse_targets(Path(argv[0]).read_text(encoding="utf-8"))
+        text = Path(argv[0]).read_bytes().decode("utf-8")   # read_text 会把 CRLF 换掉, 看不出来
+        # Python 把回车、换页、U+2028 等也当换行, shell 不当: 人工演练用 shell 读同一个文件, 两边会读到不同的内容
+        if any(not c.isprintable() and c not in "\n\u3000" for c in text):
+            raise ConfigError("清单里有控制字符或特殊换行符")
+        lan, egress = parse_targets(text)
     except (OSError, UnicodeDecodeError, ConfigError) as e:
         print(f"隔离探测的目标清单 {argv[0]} 不能用: {type(e).__name__}: {e}", file=sys.stderr)
         return 1

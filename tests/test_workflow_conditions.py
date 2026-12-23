@@ -698,11 +698,15 @@ def test_deploy_public_network_prechecks_are_wired():
     for flag in ('--isolation-probe "$ISOLATION_PROBE"', '--isolation-lan "$LAN"', '--isolation-egress "$EGRESS"'):
         assert flag in main, flag
     assert env["ISOLATION_PROBE"] == "deploy/public-net/isolation_probe.py"  # 隧道那条线的文件 (本分支上还没有)
-    # 目标清单只有一份 (2026-12-22 起): workflow 不再自己写一遍, 步骤里从文件读出来再传给 kbsync。
+    # 目标清单只有一份 (2026-12-23 恢复): workflow 不再自己写一遍, 步骤里从文件读出来再传给 kbsync。
     # 清单内容的绝对值钉在 tests/test_boot_isolation_probe.py (test_targets_file_holds_the_pinned_lists)。
     assert env["ISOLATION_TARGETS"] == "deploy/public-net/isolation_targets.env"
     raw = (ROOT / WF_FILES["sdtm-rag"]).read_text()
     assert not re.search(r"ISOLATION_(LAN|EGRESS)", raw)   # 全文件没有第二份
+    # 路径只在 job 级定义一次、用两次; checkout 不写 ref (不随 tag 变); 步骤自己不带 env / working-directory
+    assert raw.count("ISOLATION_TARGETS") == 3
+    assert "with" not in job["steps"][0] and "checkout" in job["steps"][0]["uses"]
+    assert set(_step("sdtm-rag", "deploy_public", "临时容器验收，通过后才换正式容器")) == {"name", "id", "run"}
     # 参数各恰好一次, 两个变量各恰好「赋值一次、使用一次」: 之后再赋值或命令行末尾再给一次同名参数, 都会盖掉读出来的值
     for flag in ("--isolation-lan", "--isolation-egress"):
         assert raw.count(flag) == 1, flag
@@ -777,6 +781,9 @@ def test_deploy_public_step_accepts_a_minimal_good_targets_file(tmp_path):
     _GOOD_TARGETS.replace("192.168.5.2:22", "192.168.5.2").encode(),          # 没有端口
     _GOOD_TARGETS.replace("192.168.5.2:22", "8.8.8.8:53").encode(),           # 内网一栏里是公网地址
     _GOOD_TARGETS.encode() + b"\xff\n",                                       # 不是 UTF-8
+    _GOOD_TARGETS.replace('22"\n', '22"; id\n').encode(),                     # 赋值后面夹带命令
+    _GOOD_TARGETS.replace("\n", "\r\n").encode(),                             # CRLF: shell 读到的值会带回车
+    ("# 注释\u2028" + _GOOD_TARGETS).encode(),                                # 注释里藏特殊换行符: 只有 Python 当成新的一行
 ])
 def test_deploy_public_step_fails_before_kbsync_when_the_targets_file_is_unusable(tmp_path, body):
     """读不到、为空、格式不对或夹带别的内容: 步骤失败, kbsync 没有被调用 (公开实例没人动), 日志里有原因。"""
