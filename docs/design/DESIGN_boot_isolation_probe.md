@@ -1,6 +1,6 @@
 # 设计：虚拟机每次开机后自动跑一次隔离探测
 
-> 状态（2026-12-22）：设计、实现、测试已完成；独立审查（`code-reviewer`）三轮：有条件通过 → 复核通过 → 对复核后的增量聚焦复核，没有必须改的。意见原文与逐条处理在 `.work/14_boot_isolation_probe/evidence/checkpoints/`（`REVIEW_code-reviewer_v1.md` / `_v2.md` / `_v3.md`、`REVIEW_handling.md`）。**还没有装到虚拟机**，装机是生产改动，要主人另行同意。
+> 状态（2026-12-22）：设计、实现、测试已完成；独立审查（`code-reviewer`）三轮：有条件通过 → 复核通过 → 对复核后的增量聚焦复核，没有必须改的。意见原文与逐条处理在 `.work/14_boot_isolation_probe/evidence/checkpoints/`（`REVIEW_code-reviewer_v1.md` / `_v2.md` / `_v3.md`、`REVIEW_handling.md`）。第二段合入前又由 `security-reviewer` 独立审了一次（`REVIEW_security-reviewer_v4.md`，通过，没有必须改的）。装机由主人 2026-12-22 同意（经协调方待办项转达）；**装没装上、各步结果见 `.work/14_boot_isolation_probe/evidence/deploy/DEPLOY.md`**（没有这个文件就是还没装）。
 > 立项：主人 2026-12-22 对「『每次开机后自动跑一次隔离探测』要立项吗？」回答「立项，排在演练之后」（经协调方转达）。
 > 出处：全站封顶与紧急开关演练方案第 5.2 节（`docs/plans/P3_5_cap_killswitch_drill.md`，后来入库）。工作目录 `.work/14_boot_isolation_probe/`。
 > 本文写的线上事实都取自留档（`.work/12_content_polish/evidence/deploy_r3/DEPLOY.md`、`deploy/README.md`、演练执行记录），
@@ -108,7 +108,7 @@
 ## 6. 误停连接器的路径，各自怎么防
 
 停连接器在脚本里只有一个调用点。下表除第 11、12 行靠装机 / 卸载步骤保证之外，每一行都有对应的测试（`tests/test_boot_isolation_probe.py`；第 17 行在 `tests/test_deploy_public_tunnel.py`）；
-带 ★ 的做过变异验证（把防线拆掉，确认测试变红；62 个变异的结果在 `.work/14_boot_isolation_probe/evidence/checkpoints/mutation.md`，
+带 ★ 的做过变异验证（把防线拆掉，确认测试变红；62 个变异的结果在 `.work/14_boot_isolation_probe/evidence/checkpoints/mutation_stage2.md`，
 其中 12 个是独立审查者第一轮做的（11 个当时没有测试能抓住），4 个是它后两轮复核时存活的，2 个是第二段的独立审查者找出来的，现在都能抓住）。
 
 | # | 误停的路径 | 防法 |
@@ -242,7 +242,7 @@ VM "sudo journalctl -b -u sdtm-rag-public-boot-probe.service --no-pager"
   - 之后查规则（`sudo nft list table inet sdtm_rag_public_isolation`、巡检日志），修好并人工探测通过后再 `docker start sdtm-rag-public-cloudflared`。
 没有通知：不通过时不会有人被叫醒（主人已回答不需要站外的停机提醒），靠协调方开工时读这一行。
 
-## 10. 装机、验证、卸载（第二段；要主人另行同意后才做）
+## 10. 装机、验证、卸载（第二段；主人 2026-12-22 同意，含第 7 步）
 
 约定同演练方案（`VM "…"` 里不能有裸的管道、分号、重定向，多条命令用 `VMS <<'EOF'`）。`<mini 主机>` 换成 `deploy/README.md`「公开实例与隧道」里那几条 `ssh` 命令用的主机名：
 
@@ -350,7 +350,7 @@ VM "systemctl is-enabled sdtm-rag-public-boot-probe.timer"
 预期：`systemd-analyze verify` 没有报错；journal 里有一行 `verdict=PASS … mode=act`；`Result=success`、`ExecMainStatus=0`；定时器 `enabled`。
 还没有结果行的话先看 `systemctl is-active sdtm-rag-public-boot-probe.service`：`activating` 是还在跑（无结论时它会重试二十多分钟），等它结束。
 
-### 第 7 步（可选，要主人单独同意）：真的停一次连接器
+### 第 7 步（可选；主人 2026-12-22 同意「做一次」）：真的停一次连接器
 
 第 4 步加 `--drill-act`：`VM "sudo /usr/bin/python3 -I $D/boot_probe.py --network bridge --subnet 172.17.0.0/16 --attempts 1 --confirm-wait 5 --drill-act"`。
 预期 `action=connector-stopped`，随后立刻 `VM "docker start sdtm-rag-public-cloudflared"`，从外面确认首页恢复 200。

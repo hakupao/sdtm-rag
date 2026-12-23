@@ -178,3 +178,58 @@ return str(ipaddress.IPv4Address(str(value)))
 - 没有跑全量 pytest、红线扫描和两条检索闸。
 - 步骤级 `env` 在 Gitea 上是否覆盖任务级，没有实测。
 - 没有连接任何远端，没有 push 或 fetch，没有改动原工作区和主仓。
+
+---
+
+<!-- 同一位审查者对审后改动 (aacbd37..c2594b1) 的聚焦确认, 原文 -->
+
+**结论：确认通过。`git diff aacbd37 c2594b1` 没有必须改的；有 2 条文档建议。**
+
+审查对象是 `c2594b1`。你要核的三点：
+
+1. **相等性测试的新写法有效，不误伤现在的工作流。**
+   - 原样的工作流上全绿。两个目标名各出现两次（第 294 / 295 行定义，第 336 行使用），两个参数各出现一次。
+   - B09、B10、B11、B12、B14 都变红，都只红 `test_deploy_public_isolation_targets_equal_the_targets_file`。B12 报「`--isolation-lan` 在 workflow 里不止一处」，其余 4 个报「除了定义和使用还有别处」。
+   - 原来能抓住的 B01、B02、B07、B08 仍然变红。
+   - B13（先 source 另一个文件）仍然抓不到，与处理表写的一致，我同意接受。
+2. **该不动的都没动。** `boot_probe.py`、两个单元文件和 `isolation_probe.py` 与 `e64e028` 相同，工作流文件与 `f6b090b` 相同（比的是 git 对象号）。
+3. **新写的话与事实一致，例外是下面两条建议。**
+   - 「重新合入 `a05451c`」那段在 `c2594b1` 上重试过：撤销 revert 和 cherry-pick 都只在 `tests/test_workflow_conditions.py` 冲突，再 merge 什么都不带进来。
+   - 第 6 节第 17 行属实：把转发链两条规则的 `drop` 改成 `reject`，`test_nft_forward_rules_exact_and_ordered` 变红。
+   - 「只改清单文件的推送不触发 CI」与工作流的路径过滤一致。
+   - `REVIEW_handling.md` 第四轮那张表对我 9 条意见的转述准确。第 6、7 条「不改，记下来」的理由成立，我没有异议。
+
+## 必须改的
+
+无。
+
+## 建议
+
+1. **变异结果的指向对不上。**
+   - **现状**：设计文档第 111–112 行说「62 个变异的结果在 `mutation.md`」「现在都能抓住」。但 `mutation.md` 仍是 `251e5fe` 上的 60 个，M23–M25 是旧的三个，没有 M26、M27。
+   - 处理表说新结果在 `mutation_stage2.md`，这个文件在 `c2594b1` 里还不存在。
+   - **改法**：重跑完、确认无存活后提交 `mutation_stage2.md`，设计文档改指它。`mutation.md` 里「之后的提交……没有再动被测文件和测试」那句加一行补记。
+2. **设计文档的状态行没跟上。**
+   - **现状**：第 3 行仍写审查三轮、「装机……要主人另行同意」，第 10 节标题也是后一种说法。`PLAN.md` 的补记和 `_progress.json` 已写主人 2026-12-22 同意装机，第四轮审查也已完成。
+   - **改法**：第 3 行补上第四轮和同意装机的日期，第 10 节标题跟着改。「还没有装到虚拟机」等装完再改。
+
+## 实际跑过的命令
+
+都在 `<临时目录>` 的新克隆里做，pytest 一次只跑一个。
+
+| 做了什么 | 结果 |
+|---|---|
+| `git rev-parse <提交>:<文件>` 比较上述 5 个文件 | 全部相同 |
+| 两个相关测试文件，`c2594b1` 原样 | `297 passed in 12.61s` |
+| B01、B02、B07–B12、B14，只跑 `tests/test_workflow_conditions.py`，每次改完回读并比 sha256 | 各 `1 failed, 165 passed` |
+| B13，同上 | `166 passed`（存活，已知） |
+| 转发链 `drop` 改 `reject`，跑 `tests/test_deploy_public_tunnel.py` | `1 failed, 83 passed in 2.36s` |
+| `git revert 982cb13`、`git cherry-pick a05451c`、`git merge a05451c` | 冲突、冲突、`Already up to date` |
+| `git merge-tree --write-tree f6b090b c2594b1` | 无冲突 |
+| 在 `.work/14_boot_isolation_probe/` 里搜本机绝对路径 | 无命中 |
+
+**没有核的**
+- 没有重跑 62 个变异，也没有用 `mutate.py` 跑 M26、M27。它们与 B10、B12 是同一类改法，B10、B12 已变红。
+- 没有跑全量 pytest 和红线扫描。
+- 主人同意装机一事只看到仓库里的转述，没有另行核实。
+- 真机行为仍未验证。没有连接远端，没有改动原工作区。
