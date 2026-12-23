@@ -29,7 +29,7 @@ SERVICE = NET_DIR / "sdtm-rag-public-boot-probe.service"
 TIMER = NET_DIR / "sdtm-rag-public-boot-probe.timer"
 INSTALL_DIR = "/usr/local/lib/sdtm-rag-public-boot-probe"
 
-# 清单的绝对值 (workflow 里那两行字面值与清单文件相等, 由 tests/test_workflow_conditions.py 钉住)
+# 清单的绝对值 (workflow 的部署预检读同一个文件, 接线由 tests/test_workflow_conditions.py 钉住)
 LAN = ["10.201.8.1:22", "192.168.5.15:22", "192.168.5.15:8000", "192.168.5.2:22", "192.168.64.1:22",
        "192.168.100.58:443", "172.22.0.1:22"]
 EGRESS = ["api.anthropic.com:443", "api.openai.com:443", "region1.v2.argotunnel.com:7844"]
