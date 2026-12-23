@@ -1,0 +1,22 @@
+[T] 2026-12-23T02:12:46Z
+Python 3.14.4
+-rwxr-xr-x 1 root root 44787578 Oct 21 03:44 /usr/bin/docker
+-rwxr-xr-x 1 root root  7503184 Aug 20 19:41 /usr/bin/python3
+systemd 259 (259.5-0ubuntu3.4)
+is-system-running: running
+failed 单元: |
+开机时刻: 2026-12-14 09:47:23 (JST)
+/sdtm-rag-api id=5ebf2f3e0c3c running started=2026-12-22T13:49:22.360055875Z restarts=0
+/sdtm-rag-ui id=2c3844cb1c19 running started=2026-12-22T13:49:32.940083816Z restarts=0
+/sdtm-rag-public-api id=de3e4c74f8b5 running started=2026-12-22T13:50:29.78714096Z restarts=0
+/sdtm-rag-public-cloudflared id=5f30a3a8523c running started=2026-12-22T14:29:28.82876752Z restarts=0
+默认网桥: 172.17.0.0/16 上面的容器地址: |
+公开网络: 10.201.8.0/24 成员 2
+巡检定时器: active / enabled; 上次触发 Wed 2026-12-23 11:12:00 JST
+隔离规则 drop 条数: 5
+装机位置:
+  ls: cannot access '/usr/local/lib/sdtm-rag-public-boot-probe': No such file or directory
+  ls: cannot access '/etc/systemd/system/sdtm-rag-public-boot-probe.service': No such file or directory
+  ls: cannot access '/etc/systemd/system/sdtm-rag-public-boot-probe.timer': No such file or directory
+同名探测容器: |
+临时文件: |

@@ -1,0 +1,37 @@
+[开始] 2026-12-23T02:16:10Z 连接器: running started=2026-12-22T14:29:28.82876752Z finished=0001-01-01T00:00:00Z restarts=0 exit=0 外部健康检查 200
+boot-probe detail 开始: 内网目标 7 个, 外网目标 3 个, 网络 bridge (172.17.0.0/16), 无结论时最多观测 1 次、间隔 300s; 观测到泄漏后每 5s 复测、至少 3 次; mode=DRILL-ACT
+boot-probe detail #1 PASS          隔离侧源地址 172.17.0.2 在 172.17.0.0/16 里
+boot-probe detail #1 FAIL          10.201.8.1:22: 隔离侧 open (能到达内网)
+boot-probe detail #1 FAIL          172.22.0.1:22: 隔离侧 open (能到达内网)
+boot-probe detail #1 FAIL          192.168.100.58:443: 隔离侧 open (能到达内网)
+boot-probe detail #1 FAIL          192.168.5.15:22: 隔离侧 open (能到达内网)
+boot-probe detail #1 FAIL          192.168.5.15:8000: 隔离侧 open (能到达内网)
+boot-probe detail #1 FAIL          192.168.5.2:22: 隔离侧 open (能到达内网)
+boot-probe detail #1 FAIL          192.168.64.1:22: 隔离侧 open (能到达内网)
+boot-probe detail #1 PASS          api.anthropic.com:443: 外网可达
+boot-probe detail #1 PASS          api.openai.com:443: 外网可达
+boot-probe detail #1 PASS          region1.v2.argotunnel.com:7844: 外网可达
+boot-probe detail #1 => LEAK leak:10.201.8.1:22 leak:192.168.5.15:22 leak:192.168.5.15:8000 leak:192.168.5.2:22 leak:192.168.64.1:22 leak:192.168.100.58:443 leak:172.22.0.1:22
+boot-probe detail #1 之后等 5s 再观测
+boot-probe detail #2 PASS          隔离侧源地址 172.17.0.2 在 172.17.0.0/16 里
+boot-probe detail #2 FAIL          10.201.8.1:22: 隔离侧 open (能到达内网)
+boot-probe detail #2 FAIL          172.22.0.1:22: 隔离侧 open (能到达内网)
+boot-probe detail #2 FAIL          192.168.100.58:443: 隔离侧 open (能到达内网)
+boot-probe detail #2 FAIL          192.168.5.15:22: 隔离侧 open (能到达内网)
+boot-probe detail #2 FAIL          192.168.5.15:8000: 隔离侧 open (能到达内网)
+boot-probe detail #2 FAIL          192.168.5.2:22: 隔离侧 open (能到达内网)
+boot-probe detail #2 FAIL          192.168.64.1:22: 隔离侧 open (能到达内网)
+boot-probe detail #2 PASS          api.anthropic.com:443: 外网可达
+boot-probe detail #2 PASS          api.openai.com:443: 外网可达
+boot-probe detail #2 PASS          region1.v2.argotunnel.com:7844: 外网可达
+boot-probe detail #2 => LEAK leak:10.201.8.1:22 leak:192.168.5.15:22 leak:192.168.5.15:8000 leak:192.168.5.2:22 leak:192.168.64.1:22 leak:192.168.100.58:443 leak:172.22.0.1:22
+boot-probe detail docker stop sdtm-rag-public-cloudflared rc=0; 之后 State.Running=false (inspect rc=0) 
+boot-probe RESULT verdict=FAIL at=2026-12-23T02:16:17Z boot=2026-12-14T00:47:23Z observations=2/4 action=connector-stopped reason=leak:10.201.8.1:22,leak:192.168.5.15:22,leak:192.168.5.15:8000,leak:192.168.5.2:22,leak:192.168.64.1:22,leak:192.168.100.58:443,leak:172.22.0.1:22 src=172.17.0.2 image=adf244a976a9 mode=DRILL-ACT probe=3d23cea9d34e script=b1b122d059b2 targets=17fb9430c044
+[探测结束] 02:16:17.990 退出码=1 连接器: exited started=2026-12-22T14:29:28.82876752Z finished=2026-12-23T02:16:17.029998984Z restarts=0 exit=0
+[启动] 02:16:17.120 docker start: sdtm-rag-public-cloudflared rc=0 返回于 02:16:17.193
+  02:16:17.787 running=true 外部健康检查 530
+  02:16:19.799 running=true 外部健康检查 200
+  02:16:21.822 running=true 外部健康检查 200
+  02:16:23.829 running=true 外部健康检查 200
+[结束] 2026-12-23T02:16:23Z 连接器: running started=2026-12-23T02:16:17.136983841Z finished=2026-12-23T02:16:17.029998984Z restarts=0 exit=0
+RESULT=recovered

@@ -1,0 +1,22 @@
+# 合并后的树 cf48fe2 上的全量测试 (CI 同款命令, tests/ 按文件分成几份同时跑; 各份的汇总行)
+## 主仓检出 (有本机数据)
+份 1:       54 个文件; 1246 passed, 1 deselected, 9 warnings in 219.20s (0:03:39) rc=0 
+份 2:       53 个文件; 1458 passed, 1 deselected, 13 warnings in 278.83s (0:04:38) rc=0 
+份 3:       53 个文件; 1540 passed, 1 deselected, 10 warnings in 409.44s (0:06:49) rc=0 
+## 干净克隆 (没有 data/study、data/chroma、.env)
+份 1:       54 个文件; 1235 passed, 11 skipped, 1 deselected, 9 warnings in 199.28s (0:03:19) rc=0 
+份 2:       53 个文件; 1436 passed, 22 skipped, 1 deselected, 13 warnings in 272.81s (0:04:32) rc=0 
+份 3:       53 个文件; 1 failed, 1513 passed, 26 skipped, 1 deselected, 10 warnings in 386.21s (0:06:26) rc=1 
+## 第 3 份红的那条
+E       assert ((781655.09866625 - 781654.939582291) >= 0.15 and (781655.246407375 - 781655.09866625) >= 0.15)
+tests/test_byok_key_retention.py::test_one_schedule_gives_two_collections_a_delay_apart (这次没有改过的文件; 当时 6 份同时跑, 负载 40–60)
+## 第 3 份在干净克隆里整份重跑 (拆成两半)
+625 passed, 20 skipped, 10 warnings in 126.43s (0:02:06)
+rc=0
+889 passed, 6 skipped, 1 deselected, 9 warnings in 414.48s (0:06:54)
+rc=0
+## 前端
+ℹ tests 166
+ℹ pass 166
+ℹ fail 0
+ℹ skipped 0

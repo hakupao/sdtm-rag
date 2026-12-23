@@ -534,8 +534,8 @@ Cloudflare 那一层（操作说明第 5 步的规则：10 秒 50 次，挡 10 �
   `VM "sh -c 'systemctl is-active sdtm-rag-public-isolation-watch.timer; systemctl is-enabled sdtm-rag-public-isolation-watch.timer; systemctl is-enabled nftables.service'"`
   `INCONCLUSIVE` 不算通过：通常是某个对照目标没在听了，换一个仍在听的内网目标再跑。
   「虚拟机重启之后」这一半有一个自动的版本：开机探测（`deploy/public-net/boot_probe.py` + `sdtm-rag-public-boot-probe.{service,timer}`，
-  设计与装机步骤见 `docs/design/DESIGN_boot_isolation_probe.md`）。**它装到虚拟机上之前，重启后仍照上面人工重跑。**
-  装上之后：重启后先读它的结果行（`VM "sudo journalctl -b -u sdtm-rag-public-boot-probe.service -g '^boot-probe RESULT' --no-pager"`）；
+  设计与装机步骤见 `docs/design/DESIGN_boot_isolation_probe.md`；2026-12-23 已装到虚拟机，「开机时真的会自己跑」等下一次真实开机验证）。
+  重启后先读它的结果行（`VM "sudo journalctl -b -u sdtm-rag-public-boot-probe.service -g '^boot-probe RESULT' --no-pager"`）；
   是 `verdict=PASS` 就不用再人工跑；是 `UNVERIFIED`、或者开机 30 分钟后单元已经不在跑而没有这一行，照上面人工重跑；是 `FAIL` 说明它确认了泄漏并去停了连接器：先看 `action=`，是 `connector-stop-FAILED` 就立刻人工 `VM "docker stop sdtm-rag-public-cloudflared"` 并核对已停，然后再查规则。
   部署之后的那一半不变。
 - 升级 cloudflared：同时改 `compose.tunnel.yml` 里的版本标签和摘要，然后重做第 6 步。

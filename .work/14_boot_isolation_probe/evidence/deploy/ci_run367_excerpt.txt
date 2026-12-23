@@ -1,0 +1,82 @@
+# 只构建 run 367 (job 740) 的摘录。原始日志没有入库: checkout 那几行里有 GitHub 的 ssh 克隆地址, 会被推送前扫描当成白名单外邮箱拦下。
+## 步骤
+740 deploy completed success 2026-12-23T02:06:18Z 2026-12-23T02:12:23Z
+    Run actions/checkout@v4 completed success
+    测试 completed success
+    登录镜像仓库 completed success
+    确定要部署的标签 completed success
+    构建并推送 completed success
+    记录当前线上镜像 (健康检查失败时退回) completed skipped
+    KB 数据对齐检查 completed skipped
+    部署 completed skipped
+    健康检查 completed skipped
+    检查 KB 索引新鲜度 completed skipped
+    换数据收尾（删除 journal，旧副本保留最新 2 份） completed skipped
+    失败时退回换过的 chroma/meta completed skipped
+    健康检查失败 → 退回部署前的镜像 completed skipped
+    退出镜像仓库 completed success
+741 deploy_public completed skipped 1970-01-01T00:00:00Z 1970-01-01T00:00:00Z
+## 汇总行、浏览器安装、镜像
+2026-12-23T02:07:58.4170472Z playwright 浏览器安装耗时: 34 秒
+2026-12-23T02:12:18.5496154Z 4183 passed, 61 skipped, 3 deselected, 9 warnings in 259.05s (0:04:19)
+2026-12-23T02:12:21.6945045Z cf48fe2c4698f8623f08f72672f334dfd1f668fa: digest: sha256:1f3c7074674748e6e2ace18827394edfe2949e724d3318594e2ce4aeecf8352c size: 856
+## 全部 SKIPPED 行 (59 行; 其中含 playwright / chromium 的 0 行)
+2026-12-23T02:12:17.8168265Z SKIPPED [1] tests/test_boot_isolation_probe.py:128: 本机没有 zsh
+2026-12-23T02:12:17.8168353Z SKIPPED [1] tests/test_catalog_workflow_pools.py:56: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8168464Z SKIPPED [1] tests/test_catalog_workflow_pools.py:69: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8168563Z SKIPPED [1] tests/test_catalog_workflow_pools.py:90: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8168645Z SKIPPED [1] tests/test_catalog_workflow_pools.py:111: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8168789Z SKIPPED [1] tests/test_catalog_workflow_pools.py:128: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8168896Z SKIPPED [1] tests/test_catalog_workflow_pools.py:160: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8168965Z SKIPPED [1] tests/test_catalog_workflow_pools.py:196: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8169051Z SKIPPED [1] tests/test_catalog_workflow_pools.py:212: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8169153Z SKIPPED [1] tests/test_catalog_workflow_pools.py:220: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8169342Z SKIPPED [1] tests/test_docs_engine_parity.py:124: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8169452Z SKIPPED [1] tests/test_docs_engine_parity.py:148: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8169509Z SKIPPED [1] tests/test_docs_engine_parity.py:220: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8169689Z SKIPPED [1] tests/test_federation_api.py:27: study data not present: /workspace/bojiang/sdtm-rag/data/study/st01/cards
+2026-12-23T02:12:17.8169774Z SKIPPED [1] tests/test_kb_crossref_completeness.py:184: 本机无索引; 跑 .venv/bin/python -m scripts.ingest 后此闸才生效
+2026-12-23T02:12:17.8169881Z SKIPPED [1] tests/test_main_signal_wiring.py:108: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8169951Z SKIPPED [1] tests/test_main_signal_wiring.py:123: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8170352Z SKIPPED [1] tests/test_main_signal_wiring.py:135: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8170504Z SKIPPED [1] tests/test_main_study_docs_wiring.py:93: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8170724Z SKIPPED [1] tests/test_main_study_docs_wiring.py:102: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8170868Z SKIPPED [1] tests/test_main_study_docs_wiring.py:109: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8170956Z SKIPPED [1] tests/test_main_study_docs_wiring.py:123: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8171051Z SKIPPED [1] tests/test_main_study_docs_wiring.py:146: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8171264Z SKIPPED [1] tests/test_main_study_docs_wiring.py:153: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8171341Z SKIPPED [1] tests/test_main_study_docs_wiring.py:161: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8171392Z SKIPPED [1] tests/test_main_study_docs_wiring.py:197: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8171479Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:110: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8171630Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:129: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8171720Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:153: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8171803Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:160: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:17.8171856Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:166: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5491757Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:178: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5493083Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:185: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5493182Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:197: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5493244Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:203: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5493360Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:212: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5493447Z SKIPPED [1] tests/test_main_study_lookup_wiring.py:226: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5493562Z SKIPPED [1] tests/test_parse_workflow_sheets.py:52: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5493772Z SKIPPED [1] tests/test_parse_workflow_sheets.py:63: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5493990Z SKIPPED [1] tests/test_parse_workflow_sheets.py:72: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5494112Z SKIPPED [1] tests/test_parse_workflow_sheets.py:83: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5494248Z SKIPPED [1] tests/test_parse_workflow_sheets.py:95: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5494351Z SKIPPED [1] tests/test_parse_workflow_sheets.py:104: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5494436Z SKIPPED [1] tests/test_parse_workflow_sheets.py:113: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5494540Z SKIPPED [1] tests/test_rag_variable_index_sections.py:266: 本机无索引; 跑 .venv/bin/python -m scripts.ingest 后此闸才生效
+2026-12-23T02:12:18.5494677Z SKIPPED [1] tests/test_run_routing_eval.py:561: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5494733Z SKIPPED [1] tests/test_run_routing_eval.py:824: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5494779Z SKIPPED [1] tests/test_section_gold_exists.py:52: needs live index: Collection [sdtm_kb_v1] does not exist
+2026-12-23T02:12:18.5494880Z SKIPPED [2] tests/test_terminology_usage_line.py:56: needs live index: Collection [sdtm_kb_v1] does not exist
+2026-12-23T02:12:18.5495082Z SKIPPED [2] tests/test_u3_gold_redline.py:160: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5495172Z SKIPPED [1] tests/test_u3_gold_redline.py:177: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5495254Z SKIPPED [1] tests/test_u3_gold_redline.py:191: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5495400Z SKIPPED [1] tests/test_u3_gold_redline.py:205: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5495484Z SKIPPED [1] tests/test_u3_gold_redline.py:214: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5495595Z SKIPPED [1] tests/test_u3_gold_redline.py:230: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5495693Z SKIPPED [1] tests/test_u3_gold_redline.py:278: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5495815Z SKIPPED [1] tests/test_u3_gold_redline.py:294: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5496011Z SKIPPED [1] tests/test_validate_study_endpoint.py:66: local_data: 本机研究数据不存在 (/workspace/bojiang/sdtm-rag/data/study/st01)
+2026-12-23T02:12:18.5496076Z SKIPPED [1] tests/test_webchat_site_config.py:41: submodule 里没有 kb-* tag (浅克隆不带 tag; 「KB 更新」流程会 fetch tag)

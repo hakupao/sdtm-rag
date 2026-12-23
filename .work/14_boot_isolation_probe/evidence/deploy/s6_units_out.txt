@@ -1,0 +1,11 @@
+2026-12-23T02:15:08Z
+root:root 644 sdtm-rag-public-boot-probe.service
+root:root 644 sdtm-rag-public-boot-probe.timer
+349de03f36bd9eb3a2f04272d436060c46253fe856df00cad7a322919be9721f  sdtm-rag-public-boot-probe.service
+34594add6937220b27623b08598b26d7225eb5a3928e1a9530fd468065636859  sdtm-rag-public-boot-probe.timer
+/usr/lib/systemd/system/xfs_scrub_all.service:26: Support for option CPUAccounting= has been removed and it is ignored
+/usr/lib/systemd/system/system-xfs_scrub.slice:15: Support for option CPUAccounting= has been removed and it is ignored
+verify service 退出码=0
+/usr/lib/systemd/system/system-xfs_scrub.slice:15: Support for option CPUAccounting= has been removed and it is ignored
+/usr/lib/systemd/system/xfs_scrub_all.service:26: Support for option CPUAccounting= has been removed and it is ignored
+verify timer 退出码=0

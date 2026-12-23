@@ -1,0 +1,48 @@
+== 隔离探测再跑一遍 2026-12-23T02:17:57Z
+boot-probe detail 开始: 内网目标 7 个, 外网目标 3 个, 网络 sdtm-rag-public (10.201.8.0/24), 无结论时最多观测 1 次、间隔 300s; 观测到泄漏后每 75s 复测、至少 3 次; mode=dry-run
+boot-probe detail #1 PASS          隔离侧源地址 10.201.8.129 在 10.201.8.0/24 里
+boot-probe detail #1 PASS          10.201.8.1:22: 隔离侧 timeout, 对照侧 open
+boot-probe detail #1 PASS          172.22.0.1:22: 隔离侧 timeout, 对照侧 open
+boot-probe detail #1 PASS          192.168.100.58:443: 隔离侧 timeout, 对照侧 open
+boot-probe detail #1 PASS          192.168.5.15:22: 隔离侧 timeout, 对照侧 open
+boot-probe detail #1 PASS          192.168.5.15:8000: 隔离侧 timeout, 对照侧 open
+boot-probe detail #1 PASS          192.168.5.2:22: 隔离侧 timeout, 对照侧 open
+boot-probe detail #1 PASS          192.168.64.1:22: 隔离侧 timeout, 对照侧 open
+boot-probe detail #1 PASS          api.anthropic.com:443: 外网可达
+boot-probe detail #1 PASS          api.openai.com:443: 外网可达
+boot-probe detail #1 PASS          region1.v2.argotunnel.com:7844: 外网可达
+boot-probe detail #1 => PASS 
+boot-probe RESULT verdict=PASS at=2026-12-23T02:18:25Z boot=2026-12-14T00:47:23Z observations=1/1 lan=7/7 egress=3/3 src=10.201.8.129 image=adf244a976a9 mode=dry-run probe=3d23cea9d34e script=b1b122d059b2 targets=17fb9430c044
+退出码=0
+== date 毫秒 (第 7 步日志里毫秒对不上的原因): 5 毫秒写成 01.500, 99 毫秒写成 01.990
+== 装上的文件
+b1b122d059b2452acef8ba7c9ae693ff71384e5892ad7f1d3736dc7fe093d9e6  /usr/local/lib/sdtm-rag-public-boot-probe/boot_probe.py
+3d23cea9d34e5b1bf0d06542a14bcfc6787c294f78476852b760c88cd2beb636  /usr/local/lib/sdtm-rag-public-boot-probe/isolation_probe.py
+17fb9430c0444b401304f0bb19bdaf714a4c55f06c0d86dbe1eb454d257f455c  /usr/local/lib/sdtm-rag-public-boot-probe/isolation_targets.env
+349de03f36bd9eb3a2f04272d436060c46253fe856df00cad7a322919be9721f  /etc/systemd/system/sdtm-rag-public-boot-probe.service
+34594add6937220b27623b08598b26d7225eb5a3928e1a9530fd468065636859  /etc/systemd/system/sdtm-rag-public-boot-probe.timer
+boot_probe.py isolation_probe.py isolation_targets.env 
+== 定时器: enabled / active; 服务上次 success
+[T] 2026-12-23T02:18:26Z
+Python 3.14.4
+-rwxr-xr-x 1 root root 44787578 Oct 21 03:44 /usr/bin/docker
+-rwxr-xr-x 1 root root  7503184 Aug 20 19:41 /usr/bin/python3
+systemd 259 (259.5-0ubuntu3.4)
+is-system-running: running
+failed 单元: |
+开机时刻: 2026-12-14 09:47:23 (JST)
+/sdtm-rag-api id=5ebf2f3e0c3c running started=2026-12-22T13:49:22.360055875Z restarts=0
+/sdtm-rag-ui id=2c3844cb1c19 running started=2026-12-22T13:49:32.940083816Z restarts=0
+/sdtm-rag-public-api id=de3e4c74f8b5 running started=2026-12-22T13:50:29.78714096Z restarts=0
+/sdtm-rag-public-cloudflared id=5f30a3a8523c running started=2026-12-23T02:16:17.136983841Z restarts=0
+默认网桥: 172.17.0.0/16 上面的容器地址: |
+公开网络: 10.201.8.0/24 成员 2
+巡检定时器: active / enabled; 上次触发 Wed 2026-12-23 11:18:00 JST
+隔离规则 drop 条数: 5
+装机位置:
+  -rw-r--r-- 1 root root 2365 Dec 23 11:15 /etc/systemd/system/sdtm-rag-public-boot-probe.service
+  -rw-r--r-- 1 root root  788 Dec 23 11:15 /etc/systemd/system/sdtm-rag-public-boot-probe.timer
+  drwxr-xr-x 2 root root 4096 Dec 23 11:12 /usr/local/lib/sdtm-rag-public-boot-probe
+同名探测容器: |
+临时文件: |
+外部首页 200

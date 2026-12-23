@@ -1,0 +1,12 @@
+范围 origin/main..HEAD: 24 个提交, 扫描 4520 行 (新增行 + 路径 + 提交信息)
+  题集 eval/test_set_v3.yml: 140 题, 命中 8 题 (min_len=12, stride=4) (公开题集, 不拦)
+      重合最长的前 3 处长度: [12, 12, 12]; 整题出现的题数: 0
+  题集 eval/routing_gold_ja_supplement.yml: 16 题, 命中 0 题 (min_len=12, stride=4) (公开题集, 不拦)
+  题集 data/study/st01/eval/test_set_study_v1_1.yml: 27 题, 命中 0 题 (min_len=12, stride=4) ← 必须 0
+  题集 data/study/st01/eval/test_set_study_v2.yml: 51 题, 命中 0 题 (min_len=12, stride=4) ← 必须 0
+  题集 data/study/st01/eval/test_set_docs_v1.yml: 30 题, 命中 0 题 (min_len=12, stride=4) ← 必须 0
+  题集 data/study/st01/eval/routing_gold_docs.yml: 42 题, 命中 0 题 (min_len=12, stride=4) ← 必须 0
+  内部域名 (取自 origin 地址, 4 个字母的词, 不分大小写): 0 行, 0 个文件
+  ssh 配置里的主机词 (2 个, 不打印): 0 行, 0 个文件
+拦截项合计: 0
+rc=0

@@ -1,0 +1,42 @@
+范围 origin/main..HEAD: 24 个提交, 新增文本行 4303 行, 28 个文本文件; PNG 0 张
+运行时取到的本机标识 4 项 (本机账号名, 本机全名, 提交者邮箱原值, 提交者邮箱的本地部分); .env 里参与比对的取值 8 个 (不打印)
+| 口径 | 新增行 | 提交信息 |
+| home 路径 (拦截项) | 0 | 0 |
+| 本机账号名 (拦截项) | 0 | 0 |
+| 本机全名 (拦截项) | 0 | 0 |
+| 提交者邮箱原值 (拦截项) | 0 | 0 |
+| 提交者邮箱的本地部分 (拦截项) | 0 | 0 |
+| .env 里的取值 (拦截项) | 0 | 0 |
+| 邮箱 (白名单外) (拦截项) | 0 | 0 |
+| 密钥形状 (只计数) | 0 | 0 |
+| JWT 形状 (只计数) | 0 | 0 |
+| 口令赋值形状 (只计数) | 0 | 0 |
+| PNG: 元数据块 (IHDR / IDAT / IEND 之外) | 0 | — |
+| PNG: 原始字节里有本机标识 | 0 | — |
+PNG 数据块: {}
+  b0aa2f9  [skip ci]=是  docs(13): 开机后自动隔离探测 —— 工作目录与 PLAN [skip ci]
+  f3c8c33  [skip ci]=是  feat(13): 开机后隔离效果探测 —— 编排脚本、两个 systemd 单元、目标清单文件与测试 [skip ci
+  a05451c  [skip ci]=是  ci(13): 公开部署预检的隔离探测目标改从 deploy/public-net/isolation_targets.
+  4ca3dce  [skip ci]=是  docs(13): 开机探测设计文档 (含装机 / 验证 / 卸载步骤); README 与演练方案改为引用唯一一份目标
+  3171790  [skip ci]=是  test(13): 开机探测的变异验证脚本 (规则 5) [skip ci]
+  53afc88  [skip ci]=是  test(13): 变异验证脚本记录每条失败的首行信息 [skip ci]
+  6b24ed4  [skip ci]=是  test(13): 变异验证的留档不带本机绝对路径 [skip ci]
+  41b763d  [skip ci]=是  docs(13): 变异验证留档 (审查前一轮: 25 个变异全部变红, 无存活) [skip ci]
+  3ca5a93  [skip ci]=是  docs(13): 独立审查报告原样存档 (code-reviewer: 有条件通过, 3 条必须改) [skip ci
+  359dfa7  [skip ci]=是  fix(13): 按独立审查意见修改开机探测 (M1–M3, S1–S8, N1–N9) [skip ci]
+  154418d  [skip ci]=是  chore(14): 工作目录改号 13 → 14 (与 13_retrieval_gaps 撞号, 协调方要求); 审
+  1e93517  [skip ci]=是  docs(14): 变异验证留档 (52 个变异全部变红, 无存活, 无无效; 基线 359dfa7) [skip ci
+  5bdec81  [skip ci]=是  docs(14): 复核报告原样存档 (code-reviewer: 通过; 另有 T1–T4 建议) [skip ci
+  45720ec  [skip ci]=是  fix(14): 按复核意见修改 (T1–T4, P1–P5) [skip ci]
+  251e5fe  [skip ci]=是  fix(14): 第三轮聚焦复核的小建议 (S1, N1–N4, N6); 复核报告存档; retro [skip ci
+  2ed3944  [skip ci]=是  docs(14): 最终一轮变异验证留档 (60 个全部变红, 基线 251e5fe) 与测试 / 扫描留档 [skip
+  eaf7d8a  [skip ci]=是  docs(14): 第一段汇报 [skip ci]
+  982cb13  [skip ci]=是  revert: 公开部署预检改读清单文件 (a05451c) 这次不带进 main, 工作流文件回到 main 上的样子
+  778e056  [skip ci]=是  test(14): 钉住「工作流里的两行目标 = 清单文件里的值」; 清单头注释、设计文档、README、演练方案、复盘
+  e64e028  [skip ci]=是  test(14): 变异脚本加 --shard, 分到几个克隆里同时跑 [skip ci]
+  aacbd37  [skip ci]=是  test(14): 屏蔽信号的那条测试先把 SIGTERM / SIGINT 复位 —— 从后台跑测试时 SIGINT 
+  c2594b1  [skip ci]=是  test(14): 按独立审查 (security-reviewer, 通过) 的建议收紧相等性测试、补文档; 审查报告
+  01183ef  [skip ci]=是  docs(14): 变异验证第二段留档 (62 个全部变红, 基线 c2594b1); 审后改动的确认意见入档, 设计文
+  cf48fe2  [skip ci]=是  merge: hakupao/vm-boot-isolation-probe (开机后自动隔离探测: 编排脚本、两个 s
+拦截项合计: 0
+rc=0

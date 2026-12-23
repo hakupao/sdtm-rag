@@ -1,0 +1,9 @@
+[T] 2026-12-23T02:16:33Z
+连接器 id=5f30a3a8523c image=cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4 running started=2026-12-23T02:16:17.136983841Z restarts=0
+这次启动以来: 日志 47 行; Registered 4 (http2 4); ERR 0; WRN 1; 断线重连类 0; 版本过期提示 0
+metrics: cloudflared_tunnel_ha_connections 4;cloudflared_tunnel_request_errors 0;cloudflared_tunnel_tunnel_register_success 4;
+/sdtm-rag-api id=5ebf2f3e0c3c image=sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 running started=2026-12-22T13:49:22.360055875Z restarts=0
+/sdtm-rag-ui id=2c3844cb1c19 image=sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 running started=2026-12-22T13:49:32.940083816Z restarts=0
+/sdtm-rag-public-api id=de3e4c74f8b5 image=sdtm-rag:aa2cc88eaf6a7b9e57fde159d22d0bd55f434386 running started=2026-12-22T13:50:29.78714096Z restarts=0
+巡检: active / enabled, 上次触发 Wed 2026-12-23 11:16:00 JST
+date 的毫秒写法: 876 877 878 880 881 882  / date (uutils coreutils) 0.10.0

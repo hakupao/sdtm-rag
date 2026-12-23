@@ -1,10 +1,10 @@
 # 设计：虚拟机每次开机后自动跑一次隔离探测
 
-> 状态（2026-12-22）：设计、实现、测试已完成；独立审查（`code-reviewer`）三轮：有条件通过 → 复核通过 → 对复核后的增量聚焦复核，没有必须改的。意见原文与逐条处理在 `.work/14_boot_isolation_probe/evidence/checkpoints/`（`REVIEW_code-reviewer_v1.md` / `_v2.md` / `_v3.md`、`REVIEW_handling.md`）。第二段合入前又由 `security-reviewer` 独立审了一次（`REVIEW_security-reviewer_v4.md`，通过，没有必须改的）。装机由主人 2026-12-22 同意（经协调方待办项转达）；**装没装上、各步结果见 `.work/14_boot_isolation_probe/evidence/deploy/DEPLOY.md`**（没有这个文件就是还没装）。
+> 状态（2026-12-22）：设计、实现、测试已完成；独立审查（`code-reviewer`）三轮：有条件通过 → 复核通过 → 对复核后的增量聚焦复核，没有必须改的。意见原文与逐条处理在 `.work/14_boot_isolation_probe/evidence/checkpoints/`（`REVIEW_code-reviewer_v1.md` / `_v2.md` / `_v3.md`、`REVIEW_handling.md`）。第二段合入前又由 `security-reviewer` 独立审了一次（`REVIEW_security-reviewer_v4.md`，通过，没有必须改的）。装机由主人 2026-12-22 同意（经协调方待办项转达）；**2026-12-23 已装到虚拟机**（提交 `cf48fe2`），第 10 节各步的结果见 `.work/14_boot_isolation_probe/evidence/deploy/DEPLOY.md`；「开机时真的会自己跑」仍未验证，等下一次真实开机。
 > 立项：主人 2026-12-22 对「『每次开机后自动跑一次隔离探测』要立项吗？」回答「立项，排在演练之后」（经协调方转达）。
 > 出处：全站封顶与紧急开关演练方案第 5.2 节（`docs/plans/P3_5_cap_killswitch_drill.md`，后来入库）。工作目录 `.work/14_boot_isolation_probe/`。
 > 本文写的线上事实都取自留档（`.work/12_content_polish/evidence/deploy_r3/DEPLOY.md`、`deploy/README.md`、演练执行记录），
-> 这一段没有进过部署机。真机上才能确认的事列在第 11 节。
+> 第一段没有进过部署机。真机上才能确认的事列在第 11 节。
 
 ## 1. 要解决什么
 
@@ -347,7 +347,7 @@ VM "systemctl is-enabled sdtm-rag-public-boot-probe.timer"
 这次运行同时验证了「定时器 → 服务 → 脚本 → journal」整条链路。不想在装机时有这一次正式运行的话，改用不带 `--now` 的 `enable`
 （定时器到下次开机才生效，链路也到那时才第一次被验证；第 12 节 Q5）。
 
-预期：`systemd-analyze verify` 没有报错；journal 里有一行 `verdict=PASS … mode=act`；`Result=success`、`ExecMainStatus=0`；定时器 `enabled`。
+预期：`systemd-analyze verify` 退出码 0，没有提到这两个单元的报错（2026-12-23 装机时它打印了几行系统自带 `xfs_scrub` 单元的弃用提示，与这里无关）；journal 里有一行 `verdict=PASS … mode=act`；`Result=success`、`ExecMainStatus=0`；定时器 `enabled`。
 还没有结果行的话先看 `systemctl is-active sdtm-rag-public-boot-probe.service`：`activating` 是还在跑（无结论时它会重试二十多分钟），等它结束。
 
 ### 第 7 步（可选；主人 2026-12-22 同意「做一次」）：真的停一次连接器
@@ -406,6 +406,9 @@ VM "docker ps -a --filter name=sdtm-rag-public-boot-probe --format '{{.Names}}'"
 | 9 | `KillMode=mixed` + `TimeoutStopSec=4min` 在真机上的效果（确认泄漏后正在停连接器时单元被 stop / 关机，停的动作不被打断）；Lima 停虚拟机时会不会等满这 4 分钟 | 依据 systemd 文档；本仓的测试只验证了「脚本收到 SIGTERM 时把停做完」。Lima 如果更早强制关机，停的动作仍可能被打断。真机上要演的话得同时制造泄漏和 stop，装机时不做 |
 | 10 | `/run` 下能建锁文件（以 root 运行） | 第 3 步（锁建不出来会记 `config-error`） |
 
+**2026-12-23 装机后的结果**：第 1、2（Python 3.14.4）、3、10 项已确认；第 8 项主人回答「总是开着」；第 7 项没有带进 main；
+第 4、5、6、9 项仍未验证。逐项见 `.work/14_boot_isolation_probe/evidence/deploy/DEPLOY.md`。
+
 ## 12. 需要主人或协调方决定的
 
 | # | 要定的事 | 建议 |
@@ -418,3 +421,6 @@ VM "docker ps -a --filter name=sdtm-rag-public-boot-probe --format '{{.Names}}'"
 | Q6 | 要不要专门安排一次重启来验证「真的在开机时跑」 | **不专门重启**（重启会中断同机全部服务）。年末如果关机，开机后读一行就是验证 |
 | Q7 | docker 守护进程单独重启（虚拟机没重启）时要不要也触发探测 | **暂不**。原始要求只说开机；多一条触发路径就多一条误停路径。需要时另议 |
 | Q8 | 什么时候合并进 main | 协调方定。合并时头提交带 `[skip ci]`；另一个 worker 的分支在 `tests/` 和 `docs/` 上是否有冲突，合并时看 |
+
+**裁定 2026-12-23**（协调方，bot 受托代裁；第一段汇报之后）：Q1 复测再现才停；Q2 缺对照算「没有结论」（主人回答镜像仓库那台「总是开着」）；Q3 见上表；Q4 主人同意「做一次」，已做；
+Q5 `enable --now`；Q6 不专门重启；Q7 只在开机时触发；Q8 已合入（`cf48fe2`）。

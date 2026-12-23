@@ -186,7 +186,7 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
 | 隧道 token | 虚拟机内 `/opt/sdtm-rag-public/cloudflared/tunnel-token`（属主 `65532:65532`，权限 `400`；所在目录 `root` `700`） | 手工放置（2026-11-29 由协调方代主人经管道写入） |
 | 隔离规则 | nft 表 `inet sdtm_rag_public_isolation`，由 systemd 单元在 docker 之前装入；另有每分钟一次的巡检 | `public-net/isolation.nft`、`public-net/sdtm-rag-public-isolation*.{service,timer}` |
 | 隔离探测的目标 | 内网目标 7 个、外网目标 3 个；开机探测和人工探测读这个文件，部署预检用 `sdtm-rag.yml` 里同样的两行值（测试钉住两处相同） | `public-net/isolation_targets.env` |
-| 开机探测（**尚未装到虚拟机**） | 每次开机 2 分钟后自动跑一次效果探测，结果是 journal 里的一行；确认泄漏时停连接器，无结论只记「未验证」 | `public-net/boot_probe.py`、`public-net/sdtm-rag-public-boot-probe.{service,timer}`；`docs/design/DESIGN_boot_isolation_probe.md` |
+| 开机探测（2026-12-23 装到虚拟机） | 每次开机 2 分钟后自动跑一次效果探测，装在 `/usr/local/lib/sdtm-rag-public-boot-probe/` 和 `/etc/systemd/system/`；结果是 journal 里的一行；确认泄漏时停连接器，无结论只记「未验证」 | `public-net/boot_probe.py`、`public-net/sdtm-rag-public-boot-probe.{service,timer}`；`docs/design/DESIGN_boot_isolation_probe.md` |
 
 子网、连接器地址、可信代理、规则里的网段和网桥名是同一组事实，改一处必须同时改其余几处（`tests/test_deploy_public_tunnel.py` 逐处核对）。
 子网选在 `10/8`：虚拟机现有网络占用 `172.17`–`172.31` 各段和 `192.168` 的若干段，docker 自动分配也只用这两段，不会撞上。
@@ -227,8 +227,10 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
   不验证实际效果，也发现不了定时器自己被停用，所以每次部署后和虚拟机重启后还要跑探测、确认定时器开着
   （`deploy/public-net/isolation_probe.py`：隔离侧和对照侧各跑一遍 `probe`，再 `judge`；完整命令见演练方案第 3 步）。
   对照侧也连不上的目标记「无结论」，不算通过。
-  「虚拟机重启后」这一次可以交给开机探测自动做（上表；2026-12-22 做出来，**还没有装到虚拟机**，装机要主人同意）。
-  装上之前，重启后仍要人工跑探测；装上之后，重启后读它在 journal 里的结果行，不是 `verdict=PASS` 就人工再跑。
+  「虚拟机重启后」这一次由开机探测自动做（上表；2026-12-23 装上，记录 `.work/14_boot_isolation_probe/evidence/deploy/DEPLOY.md`；**「开机时真的会自己跑」还没有验证过，等下一次真实开机**）。
+  重启后在虚拟机里读它的结果行：`sudo journalctl -b -u sdtm-rag-public-boot-probe.service -g '^boot-probe RESULT' --no-pager`。
+  是 `verdict=PASS` 就不用再人工跑；是 `UNVERIFIED`，或开机 30 分钟后单元已不在跑而没有这一行，就人工再跑；是 `FAIL` 先看 `action=`，处理办法见设计文档第 9 节。没有通知，要有人去读。
+  改了 `boot_probe.py`、`isolation_probe.py` 或清单文件之后要重新装到虚拟机（设计文档第 10 节「以后改清单或脚本」），仓库里的改动不会自动过去。
   它和巡检各管一件事：巡检管「规则在不在、和文件一不一致」，开机探测管「实际挡没挡住」；两者都只会停连接器，谁也不会把它再启动。
   部署之后的探测（部署预检里的那一次，加上部署后人工的那一次）不变。
   要撤掉规则时先停巡检定时器。不要在虚拟机上启用系统自带的 `nftables.service`（它的配置文件第一句就是清空整个规则集；

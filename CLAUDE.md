@@ -60,14 +60,14 @@ CI 有 KB (submodule) 无 data/: `local_data` 测试 (见 `-rs`) 在 CI skip; CI
 | 部署 / CI | `deploy/README.md`, `deploy/container/`, `.gitea/workflows/sdtm-rag.yml` |
 | 拆仓 + 对外开放 (进行中) | `.work/10_split_and_public/{PLAN.md,_progress.json}` |
 | 公开站: 隧道 / 网络隔离 / 上线步骤 (运行中, 2026-11-30 起经 sdtm.bojiang.org 对所有人开放) | `deploy/README.md`「公开实例与隧道」; `deploy/public-net/`; `docs/plans/P3_4_tunnel_{owner_steps,drill}.md`; 连接器版本钉在 `deploy/container/compose.tunnel.yml` (手工经标准输入重建, 工作流不碰它; 升级记录 `.work/13_retrieval_gaps/evidence/deploy/CONNECTOR.md`) |
+| 开机后自动隔离探测 (装在虚拟机上, 开机后读一行结果) | `docs/design/DESIGN_boot_isolation_probe.md`; `deploy/public-net/boot_probe.py`; 目标清单 `isolation_targets.env` 与 `sdtm-rag.yml` 里两行要一起改; 装机记录 `.work/14_boot_isolation_probe/evidence/deploy/DEPLOY.md` |
 | 历史总 PLAN / 检索 TODO / 旧部署规划 | `docs/history/07_rag_kg/`, `docs/history/DEPLOY_PLAN.md` |
 | 检索收口 (q126 永久 known limit) | `docs/evidence/checkpoints/{s4_full_eval_closure,d_channel_concept_definition}.md` |
 | 检索缺口 F-1 / F-2 (三个开关 `domain_attribute_facts` / `spec_seat_by_ask` / `generic_var_usage_inject`, 默认开) + 留出题 | `server/{attribute_filter,structured_answer,rag}.py`; `eval/heldout_gaps/`; `.work/13_retrieval_gaps/evidence/deploy/DEPLOY.md`; `docs/retrospectives/RETROSPECTIVE_retrieval_gaps.md` |
 | 答题护栏 + CT 码闸 | `docs/evidence/checkpoints/guardrail_v2_summary.md`; `eval/prod_wirein/check_code_grounding.py` |
 | Chat UI + 自动续写 | `webchat/`, `server/router.py`; `docs/design/DESIGN_chat_ui.md` |
 | C2R PDF 画面通道 (默认 OFF) | `docs/plans/PLAN_c2r_pdf_bypass.md`; `server/pdf_{context,trigger}.py` |
-| KG 路线 / 图校验器 | `docs/design/KG_ROADMAP.md`; `server/graph_validator.py` |
-| KG 查看器 (勿手改产物) | `viewer/*` → `scripts/build_kg_viewer.py` → `viewer/dist/kg_viewer.html` |
+| KG 路线 / 图校验器 / 查看器 (勿手改产物) | `docs/design/KG_ROADMAP.md`; `server/graph_validator.py`; `viewer/*` → `scripts/build_kg_viewer.py` → `viewer/dist/kg_viewer.html` |
 | study 轨 / golden v2 | `scripts/study/`; `docs/evidence/checkpoints/study_golden_v2.md`; `eval/lint_gold.py` |
 | 联邦路由 / study 直查 | `server/{federation,study_lookup}.py`; `docs/evidence/checkpoints/planb_phase*.md` |
 | 联网参考 / 多模型单一事实源 | `server/web_search.py`; `server/llm_config.py` (`selectable_models`) |

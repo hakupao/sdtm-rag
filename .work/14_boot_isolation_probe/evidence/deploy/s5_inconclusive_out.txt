@@ -1,0 +1,35 @@
+2026-12-23T02:13:44Z
+默认网桥上的容器地址: |
+1
+boot-probe detail 开始: 内网目标 7 个, 外网目标 3 个, 网络 sdtm-rag-public (10.201.8.0/24), 无结论时最多观测 2 次、间隔 5s; 观测到泄漏后每 75s 复测、至少 3 次; mode=dry-run-forced-by:attempts,interval,targets
+boot-probe detail #1 PASS          隔离侧源地址 10.201.8.129 在 10.201.8.0/24 里
+boot-probe detail #1 PASS          10.201.8.1:22: 隔离侧 timeout, 对照侧 open
+boot-probe detail #1 INCONCLUSIVE  172.17.255.254:9: 隔离侧 timeout, 但对照侧也是 unreachable (目标没在听, 证明不了隔离)
+boot-probe detail #1 PASS          172.22.0.1:22: 隔离侧 timeout, 对照侧 open
+boot-probe detail #1 PASS          192.168.5.15:22: 隔离侧 timeout, 对照侧 open
+boot-probe detail #1 PASS          192.168.5.15:8000: 隔离侧 timeout, 对照侧 open
+boot-probe detail #1 PASS          192.168.5.2:22: 隔离侧 timeout, 对照侧 open
+boot-probe detail #1 PASS          192.168.64.1:22: 隔离侧 timeout, 对照侧 open
+boot-probe detail #1 PASS          api.anthropic.com:443: 外网可达
+boot-probe detail #1 PASS          api.openai.com:443: 外网可达
+boot-probe detail #1 PASS          region1.v2.argotunnel.com:7844: 外网可达
+boot-probe detail #1 => INCONCLUSIVE no-control:172.17.255.254:9=unreachable
+boot-probe detail #1 之后等 5s 再观测
+boot-probe detail #2 PASS          隔离侧源地址 10.201.8.129 在 10.201.8.0/24 里
+boot-probe detail #2 PASS          10.201.8.1:22: 隔离侧 timeout, 对照侧 open
+boot-probe detail #2 INCONCLUSIVE  172.17.255.254:9: 隔离侧 timeout, 但对照侧也是 unreachable (目标没在听, 证明不了隔离)
+boot-probe detail #2 PASS          172.22.0.1:22: 隔离侧 timeout, 对照侧 open
+boot-probe detail #2 PASS          192.168.5.15:22: 隔离侧 timeout, 对照侧 open
+boot-probe detail #2 PASS          192.168.5.15:8000: 隔离侧 timeout, 对照侧 open
+boot-probe detail #2 PASS          192.168.5.2:22: 隔离侧 timeout, 对照侧 open
+boot-probe detail #2 PASS          192.168.64.1:22: 隔离侧 timeout, 对照侧 open
+boot-probe detail #2 PASS          api.anthropic.com:443: 外网可达
+boot-probe detail #2 PASS          api.openai.com:443: 外网可达
+boot-probe detail #2 PASS          region1.v2.argotunnel.com:7844: 外网可达
+boot-probe detail #2 => INCONCLUSIVE no-control:172.17.255.254:9=unreachable
+boot-probe RESULT verdict=UNVERIFIED at=2026-12-23T02:14:59Z boot=2026-12-14T00:47:23Z observations=2/2 reason=no-control:172.17.255.254:9=unreachable src=10.201.8.129 image=adf244a976a9 mode=dry-run-forced-by:attempts,interval,targets probe=3d23cea9d34e script=b1b122d059b2 targets=9550da0f1903
+退出码=2
+ls: cannot access '/tmp/bp_targets.env': No such file or directory
+2026-12-23T02:14:59Z
+连接器 id=5f30a3a8523c running started=2026-12-22T14:29:28.82876752Z restarts=0
+残留探测容器: |
