@@ -1,6 +1,6 @@
-# 第 2–6、8 步和第 7 步之后核对时实际执行的命令
+# 第 2–8 步实际执行的命令
 
-从执行会话的记录里原样取出，只把主机名、仓库路径和临时目录换成占位符。`VMS` / `VMPUT` 见 `lib.sh`；第 1 步是 `s1_check.vm.sh`，第 7 步是 `s7_drill.vm.sh` 和 `probe_ext.py`。
+从执行会话的记录里原样取出，只把主机名、仓库路径和临时目录换成占位符。`VMS` / `VMPUT` 见 `lib.sh`；第 1 步是 `s1_check.vm.sh`，第 7 步送进虚拟机的脚本是 `s7_drill.vm.sh`，外部探测是 `probe_ext.py`。
 第 6 步有两段：前一段写好单元后停在启用之前（它要求 `verify` 一行输出都没有，而系统自带 `xfs_scrub` 单元的弃用提示占了几行）；看过输出、两个退出码都是 0 之后，用后一段启用。
 
 ## 2026-12-23T02:12:54Z
@@ -103,6 +103,21 @@ echo "is-system-running: $(systemctl is-system-running)"
 echo "== 文档第 9 节的查询命令"; sudo journalctl -b -u sdtm-rag-public-boot-probe.service -g '^boot-probe RESULT' --no-pager
 EOF
 curl -s -o /dev/null -w '外部首页 %{http_code}\n' https://sdtm.bojiang.org/
+````
+
+## 2026-12-23T02:16:03Z（第 7 步）
+
+````bash
+cd <仓库>/.work/14_boot_isolation_probe/evidence/deploy; export MINI=<mini 主机>; . ./lib.sh
+# (此处原有写出 conn_after.vm.sh 的一段, 内容就是同目录那个文件)
+bash -n conn_after.vm.sh && VMS < conn_after.vm.sh | tee s7_before_out.txt
+rm -f s7_probe_ext.log; nohup python3 probe_ext.py 100 s7_probe_ext.log > /dev/null 2>&1 &
+sleep 6; cat <仓库>/.work/14_boot_isolation_probe/evidence/deploy/s7_probe_ext.log
+cd <仓库>/.work/14_boot_isolation_probe/evidence/deploy
+if [ "$(grep -c ' 200 ' s7_probe_ext.log)" -ge 4 ]; then
+ { echo "cat > /tmp/bp_drill.sh <<'DRILLEOF'"; cat s7_drill.vm.sh; echo DRILLEOF; echo 'sha256sum /tmp/bp_drill.sh; nohup bash /tmp/bp_drill.sh > /tmp/bp_drill.log 2>&1 < /dev/null & sleep 1; echo "已在后台启动 $(date -u +%T)"'; } | VMS; shasum -a 256 s7_drill.vm.sh
+ echo 'for i in $(seq 1 80); do grep -q ^RESULT= /tmp/bp_drill.log && break; sleep 1; done; cat /tmp/bp_drill.log' | VMS | tee s7_drill_out.txt
+else echo "外部探测不正常, 没有动手"; fi
 ````
 
 ## 2026-12-23T02:16:33Z

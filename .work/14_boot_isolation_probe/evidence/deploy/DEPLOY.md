@@ -67,7 +67,7 @@
 
 ## 只构建 run 367 —— success（02:06:18Z – 02:12:23Z）
 
-（本仓的运行列表里 363 之后直接就是 367；运行号是整个 Gitea 共用的，中间几个不在本仓的列表里。）
+（本仓的运行列表里 363 之后直接就是 367；中间几个号不在本仓的列表里，推断是别的仓用掉的，没有去查。）
 
 派发一次，`deploy=false`。`deploy` job 成功，部署类步骤全部 skipped；`deploy_public` skipped。摘录 `ci_run367_excerpt.txt`。
 
@@ -157,7 +157,8 @@ VM "sudo journalctl -b -u sdtm-rag-public-boot-probe.service -g '^boot-probe RES
 ## 没有留原始输出的说法
 
 下面这些是执行时看到的，或是转达来的，目录里没有原始输出可以复核：主人的回答和协调方的裁定；开工前的核对（运行列表、首页、别的会话、对分支先扫的那一遍）；机器负载的数；
-派发 run 367 时 `deploy=false` 的请求（从部署步骤全部 skipped 可以旁证）；第 1 步「没有在跑的部署」；误用 `snap_extra.sh` 的那一次。
+派发 run 367 时 `deploy=false` 的请求（从部署步骤全部 skipped 可以旁证）；第 1 步「没有在跑的部署」；误用 `snap_extra.sh` 的那一次；
+CI 用的 Python 版本（3.12）；交给审查者时只给了代码和任务；「下一次开机之后怎么查」里的命令是经标准输入送进虚拟机跑通的，没有按 `VM "…"` 的写法跑过。
 
 ## 小结
 
@@ -167,4 +168,4 @@ VM "sudo journalctl -b -u sdtm-rag-public-boot-probe.service -g '^boot-probe RES
 
 ## 独立核对
 
-`verifier`（opus；没有参与这项工作，只读，不连远端）对提交 `4762f64` 的核对：有条件通过，必须改 2 条、建议 14 条，全部采纳。报告原文 `REVIEW_record.md`，逐条处理 `REVIEW_record_handling.md`。
+`verifier`（opus；没有参与这项工作，只读，不连远端）对提交 `4762f64` 的核对：有条件通过，必须改 2 条、建议 14 条，全部采纳；对改动的聚焦确认又提出必须改 1 条（裁定日期前后矛盾）、建议 5 条，也都改了。报告原文 `REVIEW_record.md`，逐条处理 `REVIEW_record_handling.md`。
