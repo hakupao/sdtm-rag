@@ -31,7 +31,7 @@
   - `hakupao/public-kb-leg`、`hakupao/public-tunnel`、`hakupao/byok-key-retention`、`hakupao/public-productize` 的历史里有带系统用户名的本机绝对路径。
   - `hakupao/model-verified-badge-audit` 没有这两类, 但也没有任何 main 上没有的内容, 推它没有意义。
 - **为什么放在 `refs/archive/` 下**: 它们不在 `refs/heads/` 下, 所以 `git push origin <原来的分支名>`、`git push --all` 都带不上它们, `git branch` 也不列出。
-  **但这不等于推不出去**: `git push origin archive/<原分支名>` (加了前缀的名字能解析, 就能推)、直接推它的提交号、`--mirror`、显式写 `refs/archive/*` 的 refspec, 都会把它推上远端 —— 这几样都不许用。下面「旧命令怎么改」里的 `archive/` 前缀**只用于 `log` / `diff` / `show` 这类只读命令, 不要用在 `push` 上**。
+  **但这不等于推不出去**: `git push origin archive/<原分支名>` (加了前缀的名字能解析, 就能推)、把它的提交号写成 `<提交号>:<远端引用>` 去推、`--mirror`、显式写 `refs/archive/*` 的 refspec, 都会把它推上远端 —— 这几样都不许用。下面「旧命令怎么改」里的 `archive/` 前缀**只用于 `log` / `diff` / `show` 这类只读命令, 不要用在 `push` 上**。
   (独立审查者在一次性的本地仓库里试过: 原分支名报错, `--all` 不带, `git push origin archive/<名>` 会新建远端的 `refs/archive/<名>`。另外本机还有 `refs/orca/checkpoints/*` 一批引用, `--mirror` 会把它们也带出去。)本仓 `origin` 的 fetch refspec 只有 `+refs/heads/*:refs/remotes/origin/*`, 没有配置 push refspec (现查)。
 - 这 6 条引用只在这一个本机克隆里。别的克隆、CI 的检出、两个远端上都没有, 也不该有。
 

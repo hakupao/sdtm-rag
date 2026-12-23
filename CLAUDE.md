@@ -38,7 +38,7 @@ FastAPI (`server/`) + Chroma + BM25 + Chat UI (`webchat/`) + Streamlit 调试 UI
 
 ## 本机存档引用 (`refs/archive/`)
 
-内容已在 main、但提交不是 main 祖先的旧分支, 改存成本机的 `refs/archive/<原分支名>` (现查 `git for-each-ref refs/archive`; 清单与来历 `.work/10_split_and_public/evidence/checkpoints/repo_cleanup_2026-12-22.md`)。它们不在 `refs/heads` 下, 不会被原来的分支名或 `--all` 推出去; **也不许推到任何远端**: `git push origin archive/<名>` (或直接推它的提交号)、`--mirror`、写 `refs/archive/*` 的 refspec 都会把它推出去, 都不许用。留档里按分支名写的旧命令, 要在名字前加 `archive/` —— **只用于 `log` / `diff` / `show` 这类只读命令** (例: `git log archive/hakupao/public-tunnel`)。
+内容已在 main、但提交不是 main 祖先的旧分支, 改存成本机的 `refs/archive/<原分支名>` (现查 `git for-each-ref refs/archive`; 清单与来历 `.work/10_split_and_public/evidence/checkpoints/repo_cleanup_2026-12-22.md`)。它们不在 `refs/heads` 下, 不会被原来的分支名或 `--all` 推出去; **也不许推到任何远端**: `git push origin archive/<名>` (或 `<它的提交号>:<远端引用>`)、`--mirror`、写 `refs/archive/*` 的 refspec 都会把它推出去, 都不许用。留档里按分支名写的旧命令, 要在名字前加 `archive/` —— **只用于 `log` / `diff` / `show` 这类只读命令** (例: `git log archive/hakupao/public-tunnel`)。
 
 ## 测试 / 评测
 
