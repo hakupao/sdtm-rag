@@ -11,15 +11,15 @@
     "S4": "done",
     "S5": "done",
     "S6": "done",
-    "S7": "done (60 个变异, 无存活; evidence/checkpoints/mutation.md)",
-    "S8": "done (code-reviewer 三轮: 有条件通过 → 复核通过 → 增量聚焦复核无必须改; REVIEW_code-reviewer_v{1,2,3}.md + REVIEW_handling.md)",
-    "S9": "done (CI 等价全量 pytest / 推送前扫描 / retro)",
+    "S7": "done (62 个变异, 全部变红; evidence/checkpoints/mutation_stage2.md; 第一段 60 个见 mutation.md)",
+    "S8": "done (code-reviewer 三轮: 有条件通过 → 复核通过 → 增量聚焦复核无必须改; REVIEW_code-reviewer_v{1,2,3}.md + REVIEW_handling.md); 第二段合入前 security-reviewer 通过 (REVIEW_security-reviewer_v4.md)",
+    "S9": "done (CI 等价全量 pytest / 推送前扫描 / retro); 第二段的装机记录经 verifier 核对 (evidence/deploy/REVIEW_record.md)",
     "S10": "done (2026-12-23; .work/14_boot_isolation_probe/evidence/deploy/DEPLOY.md)"
   },
   "status": "已装机并验证; 「开机时真的会自己跑」等下一次真实开机",
   "next_step": "下一次开机后读结果行 (设计文档第 9 节)",
   "base": "f93144d (origin/main, 2026-12-22)",
-  "open_decisions": "docs/design/DESIGN_boot_isolation_probe.md 第 12 节 Q1–Q8",
+  "open_decisions": "无: 设计文档第 12 节 Q1–Q8 都已裁定或已做",
   "workflow_reads_file": "a05451c 由 982cb13 撤掉, 没有带进 main; 留到下一次计划内的部署之前再合入 (设计文档第 12 节 Q3)",
   "installed_commit": "cf48fe2c4698f8623f08f72672f334dfd1f668fa"
 }

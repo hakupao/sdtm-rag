@@ -47,7 +47,7 @@ sdtm-rag answers from a knowledge base built from the standard and shows its sou
 | **Open demo** | 10 free questions per day, or your own key for 8 model providers | Keys are stored in your browser and sent with each request; the server uses them in memory only and never writes them to disk or logs |
 | **Engineering** | 4,183 backend tests passing (61 skipped in environments without local study data, indexes, KB tags or zsh) · 166 frontend tests passing | Container deployment with health checks; automatic rollback on the private instance, fail-stop on the public one |
 
-Figures were checked on 2026-12-10; commands and evidence are in [docs/project_details.md](docs/project_details.md#evaluation).
+Figures were checked on 2026-12-10, and the test counts on 2026-12-23 (backend in CI); commands and evidence are in [docs/project_details.md](docs/project_details.md#evaluation).
 
 ## Try it online
 

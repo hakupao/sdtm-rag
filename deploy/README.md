@@ -164,7 +164,7 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
 > 两个容器都没有发布端口。之前各步的记录：网络隔离 `p3_stageB_network_isolation.md`，公开候选 `p3_stageC_public_candidate.md`，
 > 第一次公开部署 `p3_stageDE_first_public_deploy.md`、`p3_stageDE_second_attempt.md`，连接器 `p3_step6_connector.md`，
 > 公开实例在运行时的部署路径（run 225 第一次走通，中断 4.3–6.4 秒，连接器没重启）`p3_ui_byok_deploy.md`。
-> 两个容器的重启策略都是 `unless-stopped`：虚拟机或 docker 重启后会自己起来，重启之后要重跑隔离探测（见本节末尾「网络隔离」一条）。
+> 两个容器的重启策略都是 `unless-stopped`：虚拟机或 docker 重启后会自己起来，重启之后先读开机探测的结果行，不是 `verdict=PASS` 再人工重跑隔离探测（见本节末尾「网络隔离」一条）。
 > ⚠ 开关开着：头提交不带 `[skip ci]`、又命中部署路径过滤的 main push，以及手动运行 `sdtm-rag` 时没有取消勾选 `deploy`，
 > 都会在私有部署之后带上公开部署。只改文档或测试的提交必须带 `[skip ci]`。私有站要回滚到之前的镜像时先关开关（原因见 `p3_ui_byok_deploy.md` 的「回滚办法」）。
 > 「网络隔离」这一条现在成立的范围以阶段 B 的记录为准（只验了 TCP、7 个内网目标；规则先于容器装入的开机顺序还没有验）。
@@ -229,7 +229,7 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
   对照侧也连不上的目标记「无结论」，不算通过。
   「虚拟机重启后」这一次由开机探测自动做（上表；2026-12-23 装上，记录 `.work/14_boot_isolation_probe/evidence/deploy/DEPLOY.md`；**「开机时真的会自己跑」还没有验证过，等下一次真实开机**）。
   重启后在虚拟机里读它的结果行：`sudo journalctl -b -u sdtm-rag-public-boot-probe.service -g '^boot-probe RESULT' --no-pager`。
-  是 `verdict=PASS` 就不用再人工跑；是 `UNVERIFIED`，或开机 30 分钟后单元已不在跑而没有这一行，就人工再跑；是 `FAIL` 先看 `action=`，处理办法见设计文档第 9 节。没有通知，要有人去读。
+  是 `verdict=PASS` 就不用再人工跑探测，但它不看巡检定时器和 `nftables.service` 的状态，这两样仍要照演练方案第 9 节确认；是 `UNVERIFIED`，或开机 30 分钟后单元已不在跑而没有这一行，就人工再跑；是 `FAIL` 先看 `action=`，处理办法见设计文档第 9 节。没有通知，要有人去读。
   改了 `boot_probe.py`、`isolation_probe.py` 或清单文件之后要重新装到虚拟机（设计文档第 10 节「以后改清单或脚本」），仓库里的改动不会自动过去。
   它和巡检各管一件事：巡检管「规则在不在、和文件一不一致」，开机探测管「实际挡没挡住」；两者都只会停连接器，谁也不会把它再启动。
   部署之后的探测（部署预检里的那一次，加上部署后人工的那一次）不变。

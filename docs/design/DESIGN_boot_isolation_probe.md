@@ -1,6 +1,6 @@
 # 设计：虚拟机每次开机后自动跑一次隔离探测
 
-> 状态（2026-12-22）：设计、实现、测试已完成；独立审查（`code-reviewer`）三轮：有条件通过 → 复核通过 → 对复核后的增量聚焦复核，没有必须改的。意见原文与逐条处理在 `.work/14_boot_isolation_probe/evidence/checkpoints/`（`REVIEW_code-reviewer_v1.md` / `_v2.md` / `_v3.md`、`REVIEW_handling.md`）。第二段合入前又由 `security-reviewer` 独立审了一次（`REVIEW_security-reviewer_v4.md`，通过，没有必须改的）。装机由主人 2026-12-22 同意（经协调方待办项转达）；**2026-12-23 已装到虚拟机**（提交 `cf48fe2`），第 10 节各步的结果见 `.work/14_boot_isolation_probe/evidence/deploy/DEPLOY.md`；「开机时真的会自己跑」仍未验证，等下一次真实开机。
+> 状态（2026-12-23）：设计、实现、测试已完成；独立审查（`code-reviewer`）三轮：有条件通过 → 复核通过 → 对复核后的增量聚焦复核，没有必须改的。意见原文与逐条处理在 `.work/14_boot_isolation_probe/evidence/checkpoints/`（`REVIEW_code-reviewer_v1.md` / `_v2.md` / `_v3.md`、`REVIEW_handling.md`）。第二段合入前又由 `security-reviewer` 独立审了一次（`REVIEW_security-reviewer_v4.md`，通过，没有必须改的）。装机由主人 2026-12-22 同意（经协调方待办项转达）；**2026-12-23 已装到虚拟机**（提交 `cf48fe2`），第 10 节各步的结果见 `.work/14_boot_isolation_probe/evidence/deploy/DEPLOY.md`；「开机时真的会自己跑」仍未验证，等下一次真实开机。
 > 立项：主人 2026-12-22 对「『每次开机后自动跑一次隔离探测』要立项吗？」回答「立项，排在演练之后」（经协调方转达）。
 > 出处：全站封顶与紧急开关演练方案第 5.2 节（`docs/plans/P3_5_cap_killswitch_drill.md`，后来入库）。工作目录 `.work/14_boot_isolation_probe/`。
 > 本文写的线上事实都取自留档（`.work/12_content_polish/evidence/deploy_r3/DEPLOY.md`、`deploy/README.md`、演练执行记录），
@@ -76,13 +76,14 @@
   复测都没有再现（通过、无结论、或没跑成）就记「未验证」，原因写成 `leak-seen-once-not-reproduced,recheck=pass/pass/pass` 这样，留给人查；不给 PASS。
   代价：真泄漏时第二次观测最早在 75 秒之后；如果复测本身一直跑不成，要等剩下的几次都试完才以「未验证」收尾
   （几分钟；每条命令都卡满超时的话约 16–21 分钟），这段时间连接器保持在线。
-  换来的是不会因为一次性的偶发观测让整站下线到有人来启动为止。**这一条是设计者加的，原始要求里没有，请主人确认（第 12 节 Q1）。**
+  换来的是不会因为一次性的偶发观测让整站下线到有人来启动为止。**这一条是设计者加的，原始要求里没有，2026-12-22 已裁定采用（第 12 节 Q1）。**
 - **确认之后把停做完。** 结论一定（第二次观测到泄漏），脚本就不再响应 SIGTERM / SIGINT，直到停完、核对完、结果行写出去。
   否则停到一半被打断（关机、有人 stop 单元）时，最后一行会是「未验证」，而读这一行的人会以为连接器没被动过。
   单元为此设了 `KillMode=mixed`（SIGTERM 只发给脚本，不发给它正在等的 docker 命令）和 `TimeoutStopSec=4min`（停连接器撞满超时是 183 秒）。
   停的过程自己出错时，结论仍是 FAIL，`action=connector-stop-FAILED`。
   确认之前被中断或脚本出错的，结果行是未验证；之前观测到过泄漏的话原因里带 `leaks-seen:1`。
 - **停的是连接器，不是公开容器**，与巡检相同。停掉之后不会自动恢复：修好之后人工 `docker start sdtm-rag-public-cloudflared`。
+  公开站的主站和内网入口走同一条隧道，停了连接器两个入口会一起下线。
   连接器的重启策略是 `unless-stopped`，按 docker 文档，被 stop 过的容器在 docker 或虚拟机重启后也不会自己起来（本仓没有实测记录）。
 - **日志写不出去不影响停不停。** 写日志失败（journal 的管道断了）会被吞掉，停连接器照做。
 
@@ -268,7 +269,7 @@ docker ps -a --filter name=sdtm-rag-public-boot-probe --format '{{.Names}} {{.St
 EOF
 ```
 
-预期：python3 ≥ 3.10（更早的版本里连接超时不是 `TimeoutError`，对照侧会把它记成 `error:timeout` 而不是 `timeout`；实际版本留档里没有）；
+预期：python3 ≥ 3.10（更早的版本里连接超时不是 `TimeoutError`，对照侧会把它记成 `error:timeout` 而不是 `timeout`；2026-12-23 查到是 3.14.4）；
 两个可执行文件都在；`is-system-running` 记下来（`running` 或 `degraded` 都可以往下做，装完再看一次，不应该比现在多出失败的单元）；
 四个容器在运行，记下启动时间；默认网桥是 `172.17.0.0/16`（第 4、5 步要用）；巡检 `active` / `enabled`；装机目录和两个单元文件都不存在；没有同名探测容器。
 另确认这段时间没有部署在跑、没有人会推 main。任何一项不符就停下。
@@ -307,7 +308,7 @@ VM "sudo /usr/bin/python3 -I $D/boot_probe.py --dry-run --attempts 1"
 VM "sudo /usr/bin/python3 -I $D/boot_probe.py --network bridge --subnet 172.17.0.0/16 --attempts 1 --confirm-wait 5"
 ```
 
-预期：十几秒，两次观测，最后一行 `verdict=FAIL … observations=2/4 action=none-dry-run reason=leak:… mode=dry-run-forced-by:attempts,confirm_wait,network,subnet`，退出码 1；
+预期：十几秒以内（2026-12-23 实测 6 秒），两次观测，最后一行 `verdict=FAIL … observations=2/4 action=none-dry-run reason=leak:… mode=dry-run-forced-by:attempts,confirm_wait,network,subnet`，退出码 1；
 `docker inspect` 看连接器启动时间不变、仍在运行。这一步证明的是「观测 → 判泄漏 → 复测再现 → 走到停的分支」在真机上成立；只跑第 3 步的话，「通过」也可能是探测没测到东西。
 它走的是默认网桥，不证明「公开网络上的规则失效时会怎样」——那要靠拆规则才能演，不在装机时做。
 
@@ -354,7 +355,7 @@ VM "systemctl is-enabled sdtm-rag-public-boot-probe.timer"
 
 第 4 步加 `--drill-act`：`VM "sudo /usr/bin/python3 -I $D/boot_probe.py --network bridge --subnet 172.17.0.0/16 --attempts 1 --confirm-wait 5 --drill-act"`。
 预期 `action=connector-stopped`，随后立刻 `VM "docker start sdtm-rag-public-cloudflared"`，从外面确认首页恢复 200。
-**访客影响：公开站不可达约 10–30 秒**（停到启动之间的操作间隔，加连接器重新连上的几秒）。不做的话，「停」这个动作在真机上的依据是：
+**访客影响：公开站不可达约 10–30 秒**（停到启动之间的操作间隔，加连接器重新连上的几秒）。2026-12-23 实测不超过约 2 秒，那次是脚本停完立刻启动的；人工敲命令仍按 10–30 秒估。不做的话，「停」这个动作在真机上的依据是：
 同一条命令由巡检在 2026-11-29 的演练里执行过，以及本仓的测试。
 
 ### 第 8 步：收尾核对
@@ -365,7 +366,7 @@ VM "systemctl is-enabled sdtm-rag-public-boot-probe.timer"
 ### 装机对访客的影响
 
 第 1–6、8 步：没有。只是公开网络里多出几次各约半分钟到一分钟的一次性容器，不碰公开容器、连接器、规则和数据。
-例外只有一种：第 6 步的正式运行确认了泄漏（那说明隔离当时确实失效），公开站会下线。第 7 步可选，下线约 10–30 秒。
+例外只有一种：第 6 步的正式运行确认了泄漏（那说明隔离当时确实失效），公开站会下线。第 7 步可选，下线约 10–30 秒（2026-12-23 用脚本做，不超过约 2 秒）。
 
 ### 下一次自然开机之后
 
