@@ -288,10 +288,11 @@ jobs:
       COMPOSE_PUBLIC: deploy/container/compose.public.yml
       COMPOSE_PRIVATE: deploy/container/compose.yml
       TAG: ${{ needs.deploy.outputs.tag }}
-      # 网络隔离核对用的目标只有一份: deploy/public-net/isolation_targets.env (开机探测和人工探测读的也是它)。
-      # 这里不再另写一遍; 下面的步骤里用 `.` 读出 ISOLATION_LAN / ISOLATION_EGRESS 再传给 kbsync。
+      # 网络隔离核对用的目标 (口径与 docs/plans/P3_4_tunnel_drill.md 第 3 步一致; 演练时从清单里去掉的目标, 这里同步去掉)。
+      # 内网目标: 公开网桥的网关 / 虚拟机网卡 / Lima 宿主网关 / mini 在虚拟机网桥上的地址 / 局域网镜像仓库 / 私有站 docker 网络的网关
       ISOLATION_PROBE: deploy/public-net/isolation_probe.py
-      ISOLATION_TARGETS: deploy/public-net/isolation_targets.env
+      ISOLATION_LAN: "10.201.8.1:22 192.168.5.15:22 192.168.5.15:8000 192.168.5.2:22 192.168.64.1:22 192.168.100.58:443 172.22.0.1:22"
+      ISOLATION_EGRESS: "api.anthropic.com:443 api.openai.com:443 region1.v2.argotunnel.com:7844"
     steps:
       - uses: actions/checkout@v4
 
@@ -329,8 +330,6 @@ jobs:
       - name: 临时容器验收，通过后才换正式容器
         id: deploy
         run: |
-          # 清单文件读不到 → 这一步在这里失败 (公开实例还没动); 读出来是空的或格式不对 → kbsync 的网络预检拒绝, 同样什么都不动
-          if ! . "$ISOLATION_TARGETS"; then echo "读不到隔离探测的目标清单 $ISOLATION_TARGETS"; exit 1; fi
           python3 deploy/kbsync/kbsync.py deploy-public --data-root "$PUBLIC_DATA_ROOT" --env-file "$PUBLIC_ENV_FILE" \
             --compose-file "$COMPOSE_PUBLIC" --private-compose-file "$COMPOSE_PRIVATE" \
             --image "$IMAGE:$TAG" --tag "$TAG" --touched-file .public_touched \
