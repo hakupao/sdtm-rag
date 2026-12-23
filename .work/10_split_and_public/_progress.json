@@ -3,7 +3,7 @@
   "tier": 3,
   "status": "P3_PUBLIC_OPEN_TO_EVERYONE",
   "current_step": "P3: 3.1/3.2/3.3 完成; 3.4 / 3.4b / 3.4c 与自带 key 留存修正都已上线。2026-11-29~30 合并第二段 (checkpoints/p3_ui_byok_deploy.md): 小修 (假 key 运行时拼接, 推送前改写未推送历史 4cd7cb9→8f0c689 / 559efe4→48023b9) → 推送 → 只构建 run 223 失败 (CI 测试被 2 GB 内存上限 OOM: CPython 3.12 早期补丁版本 _asyncio 遍历缺陷 + 全堆扫描测试; CI runner 用系统 Python 3.12) → 只改 tests/ 的修正 01f382b (Python<3.13 跳过 _asyncio 模块本身; 2 GB/3.12 容器全量 3722/0 峰值 1000 MB; 30 条变异 30/30; 审查 PASS) → 只构建 run 224 success (CI 3722/0) → 测试端口 PASS (两闸逐题 0 差, 私有档响应头逐项相同) → key 留存验收 新 0/95 vs 旧 95/95 → 正式部署 run 225 success: 私有站与公开站都是镜像 515074d466c1741cccd991bc52c98c0fde268d39; 公开站第一次走「运行中」部署路径 (阶段 G), 无 200 的时间 4.3–6.4 秒, 连接器没重启; 部署后核对全部符合; 3.4 隧道验收 2026-11-29 通过 (协调方); 2026-11-30 日本时间下午 (17:00 前不久, 分钟没有记下) 协调方删除 Access 应用 sdtm, 公开站对所有人开放, 开放前后的核对见 evidence/checkpoints/p3_public_open.md。",
-  "next_step": "每一步都要主人另行同意: ① (已做: 2026-11-30 对所有人开放; README 现状段已改, 本地提交未推送) 3.5 上线验收的其余项与 3.6 上线后观察; ② (已做: 公开站真答题 2026-11-29 隧道验收时做过; 主人 2026-11-30 自带 key 冒烟回答「都正常」, 哪几家没有记录) 3.5 其余: 各服务商规则 A 抽检、封顶、紧急开关; ③ todo_later 里本次新增: CI 用 Python 3.12 而线上 3.14 (要不要让 CI 用与镜像相同的版本, 属 workflow 改动); 本机 playwright headless shell 不出帧; _frame_holders 盲区。注意: 部署开关 SDTM_RAG_PUBLIC_DEPLOY 开着, 只改文档 / 测试的提交必须带 [skip ci]; 私有站回滚到旧镜像前先关开关 (p3_ui_byok_deploy.md「回滚办法」)。 补记 (2026-12-22): 上面 ② 里的封顶、紧急开关做了一次演练 (封顶只在测试副本上验证, 紧急开关在线上打开约 45 秒后关回), 3.6 补做了一次只读统计 (首周没有本机记录, 不记为通过); 3.5 仍未完成 —— 余下: 额度耗尽与各家自带 key 的冒烟、规则 A 抽检 (结论不变); 详见 log 里 2026-12-22 的三条和 todo_later 末尾 2026-12-22 的几条。 ‖ 补记 2026-12-22: 检索缺口 F-1 / F-2 的修复已上线两个站 (镜像 aa2cc88), 连接器升到 2026.12.2; 第三次规则 A 抽检只登记了规则 (evidence/audit_matrix.md 末尾一节), 还没有出题和提问; 连接器升级的 C6 待复查; 新增待办见 todo_later 末尾 10 条 (2026-12-22)。3.5 仍未完成 ‖ 补记 2026-12-23: 最上面 ① 里的「本地提交未推送」是 2026-11-30 写的, 早已不成立, README 的那次改动已在两个远端的 main 上",
+  "next_step": "每一步都要主人另行同意: ① (已做: 2026-11-30 对所有人开放; README 现状段已改, 本地提交未推送) 3.5 上线验收的其余项与 3.6 上线后观察; ② (已做: 公开站真答题 2026-11-29 隧道验收时做过; 主人 2026-11-30 自带 key 冒烟回答「都正常」, 哪几家没有记录) 3.5 其余: 各服务商规则 A 抽检、封顶、紧急开关; ③ todo_later 里本次新增: CI 用 Python 3.12 而线上 3.14 (要不要让 CI 用与镜像相同的版本, 属 workflow 改动); 本机 playwright headless shell 不出帧; _frame_holders 盲区。注意: 部署开关 SDTM_RAG_PUBLIC_DEPLOY 开着, 只改文档 / 测试的提交必须带 [skip ci]; 私有站回滚到旧镜像前先关开关 (p3_ui_byok_deploy.md「回滚办法」)。 补记 (2026-12-22): 上面 ② 里的封顶、紧急开关做了一次演练 (封顶只在测试副本上验证, 紧急开关在线上打开约 45 秒后关回), 3.6 补做了一次只读统计 (首周没有本机记录, 不记为通过); 3.5 仍未完成 —— 余下: 额度耗尽与各家自带 key 的冒烟、规则 A 抽检 (结论不变); 详见 log 里 2026-12-22 的三条和 todo_later 末尾 2026-12-22 的几条。 ‖ 补记 2026-12-22: 检索缺口 F-1 / F-2 的修复已上线两个站 (镜像 aa2cc88), 连接器升到 2026.12.2; 第三次规则 A 抽检只登记了规则 (evidence/audit_matrix.md 末尾一节), 还没有出题和提问; 连接器升级的 C6 待复查; 新增待办见 todo_later 末尾 10 条 (2026-12-22)。3.5 仍未完成 ‖ 补记 2026-12-23: 最上面 ① 里的「本地提交未推送」是 2026-11-30 写的, 早已不成立, README 的那次改动已在两个远端的 main 上 ‖ 补记 2026-12-23: 第三次规则 A 抽检已做完, 不达标 (3 / 5), Haiku 5.5 维持「未验证」; 下一步怎么走由协调方和主人定 (evidence/failures/p3_5_haiku_third_audit_attempt_1.md)",
   "completed": [
     {
       "step": "recon",
@@ -302,7 +302,8 @@
     "文档·README.md 等处写的测试数已过时, 留给「开机后自动隔离探测」合入之后按 CI 实测一起改 (2026-12-22; 出处: 协调方第三段收尾的派单) ‖ 补记 2026-12-23: 已按只构建 run 367 的 CI 实测改准 (4,183 通过 / 61 跳过)",
     "公开站·连接器升级的判据 C6 (日志里不再有版本过期的提示) 待 2026-12-23 14:30Z 之后复查: 数一次连接器新日志里 outdated 的条数; 升级当场只确认了「新日志 0 条」和「已是最新正式版」, 复查由协调方另行安排 (2026-12-22; 出处: .work/13_retrieval_gaps/evidence/deploy/CONNECTOR.md 判据表 C6; 独立核对者指出「启动后约一天出现第一条」依据不够 —— 可参照的只有 12-14 那次, 间隔 23–47 小时 —— 建议 12-24 14:30Z 之后再数一次, 或两天各数一次) ‖ 补记 2026-12-23: 连接器 2026-12-23T02:16:17Z 因开机探测的演练重启过一次, 要重新计时, 复查改到 2026-12-25 02:20Z 之后 (.work/14_boot_isolation_probe/evidence/deploy/DEPLOY.md)",
     "公开站·连接器升级前三周的日志里, 重连类记录 (Connection terminated / Serve tunnel error / Retrying connection) 在约 24 天里有 14 天出现过 (12-03 最多, 约 40 次重连); 新版本 2026.12.2 要运行几天之后才有可比的数, 到时用同一个汇总脚本再取一次对比 (2026-12-22; 出处: .work/13_retrieval_gaps/evidence/deploy/CONNECTOR.md「发现」第 3 条、connector/conn_0_before.txt; 派单列的 9 项里没有这一条, 按派单开头「发现 4 条都记进 todo_later」补上, 请协调方确认)",
-    "部署·工作流的隔离探测目标改读清单文件 (deploy/public-net/isolation_targets.env), 留到下一次计划内的部署之前合入: 实现在 a05451c, 由 982cb13 撤掉; 不能再 merge, 要撤销那个 revert 或 cherry-pick, 会在 tests/test_workflow_conditions.py 冲突 (2026-12-23, 协调方裁定; 做法见 docs/design/DESIGN_boot_isolation_probe.md 第 7 节)"
+    "部署·工作流的隔离探测目标改读清单文件 (deploy/public-net/isolation_targets.env), 留到下一次计划内的部署之前合入: 实现在 a05451c, 由 982cb13 撤掉; 不能再 merge, 要撤销那个 revert 或 cherry-pick, 会在 tests/test_workflow_conditions.py 冲突 (2026-12-23, 协调方裁定; 做法见 docs/design/DESIGN_boot_isolation_probe.md 第 7 节)",
+    "知识库·ROUTING.md 三处小节号指错 (:61 指 ch04 §4.2, 应为 §4.3; :112 指 ch08 §8.5, 应为 §8.8; :116 指 ch08 §8.6, 应为 §8.7), 要转给 sdtm-pedia; 本仓不改知识库 (2026-12-23; 出处: evidence/checkpoints/p3_5_haiku_third_audit_20261223.md 第 5 节)"
   ],
   "decisions_1_9": "2026-11-25 用户: CI 检测+闸+报告, 升级提交由本地「KB 更新」双推; pyproject 作者→hakupao; mini-home/lan-services 改名 .archived-20261125",
   "log": [
@@ -755,6 +756,18 @@
       ],
       "gates": "三段都由协调方派单, 每段做完停下汇报: ① 合并 53cb573 → 只构建 run 361 失败 (3 条测试依赖本机数据) → 修测试 aa2cc88 (verifier 独立审查 PASS) → run 362 → 测试端口 T1–T9 → 部署 run 363 → 部署后核对 P1–P6; ② 上线记录经 verifier 独立核对三轮 (最后 PASS) 并更正 → 推送 fcd9ba0 → 连接器 cloudflared 2026.11.2 → 2026.12.2 (C1–C5 过, C6 待复查, 时刻见 CONNECTOR.md 判据表); ③ 连接器记录的独立核对、第三次抽检的预登记、看板与过期说法的补记、本机存档引用的约定 (经 critic 独立审查, PASS 有条件; 审后的修改由另一个 critic 会话复核, 推送前必须改 0 条, 意见都在 checkpoints/review_closing_20261222.md; 随收尾推送的头提交一起推出: 在远端 main 上读到这一栏就是已经推送, 本机看 git log origin/main..main 里有没有本线的提交)",
       "note": "主人 2026-12-22 在协调方待办项「问答站检索修复与重新抽检」上对「检索修复上线吗？…」回答「上线，同意后就开始」, 对「上线后重新抽检用哪些题？」回答「第 2、5 题换成同类新题，其余 3 题照旧」; 在「全站封顶与紧急开关演练」上对连接器升级回答「等检索修复上线那次一起做」(都经协调方待办项转达)。线上: 两个站镜像 aa2cc88 (回滚镜像 b31d27a, 知识库指纹相同不换数据), 连接器 2026.12.2 (旧镜像留在虚拟机里)。**3.5 仍未完成**: 第三次规则 A 抽检只登记了规则 (新题没有出, 没有提过问); 额度耗尽与各家自带 key 的冒烟仍未做; Haiku 5.5 维持「未验证」。新增待办见 todo_later 末尾 10 条"
+    },
+    {
+      "date": "2026-12-23",
+      "step": "3.5-rule-a-third-audit",
+      "status": "NOT_MET_3_OF_5",
+      "evidence": [
+        "evidence/checkpoints/p3_5_haiku_third_audit_20261223.md",
+        "evidence/failures/p3_5_haiku_third_audit_attempt_1.md",
+        "evidence/reaudit3_haiku_20261223/"
+      ],
+      "gates": "冻结提交 c7ba34f 先推送、再提问 (7 题各一次, 没有重问); 执行者全量判定先提交 (44570b2)、再派判定人 (verifier, opus) 全量判; 196 条里 192 条相同",
+      "note": "第 3、4 题两边都判事实错, 不需要裁定就不达标; Haiku 5.5 维持「未验证」。原来答不上来的两道题 (不计分) 这次都答对了"
     }
   ],
   "decisions_1_9_drill": "2026-11-26 用户: 正例不造演练改动, 用 pedia 下次真实发版 (A 本地 main 领先 67 提交/110 KB 文件, 未推)",
@@ -924,6 +937,17 @@
       "structured_facts_source": "Q5 所标的 structured facts 不在返回的 15 个来源里、用本机复算核对: 接受这次的做法; 改进见 todo_later (采集线上实际上下文)"
     },
     "reaudit_2026_12_10": "NOT_MET —— 同 5 题重跑, Q2-S02 / Q3-S16 判分者判事实错、核对者判存疑 (存疑从严), Q2-S02 有相反先例, Q5 通过, Q1/Q4 待裁; 维持「未验证」。下一次建议先修检索 F-1/F-2 再抽 (见 failures/p3_5_haiku_reaudit_attempt_1.md)",
-    "third_audit_prereg": "2026-12-22 只登记了第三次抽检的规则 (没有出题, 没有提问, 没有结果): evidence/audit_matrix.md「3.5 规则 A 抽检 第三次 —— 预登记」。题目方案与口径 A 是主人选定 (经协调方待办项转达), 细则是协调方定的 (bot 受托代裁)。上面 result 一栏的结论不变。"
+    "third_audit_prereg": "2026-12-22 只登记了第三次抽检的规则 (没有出题, 没有提问, 没有结果): evidence/audit_matrix.md「3.5 规则 A 抽检 第三次 —— 预登记」。题目方案与口径 A 是主人选定 (经协调方待办项转达), 细则是协调方定的 (bot 受托代裁)。上面 result 一栏的结论不变。 ‖ 补记 2026-12-23: 已做完, 结果见 third_audit_2026_12_23。",
+    "third_audit_2026_12_23": {
+      "result": "NOT_MET —— 3 / 5: 第 1 题、新第 2 题、新第 5 题通过; 第 3 题 (Q3-S07 / S16 / S20) 和第 4 题 (Q4-S19) 有执行者与判定人都判的事实错。Haiku 5.5 维持「未验证」",
+      "open_items_not_affecting_result": "Q3-S21 (两边存疑)、Q3-S28 (执行者存疑 / 判定人事实错)、Obs2-S12 (不计分, 执行者支持 / 判定人存疑)",
+      "deviation": "运行环境自动把 CLAUDE.md、记忆索引和最近提交标题附给了判定人, 它能看出这是第三次抽检; 没有看到执行者的判定和前两次结果",
+      "evidence": [
+        "evidence/checkpoints/p3_5_haiku_third_audit_20261223.md",
+        "evidence/failures/p3_5_haiku_third_audit_attempt_1.md",
+        "evidence/reaudit3_haiku_20261223/",
+        "evidence/audit_matrix.md「结果 2026-12-23」"
+      ]
+    }
   }
 }
