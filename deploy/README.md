@@ -107,7 +107,7 @@ kbsync 每次调用只接受一个数据根，复制和改名都在这个数据�
      `docs/plans/P3_4_tunnel_drill.md` 第 2 步）；网络隔离核对（公开网络里的一次性容器连不上内网、默认网桥上的对照容器
      连得上，由 `deploy/public-net/isolation_probe.py judge` 判定；目标清单在 `sdtm-rag.yml` 的
      `ISOLATION_LAN` / `ISOLATION_EGRESS`，演练第 3 步和开机探测读的 `deploy/public-net/isolation_targets.env` 是同样的两行值；
-     改目标时两处一起改，不一致时 `tests/test_workflow_conditions.py` 会变红）。
+     改目标时两处一起改，不一致时 `tests/test_workflow_conditions.py` 会变红，但只改清单文件的推送不触发 CI，要在本机跑）。
    - 再用新镜像起一个**临时容器**验收：数据是公开数据根的副本（放在数据根的上一级 `kbsync_accept_<ts>/`，只含 chroma 和
      meta，不含 `quota.sqlite`；有过闸候选要换入时用候选的副本），另一个 compose 项目，**没有网络**（`network_mode: none`，
      不加入公开网络）、无端口；环境变量照抄 compose。验收项：健康、档位 = public、内部接口关闭、`check_index_freshness`、

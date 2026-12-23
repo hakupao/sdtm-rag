@@ -158,7 +158,7 @@ python3 deploy/public-net/isolation_probe.py judge --isolated $OUT/before.json -
 并且有一行「隔离侧源地址 10.201.8.x 在 10.201.8.0/24 里」。如果 3b 不是 FAIL，说明探测没有测到东西，先查原因，不要往下装规则。
 
 看一眼 `before.json`：哪个内网目标在这时就是 `timeout`（比如被 docker 自己的跨网络规则挡了），就把它从清单文件的 `ISOLATION_LAN` 里去掉
-（同时改 `sdtm-rag.yml` 里 `ISOLATION_LAN` 那一行，两处不一致时测试会变红；开机探测装在虚拟机上的副本要重装，见 `docs/design/DESIGN_boot_isolation_probe.md`），
+（同时改 `sdtm-rag.yml` 里 `ISOLATION_LAN` 那一行，两处不一致时 `tests/test_workflow_conditions.py` 会变红，改完在本机跑一遍，只改清单文件的推送不触发 CI；开机探测装在虚拟机上的副本要重装，见 `docs/design/DESIGN_boot_isolation_probe.md`），
 重新取 `$LAN`，重跑 3a 和 3b。留着它的话，3d 会因为它判「无结论」—— 装之前就连不上的目标，证明不了是这套规则挡的。
 
 ```bash

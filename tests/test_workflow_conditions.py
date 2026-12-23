@@ -718,8 +718,11 @@ def test_deploy_public_isolation_targets_equal_the_targets_file():
         in_file = re.findall(rf'^{key}="([^"]*)"$', body, re.M)
         assert len(in_file) == 1 and in_file[0], (key, in_file)
         assert env[key] == in_file[0], f"{key}: workflow 与清单文件不一致"
-        # workflow 全文件只有这一处定义: 步骤级 env 或脚本里另行赋值会盖掉上面核对过的值
-        assert len(re.findall(rf"\b{key}\s*[:=]", raw)) == 1, f"{key} 在 workflow 里不止一处定义"
+        # 这个名字在 workflow 全文件里恰好出现两次 (定义一次、传给 kbsync 一次), 参数恰好一次: 步骤级 env、脚本里另行赋值
+        # (KEY=、read、printf -v、写 $GITHUB_ENV)、命令行末尾再给一次同名参数, 都会盖掉上面核对过的值
+        assert len(re.findall(rf"\b{key}\b", raw)) == 2, f"{key} 在 workflow 里除了定义和使用还有别处"
+        flag = "--" + key.lower().replace("_", "-")
+        assert raw.count(flag) == 1, f"{flag} 在 workflow 里不止一处"
 
 
 IMAGE_FLOOR = ('out=$(docker run --rm -i --entrypoint python "$IMG" - < deploy/public-net/image_floor_check.py) \\\n'

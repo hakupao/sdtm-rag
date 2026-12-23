@@ -2,7 +2,7 @@
 
 > 状态（2026-12-22）：设计、实现、测试已完成；独立审查（`code-reviewer`）三轮：有条件通过 → 复核通过 → 对复核后的增量聚焦复核，没有必须改的。意见原文与逐条处理在 `.work/14_boot_isolation_probe/evidence/checkpoints/`（`REVIEW_code-reviewer_v1.md` / `_v2.md` / `_v3.md`、`REVIEW_handling.md`）。**还没有装到虚拟机**，装机是生产改动，要主人另行同意。
 > 立项：主人 2026-12-22 对「『每次开机后自动跑一次隔离探测』要立项吗？」回答「立项，排在演练之后」（经协调方转达）。
-> 出处：全站封顶与紧急开关演练方案第 5.2 节（不在仓库里）。工作目录 `.work/14_boot_isolation_probe/`。
+> 出处：全站封顶与紧急开关演练方案第 5.2 节（`docs/plans/P3_5_cap_killswitch_drill.md`，后来入库）。工作目录 `.work/14_boot_isolation_probe/`。
 > 本文写的线上事实都取自留档（`.work/12_content_polish/evidence/deploy_r3/DEPLOY.md`、`deploy/README.md`、演练执行记录），
 > 这一段没有进过部署机。真机上才能确认的事列在第 11 节。
 
@@ -107,9 +107,9 @@
 
 ## 6. 误停连接器的路径，各自怎么防
 
-停连接器在脚本里只有一个调用点。下表除第 11、12 行靠装机 / 卸载步骤保证之外，每一行都有对应的测试（`tests/test_boot_isolation_probe.py`）；
-带 ★ 的做过变异验证（把防线拆掉，确认测试变红；60 个变异的结果在 `.work/14_boot_isolation_probe/evidence/checkpoints/mutation.md`，
-其中 12 个是独立审查者第一轮做的（11 个当时没有测试能抓住），4 个是它后两轮复核时存活的，现在都能抓住）。
+停连接器在脚本里只有一个调用点。下表除第 11、12 行靠装机 / 卸载步骤保证之外，每一行都有对应的测试（`tests/test_boot_isolation_probe.py`；第 17 行在 `tests/test_deploy_public_tunnel.py`）；
+带 ★ 的做过变异验证（把防线拆掉，确认测试变红；62 个变异的结果在 `.work/14_boot_isolation_probe/evidence/checkpoints/mutation.md`，
+其中 12 个是独立审查者第一轮做的（11 个当时没有测试能抓住），4 个是它后两轮复核时存活的，2 个是第二段的独立审查者找出来的，现在都能抓住）。
 
 | # | 误停的路径 | 防法 |
 |---|---|---|
@@ -129,6 +129,7 @@
 | 14 ★ | 探测容器的输出伪造一行「通过」 | 输出里的换行和控制字符进日志前被换掉；`boot-probe RESULT` 这几个字只出现在最后一行的行首；状态只照写已知写法，其余写 `odd` |
 | 15 ★ | 人工运行与定时运行重叠，互相删掉对方的探测容器（不会误停，但会吃掉一次观测或复测） | 运行锁：后来的实例是只观测的就直接退出，是正式运行就等前一个结束 |
 | 16 ★ | 参数的前缀缩写被接受（`--dril` 被当成 `--drill-act`） | 关掉缩写；参数写错记一行未验证、退出码 3 |
+| 17 | 隔离规则从 `drop` 改成 `reject`：内核把拒绝报成「连接被拒绝」，探测记为 `refused`，隔离其实有效却会被判成泄漏（依据内核行为推断，没有实测） | 规则必须保持 `drop`；`tests/test_deploy_public_tunnel.py` 逐条钉着 |
 
 反方向（**该停没停**）也列出来，免得只防一边：
 
@@ -160,17 +161,21 @@
 | 开机探测 | 脚本解析装在虚拟机上的副本 | 新增 |
 
 **改目标时，清单文件和工作流里那两行要一起改。** 只改一处的话 `tests/test_workflow_conditions.py` 的
-`test_deploy_public_isolation_targets_equal_the_targets_file` 会变红（它同时确认工作流里没有别处再给这两个变量赋值）；
+`test_deploy_public_isolation_targets_equal_the_targets_file` 会变红（它同时确认这两个名字在工作流里只有定义和使用各一处）。
+只改清单文件的推送不触发 CI（路径过滤里没有 `deploy/public-net/**` 和 `tests/`），改完要在本机跑这条测试；
 清单文件的绝对值另由 `tests/test_boot_isolation_probe.py` 钉住。另有测试把演练文档那三行原样拿出来在 sh / bash / zsh 下跑。
 
 **「工作流也改读清单文件」的实现写好了，但没有带进 main**（协调方 2026-12-23 裁定，第 12 节 Q3）：新写法只有在真正部署公开站时才会第一次运行，
 而下一次部署可能是一次回滚，不该让它的第一次运行落在那时候。实现在提交 `a05451c`（工作流和测试），随后由一个 revert 提交撤掉，两个都在 main 的历史里。
 留到下一次计划内的部署之前再合入，那时要注意：
 
+- 不能再 merge 那个提交（它已经在历史里，merge 什么都带不进来）：用 `git revert` 撤销那个 revert 提交，或者 cherry-pick `a05451c`。
+  两种都会在 `tests/test_workflow_conditions.py` 上冲突（审查者试过）：取 `a05451c` 的写法，把现在的相等性测试一并删掉。
+- `deploy/README.md`、演练方案第 3 步、清单文件头注释、变异脚本的 M23–M27 里写着「部署预检用工作流里的两行值」的地方要跟着改。
 - 工作流文件命中部署路径过滤，推送的头提交照样要带 `[skip ci]`，除非就是要用这次推送触发部署。
 - 出错时的表现：清单文件读不到 → 那一步在调用 `kbsync` 之前失败；读出来是空的或格式不对 → `kbsync` 的网络预检拒绝。
   两种都发生在动正式容器之前，公开站保持旧版；但私有站已经先部署完了，两站会暂时不同版，修好后重跑。
-- 清单文件的头注释要跟着改，它的 sha256 会变，虚拟机上的副本要重做装机步骤的第 2 步。
+- 清单文件的头注释一改，它的 sha256 就变，虚拟机上的副本要重做装机步骤的第 2 步。
 
 **虚拟机上的副本是另一份物理拷贝**，不会自动跟着仓库变。防漂移靠两点：结果行里带三个文件的 sha256 前 12 位
 （`targets=` / `probe=` / `script=`），与仓库里 `shasum -a 256 deploy/public-net/<文件>` 的前 12 位对照；
@@ -276,12 +281,13 @@ for f in boot_probe.py isolation_probe.py isolation_targets.env; do
   VM "sudo tee $D/$f >/dev/null" < deploy/public-net/$f
 done
 VM "sudo chmod 644 $D/boot_probe.py $D/isolation_probe.py $D/isolation_targets.env"
-VM "stat -c '%U:%G %a %n' $D $D/boot_probe.py $D/isolation_probe.py $D/isolation_targets.env"
+VM "stat -c '%U:%G %a %n' /usr/local/lib $D $D/boot_probe.py $D/isolation_probe.py $D/isolation_targets.env"
 VM "sha256sum $D/boot_probe.py $D/isolation_probe.py $D/isolation_targets.env"
 shasum -a 256 deploy/public-net/boot_probe.py deploy/public-net/isolation_probe.py deploy/public-net/isolation_targets.env
 ```
 
-预期：目录 `root:root 755`，三个文件 `root:root 644`（服务以 root 运行，脚本和目录不能让别的用户可写）；两边的 sha256 逐个相同。
+预期：目录 `root:root 755`，三个文件 `root:root 644`（服务以 root 运行，脚本和目录不能让别的用户可写）；上级目录 `/usr/local/lib` 也只有 root 可写
+（有的系统里它是 `root:staff` 且组可写，组里的用户就能换掉整个装机目录；是那样就停下报告）；两边的 sha256 逐个相同。
 
 ### 第 3 步：只观测地跑一遍（绿）
 

@@ -3,7 +3,7 @@
   "branch": "hakupao/vm-boot-isolation-probe",
   "started": "2026-12-22",
   "authorized_by": "主人 2026-12-22 (经协调方待办项转达): 立项，排在演练之后",
-  "stage": "第一段: 设计 + 实现 + 测试 + 审查 (不装机)",
+  "stage": "第二段: 合入 main → 装机 → 验证 (含真停一次连接器)",
   "steps": {
     "S1": "done",
     "S2": "done",
@@ -14,10 +14,11 @@
     "S7": "done (60 个变异, 无存活; evidence/checkpoints/mutation.md)",
     "S8": "done (code-reviewer 三轮: 有条件通过 → 复核通过 → 增量聚焦复核无必须改; REVIEW_code-reviewer_v{1,2,3}.md + REVIEW_handling.md)",
     "S9": "done (CI 等价全量 pytest / 推送前扫描 / retro)",
-    "S10": "blocked (第二段: 装机要主人另行同意)"
+    "S10": "in progress (主人 2026-12-22 同意, 经协调方待办项转达; 记录 evidence/deploy/)"
   },
-  "status": "第一段完成, 停下汇报; 第二段 (装机) 等主人同意",
-  "next_step": "S10 (第二段: 装机与验证, 步骤见 docs/design/DESIGN_boot_isolation_probe.md 第 10 节) —— 要主人另行同意",
+  "status": "第二段进行中",
+  "next_step": "见 evidence/deploy/DEPLOY.md",
   "base": "f93144d (origin/main, 2026-12-22)",
-  "open_decisions": "docs/design/DESIGN_boot_isolation_probe.md 第 12 节 Q1–Q8"
+  "open_decisions": "docs/design/DESIGN_boot_isolation_probe.md 第 12 节 Q1–Q8",
+  "workflow_reads_file": "a05451c 由 982cb13 撤掉, 没有带进 main; 留到下一次计划内的部署之前再合入 (设计文档第 12 节 Q3)"
 }

@@ -90,6 +90,12 @@ MUTATIONS = [
     ("M25", "workflow 的步骤里另行赋值, 盖掉核对过的内网目标", WF,
      "          python3 deploy/kbsync/kbsync.py deploy-public ",
      "          ISOLATION_LAN=10.201.8.1:22\n          python3 deploy/kbsync/kbsync.py deploy-public "),
+    # M26、M27 是第二段的独立审查 (REVIEW_security-reviewer_v4.md 建议 1) 找出来、当时存活的两种
+    ("M26", "workflow 的步骤里用 read 另行赋值", WF,
+     "          python3 deploy/kbsync/kbsync.py deploy-public ",
+     "          read -r ISOLATION_LAN <<< 10.201.8.1:22\n          python3 deploy/kbsync/kbsync.py deploy-public "),
+    ("M27", "kbsync 命令行上再给一次 --isolation-lan (后者生效)", WF,
+     '--isolation-lan "$ISOLATION_LAN" ', '--isolation-lan "$ISOLATION_LAN" --isolation-lan 10.201.8.1:22 '),
     # ── 审查者做过、当时存活的 ──
     ("R01", "探测容器的超时改成 1 秒", BP,
      "limit = cfg.connect_timeout * (len(cfg.lan) + len(cfg.egress)) + RUN_SLACK", "limit = 1.0"),
