@@ -62,7 +62,7 @@
 | 留出题 77 | 7 / 32 (重建本身 2 / 16) | 5 / 28 (重建 0 / 9) | **5 / 21** | 2 / 4 |
 
 - 公开档几乎相同 (CDISC 18 / 58, 留出题 6 / 33)。
-- top15 的变化大多只是换名次。去掉波动后, 前 15 名有块进出的 CDISC 11 题、留出题 5 题。
+- top15 的变化大多只是换名次。去掉波动后, 前 15 名有块进出的 CDISC 11 题、留出题 5 题 (`analysis.md` 3b 节写的 17 和 7 把 top5 的进出也算在内)。
 - 结论: **名次变化主要来自变量索引**; 剩下的来自 model/06、CE 示例等几处。
 - 「去掉重算波动」和「还原后还剩」这两列是看到结果之后加的分析, 不在预登记里: 正文没变的块一律沿用旧向量。
 
@@ -112,7 +112,7 @@
 - **读的是哪个提交的清单**: 这次运行自己的提交。推送触发是被推的头提交, 手动派发是所选分支的头提交。用旧 `tag` 回滚只换镜像, 清单仍取当前 main。
 - **读不出来时**: 在调用 `kbsync` 之前失败, 公开容器没有动过。但私有站这时已经部署完, 两站会暂时不同版。
 - **测试**: 没有本机数据的干净克隆里跑 CI 同款, 分 4 片并行: **4204 通过 / 60 跳过 / 0 失败** (在 `2c32566` 上); 前端 166 通过。19 种坏清单都要求那一步失败; 19 个变异全部被抓住。
-- **换成新知识库再跑一遍** (在 `47c9128` 上): 4200 通过, 与当时用旧知识库的结果相同。所以「KB 更新」预计不用改测试和题集。
+- **换成新知识库再跑一遍** (在 `47c9128` 上): 4200 通过, 与当时用旧知识库的结果相同。那一趟没有索引, 依赖索引的测试被跳过; 其中三个文件 (节级 gold 是否存在、术语用法、变量索引分节) 另在新知识库 + 候选库上跑过, 25 条全过、0 跳过。所以「KB 更新」预计不用改测试和题集。
 - 审查见第 9 节。
 
 ## 7. 发版时在这个仓库要做的步骤
@@ -150,6 +150,8 @@
 4. 真答做了 7 题, 不是约 6 题。
 5. 在恢复 `a05451c` 之上多加了三个提交 (`47c9128`、`e2a0a33`、`2c32566`)。
 6. `.work/14_boot_isolation_probe` 的变异脚本 M23、M24、M27 找不到原来的字面值了。那是留档, 没有改。
+7. 预登记写近似检索的成对比较跑三个进程; study 只跑了一个, 另用 8 个进程单独查了掉的那一题。
+8. 复盘写在本报告第 11 节, 没有单独的 RETROSPECTIVE; 本单元用 `PREREG.md`, 没有 `PLAN.md`。
 
 ## 9. 审查
 
@@ -182,4 +184,12 @@ bash .work/15_kb_next_pregate/scripts/run_all.sh <主仓 .env> rev qvec pair chu
 bash .work/15_kb_next_pregate/scripts/answers.sh <主仓 .env> r1
 python3 .work/15_kb_next_pregate/scripts/shard_pytest.py <干净克隆> <仓库外的日志目录> 4
 .venv/bin/python .work/15_kb_next_pregate/scripts/mutate_targets.py
+.venv/bin/python .work/15_kb_next_pregate/scripts/launch.py <主仓 .env> priv_new -- pytest -q -o addopts= -rs -p no:cacheprovider \
+  tests/test_section_gold_exists.py tests/test_terminology_usage_line.py tests/test_rag_variable_index_sections.py
 ```
+
+## 13. 留在本机的东西 (删不删由协调方定)
+
+- 本工作区 `.cache/kbnext/`, 约 2.9 GB, 不入库。**里面有 study 集合的副本, `out/study_*.json` 带题面。** 发版后不再需要。
+- 会话临时目录里的两份干净克隆, 不含研究数据。
+- 主仓检出的数据没有写过; 没有留下在跑的进程。
