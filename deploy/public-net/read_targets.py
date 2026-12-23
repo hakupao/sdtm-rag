@@ -20,7 +20,7 @@ def main(argv: list[str]) -> int:
     try:
         text = Path(argv[0]).read_bytes().decode("utf-8")   # read_text 会把 CRLF 换掉, 看不出来
         # Python 把回车、换页、U+2028 等也当换行, shell 不当: 人工演练用 shell 读同一个文件, 两边会读到不同的内容
-        if any(not c.isprintable() and c not in "\n\u3000" for c in text):
+        if any(not c.isprintable() and c != "\n" for c in text):
             raise ConfigError("清单里有控制字符或特殊换行符")
         lan, egress = parse_targets(text)
     except (OSError, UnicodeDecodeError, ConfigError) as e:

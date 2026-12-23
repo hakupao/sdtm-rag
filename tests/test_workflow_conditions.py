@@ -782,6 +782,7 @@ def test_deploy_public_step_accepts_a_minimal_good_targets_file(tmp_path):
     _GOOD_TARGETS.replace("192.168.5.2:22", "8.8.8.8:53").encode(),           # 内网一栏里是公网地址
     _GOOD_TARGETS.encode() + b"\xff\n",                                       # 不是 UTF-8
     _GOOD_TARGETS.replace('22"\n', '22"; id\n').encode(),                     # 赋值后面夹带命令
+    _GOOD_TARGETS.replace('22"\n', '22"\u3000\n').encode(),                   # 引号后面多一个全角空格: shell 读到的值会带上它
     _GOOD_TARGETS.replace("\n", "\r\n").encode(),                             # CRLF: shell 读到的值会带回车
     ("# 注释\u2028" + _GOOD_TARGETS).encode(),                                # 注释里藏特殊换行符: 只有 Python 当成新的一行
 ])
